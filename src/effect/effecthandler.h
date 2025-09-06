@@ -88,6 +88,7 @@ struct PointerButtonEvent;
 class InputDevice;
 class InputDeviceTabletTool;
 class SceneView;
+class ConfigurableGesture;
 
 typedef std::pair<QString, Effect *> EffectPair;
 
@@ -734,6 +735,8 @@ public:
         return registered_atoms.contains(atom);
     }
 #endif
+
+    std::unique_ptr<ConfigurableGesture> registerGesture(QAction *shortcutAction);
 
 Q_SIGNALS:
     /**

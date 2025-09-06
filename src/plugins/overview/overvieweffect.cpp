@@ -5,6 +5,7 @@
 */
 
 #include "overvieweffect.h"
+#include "configurablegesture.h"
 #include "effect/effecthandler.h"
 #include "overviewconfig.h"
 
@@ -20,6 +21,7 @@ using namespace std::chrono_literals;
 
 namespace KWin
 {
+
 OverviewEffect::OverviewEffect()
     // manages the transition between inactive -> overview
     : m_overviewState(new EffectTogglableState(this))
@@ -32,18 +34,7 @@ OverviewEffect::OverviewEffect()
     , m_shutdownTimer(new QTimer(this))
     , m_manager(new KRunner::RunnerManager(this))
 {
-    auto gesture = new EffectTogglableGesture(m_overviewState);
-    gesture->addTouchpadSwipeGesture(SwipeDirection::Up, 4);
-    gesture->addTouchscreenSwipeGesture(SwipeDirection::Up, 3);
-
-    auto transitionGesture = new EffectTogglableGesture(m_transitionState);
-    transitionGesture->addTouchpadSwipeGesture(SwipeDirection::Up, 4);
-    transitionGesture->addTouchscreenSwipeGesture(SwipeDirection::Up, 3);
     m_transitionState->stop();
-
-    auto gridGesture = new EffectTogglableGesture(m_gridState);
-    gridGesture->addTouchpadSwipeGesture(SwipeDirection::Down, 4);
-    gridGesture->addTouchscreenSwipeGesture(SwipeDirection::Down, 3);
 
     connect(m_overviewState, &EffectTogglableState::inProgressChanged, this, &OverviewEffect::overviewGestureInProgressChanged);
     connect(m_overviewState, &EffectTogglableState::partialActivationFactorChanged, this, &OverviewEffect::overviewPartialActivationFactorChanged);
@@ -146,6 +137,12 @@ OverviewEffect::OverviewEffect()
     KGlobalAccel::setGlobalShortcut(reverseCycleAction, QList<QKeySequence>{});
 
     KGlobalAccel::setInverseShortcutActions(cycleAction, reverseCycleAction);
+
+    m_forwardGesture = effects->registerGesture(cycleAction);
+    m_backwardGesture = effects->registerGesture(reverseCycleAction);
+    m_overviewState->addGesture(m_forwardGesture.get(), m_backwardGesture.get());
+    m_transitionState->addGesture(m_forwardGesture.get(), m_backwardGesture.get());
+    m_gridState->addGesture(m_backwardGesture.get(), m_forwardGesture.get());
 
     auto overviewAction = m_overviewState->toggleAction();
     overviewAction->setObjectName(QStringLiteral("Overview"));

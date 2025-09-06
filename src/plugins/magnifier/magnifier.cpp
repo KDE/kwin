@@ -19,6 +19,7 @@
 #include <KGlobalAccel>
 #include <KStandardActions>
 
+#include "configurablegesture.h"
 #include "core/renderdevice.h"
 #include "core/renderviewport.h"
 #include "effect/effecthandler.h"
@@ -55,10 +56,12 @@ MagnifierEffect::MagnifierEffect()
     QAction *a;
 
     a = KStandardActions::zoomIn(this, &MagnifierEffect::zoomIn, this);
+    m_zoomInGesture = effects->registerGesture(a);
     KGlobalAccel::setGlobalShortcut(a, QList<QKeySequence>{{Qt::META | Qt::Key_Plus}, {Qt::META | Qt::Key_Equal}});
     QAction *zoomInAction = a;
 
     a = KStandardActions::zoomOut(this, &MagnifierEffect::zoomOut, this);
+    m_zoomOutGesture = effects->registerGesture(a);
     KGlobalAccel::setGlobalShortcut(a, QKeySequence(Qt::META | Qt::Key_Minus));
     QAction *zoomOutAction = a;
 
@@ -75,12 +78,14 @@ MagnifierEffect::MagnifierEffect()
         }
         m_lastPinchProgress = 0;
     });
-    effects->registerTouchpadPinchShortcut(PinchDirection::Expanding, 3, m_touchpadAction.get(), [this](qreal progress) {
+    connect(m_zoomInGesture.get(), &ConfigurableGesture::released, m_touchpadAction.get(), &QAction::triggered);
+    connect(m_zoomOutGesture.get(), &ConfigurableGesture::released, m_touchpadAction.get(), &QAction::triggered);
+    connect(m_zoomInGesture.get(), &ConfigurableGesture::progress, this, [this](qreal progress) {
         const qreal delta = progress - m_lastPinchProgress;
         m_lastPinchProgress = progress;
         realtimeZoom(delta);
     });
-    effects->registerTouchpadPinchShortcut(PinchDirection::Contracting, 3, m_touchpadAction.get(), [this](qreal progress) {
+    connect(m_zoomOutGesture.get(), &ConfigurableGesture::progress, this, [this](qreal progress) {
         const qreal delta = progress - m_lastPinchProgress;
         m_lastPinchProgress = progress;
         realtimeZoom(-delta);
