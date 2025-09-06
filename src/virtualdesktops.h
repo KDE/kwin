@@ -29,6 +29,7 @@ class QAction;
 namespace KWin
 {
 
+class ConfigurableGesture;
 class LogicalOutput;
 class Options;
 class PlasmaVirtualDesktopManagementInterface;
@@ -568,13 +569,14 @@ private:
      * @param value An additional value added to the label and to the created action
      * @param key The global shortcut for the action
      * @param slot The slot to invoke when the action is triggered
+     * @param gestureToRegister An optional ConfigurableGesture that triggers the action
      */
-    QAction *addAction(const QString &name, const KLocalizedString &label, uint value, const QKeySequence &key, void (VirtualDesktopManager::*slot)());
+    QAction *addAction(const QString &name, const KLocalizedString &label, uint value, const QKeySequence &key, void (VirtualDesktopManager::*slot)(), std::unique_ptr<ConfigurableGesture> *gestureToRegister = nullptr);
 
     /**
      * Same as above, but takes in multiple key sequences
      */
-    QAction *addAction(const QString &name, const KLocalizedString &label, uint value, const QList<QKeySequence> &key, void (VirtualDesktopManager::*slot)());
+    QAction *addAction(const QString &name, const KLocalizedString &label, uint value, const QList<QKeySequence> &key, void (VirtualDesktopManager::*slot)(), std::unique_ptr<ConfigurableGesture> *gestureToRegister = nullptr);
 
     /**
      * Creates an action and connects it to the @p slot in this Manager.
@@ -583,8 +585,9 @@ private:
      * @param label The localized name for the action to be created
      * @param key The global shortcut for the action. If an empty QKeySequence is passed, no global shortcut is defined by default.
      * @param slot The slot to invoke when the action is triggered
+     * @param gestureToRegister An optional ConfigurableGesture that triggers the action
      */
-    QAction *addAction(const QString &name, const QString &label, const QKeySequence &key, void (VirtualDesktopManager::*slot)());
+    QAction *addAction(const QString &name, const QString &label, const QKeySequence &key, void (VirtualDesktopManager::*slot)(), std::unique_ptr<ConfigurableGesture> *gestureToRegister = nullptr);
 
     VirtualDesktop *initCurrentDesktopForOutput(LogicalOutput *output);
     VirtualDesktop *initialDesktopForNewOutput(LogicalOutput *output) const;
@@ -602,8 +605,10 @@ private:
     PlasmaVirtualDesktopManagementInterface *m_virtualDesktopManagement = nullptr;
     KSharedConfig::Ptr m_config;
 
-    std::unique_ptr<QAction> m_swipeGestureReleasedY;
-    std::unique_ptr<QAction> m_swipeGestureReleasedX;
+    std::unique_ptr<ConfigurableGesture> m_switchRightGesture;
+    std::unique_ptr<ConfigurableGesture> m_switchLeftGesture;
+    std::unique_ptr<ConfigurableGesture> m_switchDownGesture;
+    std::unique_ptr<ConfigurableGesture> m_switchUpGesture;
     QPointF m_currentDesktopOffset = QPointF(0, 0);
 
     KWIN_SINGLETON_VARIABLE(VirtualDesktopManager, s_manager)
