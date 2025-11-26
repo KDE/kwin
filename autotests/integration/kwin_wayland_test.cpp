@@ -322,6 +322,7 @@ void Test::setOutputConfig(const QList<OutputInfo> &infos)
             .edidIdentifierOverride = info.edidIdentifierOverride,
             .connectorName = info.connectorName,
             .mstPath = info.mstPath,
+            .tileInfo = info.tileInfo,
         };
     });
     kwinApp()->virtualBackend()->setVirtualOutputs(converted);
