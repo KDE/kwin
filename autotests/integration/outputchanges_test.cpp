@@ -7,10 +7,13 @@
 #include "kwin_wayland_test.h"
 
 #include "backends/virtual/virtual_backend.h"
+#include "backends/virtual/virtual_layer.h"
+#include "backends/virtual/virtual_output.h"
 #include "core/output.h"
 #include "core/outputbackend.h"
 #include "core/outputconfiguration.h"
 #include "core/session.h"
+#include "effect/effecthandler.h"
 #include "outputconfigurationstore.h"
 #include "pointer_input.h"
 #include "tiles/tile.h"
@@ -151,6 +154,8 @@ private Q_SLOTS:
 
     void testMirroring_data();
     void testMirroring();
+    void testMirrorNormalDisplay_data();
+    void testMirrorNormalDisplay();
 
     void testAutoBrightness();
     void testPerOutputDesktopsOutputToggle();
@@ -175,6 +180,10 @@ void OutputChangesTest::initTestCase()
     QCOMPARE(outputs.count(), 2);
     QCOMPARE(outputs[0]->geometry(), Rect(0, 0, 1280, 1024));
     QCOMPARE(outputs[1]->geometry(), Rect(1280, 0, 1280, 1024));
+
+    // make sure open/close effects don't get in the way
+    // of image comparisons
+    effects->unloadAllEffects();
 }
 
 void OutputChangesTest::init()
@@ -2329,6 +2338,82 @@ void OutputChangesTest::testMirroring()
     QCOMPARE(external->deviceOffset(), deviceOffset);
 
     input()->removeInputDevice(&lidSwitch);
+}
+
+void OutputChangesTest::testMirrorNormalDisplay_data()
+{
+    QTest::addColumn<QSize>("dstSize");
+    QTest::addColumn<QSize>("sourceSize");
+    QTest::addColumn<QPoint>("windowPosition");
+    QTest::addColumn<QPoint>("mirrorOffset");
+
+    QTest::addRow("narrow") << QSize(400, 200) << QSize(200, 200) << QPoint(50, 50) << QPoint(100, 0);
+    QTest::addRow("same") << QSize(400, 200) << QSize(400, 200) << QPoint(150, 50) << QPoint(0, 0);
+    QTest::addRow("wide") << QSize(400, 200) << QSize(400, 100) << QPoint(100, 50) << QPoint(0, 50);
+}
+
+void OutputChangesTest::testMirrorNormalDisplay()
+{
+    QFETCH(QSize, dstSize);
+    QFETCH(QSize, sourceSize);
+    QFETCH(QPoint, windowPosition);
+    QFETCH(QPoint, mirrorOffset);
+
+    Test::setOutputConfig({
+        Test::OutputInfo{
+            .geometry = Rect(QPoint(), sourceSize),
+            .connectorName = "src",
+        },
+        Test::OutputInfo{
+            .geometry = Rect(QPoint(), dstSize),
+            .connectorName = "dst",
+        },
+    });
+
+    const auto backendOutputs = kwinApp()->outputBackend()->outputs();
+
+    {
+        OutputConfiguration cfg;
+        cfg.changeSet(backendOutputs[1])->replicationSource = backendOutputs[0]->uuid();
+        QVERIFY(workspace()->applyOutputConfiguration(cfg));
+    }
+    const auto logicalOutputs = workspace()->outputs();
+    QCOMPARE(logicalOutputs.size(), 1);
+    QCOMPARE(logicalOutputs[0]->backendOutput(), backendOutputs[0]);
+
+    Cursors::self()->hideCursor();
+
+    Test::XdgToplevelWindow window;
+    QVERIFY(window.show(QSize(100, 50), Qt::white));
+    window.m_window->move(windowPosition);
+    QVERIFY(window.presentWait());
+
+    const auto mirrorLayer = static_cast<VirtualLayer *>(static_cast<VirtualOutput *>(backendOutputs[1])->outputLayer());
+    const QImage mirror = mirrorLayer->download();
+    const Rect geom = window.m_window->frameGeometry().rounded();
+
+    const auto white = qRgb(255, 255, 255);
+    const auto transparent = qRgba(0, 0, 0, 0);
+
+    const auto topLeftInside = geom.topLeft() + mirrorOffset;
+    QCOMPARE(mirror.pixel(topLeftInside - QPoint(0, 0)), white);
+    QCOMPARE(mirror.pixel(topLeftInside - QPoint(1, 0)), transparent);
+    QCOMPARE(mirror.pixel(topLeftInside - QPoint(0, 1)), transparent);
+
+    const auto bottomLeftInside = geom.bottomLeft() - QPoint(0, 1) + mirrorOffset;
+    QCOMPARE(mirror.pixel(bottomLeftInside - QPoint(0, 0)), white);
+    QCOMPARE(mirror.pixel(bottomLeftInside - QPoint(1, 0)), transparent);
+    QCOMPARE(mirror.pixel(bottomLeftInside + QPoint(0, 1)), transparent);
+
+    const auto topRightInside = geom.topRight() - QPoint(1, 0) + mirrorOffset;
+    QCOMPARE(mirror.pixel(topRightInside - QPoint(0, 0)), white);
+    QCOMPARE(mirror.pixel(topRightInside + QPoint(1, 0)), transparent);
+    QCOMPARE(mirror.pixel(topRightInside - QPoint(0, 1)), transparent);
+
+    const auto bottomRightInside = geom.bottomRight() - QPoint(1, 1) + mirrorOffset;
+    QCOMPARE(mirror.pixel(bottomRightInside - QPoint(0, 0)), white);
+    QCOMPARE(mirror.pixel(bottomRightInside + QPoint(1, 0)), transparent);
+    QCOMPARE(mirror.pixel(bottomRightInside + QPoint(0, 1)), transparent);
 }
 
 #define COMPARE_RANGE(expression, value, uncertainty) \
