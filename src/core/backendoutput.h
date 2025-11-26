@@ -378,6 +378,9 @@ public:
         QSize completeSizeInTiles;
         QPoint tileLocation;
         QSize tileSizeInPixels;
+        QSize completeSizeInPixels;
+
+        RectF relativeGeometry() const;
     };
     const std::optional<TileInfo> &tileInfo() const;
 
