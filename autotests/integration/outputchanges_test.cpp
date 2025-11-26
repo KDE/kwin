@@ -156,6 +156,11 @@ private Q_SLOTS:
     void testMirroring();
     void testMirrorNormalDisplay_data();
     void testMirrorNormalDisplay();
+    void testTiledDisplay_data();
+    void testTiledDisplay();
+    void testMirrorTiledDisplay();
+    void testTiledDisplayMirrors_data();
+    void testTiledDisplayMirrors();
 
     void testAutoBrightness();
     void testPerOutputDesktopsOutputToggle();
@@ -2633,6 +2638,299 @@ void OutputChangesTest::testTemporaryDpmsHotplugEnableChange()
     // re-adding the output immediately should keep it off
     Test::setOutputConfig(outputs);
     QCOMPARE(workspace()->dpmsState(), Workspace::DpmsState::Off);
+}
+
+void OutputChangesTest::testTiledDisplay_data()
+{
+    QTest::addColumn<OutputTransform::Kind>("transform");
+    QTest::addColumn<Rect>("windowGeometry");
+
+    QTest::addRow("normal") << OutputTransform::Kind::Normal << Rect(150, 25, 100, 50);
+    QTest::addRow("rotate90") << OutputTransform::Kind::Rotate90 << Rect(50, 150, 50, 100);
+    QTest::addRow("rotate180") << OutputTransform::Kind::Rotate180 << Rect(150, 25, 100, 50);
+    QTest::addRow("rotate270") << OutputTransform::Kind::Rotate90 << Rect(50, 150, 50, 100);
+}
+
+void OutputChangesTest::testTiledDisplay()
+{
+    QFETCH(OutputTransform::Kind, transform);
+    QFETCH(Rect, windowGeometry);
+
+    Test::setOutputConfig({
+        Test::OutputInfo{
+            .geometry = Rect(0, 0, 200, 200),
+            .internal = false,
+            .connectorName = QStringLiteral("right"),
+            .tileInfo = BackendOutput::TileInfo{
+                .groupId = 1,
+                .completeSizeInTiles = QSize(2, 1),
+                .tileLocation = QPoint(1, 0),
+                .tileSizeInPixels = QSize(200, 200),
+                .completeSizeInPixels = QSize(400, 200),
+            },
+        },
+        Test::OutputInfo{
+            .geometry = Rect(0, 0, 200, 200),
+            .internal = false,
+            .connectorName = QStringLiteral("left"),
+            .tileInfo = BackendOutput::TileInfo{
+                .groupId = 1,
+                .completeSizeInTiles = QSize(2, 1),
+                .tileLocation = QPoint(0, 0),
+                .tileSizeInPixels = QSize(200, 200),
+                .completeSizeInPixels = QSize(400, 200),
+            },
+        },
+    });
+
+    const auto backendOutputs = kwinApp()->outputBackend()->outputs();
+    {
+        OutputConfiguration cfg;
+        cfg.changeSet(backendOutputs[1])->manualTransform = transform;
+        cfg.changeSet(backendOutputs[1])->transform = transform;
+        QVERIFY(workspace()->applyOutputConfiguration(cfg));
+    }
+
+    QCOMPARE(backendOutputs.size(), 2);
+    QVERIFY(backendOutputs[0]->tileInfo().has_value());
+    QCOMPARE(backendOutputs[0]->tileInfo()->tileLocation, QPoint(1, 0));
+    QVERIFY(backendOutputs[1]->tileInfo().has_value());
+    QCOMPARE(backendOutputs[1]->tileInfo()->tileLocation, QPoint(0, 0));
+
+    const auto logicalOutputs = workspace()->outputs();
+    QCOMPARE(logicalOutputs.size(), 1);
+    QCOMPARE(logicalOutputs[0]->backendOutput(), backendOutputs[1]);
+
+    QCOMPARE(logicalOutputs[0]->modeSize(), QSize(400, 200));
+
+    const auto rightLayer = static_cast<VirtualLayer *>(static_cast<VirtualOutput *>(backendOutputs[0])->outputLayer());
+    const auto leftLayer = static_cast<VirtualLayer *>(static_cast<VirtualOutput *>(backendOutputs[1])->outputLayer());
+
+    Cursors::self()->hideCursor();
+
+    Test::XdgToplevelWindow window;
+    QVERIFY(window.show(windowGeometry.size(), Qt::white));
+    window.m_window->move(windowGeometry.topLeft());
+    QVERIFY(window.presentWait());
+
+    const QImage left = leftLayer->download();
+    const QImage right = rightLayer->download();
+    const Rect geom = window.m_window->frameGeometry().rounded();
+    const Rect mappedGeom = OutputTransform(transform).map(geom, logicalOutputs[0]->pixelSize());
+
+    const auto white = qRgb(255, 255, 255);
+    const auto transparent = qRgba(0, 0, 0, 0);
+
+    const auto readPixel = [&](const QPoint &point) {
+        if (point.x() < 200) {
+            return left.pixel(point);
+        } else {
+            return right.pixel(point - QPoint(200, 0));
+        }
+    };
+
+    const auto topLeftInside = mappedGeom.topLeft();
+    QCOMPARE(readPixel(topLeftInside - QPoint(0, 0)), white);
+    QCOMPARE(readPixel(topLeftInside - QPoint(1, 0)), transparent);
+    QCOMPARE(readPixel(topLeftInside - QPoint(0, 1)), transparent);
+
+    const auto bottomLeftInside = mappedGeom.bottomLeft() - QPoint(0, 1);
+    QCOMPARE(readPixel(bottomLeftInside - QPoint(0, 0)), white);
+    QCOMPARE(readPixel(bottomLeftInside - QPoint(1, 0)), transparent);
+    QCOMPARE(readPixel(bottomLeftInside + QPoint(0, 1)), transparent);
+
+    const auto topRightInside = mappedGeom.topRight() - QPoint(1, 0);
+    QCOMPARE(readPixel(topRightInside - QPoint(0, 0)), white);
+    QCOMPARE(readPixel(topRightInside + QPoint(1, 0)), transparent);
+    QCOMPARE(readPixel(topRightInside - QPoint(0, 1)), transparent);
+
+    const auto bottomRightInside = mappedGeom.bottomRight() - QPoint(1, 1);
+    QCOMPARE(readPixel(bottomRightInside - QPoint(0, 0)), white);
+    QCOMPARE(readPixel(bottomRightInside + QPoint(1, 0)), transparent);
+    QCOMPARE(readPixel(bottomRightInside + QPoint(0, 1)), transparent);
+}
+
+void OutputChangesTest::testMirrorTiledDisplay()
+{
+    Test::setOutputConfig({
+        Test::OutputInfo{
+            .geometry = Rect(0, 0, 200, 100),
+            .internal = false,
+            .tileInfo = BackendOutput::TileInfo{
+                .groupId = 1,
+                .completeSizeInTiles = QSize(2, 1),
+                .tileLocation = QPoint(1, 0),
+                .tileSizeInPixels = QSize(200, 100),
+                .completeSizeInPixels = QSize(400, 100),
+            },
+        },
+        Test::OutputInfo{
+            .geometry = Rect(0, 0, 200, 100),
+            .internal = false,
+            .tileInfo = BackendOutput::TileInfo{
+                .groupId = 1,
+                .completeSizeInTiles = QSize(2, 1),
+                .tileLocation = QPoint(0, 0),
+                .tileSizeInPixels = QSize(200, 100),
+                .completeSizeInPixels = QSize(400, 100),
+            },
+        },
+        Test::OutputInfo{
+            .geometry = Rect(0, 0, 400, 200),
+        },
+    });
+
+    const auto backendOutputs = kwinApp()->outputBackend()->outputs();
+    QCOMPARE(backendOutputs.size(), 3);
+    QVERIFY(backendOutputs[0]->tileInfo().has_value());
+    QCOMPARE(backendOutputs[0]->tileInfo()->tileLocation, QPoint(1, 0));
+    QVERIFY(backendOutputs[1]->tileInfo().has_value());
+    QCOMPARE(backendOutputs[1]->tileInfo()->tileLocation, QPoint(0, 0));
+    QVERIFY(!backendOutputs[2]->tileInfo().has_value());
+
+    {
+        OutputConfiguration cfg;
+        cfg.changeSet(backendOutputs[2])->replicationSource = backendOutputs[1]->uuid();
+        QVERIFY(workspace()->applyOutputConfiguration(cfg));
+    }
+    const auto logicalOutputs = workspace()->outputs();
+    QCOMPARE(logicalOutputs.size(), 1);
+    QCOMPARE(logicalOutputs[0]->backendOutput(), backendOutputs[1]);
+
+    const auto mirrorLayer = static_cast<VirtualLayer *>(static_cast<VirtualOutput *>(backendOutputs[2])->outputLayer());
+
+    Cursors::self()->hideCursor();
+
+    Test::XdgToplevelWindow window;
+    QVERIFY(window.show(QSize(100, 50), Qt::white));
+    window.m_window->move(QPoint(150, 25));
+    QVERIFY(window.presentWait());
+
+    const QImage mirror = mirrorLayer->download();
+    const Rect geom = window.m_window->frameGeometry().rounded();
+
+    const auto white = qRgb(255, 255, 255);
+    const auto transparent = qRgba(0, 0, 0, 0);
+
+    const QPoint offset(0, 50);
+    const auto topLeftInside = geom.topLeft() + offset;
+    QCOMPARE(mirror.pixel(topLeftInside - QPoint(0, 0)), white);
+    QCOMPARE(mirror.pixel(topLeftInside - QPoint(1, 0)), transparent);
+    QCOMPARE(mirror.pixel(topLeftInside - QPoint(0, 1)), transparent);
+
+    const auto bottomLeftInside = geom.bottomLeft() - QPoint(0, 1) + offset;
+    QCOMPARE(mirror.pixel(bottomLeftInside - QPoint(0, 0)), white);
+    QCOMPARE(mirror.pixel(bottomLeftInside - QPoint(1, 0)), transparent);
+    QCOMPARE(mirror.pixel(bottomLeftInside + QPoint(0, 1)), transparent);
+
+    const auto topRightInside = geom.topRight() - QPoint(1, 0) + offset;
+    QCOMPARE(mirror.pixel(topRightInside - QPoint(0, 0)), white);
+    QCOMPARE(mirror.pixel(topRightInside + QPoint(1, 0)), transparent);
+    QCOMPARE(mirror.pixel(topRightInside - QPoint(0, 1)), transparent);
+
+    const auto bottomRightInside = geom.bottomRight() - QPoint(1, 1) + offset;
+    QCOMPARE(mirror.pixel(bottomRightInside - QPoint(0, 0)), white);
+    QCOMPARE(mirror.pixel(bottomRightInside + QPoint(1, 0)), transparent);
+    QCOMPARE(mirror.pixel(bottomRightInside + QPoint(0, 1)), transparent);
+}
+
+void OutputChangesTest::testTiledDisplayMirrors_data()
+{
+    QTest::addColumn<QSize>("tileSize");
+    QTest::addColumn<QSize>("sourceSize");
+    QTest::addColumn<QPoint>("windowPosition");
+    QTest::addColumn<QPoint>("mirrorOffset");
+
+    QTest::addRow("narrow") << QSize(200, 200) << QSize(200, 200) << QPoint(50, 50) << QPoint(100, 0);
+    QTest::addRow("same") << QSize(200, 200) << QSize(400, 200) << QPoint(150, 50) << QPoint(0, 0);
+    QTest::addRow("wide") << QSize(200, 200) << QSize(400, 100) << QPoint(150, 25) << QPoint(0, 50);
+}
+
+void OutputChangesTest::testTiledDisplayMirrors()
+{
+    QFETCH(QSize, tileSize);
+    QFETCH(QSize, sourceSize);
+    QFETCH(QPoint, windowPosition);
+    QFETCH(QPoint, mirrorOffset);
+
+    Test::setOutputConfig({
+        Test::OutputInfo{
+            .geometry = Rect(QPoint(), tileSize),
+            .internal = false,
+            .connectorName = "tile right",
+            .tileInfo = BackendOutput::TileInfo{
+                .groupId = 1,
+                .completeSizeInTiles = QSize(2, 1),
+                .tileLocation = QPoint(1, 0),
+                .tileSizeInPixels = tileSize,
+                .completeSizeInPixels = QSize(tileSize.width() * 2, tileSize.height()),
+            },
+        },
+        Test::OutputInfo{
+            .geometry = Rect(QPoint(), tileSize),
+            .internal = false,
+            .connectorName = "tile left",
+            .tileInfo = BackendOutput::TileInfo{
+                .groupId = 1,
+                .completeSizeInTiles = QSize(2, 1),
+                .tileLocation = QPoint(0, 0),
+                .tileSizeInPixels = tileSize,
+                .completeSizeInPixels = QSize(tileSize.width() * 2, tileSize.height()),
+            },
+        },
+        Test::OutputInfo{
+            .geometry = Rect(QPoint(), sourceSize),
+            .connectorName = "mirror",
+        },
+    });
+
+    const auto backendOutputs = kwinApp()->outputBackend()->outputs();
+    {
+        OutputConfiguration cfg;
+        cfg.changeSet(backendOutputs[1])->replicationSource = backendOutputs[2]->uuid();
+        QVERIFY(workspace()->applyOutputConfiguration(cfg));
+    }
+    const auto logicalOutputs = workspace()->outputs();
+    QCOMPARE(logicalOutputs.size(), 1);
+    QCOMPARE(logicalOutputs[0]->backendOutput(), backendOutputs[2]);
+
+    const auto rightLayer = static_cast<VirtualLayer *>(static_cast<VirtualOutput *>(backendOutputs[0])->outputLayer());
+    const auto leftLayer = static_cast<VirtualLayer *>(static_cast<VirtualOutput *>(backendOutputs[1])->outputLayer());
+
+    Cursors::self()->hideCursor();
+
+    Test::XdgToplevelWindow window;
+    QVERIFY(window.show(QSize(100, 50), Qt::white));
+    window.m_window->move(windowPosition);
+    QVERIFY(window.presentWait());
+
+    const QImage left = leftLayer->download();
+    const QImage right = rightLayer->download();
+    const Rect geom = window.m_window->frameGeometry().rounded();
+
+    const auto white = qRgb(255, 255, 255);
+    const auto transparent = qRgba(0, 0, 0, 0);
+
+    const auto topLeftInside = geom.topLeft() + mirrorOffset;
+    QCOMPARE(left.pixel(topLeftInside - QPoint(0, 0)), white);
+    QCOMPARE(left.pixel(topLeftInside - QPoint(1, 0)), transparent);
+    QCOMPARE(left.pixel(topLeftInside - QPoint(0, 1)), transparent);
+
+    const auto bottomLeftInside = geom.bottomLeft() - QPoint(0, 1) + mirrorOffset;
+    QCOMPARE(left.pixel(bottomLeftInside - QPoint(0, 0)), white);
+    QCOMPARE(left.pixel(bottomLeftInside - QPoint(1, 0)), transparent);
+    QCOMPARE(left.pixel(bottomLeftInside + QPoint(0, 1)), transparent);
+
+    const QPoint tileOffset(tileSize.width(), 0);
+    const auto topRightInside = geom.topRight() - tileOffset - QPoint(1, 0) + mirrorOffset;
+    QCOMPARE(right.pixel(topRightInside - QPoint(0, 0)), white);
+    QCOMPARE(right.pixel(topRightInside + QPoint(1, 0)), transparent);
+    QCOMPARE(right.pixel(topRightInside - QPoint(0, 1)), transparent);
+
+    const auto bottomRightInside = geom.bottomRight() - tileOffset - QPoint(1, 1) + mirrorOffset;
+    QCOMPARE(right.pixel(bottomRightInside - QPoint(0, 0)), white);
+    QCOMPARE(right.pixel(bottomRightInside + QPoint(1, 0)), transparent);
+    QCOMPARE(right.pixel(bottomRightInside + QPoint(0, 1)), transparent);
 }
 
 } // namespace KWin

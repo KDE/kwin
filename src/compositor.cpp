@@ -399,21 +399,21 @@ static bool isTearingRequested(const Item *item)
     });
 }
 
-static Rect mapGlobalLogicalToOutputDeviceCoordinates(const RectF &logicalGeometry, LogicalOutput *logicalOutput, BackendOutput *backendOutput)
+static Rect mapGlobalLogicalToOutputDeviceCoordinates(SceneView *primaryView, const RectF &logicalGeometry, LogicalOutput *logicalOutput, BackendOutput *backendOutput)
 {
     const Rect localDevice = logicalGeometry.scaled(backendOutput->scale()).rounded();
-    const QPoint scaledOutputPos = (logicalOutput->geometryF().topLeft() * backendOutput->scale()).toPoint();
+    const QPoint scaledOutputPos = (primaryView->viewport().topLeft() * backendOutput->scale()).toPoint();
     return backendOutput->transform().map(localDevice.translated(backendOutput->deviceOffset() - scaledOutputPos), backendOutput->pixelSize());
 }
 
-static Rect mapItemToOutputDeviceCoordinates(Item *item, RenderView *view, LogicalOutput *logicalOutput, BackendOutput *backendOutput)
+static Rect mapItemToOutputDeviceCoordinates(Item *item, SceneView *primaryView, LogicalOutput *logicalOutput, BackendOutput *backendOutput)
 {
-    const Rect scaledItemRect = item->mapToView(item->rect(), view).scaled(view->scale()).rounded();
-    const QPoint scaledOutputPos = (logicalOutput->geometryF().topLeft() * view->scale()).toPoint();
-    return backendOutput->transform().map(scaledItemRect.translated(backendOutput->deviceOffset() - scaledOutputPos), backendOutput->pixelSize());
+    return mapGlobalLogicalToOutputDeviceCoordinates(primaryView, item->mapToView(item->rect(), primaryView), logicalOutput, backendOutput);
 }
 
-static bool prepareDirectScanout(RenderView *view, LogicalOutput *logicalOutput, BackendOutput *backendOutput, const std::shared_ptr<OutputFrame> &frame)
+static bool prepareDirectScanout(SceneView *primaryView, RenderView *view,
+                                 LogicalOutput *logicalOutput, BackendOutput *backendOutput,
+                                 const std::shared_ptr<OutputFrame> &frame)
 {
     if (!view->isVisible() || !view->layer()->scanoutDevice()) {
         return false;
@@ -448,7 +448,8 @@ static bool prepareDirectScanout(RenderView *view, LogicalOutput *logicalOutput,
     const auto info = FormatInfo::get(attrs->format);
     const auto bufferType = info->floatingPoint ? ColorPipeline::InputType::FloatingPoint : ColorPipeline::InputType::FixedPoint;
 
-    layer->setTargetRect(mapItemToOutputDeviceCoordinates(candidate, view, logicalOutput, backendOutput));
+    layer->setTargetRect(mapItemToOutputDeviceCoordinates(candidate, primaryView, logicalOutput, backendOutput));
+
     layer->setEnabled(true);
     layer->setSourceRect(candidate->bufferSourceBox());
     layer->setBufferTransform(candidate->bufferTransform());
@@ -466,7 +467,7 @@ static bool prepareDirectScanout(RenderView *view, LogicalOutput *logicalOutput,
     return true;
 }
 
-static std::optional<OutputLayerBeginFrameInfo> prepareRendering(RenderView *view,
+static std::optional<OutputLayerBeginFrameInfo> prepareRendering(SceneView *sceneView, RenderView *view,
                                                                  LogicalOutput *logicalOutput,
                                                                  BackendOutput *backendOutput,
                                                                  uint32_t requiredAlphaBits,
@@ -475,7 +476,7 @@ static std::optional<OutputLayerBeginFrameInfo> prepareRendering(RenderView *vie
     if (!view->isVisible()) {
         return std::nullopt;
     }
-    auto nativeRect = mapGlobalLogicalToOutputDeviceCoordinates(view->viewport(), logicalOutput, backendOutput);
+    auto nativeRect = mapGlobalLogicalToOutputDeviceCoordinates(sceneView, view->viewport(), logicalOutput, backendOutput);
     // we need to render black bars for mirroring,
     // so add the relevant area to the source and target rect
     const QSize renderOffset = backendOutput->transform().map(QSize(view->renderOffset().x(), view->renderOffset().y()));
@@ -663,7 +664,7 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
                 timer->setInterval(0);
 
                 connect(layer, &OutputLayer::repaintScheduled, timer.get(), qOverload<>(&QTimer::start));
-                connect(timer.get(), &QTimer::timeout, view.get(), [logicalOutput, backendOutput, cursorView = view.get()]() {
+                connect(timer.get(), &QTimer::timeout, view.get(), [logicalOutput, backendOutput, sceneView, cursorView = view.get()]() {
                     // this just deals with moving the plane asynchronously, for improved latency.
                     // enabling and disabling the cursor image still happen in composite()
                     const auto outputLayer = cursorView->layer();
@@ -682,12 +683,12 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
                         }).value_or(30);
                         maxVrrCursorDelay = std::chrono::nanoseconds(1'000'000'000) / std::max(effectiveMinRate, 30u);
                     }
-                    outputLayer->setTargetRect(mapGlobalLogicalToOutputDeviceCoordinates(cursorView->viewport(), logicalOutput, backendOutput));
+                    outputLayer->setTargetRect(mapGlobalLogicalToOutputDeviceCoordinates(sceneView, cursorView->viewport(), logicalOutput, backendOutput));
                     outputLayer->setEnabled(true);
                     if (cursorView->needsRepaint()) {
                         // TODO give this a valid frame
                         std::shared_ptr<OutputFrame> frame;
-                        auto info = prepareRendering(cursorView, logicalOutput, backendOutput, 8, frame);
+                        auto info = prepareRendering(sceneView, cursorView, logicalOutput, backendOutput, 8, frame);
                         if (!info) {
                             return;
                         }
@@ -757,7 +758,7 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
 
     // import buffers and prepare rendering
     for (auto &layer : layers) {
-        if (layer.directScanout && !prepareDirectScanout(layer.view, logicalOutput, backendOutput, frame)) {
+        if (layer.directScanout && !prepareDirectScanout(sceneView, layer.view, logicalOutput, backendOutput, frame)) {
             return std::make_pair(layers, std::unexpected(OutputError{
                                               .code = OutputErrorCode::Other,
                                               .message = QStringLiteral("preparing direct scanout failed"),
@@ -768,7 +769,7 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
         if (layer.directScanout) {
             continue;
         }
-        layer.beginInfo = prepareRendering(layer.view, logicalOutput, backendOutput, layer.requiredAlphaBits, frame);
+        layer.beginInfo = prepareRendering(sceneView, layer.view, logicalOutput, backendOutput, layer.requiredAlphaBits, frame);
         if (!layer.beginInfo) {
             return std::make_pair(layers, std::unexpected(OutputError{
                                               .code = OutputErrorCode::Other,
@@ -997,7 +998,7 @@ void Compositor::composite(RenderLoop *renderLoop)
 
     // the layers have to stay valid until after postPaint, so this needs to happen after it
     if (!result) {
-        qCWarning(KWIN_CORE, "Failed to find a working output layer configuration: %s", qPrintable(result.error().message));
+        qCWarning(KWIN_CORE, "Failed to find a working output layer configuration for %s: %s", qPrintable(output->name()), qPrintable(result.error().message));
         qCWarning(KWIN_CORE, "Enabled layers:");
         for (const auto &layer : layers) {
             if (!layer.view->layer()->isEnabled()) {
@@ -1071,7 +1072,15 @@ void Compositor::assignOutputLayers(LogicalOutput *logicalOutput, BackendOutput 
         sceneView->setRenderOffset(backendOutput->deviceOffset());
         const auto updateViewport = [view = sceneView.get(), logicalOutput, backendOutput]() {
             // this matches how the renderer snaps elements to the pixel grid
-            const Rect scaled = logicalOutput->geometryF().scaled(backendOutput->scale()).rounded();
+            Rect scaled = logicalOutput->geometryF().scaled(backendOutput->scale()).rounded();
+            if (const auto tileInfo = backendOutput->tileInfo(); tileInfo && workspace()->primaryTileGroupOutput(tileInfo->groupId)) {
+                const RectF relative = backendOutput->transform().inverted().map(tileInfo->relativeGeometry(), QSizeF(1, 1));
+                const int32_t x = std::round(scaled.x() + scaled.width() * relative.x());
+                const int32_t y = std::round(scaled.y() + scaled.height() * relative.y());
+                const int32_t w = std::round(scaled.width() * relative.width());
+                const int32_t h = std::round(scaled.height() * relative.height());
+                scaled = Rect(x, y, w, h);
+            }
             view->setViewport(scaled.scaled(1.0 / backendOutput->scale()));
         };
         updateViewport();

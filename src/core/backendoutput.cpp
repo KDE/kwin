@@ -796,6 +796,16 @@ bool BackendOutput::needsShadowBuffer() const
     return false;
 }
 
+RectF BackendOutput::TileInfo::relativeGeometry() const
+{
+    return RectF{
+        tileLocation.x() / float(completeSizeInTiles.width()),
+        tileLocation.y() / float(completeSizeInTiles.height()),
+        tileSizeInPixels.width() / float(completeSizeInPixels.width()),
+        tileSizeInPixels.height() / float(completeSizeInPixels.height()),
+    };
+}
+
 } // namespace KWin
 
 #include "moc_backendoutput.cpp"

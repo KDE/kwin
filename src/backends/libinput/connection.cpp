@@ -198,7 +198,7 @@ void Connection::handleEvent()
 }
 
 #ifndef KWIN_BUILD_TESTING
-QPointF devicePointToGlobalPosition(const QPointF &devicePos, const BackendOutput *output)
+QPointF devicePointToGlobalPosition(const QPointF &devicePos, BackendOutput *output)
 {
     QPointF pos = devicePos;
     // TODO: Do we need to handle the flipped cases differently?
@@ -396,7 +396,7 @@ void Connection::processEvents()
         case LIBINPUT_EVENT_TOUCH_DOWN: {
 #ifndef KWIN_BUILD_TESTING
             TouchEvent *te = static_cast<TouchEvent *>(event.get());
-            const auto *output = te->device()->output();
+            const auto output = te->device()->output();
             if (!output) {
                 qCWarning(KWIN_LIBINPUT) << "Touch down received for device with no output assigned";
                 break;
@@ -418,7 +418,7 @@ void Connection::processEvents()
         case LIBINPUT_EVENT_TOUCH_MOTION: {
 #ifndef KWIN_BUILD_TESTING
             TouchEvent *te = static_cast<TouchEvent *>(event.get());
-            const auto *output = te->device()->output();
+            const auto output = te->device()->output();
             if (!output) {
                 break;
             }
