@@ -60,7 +60,16 @@ QList<BackendOutput *> VirtualBackend::outputs() const
 
 VirtualOutput *VirtualBackend::createOutput(const OutputInfo &info)
 {
-    VirtualOutput *output = new VirtualOutput(this, info.internal, info.physicalSizeInMM, info.panelOrientation, info.edid, info.edidIdentifierOverride, info.connectorName, info.mstPath, info.capabilities);
+    VirtualOutput *output = new VirtualOutput(this,
+                                              info.internal,
+                                              info.physicalSizeInMM,
+                                              info.panelOrientation,
+                                              info.edid,
+                                              info.edidIdentifierOverride,
+                                              info.connectorName,
+                                              info.mstPath,
+                                              info.capabilities,
+                                              info.tileInfo);
     output->init(info.size * info.scale, info.scale, info.modes);
     if (m_renderBackend) {
         output->setOutputLayer(std::make_unique<VirtualLayer>(output, m_renderBackend));

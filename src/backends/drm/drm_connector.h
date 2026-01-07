@@ -76,6 +76,7 @@ public:
     std::shared_ptr<DrmConnectorMode> generateMode(const OutputModeline &modeline);
 
     BackendOutput::SubPixel subpixel() const;
+    const std::optional<BackendOutput::TileInfo> &tileInfo() const;
 
     enum class UnderscanOptions : uint64_t {
         Off = 0,
@@ -145,6 +146,7 @@ public:
     DrmEnumProperty<Colorspace> colorspace;
     DrmProperty path;
     DrmEnumProperty<AbmLevel> abmLevel;
+    DrmProperty tile;
 
     static DrmContentType kwinToDrmContentType(ContentType type);
     static OutputTransform toKWinTransform(PanelOrientation orientation);
@@ -161,6 +163,7 @@ private:
     QList<std::shared_ptr<DrmConnectorMode>> m_modes;
     uint32_t m_possibleCrtcs = 0;
     QByteArray m_mstPath;
+    std::optional<BackendOutput::TileInfo> m_tileInfo;
 
     friend QDebug &operator<<(QDebug &s, const KWin::DrmConnector *obj);
 };
