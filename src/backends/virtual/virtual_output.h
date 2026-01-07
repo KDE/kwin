@@ -24,7 +24,16 @@ class VirtualOutput : public BackendOutput
     Q_OBJECT
 
 public:
-    explicit VirtualOutput(VirtualBackend *parent, bool internal, const QSize &physicalSizeInMM, OutputTransform panelOrientation, const QByteArray &edid, std::optional<QByteArray> edidIdentifierOverride, const std::optional<QString> &connectorName, const std::optional<QByteArray> &mstPath, BackendOutput::Capabilities capabilities);
+    explicit VirtualOutput(VirtualBackend *parent,
+                           bool internal,
+                           const QSize &physicalSizeInMM,
+                           OutputTransform panelOrientation,
+                           const QByteArray &edid,
+                           std::optional<QByteArray> edidIdentifierOverride,
+                           const std::optional<QString> &connectorName,
+                           const std::optional<QByteArray> &mstPath,
+                           BackendOutput::Capabilities capabilities,
+                           const std::optional<TileInfo> &tileInfo);
     ~VirtualOutput() override;
 
     std::expected<void, OutputError> testPresentation(const std::shared_ptr<OutputFrame> &frame) override;
