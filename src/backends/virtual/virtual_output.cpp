@@ -19,7 +19,16 @@
 namespace KWin
 {
 
-VirtualOutput::VirtualOutput(VirtualBackend *parent, bool internal, const QSize &physicalSizeInMM, OutputTransform panelOrientation, const QByteArray &edid, std::optional<QByteArray> edidIdentifierOverride, const std::optional<QString> &connectorName, const std::optional<QByteArray> &mstPath, BackendOutput::Capabilities capabilities)
+VirtualOutput::VirtualOutput(VirtualBackend *parent,
+                             bool internal,
+                             const QSize &physicalSizeInMM,
+                             OutputTransform panelOrientation,
+                             const QByteArray &edid,
+                             std::optional<QByteArray> edidIdentifierOverride,
+                             const std::optional<QString> &connectorName,
+                             const std::optional<QByteArray> &mstPath,
+                             BackendOutput::Capabilities capabilities,
+                             const std::optional<TileInfo> &tileInfo)
     : BackendOutput()
     , m_backend(parent)
     , m_vsyncMonitor(std::make_unique<VsyncSource>())
@@ -36,6 +45,7 @@ VirtualOutput::VirtualOutput(VirtualBackend *parent, bool internal, const QSize 
         .panelOrientation = panelOrientation,
         .internal = internal,
         .mstPath = mstPath.value_or(QByteArray()),
+        .tileInfo = tileInfo,
     });
 }
 
