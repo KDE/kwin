@@ -123,6 +123,22 @@ void VirtualBackend::destroyOutputLayers()
     }
 }
 
+void VirtualBackend::setOutputChangeCheck(const std::function<std::expected<void, OutputError>(const OutputConfiguration &config)> &check)
+{
+    m_outputChangeCheck = check;
+}
+
+std::expected<void, OutputError> VirtualBackend::applyOutputChanges(const OutputConfiguration &config)
+{
+    if (m_outputChangeCheck) {
+        auto err = m_outputChangeCheck(config);
+        if (!err.has_value()) {
+            return err;
+        }
+    }
+    return OutputBackend::applyOutputChanges(config);
+}
+
 } // namespace KWin
 
 #include "moc_virtual_backend.cpp"

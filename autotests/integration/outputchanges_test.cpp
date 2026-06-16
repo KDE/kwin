@@ -157,6 +157,8 @@ private Q_SLOTS:
     void testTemporaryDpmsHotplug();
     void testDpmsWakeDuringSleep();
     void testTemporaryDpmsHotplugEnableChange();
+
+    void testFailureToApply();
 };
 
 void OutputChangesTest::initTestCase()
@@ -2554,6 +2556,65 @@ void OutputChangesTest::testTemporaryDpmsHotplugEnableChange()
     // re-adding the output immediately should keep it off
     Test::setOutputConfig(outputs);
     QCOMPARE(workspace()->dpmsState(), Workspace::DpmsState::Off);
+}
+
+void OutputChangesTest::testFailureToApply()
+{
+    // This test verifies that failing to turn on a hotplugged output
+    // properly falls back to the previous config without causing problems
+    workspace()->outputConfigureStore()->clear();
+
+    auto backend = qobject_cast<VirtualBackend *>(kwinApp()->outputBackend());
+
+    Test::setOutputConfig({
+        Test::OutputInfo{
+            .geometry = Rect(0, 0, 1280, 1200),
+            .connectorName = QStringLiteral("TEST-1"),
+        },
+    });
+
+    BackendOutput *hotplug = backend->createVirtualOutput(OutputBackend::VirtualOutputParams{
+        .name = QStringLiteral("TEST-2"),
+        .size = QSize(1280, 1200),
+    });
+    {
+        OutputConfiguration config;
+        auto changeset = config.changeSet(hotplug);
+        changeset->scaleSetting = 2.0;
+        changeset->priority = 5;
+        QVERIFY(workspace()->applyOutputConfiguration(config));
+    }
+    const QString uuid = hotplug->uuid();
+    backend->removeVirtualOutput(hotplug);
+
+    backend->setOutputChangeCheck([](const OutputConfiguration &config) -> std::expected<void, OutputError> {
+        for (const auto &[output, changeSet] : config.m_properties) {
+            if (output->name() == "Virtual-TEST-2" && changeSet->enabled.value_or(output->isEnabled())) {
+                return std::unexpected(OutputError{
+                    .code = OutputErrorCode::Other,
+                    .message = QStringLiteral("test failed"),
+                });
+            }
+        }
+        return {};
+    });
+
+    // add the output again, Workspace won't be able to apply the config,
+    // but should still keep the other output settings as they should be
+    hotplug = backend->createVirtualOutput(OutputBackend::VirtualOutputParams{
+        .name = QStringLiteral("TEST-2"),
+        .size = QSize(1280, 1200),
+    });
+
+    backend->setOutputChangeCheck({});
+
+    QVERIFY(!hotplug->isEnabled());
+    QEXPECT_FAIL("", "This is currently broken", TestFailMode::Abort);
+    QCOMPARE(hotplug->uuid(), uuid);
+    QCOMPARE(hotplug->scaleSetting(), 2.0);
+    QCOMPARE(hotplug->priority(), 5);
+
+    backend->removeVirtualOutput(hotplug);
 }
 
 } // namespace KWin
