@@ -26,6 +26,7 @@
 #include "surface_p.h"
 #include "transaction.h"
 #include "utils/resource.h"
+#include "xx_cutouts_v1.h"
 
 #include <algorithm>
 #include <cmath>
@@ -1399,6 +1400,11 @@ std::optional<std::chrono::steady_clock::time_point> SurfaceInterface::requested
     } else {
         return std::nullopt;
     }
+}
+
+CutoutsV1 *SurfaceInterface::cutouts() const
+{
+    return d->cutouts.get();
 }
 
 } // namespace KWin
