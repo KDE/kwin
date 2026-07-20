@@ -29,7 +29,7 @@ namespace Decoration
 
 DecoratedWindowImpl::DecoratedWindowImpl(Window *window, KDecoration3::DecoratedWindow *decoratedClient, KDecoration3::Decoration *decoration)
     : QObject()
-    , DecoratedWindowPrivateV5(decoratedClient, decoration)
+    , DecoratedWindowPrivateV6(decoratedClient, decoration)
     , m_window(window)
     , m_clientSize(window->clientSize())
 {
@@ -127,6 +127,11 @@ DELEGATE2(QIcon, icon)
 
 #undef DELEGATE2
 #undef DELEGATE
+
+QString DecoratedWindowImpl::appName() const
+{
+    return m_window->appName();
+}
 
 bool DecoratedWindowImpl::isShaded() const
 {
@@ -357,6 +362,11 @@ void DecoratedWindowImpl::popup(const KDecoration3::Positioner &positioner, QMen
     } else {
         menu->popup(position.toPoint());
     }
+}
+
+bool DecoratedWindowImpl::handlesCutouts() const
+{
+    return m_window->handlesCutouts();
 }
 
 }

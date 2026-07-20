@@ -91,6 +91,17 @@ enum class DecorationMode {
     Client,
     Shadow,
     Server,
+    /**
+     * The window decoration is drawn by the compositor. The compositor is responsible for drawing
+     * both the titlebar and the drop shadow, but the client may draw below the titlebar.
+     */
+    Overlay,
+    /**
+     * The window decoration is drawn by the compositor. The compositor is responsible for drawing
+     * both the titlebar and the drop shadow, but the client may draw below the titlebar.
+     * The titlebar is simplified to give the client more usable space for its UI.
+     */
+    SimplifiedOverlay,
 };
 
 /*!
@@ -1214,6 +1225,10 @@ public:
      * \sa captionNormal
      */
     virtual QString captionSuffix() const = 0;
+
+    QString appName() const;
+    void updateAppName();
+
     virtual bool isPlaceable() const;
     virtual bool isCloseable() const = 0;
     bool isShown() const;
@@ -1486,6 +1501,7 @@ public:
      * Returns an icon name that can be used with QIcon::fromTheme()
      */
     static QString iconFromDesktopFile(const QString &fileName);
+    static QString appNameFromDesktopFile(const QString &filename);
 
     static QString findDesktopFile(const QString &fileName);
 
@@ -1598,6 +1614,9 @@ public:
     void setExcludeFromCapture(bool newExcludeFromCapture);
 
     QString executableName() const;
+
+    bool handlesCutouts() const;
+    RegionF decorationInputRegion() const;
 
 public Q_SLOTS:
     virtual void closeWindow() = 0;
@@ -1719,6 +1738,7 @@ Q_SIGNALS:
     void excludeFromCaptureChanged();
     void decorationPolicyChanged();
     void executableNameChanged();
+    void appNameChanged();
 
 protected:
     Window();
@@ -2117,6 +2137,7 @@ protected:
 
     QString m_tag;
     QString m_description;
+    QString m_appName;
 
     QString m_activationToken;
     QString m_executableName;
