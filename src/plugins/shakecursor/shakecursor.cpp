@@ -59,11 +59,6 @@ ShakeCursorEffect::~ShakeCursorEffect()
     magnify(1.0);
 }
 
-bool ShakeCursorEffect::supported()
-{
-    return effects->isOpenGLCompositing();
-}
-
 bool ShakeCursorEffect::isActive() const
 {
     return m_currentMagnification != 1.0;

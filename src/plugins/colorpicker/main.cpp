@@ -9,9 +9,7 @@
 namespace KWin
 {
 
-KWIN_EFFECT_FACTORY_SUPPORTED(ColorPickerEffect,
-                              "metadata.json.stripped",
-                              return ColorPickerEffect::supported();)
+KWIN_EFFECT_FACTORY(ColorPickerEffect, "metadata.json.stripped")
 
 } // namespace KWin
 

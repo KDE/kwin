@@ -9,9 +9,7 @@
 namespace KWin
 {
 
-KWIN_EFFECT_FACTORY_SUPPORTED(MagnifierEffect,
-                              "metadata.json.stripped",
-                              return MagnifierEffect::supported();)
+KWIN_EFFECT_FACTORY(MagnifierEffect, "metadata.json.stripped")
 
 } // namespace KWin
 

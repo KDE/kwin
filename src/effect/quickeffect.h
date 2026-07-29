@@ -330,8 +330,6 @@ public:
     bool touchUp(qint32 id, std::chrono::microseconds time) override;
     void touchCancel() override;
 
-    static bool supported();
-
     Q_INVOKABLE void checkItemDraggedOutOfScreen(QQuickItem *item);
 
     Q_INVOKABLE void checkItemDroppedOutOfScreen(const QPointF &globalPos, QQuickItem *item);

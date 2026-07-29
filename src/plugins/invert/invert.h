@@ -32,8 +32,6 @@ public:
     bool provides(Feature) override;
     int requestedEffectChainPosition() const override;
 
-    static bool supported();
-
 public Q_SLOTS:
     void toggleScreenInversion();
     void toggleWindow();

@@ -40,7 +40,6 @@ public:
     bool paintScreen(const RenderTarget &renderTarget, const RenderViewport &viewport, int mask, const Region &deviceRegion, LogicalOutput *screen) override;
     void postPaintScreen() override;
     bool isActive() const override;
-    static bool supported();
 
     // for properties
     QSize magnifierSize() const;

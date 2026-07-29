@@ -9,7 +9,7 @@
 namespace KWin
 {
 
-KWIN_EFFECT_FACTORY_SUPPORTED(ColorBlindnessCorrectionEffect, "metadata.json.stripped", return ColorBlindnessCorrectionEffect::supported();)
+KWIN_EFFECT_FACTORY(ColorBlindnessCorrectionEffect, "metadata.json.stripped")
 
 } // namespace KWin
 

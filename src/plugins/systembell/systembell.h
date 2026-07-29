@@ -42,8 +42,6 @@ public:
     bool perform(Feature feature, const QVariantList &arguments) override;
     void reconfigure(ReconfigureFlags flags) override;
 
-    static bool supported();
-
 public Q_SLOTS:
     void triggerScreen();
     void triggerWindow();

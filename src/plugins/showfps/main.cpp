@@ -9,9 +9,7 @@
 namespace KWin
 {
 
-KWIN_EFFECT_FACTORY_SUPPORTED(ShowFpsEffect,
-                              "metadata.json.stripped",
-                              return ShowFpsEffect::supported();)
+KWIN_EFFECT_FACTORY(ShowFpsEffect, "metadata.json.stripped")
 
 } // namespace KWin
 

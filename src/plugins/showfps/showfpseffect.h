@@ -91,8 +91,6 @@ public:
     void prePaintScreen(ScreenPrePaintData &data) override;
     bool blocksDirectScanout() const override;
 
-    static bool supported();
-
 private:
     void removeView(RenderView *view);
 

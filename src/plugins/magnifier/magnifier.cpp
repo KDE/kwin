@@ -111,11 +111,6 @@ MagnifierEffect::~MagnifierEffect()
     saveInitialZoom();
 }
 
-bool MagnifierEffect::supported()
-{
-    return true;
-}
-
 void MagnifierEffect::reconfigure(ReconfigureFlags)
 {
     MagnifierConfig::self()->read();

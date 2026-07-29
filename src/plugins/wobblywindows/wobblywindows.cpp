@@ -203,7 +203,7 @@ void WobblyWindowsEffect::reconfigure(ReconfigureFlags)
 
 bool WobblyWindowsEffect::supported()
 {
-    return OffscreenEffect::supported() && effects->animationsSupported();
+    return effects->animationsSupported();
 }
 
 void WobblyWindowsEffect::setParameterSet(const ParameterSet &pset)

@@ -57,7 +57,6 @@ public:
     BlurEffect();
     ~BlurEffect() override;
 
-    static bool supported();
     static bool enabledByDefault();
 
     void reconfigure(ReconfigureFlags flags) override;

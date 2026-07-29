@@ -36,11 +36,6 @@ ColorBlindnessCorrectionEffect::~ColorBlindnessCorrectionEffect()
 {
 }
 
-bool ColorBlindnessCorrectionEffect::supported()
-{
-    return effects->isOpenGLCompositing();
-}
-
 void ColorBlindnessCorrectionEffect::loadData()
 {
     if (m_mode == Monochrome) {

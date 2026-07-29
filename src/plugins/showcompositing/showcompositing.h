@@ -24,8 +24,6 @@ public:
     ~ShowCompositingEffect() override;
 
     bool blocksDirectScanout() const override;
-
-    static bool supported();
 };
 
 } // namespace KWin

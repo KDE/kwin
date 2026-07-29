@@ -9,9 +9,7 @@
 namespace KWin
 {
 
-KWIN_EFFECT_FACTORY_SUPPORTED(SystemBellEffect,
-                              "metadata.json.stripped",
-                              return SystemBellEffect::supported();)
+KWIN_EFFECT_FACTORY(SystemBellEffect, "metadata.json.stripped")
 
 } // namespace KWin
 

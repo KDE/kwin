@@ -9,9 +9,7 @@
 namespace KWin
 {
 
-KWIN_EFFECT_FACTORY_SUPPORTED(ShowCompositingEffect,
-                              "metadata.json.stripped",
-                              return ShowCompositingEffect::supported();)
+KWIN_EFFECT_FACTORY(ShowCompositingEffect, "metadata.json.stripped")
 
 } // namespace KWin
 

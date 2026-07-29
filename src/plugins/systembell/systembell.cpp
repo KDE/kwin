@@ -256,11 +256,6 @@ void SystemBellEffect::reconfigure(ReconfigureFlags flags)
     m_visibleBell = m_bellConfig.readEntry<bool>("VisibleBell", false);
 }
 
-bool SystemBellEffect::supported()
-{
-    return effects->isOpenGLCompositing();
-}
-
 void SystemBellEffect::flash(EffectWindow *window)
 {
     if (m_valid && !m_inited) {

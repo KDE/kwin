@@ -221,11 +221,6 @@ bool ShowFpsEffect::blocksDirectScanout() const
     return false;
 }
 
-bool ShowFpsEffect::supported()
-{
-    return effects->isOpenGLCompositing();
-}
-
 } // namespace KWin
 
 #include "moc_showfpseffect.cpp"

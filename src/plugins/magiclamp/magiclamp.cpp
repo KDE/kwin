@@ -36,7 +36,7 @@ MagicLampEffect::MagicLampEffect()
 
 bool MagicLampEffect::supported()
 {
-    return OffscreenEffect::supported() && effects->animationsSupported();
+    return effects->animationsSupported();
 }
 
 void MagicLampEffect::reconfigure(ReconfigureFlags)

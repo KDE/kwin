@@ -207,11 +207,6 @@ QuickSceneEffect::~QuickSceneEffect()
 {
 }
 
-bool QuickSceneEffect::supported()
-{
-    return true;
-}
-
 void QuickSceneEffect::checkItemDraggedOutOfScreen(QQuickItem *item)
 {
     const RectF globalGeom = RectF(item->mapToGlobal(QPointF(0, 0)), QSizeF(item->width(), item->height()));

@@ -9,9 +9,7 @@
 namespace KWin
 {
 
-KWIN_EFFECT_FACTORY_SUPPORTED(OverviewEffect,
-                              "metadata.json.stripped",
-                              return OverviewEffect::supported();)
+KWIN_EFFECT_FACTORY(OverviewEffect, "metadata.json.stripped")
 
 } // namespace KWin
 

@@ -27,11 +27,6 @@ ShowCompositingEffect::~ShowCompositingEffect()
     effects->scene()->setLayerDebugging(false);
 }
 
-bool ShowCompositingEffect::supported()
-{
-    return effects->isOpenGLCompositing();
-}
-
 bool ShowCompositingEffect::blocksDirectScanout() const
 {
     return false;

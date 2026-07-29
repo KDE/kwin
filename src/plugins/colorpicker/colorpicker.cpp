@@ -54,11 +54,6 @@ const QDBusArgument &operator>>(const QDBusArgument &argument, QColor &color)
 namespace KWin
 {
 
-bool ColorPickerEffect::supported()
-{
-    return effects->isOpenGLCompositing();
-}
-
 ColorPickerEffect::ColorPickerEffect()
 {
     qDBusRegisterMetaType<QColor>();

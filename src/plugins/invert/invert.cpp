@@ -64,11 +64,6 @@ InvertEffect::InvertEffect()
 
 InvertEffect::~InvertEffect() = default;
 
-bool InvertEffect::supported()
-{
-    return effects->isOpenGLCompositing();
-}
-
 bool InvertEffect::isInvertable(EffectWindow *window) const
 {
     return m_allWindows != m_windows.contains(window);

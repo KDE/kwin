@@ -44,8 +44,6 @@ public:
                     const Region &logicalRegion,
                     WindowPaintData &data) override;
 
-    static bool supported();
-
 public Q_SLOTS:
     void slotWindowDeleted(KWin::EffectWindow *w);
 

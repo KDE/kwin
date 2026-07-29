@@ -25,7 +25,7 @@ namespace KWin
 
 bool FallApartEffect::supported()
 {
-    return OffscreenEffect::supported() && effects->animationsSupported();
+    return effects->animationsSupported();
 }
 
 FallApartEffect::FallApartEffect()

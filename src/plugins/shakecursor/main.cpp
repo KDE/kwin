@@ -9,9 +9,7 @@
 namespace KWin
 {
 
-KWIN_EFFECT_FACTORY_SUPPORTED(ShakeCursorEffect,
-                              "metadata.json.stripped",
-                              return ShakeCursorEffect::supported();)
+KWIN_EFFECT_FACTORY(ShakeCursorEffect, "metadata.json.stripped")
 
 } // namespace KWin
 

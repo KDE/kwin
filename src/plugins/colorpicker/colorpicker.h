@@ -33,8 +33,6 @@ public:
         return 0;
     }
 
-    static bool supported();
-
 public Q_SLOTS:
     Q_SCRIPTABLE QColor pick();
 

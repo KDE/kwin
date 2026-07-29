@@ -9,9 +9,7 @@
 namespace KWin
 {
 
-KWIN_EFFECT_FACTORY_SUPPORTED(TilesEditorEffect,
-                              "metadata.json.stripped",
-                              return TilesEditorEffect::supported();)
+KWIN_EFFECT_FACTORY(TilesEditorEffect, "metadata.json.stripped")
 
 } // namespace KWin
 

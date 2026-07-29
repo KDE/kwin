@@ -88,11 +88,6 @@ OffscreenEffect::OffscreenEffect(QObject *parent)
 
 OffscreenEffect::~OffscreenEffect() = default;
 
-bool OffscreenEffect::supported()
-{
-    return effects->isOpenGLCompositing();
-}
-
 void OffscreenEffect::redirect(EffectWindow *window)
 {
     std::unique_ptr<OffscreenData> &offscreenData = d->windows[window];

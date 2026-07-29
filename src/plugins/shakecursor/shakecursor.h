@@ -44,8 +44,6 @@ public:
     ShakeCursorEffect();
     ~ShakeCursorEffect() override;
 
-    static bool supported();
-
     bool isActive() const override;
     void reconfigure(ReconfigureFlags flags) override;
     void pointerMotion(PointerMotionEvent *event) override;

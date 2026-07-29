@@ -61,8 +61,6 @@ public:
     explicit OffscreenEffect(QObject *parent = nullptr);
     ~OffscreenEffect() override;
 
-    static bool supported();
-
 protected:
     bool drawWindow(RenderDevice *device, const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *window, int mask, const Region &deviceRegion, WindowPaintData &data) override;
 
