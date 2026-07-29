@@ -260,7 +260,7 @@ public:
     ~Scene() override;
 
     ItemRenderer *renderer(RenderDevice *device) const;
-    virtual void attachRenderer(RenderDevice *device, std::unique_ptr<ItemRenderer> &&renderer) = 0;
+    virtual void attachRenderer(RenderDevice *device, ItemRenderer *renderer) = 0;
     virtual void detachRenderer(RenderDevice *device) = 0;
 
     void addLogicalRepaint(const Region &logicalRegion);
@@ -296,7 +296,7 @@ Q_SIGNALS:
 protected:
     void releaseResources(RenderDevice *device, Item *item);
 
-    std::unordered_map<RenderDevice *, std::unique_ptr<ItemRenderer>> m_renderers;
+    std::unordered_map<RenderDevice *, ItemRenderer *> m_renderers;
     QList<RenderView *> m_views;
     QList<SceneView *> m_sceneViews;
     Rect m_geometry;

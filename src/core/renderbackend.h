@@ -28,6 +28,7 @@ class RenderLoop;
 class SyncTimeline;
 class RenderDevice;
 class OutputFrame;
+class ItemRenderer;
 
 enum class PresentationFeedbackFlag {
     ZeroCopy = 0x1,
@@ -159,11 +160,17 @@ class KWIN_EXPORT RenderBackend : public QObject
     Q_OBJECT
 
 public:
-    virtual RenderDevice *renderDevice() const;
+    ~RenderBackend() override;
 
+    virtual FormatModifierMap supportedFormats(RenderDevice *device) const = 0;
     virtual bool testImportBuffer(GraphicsBuffer *buffer, dev_t targetDevice);
-    virtual bool testImportFramebuffer(GraphicsBuffer *buffer) = 0;
-    virtual FormatModifierMap supportedFormats() const;
+    bool testImportFramebuffer(RenderDevice *device, GraphicsBuffer *buffer);
+
+    ItemRenderer *renderer(RenderDevice *device) const;
+    RenderDevice *renderDevice(BackendOutput *output) const;
+
+protected:
+    std::unordered_map<RenderDevice *, std::unique_ptr<ItemRenderer>> m_renderers;
 };
 
 } // namespace KWin

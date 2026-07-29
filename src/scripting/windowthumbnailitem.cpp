@@ -115,7 +115,7 @@ void WindowThumbnailSource::update()
 
     if (!m_swapchain || m_swapchain->size() != textureSize) {
         const auto openglMods = m_renderDevice->eglDisplay()->nonExternalOnlySupportedDrmFormats().value(DRM_FORMAT_ARGB8888);
-        const auto renderMods = Compositor::self()->backend()->supportedFormats().value(DRM_FORMAT_ARGB8888);
+        const auto renderMods = Compositor::self()->backend()->supportedFormats(m_renderDevice).value(DRM_FORMAT_ARGB8888);
         const GraphicsBufferOptions options{
             .size = textureSize,
             .format = DRM_FORMAT_ARGB8888,

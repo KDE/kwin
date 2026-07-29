@@ -38,7 +38,6 @@ static const bool s_forcePresentSync = environmentVariableBoolValue("KWIN_DRM_FO
 
 ItemRendererOpenGL::ItemRendererOpenGL(RenderDevice *device)
     : ItemRenderer(device)
-    , m_context(device->eglContext())
 {
     const QString visualizeOptionsString = qEnvironmentVariable("KWIN_SCENE_VISUALIZE");
     if (!visualizeOptionsString.isEmpty()) {
@@ -49,7 +48,15 @@ ItemRendererOpenGL::ItemRendererOpenGL(RenderDevice *device)
 
 ItemRendererOpenGL::~ItemRendererOpenGL()
 {
-    (void)m_context->makeCurrent();
+    if (m_context) {
+        std::ignore = m_context->makeCurrent();
+    }
+}
+
+bool ItemRendererOpenGL::init()
+{
+    m_context = m_renderDevice->eglContext();
+    return m_context != nullptr;
 }
 
 std::unique_ptr<Texture> ItemRendererOpenGL::createTexture(GraphicsBuffer *buffer, const FileDescriptor &sync,
