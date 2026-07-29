@@ -70,6 +70,8 @@ public:
     explicit ItemRendererOpenGL(RenderDevice *device);
     ~ItemRendererOpenGL() override;
 
+    bool init() override;
+
     std::unique_ptr<Texture> createTexture(GraphicsBuffer *buffer, const FileDescriptor &sync,
                                            const std::shared_ptr<SyncReleasePoint> &releasePoint,
                                            const std::shared_ptr<ColorDescription> &color) override;
@@ -106,7 +108,7 @@ private:
     bool maybeCreateSingleRenderNode(Item *item, RenderContext *context, bool hole);
     void visualizeFractional(const RenderViewport &viewport, const Region &logicalRegion, const RenderContext &renderContext);
 
-    const std::shared_ptr<EglContext> m_context;
+    std::shared_ptr<EglContext> m_context;
     bool m_blendingEnabled = false;
     std::unordered_set<std::shared_ptr<SyncReleasePoint>> m_releasePoints;
     std::unique_ptr<GLRenderTimeQuery> m_renderTimeQuery;

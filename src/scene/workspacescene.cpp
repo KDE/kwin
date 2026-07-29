@@ -125,11 +125,10 @@ WorkspaceScene::~WorkspaceScene()
 {
 }
 
-void WorkspaceScene::attachRenderer(RenderDevice *device, std::unique_ptr<ItemRenderer> &&renderer)
+void WorkspaceScene::attachRenderer(RenderDevice *device, ItemRenderer *renderer)
 {
-    auto &ref = m_renderers[device];
-    ref = std::move(renderer);
-    ref->setLayerDebugging(m_layerDebugging);
+    m_renderers[device] = renderer;
+    renderer->setLayerDebugging(m_layerDebugging);
 }
 
 void WorkspaceScene::detachRenderer(RenderDevice *device)

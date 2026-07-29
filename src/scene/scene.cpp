@@ -729,7 +729,7 @@ Scene::~Scene()
 ItemRenderer *Scene::renderer(RenderDevice *device) const
 {
     const auto it = m_renderers.find(device);
-    return it == m_renderers.end() ? nullptr : it->second.get();
+    return it == m_renderers.end() ? nullptr : it->second;
 }
 
 void Scene::addRepaintFull()

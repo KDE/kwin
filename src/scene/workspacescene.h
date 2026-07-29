@@ -38,7 +38,7 @@ public:
     Item *overlayItem() const;
     Item *cursorItem() const;
 
-    void attachRenderer(RenderDevice *device, std::unique_ptr<ItemRenderer> &&renderer) override;
+    void attachRenderer(RenderDevice *device, ItemRenderer *renderer) override;
     void detachRenderer(RenderDevice *device) override;
 
     /**

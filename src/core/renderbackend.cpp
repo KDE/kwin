@@ -5,9 +5,14 @@
 */
 
 #include "renderbackend.h"
+#include "compositor.h"
+#include "core/backendoutput.h"
+#include "core/gpumanager.h"
 #include "renderloop_p.h"
 #include "scene/item.h"
+#include "scene/itemrenderer.h"
 #include "syncobjtimeline.h"
+#include "utils/envvar.h"
 
 #include <QCoreApplication>
 #include <QThread>
@@ -16,6 +21,8 @@
 
 namespace KWin
 {
+
+const bool s_perGpuRendering = environmentVariableBoolValue("KWIN_ENABLE_PER_GPU_RENDERING").value_or(true);
 
 RenderTimeSpan RenderTimeSpan::operator|(const RenderTimeSpan &other) const
 {
@@ -235,9 +242,8 @@ Item *OutputFrame::repaintDriver() const
     return m_repaintDriver;
 }
 
-RenderDevice *RenderBackend::renderDevice() const
+RenderBackend::~RenderBackend()
 {
-    return nullptr;
 }
 
 bool RenderBackend::testImportBuffer(GraphicsBuffer *buffer, dev_t targetDevice)
@@ -245,9 +251,22 @@ bool RenderBackend::testImportBuffer(GraphicsBuffer *buffer, dev_t targetDevice)
     return false;
 }
 
-FormatModifierMap RenderBackend::supportedFormats() const
+RenderDevice *RenderBackend::renderDevice(BackendOutput *output) const
 {
-    return FormatModifierMap{{DRM_FORMAT_XRGB8888, ModifierList{DRM_FORMAT_MOD_LINEAR}}};
+    RenderDevice *compat = nullptr;
+    if (s_perGpuRendering && output->scanoutDevice()) {
+        compat = GpuManager::self()->compatibleRenderDevice(output->scanoutDevice());
+    }
+    if (!compat || compat->isSoftwareDevice() || !m_renderers.contains(compat)) {
+        compat = Compositor::self()->primaryDevice();
+    }
+    return compat;
+}
+
+ItemRenderer *RenderBackend::renderer(RenderDevice *device) const
+{
+    const auto it = m_renderers.find(device);
+    return it == m_renderers.end() ? nullptr : it->second.get();
 }
 
 } // namespace KWin

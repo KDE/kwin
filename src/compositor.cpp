@@ -83,13 +83,14 @@ Compositor::Compositor(QObject *workspace)
 
     FTraceLogger::create();
 
+    connect(GpuManager::self(), &GpuManager::renderDeviceAdded, this, &Compositor::reinitialize);
     connect(GpuManager::self(), &GpuManager::renderDeviceRemoved, this, [this](RenderDevice *device) {
-        if (m_primaryDevice != device) {
-            kwinApp()->scene()->detachRenderer(device);
-            return;
-        }
         if (GpuManager::self()->renderDevices().empty()) {
             qCFatal(KWIN_CORE, "All GPUs were removed!");
+            return;
+        }
+        if (m_primaryDevice != device) {
+            reinitialize();
             return;
         }
         qCWarning(KWIN_CORE, "Primary GPU %s was removed", qPrintable(m_primaryDevice->path()));
@@ -156,15 +157,20 @@ SceneView *Compositor::sceneView(BackendOutput *output) const
     return it == m_outputs.end() ? nullptr : it->second.sceneView.get();
 }
 
-static QVariantHash collectCrashInformation(const EglBackend *backend)
+static QVariantHash collectCrashInformation(RenderDevice *device)
 {
-    const GLPlatform *glPlatform = backend->openglContext()->glPlatform();
+    // TODO add information about all GPUs
+    const auto context = device->eglContext();
+    if (!context) {
+        return {};
+    }
+    const GLPlatform *glPlatform = context->glPlatform();
 
     QVariantHash gpuInformation;
     gpuInformation[QStringLiteral("api_type")] = QStringLiteral("OpenGL");
     gpuInformation[QStringLiteral("name")] = QString::fromUtf8(glPlatform->glRendererString());
-    if (backend->renderDevice()->drmDevice() && backend->renderDevice()->drmDevice()->pciDeviceInfo()) {
-        const auto pciInfo = backend->renderDevice()->drmDevice()->pciDeviceInfo();
+    if (device->drmDevice() && device->drmDevice()->pciDeviceInfo()) {
+        const auto pciInfo = device->drmDevice()->pciDeviceInfo();
         gpuInformation[QStringLiteral("id")] = QString::number(pciInfo->device_id, 16);
         gpuInformation[QStringLiteral("vendor_id")] = QString::number(pciInfo->vendor_id, 16);
     }
@@ -199,7 +205,7 @@ static QList<QByteArray> splitPathList(const QByteArray &input, const char delim
 
 const auto s_drmDevicesEnv = splitPathList(qgetenv("KWIN_DRM_DEVICES"), ':');
 
-static RenderDevice *selectRenderDevice()
+static RenderDevice *selectRenderDevice(RenderBackend *backend)
 {
     for (const QByteArray &path : s_drmDevicesEnv) {
         struct stat buf;
@@ -208,7 +214,7 @@ static RenderDevice *selectRenderDevice()
             continue;
         }
         RenderDevice *device = GpuManager::self()->compatibleRenderDevice(buf.st_rdev);
-        if (device) {
+        if (device && backend->renderer(device)) {
             return device;
         }
     }
@@ -216,7 +222,10 @@ static RenderDevice *selectRenderDevice()
         return GpuManager::self()->softwareDevice();
     }
 
-    const auto &devices = GpuManager::self()->renderDevices();
+    const auto &allDevices = GpuManager::self()->renderDevices();
+    auto devices = allDevices | std::views::filter([backend](const auto &device) {
+        return backend->renderer(device.get());
+    });
     if (devices.empty()) {
         return nullptr;
     }
@@ -259,39 +268,20 @@ static RenderDevice *selectRenderDevice()
 
 bool Compositor::attemptOpenGLCompositing()
 {
-    RenderDevice *device = m_primaryDevice;
-    if (!device) {
-        device = selectRenderDevice();
-        if (!device) {
-            qCWarning(KWIN_CORE, "Found no render device!");
-            return false;
-        }
-        qCDebug(KWIN_CORE, "Chose %s as the primary GPU", qPrintable(device->path()));
-    }
-    std::unique_ptr<EglBackend> backend = std::make_unique<EglBackend>(device);
+    std::unique_ptr<EglBackend> backend = std::make_unique<EglBackend>();
     if (!backend->init()) {
-        if (!m_primaryDevice) {
-            device = GpuManager::self()->softwareDevice();
-            backend = std::make_unique<EglBackend>(device);
-            if (backend->init()) {
-                qCWarning(KWIN_CORE, "Falling back to a software device!");
-            } else {
-                return false;
-            }
-        } else {
-            qCWarning(KWIN_CORE, "Initializing OpenGL renderer failed!");
-            return false;
-        }
-    }
-    m_primaryDevice = device;
-
-    KCrash::setGPUData(collectCrashInformation(backend.get()));
-
-    // We only support the OpenGL 2+ shader API, not GL_ARB_shader_objects
-    if (!backend->openglContext()->hasVersion(Version(2, 0))) {
-        qCDebug(KWIN_CORE) << "OpenGL 2.0 is not supported";
+        qCWarning(KWIN_CORE, "Initializing OpenGL renderer failed!");
         return false;
     }
+    if (!m_primaryDevice) {
+        m_primaryDevice = selectRenderDevice(backend.get());
+    }
+    if (!m_primaryDevice || !backend->renderer(m_primaryDevice)) {
+        return false;
+    }
+    backend->updateDmabufTranches(m_primaryDevice);
+
+    KCrash::setGPUData(collectCrashInformation(m_primaryDevice));
     m_backend = std::move(backend);
     qCDebug(KWIN_CORE) << "OpenGL compositing has been successfully initialized";
 
@@ -326,7 +316,11 @@ void Compositor::start()
 
     const auto &devices = GpuManager::self()->renderDevices();
     for (const auto &device : devices) {
-        kwinApp()->scene()->attachRenderer(device.get(), std::make_unique<ItemRendererOpenGL>(device.get()));
+        const auto renderer = m_backend->renderer(device.get());
+        if (!renderer) {
+            continue;
+        }
+        kwinApp()->scene()->attachRenderer(device.get(), renderer);
         connect(device.get(), &RenderDevice::resetDetected, this, &Compositor::gpuResetDetected);
     }
 
@@ -1128,7 +1122,9 @@ void Compositor::assignOutputLayers(LogicalOutput *logicalOutput, BackendOutput 
     if (state.sceneView) {
         state.sceneView->setLayer(primaryLayer);
     } else {
-        state.sceneView = std::make_unique<SceneView>(kwinApp()->scene(), logicalOutput, backendOutput, primaryLayer, m_primaryDevice, state.loop.get());
+        state.sceneView = std::make_unique<SceneView>(kwinApp()->scene(), logicalOutput, backendOutput,
+                                                      primaryLayer, m_backend->renderDevice(backendOutput),
+                                                      state.loop.get());
         state.sceneView->setScale(backendOutput->scale());
         state.sceneView->setRenderOffset(backendOutput->deviceOffset());
         const auto updateViewport = [view = state.sceneView.get(), logicalOutput, backendOutput]() {

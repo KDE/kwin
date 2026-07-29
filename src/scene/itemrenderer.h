@@ -41,6 +41,8 @@ public:
     explicit ItemRenderer(RenderDevice *device);
     virtual ~ItemRenderer();
 
+    virtual bool init() = 0;
+
     virtual std::unique_ptr<Texture> createTexture(GraphicsBuffer *buffer, const FileDescriptor &sync,
                                                    const std::shared_ptr<SyncReleasePoint> &releasePoint,
                                                    const std::shared_ptr<ColorDescription> &color) = 0;
