@@ -45,23 +45,11 @@ using namespace std::chrono_literals;
 
 // duration of one bounce animation
 static const std::chrono::nanoseconds BOUNCE_DURATION = 500ms;
-// number of key frames for blinking animation
-static const int BLINKING_FRAMES = 5;
-// duration between two key frames in msec
-static const std::chrono::nanoseconds BLINKING_FRAME_DURATION = 100ms;
-// duration of one blinking animation
-static const std::chrono::nanoseconds BLINKING_DURATION = BLINKING_FRAME_DURATION * BLINKING_FRAMES;
-// const int color_to_pixmap[] = { 0, 1, 2, 3, 2, 1 };
-static const int FRAME_TO_BLINKING_COLOR[] = {
-    0, 1, 2, 3, 2, 1};
-static const QColor BLINKING_COLORS[] = {
-    Qt::black, Qt::darkGray, Qt::lightGray, Qt::white, Qt::white};
 static const int s_startupDefaultTimeout = 5;
 
 StartupFeedbackEffect::StartupFeedbackEffect()
     : m_spinnerActive(false)
     , m_bounceSizesRatio(1.0)
-    , m_frame(0)
     , m_elapsed(0)
     , m_type(BouncingFeedback)
     , m_cursorSize(24)
@@ -107,7 +95,6 @@ void StartupFeedbackEffect::reconfigure(Effect::ReconfigureFlags flags)
     c = m_configWatcher->config()->group(QStringLiteral("BusyCursorSettings"));
     m_timeout = std::chrono::seconds(c.readEntry("Timeout", s_startupDefaultTimeout));
 
-    const bool busyBlinking = c.readEntry("Blinking", false);
     const bool busyBouncing = c.readEntry("Bouncing", true);
     const bool busySpinner = c.readEntry("Spinner", false);
     if (!busyCursor) {
@@ -116,8 +103,6 @@ void StartupFeedbackEffect::reconfigure(Effect::ReconfigureFlags flags)
         m_type = SpinnerFeedback;
     } else if (busyBouncing) {
         m_type = BouncingFeedback;
-    } else if (busyBlinking) {
-        m_type = BlinkingFeedback;
     } else {
         m_type = PassiveFeedback;
     }
@@ -135,8 +120,7 @@ void StartupFeedbackEffect::prePaintScreen(ScreenPrePaintData &data)
         stop();
     }
     if (m_item) {
-        switch (m_type) {
-        case BouncingFeedback: {
+        if (m_type == BouncingFeedback) {
             m_elapsed = (m_elapsed + time) % BOUNCE_DURATION;
             const qreal t = progressRatio(m_elapsed, BOUNCE_DURATION);
             const qreal squeeze = std::pow(std::cos((t - 0.25) * M_PI), 2) * 24 - 12;
@@ -145,16 +129,6 @@ void StartupFeedbackEffect::prePaintScreen(ScreenPrePaintData &data)
             transform.scale(bounceSize.width() / 64.0, bounceSize.height() / 64.0);
             transform.translate(-bounceSize.width() / 16.0, -bounceSize.height() / 16.0);
             m_item->setTransform(transform);
-        } break;
-        case BlinkingFeedback: {
-            m_elapsed = (m_elapsed + time) % BLINKING_DURATION;
-            m_frame = qRound(progressRatio(m_elapsed, BLINKING_FRAME_DURATION)) % BLINKING_FRAMES;
-            QImage img(1, 1, QImage::Format_ARGB32_Premultiplied);
-            img.fill(BLINKING_COLORS[FRAME_TO_BLINKING_COLOR[m_frame]]);
-            m_blinkItem->setImage(img);
-        } break;
-        default:
-            break; // nothing
         }
         m_item->setPosition(feedbackOffset());
     }
@@ -249,9 +223,6 @@ void StartupFeedbackEffect::start(const Startup &startup)
     }
     // get ratio for bouncing cursor so we don't need to manually calculate the sizes for each icon size
     switch (m_type) {
-    case BlinkingFeedback:
-        m_bounceSizesRatio = 1.0;
-        break;
     case BouncingFeedback:
     case PassiveFeedback:
         m_bounceSizesRatio = iconSize / 16.0;
@@ -265,15 +236,6 @@ void StartupFeedbackEffect::start(const Startup &startup)
     m_item->setPosition(feedbackOffset());
     m_item->setImage(startup.icon.pixmap(QSize(iconSize, iconSize), output->scale()).toImage());
     m_item->setSize(feedbackIconSize());
-
-    if (m_type == BlinkingFeedback) {
-        m_blinkItem = std::make_unique<ImageItem>(m_item.get());
-        QImage img(1, 1, QImage::Format_ARGB32_Premultiplied);
-        img.fill(BLINKING_COLORS[0]);
-        m_blinkItem->setImage(img);
-        m_blinkItem->setSize(QSize(iconSize, iconSize));
-        m_blinkItem->setZ(-1);
-    }
 }
 
 void StartupFeedbackEffect::stop()

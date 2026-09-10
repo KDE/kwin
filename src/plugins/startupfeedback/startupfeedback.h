@@ -57,7 +57,6 @@ private:
     enum FeedbackType {
         NoFeedback,
         BouncingFeedback,
-        BlinkingFeedback,
         PassiveFeedback,
         SpinnerFeedback,
     };
@@ -77,11 +76,9 @@ private:
     qreal m_bounceSizesRatio;
     QString m_currentStartup;
     QMap<QString, Startup> m_startups;
-    int m_frame;
     std::chrono::nanoseconds m_elapsed;
     AnimationClock m_clock;
     std::unique_ptr<ImageItem> m_item;
-    std::unique_ptr<ImageItem> m_blinkItem;
     FeedbackType m_type;
     int m_cursorSize;
     KConfigWatcher::Ptr m_configWatcher;
