@@ -59,6 +59,7 @@ private:
         BouncingFeedback,
         BlinkingFeedback,
         PassiveFeedback,
+        SpinnerFeedback,
     };
 
     struct Startup
@@ -72,6 +73,7 @@ private:
     QPointF feedbackOffset() const;
     QSize feedbackIconSize() const;
 
+    bool m_spinnerActive;
     qreal m_bounceSizesRatio;
     QString m_currentStartup;
     QMap<QString, Startup> m_startups;

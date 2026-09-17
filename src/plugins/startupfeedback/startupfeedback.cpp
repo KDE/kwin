@@ -28,6 +28,7 @@
 #include "cursor.h"
 #include "cursorsource.h"
 #include "effect/effecthandler.h"
+#include "pointer_input.h"
 #include "scene/imageitem.h"
 #include "scene/workspacescene.h"
 #include "workspace.h"
@@ -58,7 +59,8 @@ static const QColor BLINKING_COLORS[] = {
 static const int s_startupDefaultTimeout = 5;
 
 StartupFeedbackEffect::StartupFeedbackEffect()
-    : m_bounceSizesRatio(1.0)
+    : m_spinnerActive(false)
+    , m_bounceSizesRatio(1.0)
     , m_frame(0)
     , m_elapsed(0)
     , m_type(BouncingFeedback)
@@ -89,6 +91,7 @@ StartupFeedbackEffect::StartupFeedbackEffect()
 
 StartupFeedbackEffect::~StartupFeedbackEffect()
 {
+    stop();
 }
 
 bool StartupFeedbackEffect::supported()
@@ -106,8 +109,11 @@ void StartupFeedbackEffect::reconfigure(Effect::ReconfigureFlags flags)
 
     const bool busyBlinking = c.readEntry("Blinking", false);
     const bool busyBouncing = c.readEntry("Bouncing", true);
+    const bool busySpinner = c.readEntry("Spinner", false);
     if (!busyCursor) {
         m_type = NoFeedback;
+    } else if (busySpinner) {
+        m_type = SpinnerFeedback;
     } else if (busyBouncing) {
         m_type = BouncingFeedback;
     } else if (busyBlinking) {
@@ -115,7 +121,7 @@ void StartupFeedbackEffect::reconfigure(Effect::ReconfigureFlags flags)
     } else {
         m_type = PassiveFeedback;
     }
-    if (m_item) {
+    if (m_item || m_spinnerActive) {
         stop();
         start(m_startups[m_currentStartup]);
     }
@@ -220,6 +226,14 @@ void StartupFeedbackEffect::start(const Startup &startup)
         return;
     }
 
+    if (m_type == SpinnerFeedback) {
+        if (!m_spinnerActive) {
+            input()->pointer()->addBusyCursor();
+            m_spinnerActive = true;
+        }
+        return;
+    }
+
     const LogicalOutput *output = effects->screenAt(effects->cursorPos().toPoint());
     if (!output) {
         return;
@@ -262,6 +276,10 @@ void StartupFeedbackEffect::start(const Startup &startup)
 
 void StartupFeedbackEffect::stop()
 {
+    if (m_spinnerActive) {
+        input()->pointer()->removeBusyCursor();
+        m_spinnerActive = false;
+    }
     if (!m_item) {
         return;
     }
