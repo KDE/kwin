@@ -98,6 +98,7 @@ public:
     std::chrono::steady_clock::time_point scheduledWakeupTime() const;
 
     void setPresentationMode(PresentationMode mode);
+    PresentationMode presentationMode() const;
 
     void setMaxPendingFrameCount(uint32_t maxCount);
 
@@ -112,6 +113,7 @@ public:
      * and its child items are delayed for improved frame pacing.
      */
     Item *repaintDriver() const;
+    void setRepaintDriver(Item *item);
 
     void timerEvent(QTimerEvent *event) override;
 
