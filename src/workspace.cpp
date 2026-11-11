@@ -979,6 +979,7 @@ void Workspace::addWaylandWindow(Window *window)
     if (!window->isMinimized() && !shouldActivate && !window->isPopupWindow()) {
         // This window won't be activated, so move it out of the way
         // of the active window
+        m_focusChain->update(window, FocusChain::Update);
         restackWindowUnderActive(window);
     }
 
