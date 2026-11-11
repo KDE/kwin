@@ -1015,7 +1015,7 @@ void Workspace::addWaylandWindow(Window *window)
         } else {
             // This window won't be activated, so move it out of the way of the active window.
             restackWindowUnderActive(window);
-            if (!window->activationToken().isEmpty()) {
+            if (!window->activationToken().isEmpty() && input()->lastInteractionSerial() != 0) {
                 window->demandAttention();
             }
         }
