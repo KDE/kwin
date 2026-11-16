@@ -251,6 +251,12 @@ public:
     Tile *previousSibling() const;
     Tile *parentTile() const;
 
+    /*!
+     * Changes the layout of the tile to \a dir. If the tile has children, their arrangement will be
+     * preserved. setLayoutDirection() changes the arrangement of children.
+     */
+    void upgradeLayout(LayoutDirection dir);
+
     void setLayoutDirection(LayoutDirection dir);
     LayoutDirection layoutDirection() const;
 
