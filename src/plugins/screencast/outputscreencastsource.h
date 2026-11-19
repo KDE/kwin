@@ -23,7 +23,7 @@ class OutputScreenCastSource : public ScreenCastSource
     Q_OBJECT
 
 public:
-    explicit OutputScreenCastSource(LogicalOutput *output, std::optional<pid_t> pidToHide);
+    explicit OutputScreenCastSource(LogicalOutput *output, std::optional<pid_t> pidToHide, bool followStreamSize);
     ~OutputScreenCastSource() override;
 
     uint refreshRate() const override;
@@ -48,6 +48,7 @@ public:
 private:
     QPointer<LogicalOutput> m_output;
     std::optional<pid_t> m_pidToHide;
+    const bool m_followStreamSize;
     std::unique_ptr<ScreencastLayer> m_layer;
     std::unique_ptr<FilteredSceneView> m_sceneView;
     std::unique_ptr<ItemTreeView> m_cursorView;

@@ -22,10 +22,11 @@
 namespace KWin
 {
 
-OutputScreenCastSource::OutputScreenCastSource(LogicalOutput *output, std::optional<pid_t> pidToHide)
+OutputScreenCastSource::OutputScreenCastSource(LogicalOutput *output, std::optional<pid_t> pidToHide, bool followStreamSize)
     : ScreenCastSource()
     , m_output(output)
     , m_pidToHide(pidToHide)
+    , m_followStreamSize(followStreamSize)
 {
     connect(workspace(), &Workspace::outputRemoved, this, [this](LogicalOutput *output) {
         if (m_output == output) {
@@ -154,7 +155,7 @@ RectF OutputScreenCastSource::mapFromGlobal(const RectF &rect) const
 
 bool OutputScreenCastSource::followsStreamSize()
 {
-    return m_output->canResize();
+    return m_followStreamSize && m_output->canResize();
 }
 
 void OutputScreenCastSource::resize(const QSize &size, std::optional<qreal> scale)

@@ -81,6 +81,7 @@ private Q_SLOTS:
     void testWindowWithPopup();
     void testWindowWithPopupDynamic();
     void testOutputCasting();
+    void testVirtualOutputResize();
 
 private:
     std::optional<QImage> oneFrameAndClose(Test::ScreencastingStreamV1 *stream);
@@ -258,6 +259,47 @@ void ScreencastingTest::testOutputCasting()
     QVERIFY(img);
     img->convertTo(sourceImage.format());
     QCOMPAREIMG(*img, sourceImage, QLatin1StringView("output_cast"));
+}
+
+void ScreencastingTest::testVirtualOutputResize()
+{
+    // The stream that created a virtual output decides its size and scale
+    std::unique_ptr<Test::ScreencastingStreamV1> virtualStream(KWin::Test::screencasting()->createVirtualOutputStream(QStringLiteral("Resizable"), QSize(1000, 700), 1, Test::ScreencastingV1::pointer_hidden));
+    QSignalSpy virtualStreamCreatedSpy(virtualStream.get(), &Test::ScreencastingStreamV1::created);
+    QVERIFY(virtualStreamCreatedSpy.wait());
+    LogicalOutput *output = workspace()->findOutput(QStringLiteral("Virtual-Resizable"));
+    QVERIFY(output);
+    QCOMPARE(output->pixelSize(), QSize(1000, 700));
+
+    PipeWireSourceStream virtualPwStream;
+    virtualPwStream.setRequestedSize(QSize(800, 600));
+    virtualPwStream.setPreferredScale(1.5);
+    QSignalSpy virtualFrameSpy(&virtualPwStream, &PipeWireSourceStream::frameReceived);
+    QVERIFY(virtualPwStream.createStream(virtualStreamCreatedSpy.first().first().value<quint64>(), 0));
+    QVERIFY(virtualFrameSpy.wait());
+    QTRY_COMPARE(output->pixelSize(), QSize(800, 600));
+    QTRY_COMPARE(output->scale(), 1.5);
+
+    // Other streams of the same output, e.g. a screen share through the portal, must not
+    // resize it. They get frames of the current size instead
+    QTRY_VERIFY(Test::waylandOutput(QStringLiteral("Virtual-Resizable")));
+    std::unique_ptr<Test::ScreencastingStreamV1> outputStream(KWin::Test::screencasting()->createOutputStream(Test::waylandOutput(QStringLiteral("Virtual-Resizable"))->output(), Test::ScreencastingV1::pointer_hidden));
+    QSignalSpy outputStreamCreatedSpy(outputStream.get(), &Test::ScreencastingStreamV1::created);
+    QVERIFY(outputStreamCreatedSpy.wait());
+
+    PipeWireSourceStream outputPwStream;
+    outputPwStream.setRequestedSize(QSize(320, 240));
+    outputPwStream.setPreferredScale(2);
+    QSignalSpy outputFrameSpy(&outputPwStream, &PipeWireSourceStream::frameReceived);
+    QVERIFY(outputPwStream.createStream(outputStreamCreatedSpy.first().first().value<quint64>(), 0));
+    QVERIFY(outputFrameSpy.wait());
+    QCOMPARE(outputPwStream.size(), QSize(800, 600));
+    QCOMPARE(output->pixelSize(), QSize(800, 600));
+    QCOMPARE(output->scale(), 1.5);
+
+    // The stream that created the output can still resize it
+    virtualPwStream.setRequestedSize(QSize(1200, 900));
+    QTRY_COMPARE(output->pixelSize(), QSize(1200, 900));
 }
 
 }

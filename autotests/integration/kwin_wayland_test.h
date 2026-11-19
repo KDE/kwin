@@ -1658,6 +1658,13 @@ public:
         stream->init(stream_window(uuid, mode));
         return stream;
     }
+
+    ScreencastingStreamV1 *createVirtualOutputStream(const QString &name, const QSize &size, qreal scale, pointer mode)
+    {
+        auto stream = new ScreencastingStreamV1(this);
+        stream->init(stream_virtual_output(name, size.width(), size.height(), wl_fixed_from_double(scale), mode));
+        return stream;
+    }
 };
 
 using XkbContextPtr = std::unique_ptr<xkb_context, decltype(&xkb_context_unref)>;

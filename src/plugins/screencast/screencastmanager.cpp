@@ -65,7 +65,9 @@ void ScreencastManager::streamVirtualOutput(ScreencastStreamV1Interface *stream,
                                             ScreencastV1Interface::CursorMode mode)
 {
     auto output = kwinApp()->outputBackend()->createVirtualOutput(name, description, size, scale);
-    streamOutput(stream, workspace()->findOutput(output), mode);
+    // Only the stream that created the virtual output can resize it. Other streams of the
+    // same output, e.g. a screen share started through the portal, must not change it.
+    streamOutput(stream, workspace()->findOutput(output), mode, true);
     connect(stream, &ScreencastStreamV1Interface::finished, output, [output] {
         kwinApp()->outputBackend()->removeVirtualOutput(output);
     });
@@ -80,7 +82,7 @@ void ScreencastManager::streamWaylandOutput(ScreencastStreamV1Interface *wayland
         return;
     }
 
-    streamOutput(waylandStream, output->handle(), mode);
+    streamOutput(waylandStream, output->handle(), mode, false);
 }
 
 static std::optional<pid_t> getPid(ScreencastStreamV1Interface *waylandStream)
@@ -96,14 +98,15 @@ static std::optional<pid_t> getPid(ScreencastStreamV1Interface *waylandStream)
 
 void ScreencastManager::streamOutput(ScreencastStreamV1Interface *waylandStream,
                                      LogicalOutput *streamOutput,
-                                     ScreencastV1Interface::CursorMode mode)
+                                     ScreencastV1Interface::CursorMode mode,
+                                     bool followStreamSize)
 {
     if (!streamOutput) {
         waylandStream->sendFailed(i18n("Could not find output"));
         return;
     }
 
-    auto stream = new ScreenCastStream(new OutputScreenCastSource(streamOutput, getPid(waylandStream)), getPipewireConnection(), this);
+    auto stream = new ScreenCastStream(new OutputScreenCastSource(streamOutput, getPid(waylandStream), followStreamSize), getPipewireConnection(), this);
     stream->setObjectName(streamOutput->name());
     stream->setCursorMode(mode);
 
