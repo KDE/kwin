@@ -12,7 +12,7 @@
 namespace KWin
 {
 
-static const quint32 s_version = 1;
+static const quint32 s_version = 2;
 
 class SlideManagerInterfacePrivate : public QtWaylandServer::org_kde_kwin_slide_manager
 {
@@ -92,12 +92,17 @@ public:
     SlideInterface::Location currentLocation;
     uint32_t pendingOffset;
     uint32_t currentOffset;
+    QPointer<SurfaceInterface> pendingOriginSurface;
+    QPointer<SurfaceInterface> currentOriginSurface;
+    std::optional<QRect> pendingOrigin;
+    std::optional<QRect> currentOrigin;
     SlideInterface *q;
 
 protected:
     void org_kde_kwin_slide_commit(Resource *resource) override;
     void org_kde_kwin_slide_set_location(Resource *resource, uint32_t location) override;
     void org_kde_kwin_slide_set_offset(Resource *resource, int32_t offset) override;
+    void org_kde_kwin_slide_set_origin(Resource *resource, wl_resource *surface, int32_t x, int32_t y, int32_t width, int32_t height) override;
     void org_kde_kwin_slide_release(Resource *resource) override;
     void org_kde_kwin_slide_destroy_resource(Resource *resource) override;
 };
@@ -106,6 +111,8 @@ void SlideInterfacePrivate::org_kde_kwin_slide_commit(Resource *resource)
 {
     currentLocation = pendingLocation;
     currentOffset = pendingOffset;
+    currentOriginSurface = pendingOriginSurface;
+    currentOrigin = pendingOrigin;
 }
 
 void SlideInterfacePrivate::org_kde_kwin_slide_set_location(Resource *resource, uint32_t location)
@@ -116,6 +123,17 @@ void SlideInterfacePrivate::org_kde_kwin_slide_set_location(Resource *resource, 
 void SlideInterfacePrivate::org_kde_kwin_slide_set_offset(Resource *resource, int32_t offset)
 {
     pendingOffset = offset;
+}
+
+void SlideInterfacePrivate::org_kde_kwin_slide_set_origin(Resource *resource, wl_resource *surface, int32_t x, int32_t y, int32_t width, int32_t height)
+{
+    if (width > 0 && height > 0) {
+        pendingOriginSurface = SurfaceInterface::get(surface);
+        pendingOrigin = QRect(x, y, width, height);
+    } else {
+        pendingOriginSurface.clear();
+        pendingOrigin.reset();
+    }
 }
 
 void SlideInterfacePrivate::org_kde_kwin_slide_release(Resource *resource)
@@ -149,6 +167,16 @@ SlideInterface::Location SlideInterface::location() const
 qint32 SlideInterface::offset() const
 {
     return d->currentOffset;
+}
+
+std::optional<QRect> SlideInterface::origin() const
+{
+    return d->currentOrigin;
+}
+
+SurfaceInterface *SlideInterface::originSurface() const
+{
+    return d->currentOriginSurface;
 }
 
 }

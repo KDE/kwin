@@ -8,7 +8,9 @@
 #include "kwin_export.h"
 
 #include <QObject>
+#include <QRect>
 #include <memory>
+#include <optional>
 
 struct wl_resource;
 
@@ -18,6 +20,7 @@ namespace KWin
 class Display;
 class SlideManagerInterfacePrivate;
 class SlideInterfacePrivate;
+class SurfaceInterface;
 
 class KWIN_EXPORT SlideManagerInterface : public QObject
 {
@@ -57,6 +60,17 @@ public:
      *          be slided from
      */
     qint32 offset() const;
+
+    /**
+     * @returns the area of the item that opens the surface (e.g. a button in a panel), local
+     *          to originSurface(), if the client set one
+     */
+    std::optional<QRect> origin() const;
+
+    /**
+     * @returns the surface that contains the item that opens the surface, such as the panel
+     */
+    SurfaceInterface *originSurface() const;
 
 private:
     explicit SlideInterface(wl_resource *resource);
