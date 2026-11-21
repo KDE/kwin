@@ -1082,6 +1082,7 @@ CursorImage::CursorImage(PointerInputRedirection *parent)
         connect(waylandServer()->seat()->dragSource(), &AbstractDataSource::acceptedChanged, this, &CursorImage::updateDragCursor);
         reevaluteSource();
     });
+    connect(waylandServer()->seat(), &SeatInterface::dragEnded, this, &CursorImage::reevaluteSource);
 
     PointerInterface *pointer = waylandServer()->seat()->pointer();
 
