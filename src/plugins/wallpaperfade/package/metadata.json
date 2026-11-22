@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Category": "Appearance",
+        "Description": "Fade wallpaper layer windows in and out",
+        "EnabledByDefault": true,
+        "Id": "wallpaperfade",
+        "License": "GPL",
+        "Name": "Wallpaper Fade",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "javascript"
+}
