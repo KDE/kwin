@@ -260,12 +260,12 @@ static Region mapToDevice(SceneView *view, Item *item, const RegionF &itemLocal)
     return ret;
 }
 
-static bool isCandidate(SurfaceItem *item, const Rect &deviceRect, bool isOpaque, SceneView *view)
+static bool isCandidate(SurfaceItem *item, const Rect &deviceRect, bool isOpaque, SceneView *view, std::chrono::steady_clock::time_point now)
 {
     if (!item || !item->buffer() || !item->buffer()->dmabufAttributes()) {
         return false;
     }
-    const bool updatesQuickly = item->frameTimeEstimation().transform([](const auto t) {
+    const bool updatesQuickly = item->frameTimeEstimation(now).transform([](const auto t) {
         return t < std::chrono::nanoseconds(1'000'000'000) / 20;
     }).value_or(false);
     if (updatesQuickly) {
@@ -287,7 +287,7 @@ static std::optional<bool> findOverlayCandidates(SceneView *view, Item *item, ss
                                                  Region &occupied, Region &opaque, Region &effected,
                                                  QList<Item *> &overlays, QList<Item *> &underlays,
                                                  QStack<ClipCorner> &corners,
-                                                 double opacity, bool &needsCompositedScene)
+                                                 double opacity, bool &needsCompositedScene, std::chrono::steady_clock::time_point now)
 {
     if (opaque.contains(view->deviceRect())) {
         return true;
@@ -322,7 +322,7 @@ static std::optional<bool> findOverlayCandidates(SceneView *view, Item *item, ss
         if (child->z() < 0) {
             break;
         }
-        if (auto ret = findOverlayCandidates(view, child, maxTotalCount, occupied, opaque, effected, overlays, underlays, corners, opacity, needsCompositedScene)) {
+        if (auto ret = findOverlayCandidates(view, child, maxTotalCount, occupied, opaque, effected, overlays, underlays, corners, opacity, needsCompositedScene, now)) {
             return ret;
         }
     }
@@ -339,7 +339,7 @@ static std::optional<bool> findOverlayCandidates(SceneView *view, Item *item, ss
         const Region deviceOpaque = mapToDevice(view, item, item->opaque());
         SurfaceItem *surfaceItem = dynamic_cast<SurfaceItem *>(item);
         const bool isOpaque = deviceOpaque.contains(deviceRect);
-        if (!effected.intersects(deviceRect) && isCandidate(surfaceItem, deviceRect, isOpaque, view)) {
+        if (!effected.intersects(deviceRect) && isCandidate(surfaceItem, deviceRect, isOpaque, view, now)) {
             if (occupied.intersects(deviceRect) || (!corners.isEmpty() && corners.top().radius.clips(item->rect(), corners.top().box))) {
                 if (!isOpaque) {
                     // only fully opaque items can be used as underlays
@@ -378,7 +378,7 @@ static std::optional<bool> findOverlayCandidates(SceneView *view, Item *item, ss
 
     for (; it != children.rend(); it++) {
         Item *const child = *it;
-        if (auto ret = findOverlayCandidates(view, child, maxTotalCount, occupied, opaque, effected, overlays, underlays, corners, opacity, needsCompositedScene)) {
+        if (auto ret = findOverlayCandidates(view, child, maxTotalCount, occupied, opaque, effected, overlays, underlays, corners, opacity, needsCompositedScene, now)) {
             return ret;
         }
     }
@@ -434,6 +434,7 @@ QList<Item *> WorkspaceScene::layerCandidates(ssize_t maxTotalCount) const
     QStack<ClipCorner> cornerStack;
     bool needsCompositedScene = false;
     std::optional<bool> result;
+    const auto now = std::chrono::steady_clock::now();
 
     const auto overlayItems = m_overlayItem->sortedChildItems();
     for (Item *item : overlayItems | std::views::reverse) {
@@ -457,7 +458,7 @@ QList<Item *> WorkspaceScene::layerCandidates(ssize_t maxTotalCount) const
             }
             continue;
         }
-        result = findOverlayCandidates(painted_delegate, item, maxTotalCount, occupied, opaque, effected, overlays, underlays, cornerStack, 1.0, needsCompositedScene);
+        result = findOverlayCandidates(painted_delegate, item, maxTotalCount, occupied, opaque, effected, overlays, underlays, cornerStack, 1.0, needsCompositedScene, now);
         if (result.has_value()) {
             if (*result) {
                 break;
@@ -468,7 +469,7 @@ QList<Item *> WorkspaceScene::layerCandidates(ssize_t maxTotalCount) const
     }
 
     if (!result) {
-        result = findOverlayCandidates(painted_delegate, m_containerItem.get(), maxTotalCount, occupied, opaque, effected, overlays, underlays, cornerStack, 1.0, needsCompositedScene);
+        result = findOverlayCandidates(painted_delegate, m_containerItem.get(), maxTotalCount, occupied, opaque, effected, overlays, underlays, cornerStack, 1.0, needsCompositedScene, now);
         if (result.has_value() && !*result) {
             return fallback();
         }

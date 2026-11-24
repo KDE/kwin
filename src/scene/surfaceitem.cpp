@@ -252,12 +252,12 @@ void SurfaceItem::freeze()
 {
 }
 
-std::optional<std::chrono::nanoseconds> SurfaceItem::recursiveFrameTimeEstimation() const
+std::optional<std::chrono::nanoseconds> SurfaceItem::recursiveFrameTimeEstimation(std::chrono::steady_clock::time_point now) const
 {
-    std::optional<std::chrono::nanoseconds> ret = frameTimeEstimation();
+    std::optional<std::chrono::nanoseconds> ret = frameTimeEstimation(now);
     const auto children = childItems();
     for (Item *child : children) {
-        const auto other = static_cast<SurfaceItem *>(child)->recursiveFrameTimeEstimation();
+        const auto other = static_cast<SurfaceItem *>(child)->recursiveFrameTimeEstimation(now);
         if (!other.has_value()) {
             continue;
         }
@@ -270,12 +270,12 @@ std::optional<std::chrono::nanoseconds> SurfaceItem::recursiveFrameTimeEstimatio
     return ret;
 }
 
-std::optional<std::chrono::nanoseconds> SurfaceItem::frameTimeEstimation() const
+std::optional<std::chrono::nanoseconds> SurfaceItem::frameTimeEstimation(std::chrono::steady_clock::time_point now) const
 {
     if (!m_accumulatedTimeDiffs) {
         return std::nullopt;
     }
-    if (std::chrono::steady_clock::now() - *m_lastDamage > 100ms) {
+    if (now - *m_lastDamage > 100ms) {
         // the surface seems to have stopped rendering entirely
         return std::nullopt;
     } else {

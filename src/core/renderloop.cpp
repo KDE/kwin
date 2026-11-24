@@ -333,7 +333,7 @@ Item *RenderLoop::repaintDriver() const
     const bool control = activeWindow
         && activeWindow->frameGeometry().intersects(logical->geometryF())
         && activeWindow->surfaceItem()
-        && activeWindow->surfaceItem()->recursiveFrameTimeEstimation().transform([](const auto t) {
+        && activeWindow->surfaceItem()->recursiveFrameTimeEstimation(std::chrono::steady_clock::now()).transform([](const auto t) {
         return t <= std::chrono::nanoseconds(1'000'000'000) / 30;
     }).value_or(false);
     if (control) {

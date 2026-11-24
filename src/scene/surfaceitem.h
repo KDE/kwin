@@ -65,8 +65,8 @@ public:
     /**
      * like frameTimeEstimation, but takes child items into account
      */
-    std::optional<std::chrono::nanoseconds> recursiveFrameTimeEstimation() const;
-    std::optional<std::chrono::nanoseconds> frameTimeEstimation() const;
+    std::optional<std::chrono::nanoseconds> recursiveFrameTimeEstimation(std::chrono::steady_clock::time_point now) const;
+    std::optional<std::chrono::nanoseconds> frameTimeEstimation(std::chrono::steady_clock::time_point now) const;
 
 Q_SIGNALS:
     void damaged();
