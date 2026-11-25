@@ -152,6 +152,17 @@ public:
     void showAutoHidingPanel();
 
     /**
+     * Informs a notification that the user started dragging it, so it shouldn't time out.
+     * No-op for other roles.
+     */
+    void startNotificationDrag();
+
+    /**
+     * Informs a notification that the drag started with startNotificationDrag ended.
+     */
+    void finishNotificationDrag();
+
+    /**
      * Whether a PlasmaShellSurfaceInterface wants to have focus.
      *
      * By default some PlasmaShell roles do not get focus, but the PlasmaShellSurfaceInterface can

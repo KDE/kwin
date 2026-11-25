@@ -16,7 +16,7 @@
 namespace KWin
 {
 
-static const quint32 s_version = 8;
+static const quint32 s_version = 9;
 static QList<PlasmaShellSurfaceInterface *> s_shellSurfaces;
 
 class PlasmaShellSurfaceCommit : public SurfaceAttachedState<PlasmaShellSurfaceCommit>
@@ -46,6 +46,7 @@ class PlasmaShellSurfaceInterfacePrivate : public SurfaceExtension<PlasmaShellSu
 public:
     PlasmaShellSurfaceInterfacePrivate(PlasmaShellSurfaceInterface *q, SurfaceInterface *surface, wl_resource *resource);
     void apply(PlasmaShellSurfaceCommit *commit);
+    void sendNotificationDragged(bool dragged);
 
     PlasmaShellSurfaceInterface *q;
 
@@ -319,6 +320,27 @@ void PlasmaShellSurfaceInterface::hideAutoHidingPanel()
 void PlasmaShellSurfaceInterface::showAutoHidingPanel()
 {
     d->send_auto_hidden_panel_shown();
+}
+
+void PlasmaShellSurfaceInterface::startNotificationDrag()
+{
+    d->sendNotificationDragged(true);
+}
+
+void PlasmaShellSurfaceInterface::finishNotificationDrag()
+{
+    d->sendNotificationDragged(false);
+}
+
+void PlasmaShellSurfaceInterfacePrivate::sendNotificationDragged(bool dragged)
+{
+    if (m_role != PlasmaShellSurfaceInterface::Role::Notification && m_role != PlasmaShellSurfaceInterface::Role::CriticalNotification) {
+        return;
+    }
+    if (resource()->version() < ORG_KDE_PLASMA_SURFACE_NOTIFICATION_DRAGGED_SINCE_VERSION) {
+        return;
+    }
+    send_notification_dragged(dragged);
 }
 
 bool PlasmaShellSurfaceInterface::panelTakesFocus() const
