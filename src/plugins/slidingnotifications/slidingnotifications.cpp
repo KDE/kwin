@@ -304,7 +304,15 @@ std::unique_ptr<SlideNotificationAnimation> SlideNotificationAnimation::intro(Ef
 std::unique_ptr<SlideNotificationAnimation> SlideNotificationAnimation::outro(EffectWindow *window)
 {
     auto animation = std::make_unique<SlideNotificationAnimation>(window);
-    const QPointF exit = slideOffset(window);
+    QPointF exit;
+    if (const QVariant direction = window->data(NotificationDismissDirectionRole); direction.isValid()) {
+        // The notification was swiped away, keep it moving in the same direction
+        const QPointF unit = direction.toPointF();
+        const RectF rect = window->frameGeometry();
+        exit = QPointF(unit.x() * rect.width(), unit.y() * rect.height());
+    } else {
+        exit = slideOffset(window);
+    }
     animation->slideTarget = exit;
     animation->springX = makeSpring();
     animation->springY = makeSpring();

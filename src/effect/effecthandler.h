@@ -104,6 +104,7 @@ enum DataRole {
     WindowUnminimizedGrabRole,
     WindowForceBlurRole, ///< For fullscreen effects to enforce blurring of windows,
     WindowForceBackgroundContrastRole, ///< For fullscreen effects to enforce the background contrast, @deprecated
+    NotificationDismissDirectionRole, ///< QPointF unit vector, set when a notification is dismissed by a swipe in that direction
 };
 
 /**
