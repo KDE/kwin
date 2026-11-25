@@ -45,7 +45,7 @@ void ColorBlindnessCorrectionEffect::loadData()
 {
     if (m_mode == Monochrome) {
         // OffscreenEffect's default shader already handles saturation, modulation, and colorspace transforms.
-        m_shader.reset();
+        m_shader.m_path.clear();
     } else {
         ensureResources();
 
@@ -87,19 +87,11 @@ void ColorBlindnessCorrectionEffect::loadData()
             break;
         }
 
-        m_shader = ShaderManager::instance()->generateShaderFromFile(
-            ShaderTrait::MapTexture,
-            QString(),
-            QStringLiteral(":/effects/colorblindnesscorrection/shaders/colorblindnesscorrection.frag"));
-
-        if (!m_shader) {
-            qCCritical(KWIN_COLORBLINDNESS_CORRECTION) << "Failed to load the shader!";
-            return;
-        }
-
-        ShaderBinder binder{m_shader.get()};
-        m_shader->setUniform("intensity", m_intensity);
-        m_shader->setUniform("defectMatrix", defectMatrix);
+        m_shader = {};
+        m_shader.m_traits = ShaderTrait::MapTexture;
+        m_shader.m_path = QStringLiteral(":/effects/colorblindnesscorrection/shaders/colorblindnesscorrection.frag");
+        m_shader.m_floatUniforms[QByteArrayLiteral("intensity")] = m_intensity;
+        m_shader.m_matrix3x3Uniforms[QByteArrayLiteral("defectMatrix")] = defectMatrix;
     }
 
     for (const auto windows = effects->stackingOrder(); EffectWindow *w : windows) {
@@ -133,7 +125,7 @@ void ColorBlindnessCorrectionEffect::correctColor(KWin::EffectWindow *w)
     }
 
     redirect(w);
-    setShader(w, m_shader.get());
+    setShader(w, &m_shader);
     m_windows.insert(w);
 }
 
