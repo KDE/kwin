@@ -287,6 +287,15 @@ std::expected<void, OutputError> DrmOutput::testPresentation(const std::shared_p
 {
     m_desiredPresentationMode = frame->desiredPresentationMode();
     const auto layers = m_pipeline->layers();
+    const bool primaryEnabled = std::ranges::any_of(layers, [](OutputLayer *layer) {
+        return layer->isEnabled() && layer->type() == OutputLayerType::Primary;
+    });
+    if (!primaryEnabled) {
+        return std::unexpected(OutputError{
+            .code = OutputErrorCode::InvalidApiUsage,
+            .message = QStringLiteral("The primary plane always has to be enabled"),
+        });
+    }
     const bool nonPrimaryEnabled = std::ranges::any_of(layers, [](OutputLayer *layer) {
         return layer->isEnabled() && layer->type() != OutputLayerType::Primary;
     });
@@ -308,8 +317,19 @@ std::expected<void, OutputError> DrmOutput::testPresentation(const std::shared_p
                 .message = QStringLiteral("Modesets should only be done with the primary plane"),
             });
         }
-        // the atomic test for the modeset has already been done before
-        // so testing again isn't super useful
+        // The atomic test for the modeset has already been done before, but only with a
+        // primary plane that covers the whole mode (see DrmGpu::testPendingConfiguration),
+        // so we need to enforce that same configuration here to ensure a successful modeset.
+        const auto primary = std::ranges::find_if(layers, [](OutputLayer *layer) {
+            return layer->type() == OutputLayerType::Primary;
+        });
+        const Rect fullMode(QPoint(0, 0), m_pipeline->mode()->size());
+        if ((*primary)->targetRect() != fullMode) {
+            return std::unexpected(OutputError{
+                .code = OutputErrorCode::NeedsModeset,
+                .message = QStringLiteral("Modesets need a primary plane that covers the whole output"),
+            });
+        }
         return {};
     }
     return m_pipeline->testPresent(frame);
