@@ -25,10 +25,12 @@ class OverviewEffect : public QuickSceneEffect
     Q_PROPERTY(qreal overviewPartialActivationFactor READ overviewPartialActivationFactor NOTIFY overviewPartialActivationFactorChanged)
     // More efficient from a property binding pov rather than checking if partialActivationFactor is strictly between 0 and 1
     Q_PROPERTY(bool overviewGestureInProgress READ overviewGestureInProgress NOTIFY overviewGestureInProgressChanged)
+    Q_PROPERTY(KWin::EffectTogglableState::Status overviewStatus READ overviewStatus NOTIFY overviewStatusChanged)
     Q_PROPERTY(qreal transitionPartialActivationFactor READ transitionPartialActivationFactor NOTIFY transitionPartialActivationFactorChanged)
     Q_PROPERTY(bool transitionGestureInProgress READ transitionGestureInProgress NOTIFY transitionGestureInProgressChanged)
     Q_PROPERTY(qreal gridPartialActivationFactor READ gridPartialActivationFactor NOTIFY gridPartialActivationFactorChanged)
     Q_PROPERTY(bool gridGestureInProgress READ gridGestureInProgress NOTIFY gridGestureInProgressChanged)
+    Q_PROPERTY(KWin::EffectTogglableState::Status gridStatus READ gridStatus NOTIFY gridStatusChanged)
     Q_PROPERTY(QString searchText MEMBER m_searchText WRITE setSearchText NOTIFY searchTextChanged)
 
 public:
@@ -47,10 +49,12 @@ public:
 
     qreal overviewPartialActivationFactor() const;
     bool overviewGestureInProgress() const;
+    EffectTogglableState::Status overviewStatus() const;
     qreal transitionPartialActivationFactor() const;
     bool transitionGestureInProgress() const;
     qreal gridPartialActivationFactor() const;
     bool gridGestureInProgress() const;
+    EffectTogglableState::Status gridStatus() const;
     QPointF desktopOffset() const;
     Q_INVOKABLE QPointF desktopOffsetForScreen(KWin::LogicalOutput *screen) const;
 
@@ -64,10 +68,12 @@ Q_SIGNALS:
     void animationDurationChanged();
     void overviewPartialActivationFactorChanged();
     void overviewGestureInProgressChanged();
+    void overviewStatusChanged();
     void transitionPartialActivationFactorChanged();
     void transitionGestureInProgressChanged();
     void gridPartialActivationFactorChanged();
     void gridGestureInProgressChanged();
+    void gridStatusChanged();
     void ignoreMinimizedChanged();
     void filterWindowsChanged();
     void organizedGridChanged();

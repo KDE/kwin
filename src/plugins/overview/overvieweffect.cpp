@@ -32,6 +32,8 @@ OverviewEffect::OverviewEffect()
     , m_shutdownTimer(new QTimer(this))
     , m_manager(new KRunner::RunnerManager(this))
 {
+    qmlRegisterUncreatableType<EffectTogglableState>("org.kde.KWin.Effect.Overview", 1, 0, "TogglableState", QStringLiteral("TogglableState cannot be created in QML"));
+
     auto gesture = new EffectTogglableGesture(m_overviewState);
     gesture->addTouchpadSwipeGesture(SwipeDirection::Up, 4);
     gesture->addTouchscreenSwipeGesture(SwipeDirection::Up, 3);
@@ -46,6 +48,7 @@ OverviewEffect::OverviewEffect()
     gridGesture->addTouchscreenSwipeGesture(SwipeDirection::Down, 3);
 
     connect(m_overviewState, &EffectTogglableState::inProgressChanged, this, &OverviewEffect::overviewGestureInProgressChanged);
+    connect(m_overviewState, &EffectTogglableState::statusChanged, this, &OverviewEffect::overviewStatusChanged);
     connect(m_overviewState, &EffectTogglableState::partialActivationFactorChanged, this, &OverviewEffect::overviewPartialActivationFactorChanged);
 
     connect(m_overviewState, &EffectTogglableState::statusChanged, this, [this](EffectTogglableState::Status status) {
@@ -103,6 +106,7 @@ OverviewEffect::OverviewEffect()
     connect(m_transitionState, &EffectTogglableState::partialActivationFactorChanged, this, &OverviewEffect::transitionPartialActivationFactorChanged);
 
     connect(m_gridState, &EffectTogglableState::inProgressChanged, this, &OverviewEffect::gridGestureInProgressChanged);
+    connect(m_gridState, &EffectTogglableState::statusChanged, this, &OverviewEffect::gridStatusChanged);
     connect(m_gridState, &EffectTogglableState::partialActivationFactorChanged, this, &OverviewEffect::gridPartialActivationFactorChanged);
 
     connect(effects, &EffectsHandler::desktopChanging, this, [this](VirtualDesktop *old, QPointF desktopOffset, EffectWindow *, LogicalOutput *output) {
@@ -250,6 +254,11 @@ bool OverviewEffect::overviewGestureInProgress() const
     return m_overviewState->inProgress();
 }
 
+EffectTogglableState::Status OverviewEffect::overviewStatus() const
+{
+    return m_overviewState->status();
+}
+
 qreal OverviewEffect::transitionPartialActivationFactor() const
 {
     return m_transitionState->partialActivationFactor();
@@ -268,6 +277,11 @@ qreal OverviewEffect::gridPartialActivationFactor() const
 bool OverviewEffect::gridGestureInProgress() const
 {
     return m_gridState->inProgress();
+}
+
+EffectTogglableState::Status OverviewEffect::gridStatus() const
+{
+    return m_gridState->status();
 }
 
 QPointF OverviewEffect::desktopOffsetForScreen(LogicalOutput *screen) const
