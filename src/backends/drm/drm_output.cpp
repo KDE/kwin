@@ -793,8 +793,19 @@ void DrmOutput::tryKmsColorOffloading(State &next)
             colorPipeline.add1DLUT(iccProfile->vcgt(), ColorspaceType::NonLinearRGB);
         }
     }
+    // Test the color pipeline together with the pending state of all outputs.
+    // Hardware for CTM and GAMMA_LUT can be shared between CRTCs (on msm, only
+    // some mixers have a DSPP), so a test of this pipeline alone can pass
+    // although a pending modeset or another output's color change takes that
+    // hardware, and the later commit then fails.
+    QList<DrmPipeline *> testPipelines;
+    for (DrmOutput *output : m_gpu->drmOutputs()) {
+        if (!output->lease()) {
+            testPipelines.push_back(output->pipeline());
+        }
+    }
     m_pipeline->setCrtcColorPipeline(colorPipeline);
-    if (DrmPipeline::commitPipelines({m_pipeline}, m_gpu, DrmPipeline::CommitMode::Test)) {
+    if (DrmPipeline::commitPipelines(testPipelines, m_gpu, DrmPipeline::CommitMode::Test)) {
         m_pipeline->applyPendingChanges();
         next.layerBlendingColor = next.blendingColor;
         m_needsShadowBuffer = false;
@@ -807,7 +818,7 @@ void DrmOutput::tryKmsColorOffloading(State &next)
         ColorPipeline simplerPipeline(ValueRange{0, 1}, ColorspaceType::NonLinearRGB);
         simplerPipeline.addMatrix(next.blendingColor->toOther(*encoding, RenderingIntent::AbsoluteColorimetricNoAdaptation), colorPipeline.currentOutputRange(), ColorspaceType::NonLinearRGB);
         m_pipeline->setCrtcColorPipeline(simplerPipeline);
-        if (DrmPipeline::commitPipelines({m_pipeline}, m_gpu, DrmPipeline::CommitMode::Test)) {
+        if (DrmPipeline::commitPipelines(testPipelines, m_gpu, DrmPipeline::CommitMode::Test)) {
             m_pipeline->applyPendingChanges();
             next.layerBlendingColor = next.blendingColor;
             m_needsShadowBuffer = false;
