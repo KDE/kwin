@@ -201,101 +201,97 @@ KCM.ScrollViewKCM {
     }
 
     extraFooterTopPadding: true // re-add separator line
-    footer: ColumnLayout {
-        Kirigami.FormLayout {
+    footer: Kirigami.Form {
+        Kirigami.FormGroup {
+            Kirigami.FormEntry {
+                title: i18nc("@title:group", "Behavior:")
 
-            QQC2.CheckBox {
-                id: navWraps
+                contentItem: QQC2.CheckBox {
+                    id: navWraps
+                    text: i18nc("@label", "Navigation wraps around")
 
-                Kirigami.FormData.label: i18n("Options:")
+                    enabled: !kcm.virtualDesktopsSettings.isImmutable("rollOverDesktops")
+                    checked: kcm.virtualDesktopsSettings.rollOverDesktops
+                    onToggled: kcm.virtualDesktopsSettings.rollOverDesktops = checked
 
-                text: i18n("Navigation wraps around")
-                enabled: !kcm.virtualDesktopsSettings.isImmutable("rollOverDesktops")
-                checked: kcm.virtualDesktopsSettings.rollOverDesktops
-                onToggled: kcm.virtualDesktopsSettings.rollOverDesktops = checked
+                    KCM.SettingStateBinding {
+                        configObject: kcm.virtualDesktopsSettings
+                        settingName: "rollOverDesktops"
+                    }
+                }
+                trailingItems: [
+                    Kirigami.ContextualHelpButton {
+                        toolTipText: xi18nc("@info:whatsthis", "Switching past the last desktop in a row or column wraps around to the first one in that row or column.")
+                    }
+                ]
+            }
 
-                KCM.SettingStateBinding {
-                    configObject: kcm.virtualDesktopsSettings
-                    settingName: "rollOverDesktops"
+            Kirigami.FormEntry {
+                contentItem: QQC2.CheckBox {
+                    id: perOutputVirtualDesktops
+                    text: i18nc("@label", "Switch desktops independently for each screen")
+
+                    enabled: !kcm.virtualDesktopsSettings.isImmutable("perOutputVirtualDesktops")
+                    checked: kcm.virtualDesktopsSettings.perOutputVirtualDesktops
+                    onToggled: kcm.virtualDesktopsSettings.perOutputVirtualDesktops = checked
+
+                    KCM.SettingStateBinding {
+                        configObject: kcm.virtualDesktopsSettings
+                        settingName: "perOutputVirtualDesktops"
+                    }
                 }
             }
 
-            QQC2.CheckBox {
-                id: perOutputVirtualDesktops
+            Kirigami.FormEntry {
+                title: i18nc("@title:group", "When switching:")
 
-                text: i18n("Switch desktops independently for each screen")
-                enabled: !kcm.virtualDesktopsSettings.isImmutable("perOutputVirtualDesktops")
-                checked: kcm.virtualDesktopsSettings.perOutputVirtualDesktops
-                onToggled: kcm.virtualDesktopsSettings.perOutputVirtualDesktops = checked
-
-                KCM.SettingStateBinding {
-                    configObject: kcm.virtualDesktopsSettings
-                    settingName: "perOutputVirtualDesktops"
-                }
-            }
-
-            RowLayout {
-                Layout.fillWidth: true
-
-                QQC2.CheckBox {
+                contentItem: QQC2.CheckBox {
                     id: animationEnabled
-                    Layout.fillWidth: true
-
-                    text: i18n("Show animation when switching:")
+                    text: i18nc("@label", "Show animation")
 
                     checked: kcm.animationsModel.animationEnabled
-
                     onToggled: kcm.animationsModel.animationEnabled = checked
 
                     KCM.SettingHighlighter {
                         highlight: kcm.animationsModel.animationEnabled !== kcm.animationsModel.defaultAnimationEnabled
                     }
                 }
+                trailingItems: [
+                    QQC2.ComboBox {
+                        enabled: animationEnabled.checked
 
-                QQC2.ComboBox {
-                    enabled: animationEnabled.checked
+                        model: kcm.animationsModel
+                        textRole: "NameRole"
+                        currentIndex: kcm.animationsModel.animationIndex
+                        onActivated: kcm.animationsModel.animationIndex = currentIndex
 
-                    model: kcm.animationsModel
-                    textRole: "NameRole"
-                    currentIndex: kcm.animationsModel.animationIndex
-                    onActivated: kcm.animationsModel.animationIndex = currentIndex
+                        KCM.SettingHighlighter {
+                            highlight: kcm.animationsModel.animationIndex !== kcm.animationsModel.defaultAnimationIndex
+                        }
+                    },
 
-                    KCM.SettingHighlighter {
-                        highlight: kcm.animationsModel.animationIndex !== kcm.animationsModel.defaultAnimationIndex
+                    QQC2.Button {
+                        enabled: animationEnabled.checked && kcm.animationsModel.currentConfigurable
+
+                        icon.name: "configure"
+                        onClicked: kcm.configureAnimation(this)
+                    },
+
+                    QQC2.Button {
+                        enabled: animationEnabled.checked
+
+                        icon.name: "dialog-information"
+                        onClicked: kcm.showAboutAnimation(this)
                     }
-                }
-
-                QQC2.Button {
-                    enabled: animationEnabled.checked && kcm.animationsModel.currentConfigurable
-
-                    icon.name: "configure"
-
-                    onClicked: kcm.configureAnimation(this)
-                }
-
-                QQC2.Button {
-                    enabled: animationEnabled.checked
-
-                    icon.name: "dialog-information"
-
-                    onClicked: kcm.showAboutAnimation(this)
-                }
-
-                Item {
-                    Layout.fillWidth: true
-                }
+                ]
             }
 
-            RowLayout {
-                Layout.fillWidth: true
-
-                QQC2.CheckBox {
+            Kirigami.FormEntry {
+                contentItem: QQC2.CheckBox {
                     id: osdEnabled
-
-                    text: i18n("Show on-screen display when switching:")
+                    text: i18nc("@label", "Show on-screen display")
 
                     checked: kcm.virtualDesktopsSettings.desktopChangeOsdEnabled
-
                     onToggled: kcm.virtualDesktopsSettings.desktopChangeOsdEnabled = checked
 
                     KCM.SettingStateBinding {
@@ -303,39 +299,36 @@ KCM.ScrollViewKCM {
                         settingName: "desktopChangeOsdEnabled"
                     }
                 }
+                trailingItems: [
+                    QQC2.SpinBox {
+                        id: osdDuration
 
-                QQC2.SpinBox {
-                    id: osdDuration
+                        from: 0
+                        to: 10000
+                        stepSize: 100
 
-                    from: 0
-                    to: 10000
-                    stepSize: 100
+                        textFromValue: (value, locale) => i18n("%1 ms", value)
+                        valueFromText: (text, locale) => Number.fromLocaleString(locale, text.split(" ")[0])
 
-                    textFromValue: (value, locale) => i18n("%1 ms", value)
-                    valueFromText: (text, locale) => Number.fromLocaleString(locale, text.split(" ")[0])
+                        value: kcm.virtualDesktopsSettings.popupHideDelay
+                        onValueModified: kcm.virtualDesktopsSettings.popupHideDelay = value
 
-                    value: kcm.virtualDesktopsSettings.popupHideDelay
-
-                    onValueModified: kcm.virtualDesktopsSettings.popupHideDelay = value
-
-                    KCM.SettingStateBinding {
-                        configObject: kcm.virtualDesktopsSettings
-                        settingName: "popupHideDelay"
-                        extraEnabledConditions: osdEnabled.checked
+                        KCM.SettingStateBinding {
+                            configObject: kcm.virtualDesktopsSettings
+                            settingName: "popupHideDelay"
+                            extraEnabledConditions: osdEnabled.checked
+                        }
                     }
-                }
+                ]
             }
 
-            RowLayout {
-                Layout.fillWidth: true
-
-                Item {
-                    Layout.preferredWidth: Kirigami.Units.gridUnit
-                }
-
-                QQC2.CheckBox {
+            Kirigami.FormEntry {
+                contentItem: QQC2.CheckBox {
                     id: osdTextOnly
-                    text: i18n("Show desktop layout indicators")
+                    leftPadding: mirrored ? padding : osdEnabled.indicator.width + osdEnabled.spacing
+                    rightPadding: !mirrored ? padding : osdEnabled.indicator.width + osdEnabled.spacing
+                    text: i18nc("@label", "Show desktop layout indicators")
+
                     checked: !kcm.virtualDesktopsSettings.textOnly
                     onToggled: kcm.virtualDesktopsSettings.textOnly = !checked
 
