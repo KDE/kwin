@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 09:52+0000\n"
-"PO-Revision-Date: 2026-10-20 09:17+0200\n"
+"PO-Revision-Date: 2026-11-28 09:43+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -20,13 +20,7 @@ msgstr ""
 "X-Generator: Lokalize 25.04.0\n"
 
 #: ui/main.qml:28
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info:usagetip"
-#| msgid ""
-#| "Legacy X11 apps with global shortcuts and other features accessed while "
-#| "running in the background need to be able to listen for keystrokes all "
-#| "the time.<nl/><nl/>If you use any of these apps, you can choose your "
-#| "preferred balance of security and compatibility here."
+#, kde-kuit-format
 msgctxt "@info:usagetip"
 msgid ""
 "Legacy X11 apps with global shortcuts and other features accessed while "
@@ -37,9 +31,10 @@ msgid ""
 msgstr ""
 "Les aplicacions X11 antigues amb dreceres globals i altres funcions a les "
 "quals s'accedeix mentre s'executen en segon pla han de ser capaces "
-"d'escoltar les pulsacions de tecla tot el temps.<nl/><nl/>Si utilitzeu "
-"alguna d'aquestes aplicacions, podeu triar aquí el balanç preferit entre "
-"seguretat i compatibilitat."
+"d'escoltar les pulsacions de tecla tot el temps. Sovint tampoc permeten "
+"l'escalat de la pantalla<nl/><nl/>Si utilitzeu alguna d'aquestes "
+"aplicacions, aquí podeu triar l'equilibri preferit entre seguretat i "
+"compatibilitat."
 
 #: ui/main.qml:49
 #, kde-format
@@ -231,13 +226,13 @@ msgstr ""
 #, kde-format
 msgctxt "@title:group screen scaling/high-dpi"
 msgid "Scaling:"
-msgstr ""
+msgstr "Escalat:"
 
 #: ui/main.qml:213
 #, kde-format
 msgctxt "The apps themselves should scale to fit the displays"
 msgid "Apply scaling themselves"
-msgstr ""
+msgstr "Aplica el seu propi canvi d'escala"
 
 #: ui/main.qml:223
 #, kde-format
@@ -246,12 +241,14 @@ msgid ""
 "Legacy Applications that support scaling will use it and look crisp, however "
 "those that don’t will not be scaled at all"
 msgstr ""
+"Les aplicacions antigues que permeten el canvi d'escala l'utilitzaran i es "
+"veuran nítides, però les que no ho facin no s'escalaran en absolut"
 
 #: ui/main.qml:228
 #, kde-format
 msgctxt "The system will perform the x11 apps scaling"
 msgid "Scaled by the system"
-msgstr ""
+msgstr "Canvi d'escala pel sistema"
 
 #: ui/main.qml:238
 #, kde-format
@@ -260,6 +257,8 @@ msgid ""
 "All legacy applications will be scaled by the system to the correct size, "
 "however they will always look slightly blurry"
 msgstr ""
+"El sistema farà el canvi d'escala de totes les aplicacions antigues a la "
+"mida correcta, tanmateix, sempre semblaran lleugerament borroses"
 
 #: ui/main.qml:266
 #, kde-format

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 09:52+0000\n"
-"PO-Revision-Date: 2026-10-20 13:07+0200\n"
+"PO-Revision-Date: 2026-11-28 00:58+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -19,13 +19,7 @@ msgstr ""
 "X-Generator: Lokalize 26.08.3\n"
 
 #: ui/main.qml:28
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info:usagetip"
-#| msgid ""
-#| "Legacy X11 apps with global shortcuts and other features accessed while "
-#| "running in the background need to be able to listen for keystrokes all "
-#| "the time.<nl/><nl/>If you use any of these apps, you can choose your "
-#| "preferred balance of security and compatibility here."
+#, kde-kuit-format
 msgctxt "@info:usagetip"
 msgid ""
 "Legacy X11 apps with global shortcuts and other features accessed while "
@@ -36,8 +30,9 @@ msgid ""
 msgstr ""
 "Starší aplikace X11, které využívají globální klávesové zkratky a další "
 "funkce přístupné i při běhu na pozadí, musí být schopny neustále sledovat "
-"stisky kláves.<nl/><nl/>Pokud některou z těchto aplikací používáte, můžete "
-"si zde zvolit preferovaný poměr mezi bezpečností a kompatibilitou."
+"stisky kláves. Často také nepodporují škálování obrazovky.<nl/><nl/>Pokud "
+"některou z těchto aplikací používáte, můžete si zde zvolit preferovanou "
+"rovnováhu mezi bezpečností a kompatibilitou."
 
 #: ui/main.qml:49
 #, kde-format
@@ -229,13 +224,13 @@ msgstr ""
 #, kde-format
 msgctxt "@title:group screen scaling/high-dpi"
 msgid "Scaling:"
-msgstr ""
+msgstr "Škálování:"
 
 #: ui/main.qml:213
 #, kde-format
 msgctxt "The apps themselves should scale to fit the displays"
 msgid "Apply scaling themselves"
-msgstr ""
+msgstr "Provést škálování ručně"
 
 #: ui/main.qml:223
 #, kde-format
@@ -244,12 +239,14 @@ msgid ""
 "Legacy Applications that support scaling will use it and look crisp, however "
 "those that don’t will not be scaled at all"
 msgstr ""
+"Starší aplikace, které podporují škálování, tuto funkci využijí a budou "
+"vypadat ostře, zatímco ty, které ji nepodporují, nebudou škálovány vůbec"
 
 #: ui/main.qml:228
 #, kde-format
 msgctxt "The system will perform the x11 apps scaling"
 msgid "Scaled by the system"
-msgstr ""
+msgstr "Škálovat systémem"
 
 #: ui/main.qml:238
 #, kde-format
@@ -258,6 +255,8 @@ msgid ""
 "All legacy applications will be scaled by the system to the correct size, "
 "however they will always look slightly blurry"
 msgstr ""
+"Systém všechny starší aplikace přizpůsobí na správnou velikost, budou však "
+"vždy vypadat mírně rozmazaně"
 
 #: ui/main.qml:266
 #, kde-format

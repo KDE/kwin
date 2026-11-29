@@ -1,5 +1,5 @@
 # translation of kwin.po to
-# Version: $Revision: 1754773 $
+# Version: $Revision: 1754833 $
 # translation of kwin.po to Polish
 # translation of kwin.po to
 # SPDX-FileCopyrightText: 2011-2026 Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>
@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-28 01:11+0000\n"
-"PO-Revision-Date: 2026-05-09 16:01+0200\n"
+"PO-Revision-Date: 2026-11-28 11:26+0100\n"
 "Last-Translator: Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>\n"
 "Language-Team: pl\n"
 "Language: pl\n"
@@ -25,7 +25,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
-"X-Generator: Lokalize 26.04.0\n"
+"X-Generator: Lokalize 26.08.2\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -84,13 +84,13 @@ msgstr "Kompozytor KDE Wayland"
 #, kde-format
 msgctxt "@info: status"
 msgid "Graphics card “%1” (%2) was reset"
-msgstr ""
+msgstr "Uruchomiono ponownie kartę graficzną \"%1\" (%2)"
 
 #: core/gpumanager.cpp:280
 #, kde-format
 msgctxt "@info: status"
 msgid "Graphics card “%1” was reset"
-msgstr ""
+msgstr "Uruchomiono ponownie kartę graficzną \"%1\""
 
 #: core/iccprofile.cpp:402
 #, kde-format
@@ -1116,11 +1116,10 @@ msgstr "Okna"
 
 #. i18n: ectx: property (text), widget (QPushButton, pickWindowButton)
 #: debug_console.ui:43
-#, fuzzy, kde-format
-#| msgid "Pack Window Up"
+#, kde-format
 msgctxt "@action:button"
 msgid "Pick Window…"
-msgstr "Wyrównaj okno do góry"
+msgstr "Wybierz okno…"
 
 #. i18n: ectx: attribute (title), widget (QWidget, input)
 #: debug_console.ui:54
@@ -1665,20 +1664,14 @@ msgid "Name of the xwayland display that has been pre-set up"
 msgstr "Nazwa wyświetlacza xwayland, która została nastawiona"
 
 #: main_wayland.cpp:399
-#, fuzzy, kde-format
-#| msgid ""
-#| "XWayland socket to use for Xwayland's incoming connections. This can be "
-#| "set multiple times"
+#, kde-format
 msgid "XWayland socket to use for Xwayland's init connections"
-msgstr ""
-"Gniazdo XWayland do połączeń przychodzących Xwayland. Można to ustawić wiele "
-"razy"
+msgstr "Gniazdo XWayland do połączeń rozpoczynających Xwayland"
 
 #: main_wayland.cpp:403
-#, fuzzy, kde-format
-#| msgid "Name of the xwayland display that has been pre-set up"
+#, kde-format
 msgid "Name of the xwayland init display that has been pre-set up"
-msgstr "Nazwa wyświetlacza xwayland, która została nastawiona"
+msgstr "Nazwa początkowego wyświetlacza xwayland, która została nastawiona"
 
 #: main_wayland.cpp:407
 #, kde-format
@@ -1837,39 +1830,37 @@ msgstr "Okna pełnoekranowe"
 #: plugins/dwellclicker/dwellclickerconfig.kcfg:9
 #, kde-format
 msgid "Delay Time"
-msgstr ""
+msgstr "Czas opóźnienia"
 
 #. i18n: ectx: label, entry (DwellTime), group (Effect-dwellclicker)
 #: plugins/dwellclicker/dwellclickerconfig.kcfg:13
 #, kde-format
 msgid "Dwell Time"
-msgstr ""
+msgstr "Czas postoju"
 
 #. i18n: ectx: label, entry (MotionThreshold), group (Effect-dwellclicker)
 #: plugins/dwellclicker/dwellclickerconfig.kcfg:17
 #, kde-format
 msgid "Motion Threshold"
-msgstr ""
+msgstr "Próg ruchu"
 
 #. i18n: ectx: label, entry (DefaultButton), group (Effect-dwellclicker)
 #: plugins/dwellclicker/dwellclickerconfig.kcfg:21
-#, fuzzy, kde-format
-#| msgid "Default"
+#, kde-format
 msgid "Default Button"
-msgstr "Domyślne"
+msgstr "Przycisk domyślny"
 
 #. i18n: ectx: label, entry (ButtonLocked), group (Effect-dwellclicker)
 #: plugins/dwellclicker/dwellclickerconfig.kcfg:33
-#, fuzzy, kde-format
-#| msgid "Button"
+#, kde-format
 msgid "Lock Button"
-msgstr "Przycisk"
+msgstr "Przycisk blokowania"
 
 #. i18n: ectx: label, entry (DwellColor), group (Effect-dwellclicker)
 #: plugins/dwellclicker/dwellclickerconfig.kcfg:37
 #, kde-format
 msgid "Dwell Color"
-msgstr ""
+msgstr "Barwa postoju"
 
 #: plugins/eis/eisinputcapturemanager.cpp:140
 #, kde-format
@@ -1878,24 +1869,17 @@ msgid "Disable Active Input Capture"
 msgstr "Wyłącz nagrywanie bieżącego urządzenia wejściowego"
 
 #: plugins/eis/eisprompter.cpp:51
-#, fuzzy, kde-format
-#| msgctxt "A keyboard modifier"
-#| msgid "Control"
+#, kde-format
 msgctxt "@title:window"
 msgid "Remote Control"
-msgstr "Control"
+msgstr "Zdalne sterowanie"
 
 #: plugins/eis/eisprompter.cpp:52
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info"
-#| msgid ""
-#| "<para><application>%1</application> is not responding. Do you want to "
-#| "terminate this application?</para>"
+#, kde-kuit-format
 msgctxt "@info"
 msgid "<application>%1</application> is asking to control input devices"
 msgstr ""
-"<para><application>%1</application> nie odpowiada. Czy chcesz zakończyć tę "
-"aplikację?</para>"
+"<application>%1</application> prosi o sterowanie urządzeniami wejściowymi"
 
 #: plugins/eis/eisprompter.cpp:64
 #, kde-format
@@ -1903,7 +1887,7 @@ msgctxt ""
 "@option:check, %1 is the application name. This option remembers the "
 "selection for apps claiming to be a given application name"
 msgid "Remember for apps claiming to be %1"
-msgstr ""
+msgstr "Zapamiętaj dla aplikacji o nazwie %1"
 
 #: plugins/eis/eisprompter.cpp:66
 #, kde-kuit-format
@@ -1914,18 +1898,23 @@ msgid ""
 "devices. You can change this setting later on <application>System Settings</"
 "application>’ “Legacy X11 App Support” page."
 msgstr ""
+"Nie jet możliwym potwierdzanie nazw aplikacji X11. Jeśli na to pozwolisz, to "
+"dowolna aplikacja twierdząca, że nazywa się <application>%1</application> "
+"będzie mogła sterować urządzeniami wejściowymi. Możesz zmienić to ustawienie "
+"później w <application>Ustawieniach systemowych</application>’ na stronie "
+"“Obsługa przestarzałych aplikacji X11”."
 
 #: plugins/eis/eisprompter.cpp:69
 #, kde-format
 msgctxt "@action:button Allow control of input devices"
 msgid "Allow"
-msgstr ""
+msgstr "Zezwól"
 
 #: plugins/eis/eisprompter.cpp:70
 #, kde-format
 msgctxt "@action:button Deny control of input devices"
 msgid "Deny"
-msgstr ""
+msgstr "Odmów"
 
 #. i18n: ectx: property (text), widget (QLabel, label_3)
 #. i18n: ectx: property (text), widget (QLabel, label)
@@ -2525,6 +2514,10 @@ msgid ""
 "temporarily active.\n"
 "            "
 msgstr ""
+"\n"
+"                Określa datę i czas, do którego nocne barwny mają być "
+"tymczasowo włączone.\n"
+"            "
 
 #. i18n: ectx: label, entry (ActivatedManual), group (NightLight)
 #: plugins/nightlight/nightlightstate.kcfg:28
@@ -2534,6 +2527,10 @@ msgid ""
 "                Night Light is activated until manually disabled.\n"
 "            "
 msgstr ""
+"\n"
+"                Nocne barwy są włączone tak długo, aż ich ręcznie nie "
+"wyłączysz.\n"
+"            "
 
 #. i18n: ectx: label, entry (DeactivatedUntil), group (NightLight)
 #: plugins/nightlight/nightlightstate.kcfg:35
@@ -2544,6 +2541,10 @@ msgid ""
 "temporarily inactive.\n"
 "            "
 msgstr ""
+"\n"
+"                Określa datę i czas, do którego nocne barwny mają być "
+"tymczasowo wyłączone\n"
+"            "
 
 #. i18n: ectx: label, entry (DeactivatedManual), group (NightLight)
 #: plugins/nightlight/nightlightstate.kcfg:42
@@ -2553,12 +2554,16 @@ msgid ""
 "                Night Light is suspended until manually turned back on.\n"
 "            "
 msgstr ""
+"\n"
+"                Nocne barwy są wstrzymane tak długo, aż ich ręcznie nie "
+"wznowisz.\n"
+"            "
 
 #: plugins/outputlocator/outputlocator.cpp:26
 #, kde-format
 msgctxt "@label"
 msgid "Built-in Screen"
-msgstr ""
+msgstr "Wbudowany ekran"
 
 #: plugins/overview/DesktopBar.qml:157
 #, kde-format
@@ -2571,10 +2576,9 @@ msgid "Add Virtual Desktop"
 msgstr "Dodaj wirtualny pulpit"
 
 #: plugins/overview/DesktopBar.qml:258
-#, fuzzy, kde-format
-#| msgid "Add Virtual Desktop"
+#, kde-format
 msgid "Virtual Desktop limit reached"
-msgstr "Dodaj wirtualny pulpit"
+msgstr "Osiągnięto granicę pulpitu wirtualnego"
 
 #: plugins/overview/Main.qml:429
 #, kde-format
@@ -3115,38 +3119,37 @@ msgstr "S&kala odkształceń"
 #: plugins/wobblywindows/wobblywindows_config.ui:195
 #, kde-format
 msgid "Cloth"
-msgstr ""
+msgstr "Tkanina"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_WobblynessLevel)
 #: plugins/wobblywindows/wobblywindows_config.ui:200
 #, kde-format
 msgid "Gelatin"
-msgstr ""
+msgstr "Żelatyna"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_WobblynessLevel)
 #: plugins/wobblywindows/wobblywindows_config.ui:205
 #, kde-format
 msgid "Water"
-msgstr ""
+msgstr "Woda"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_WobblynessLevel)
 #: plugins/wobblywindows/wobblywindows_config.ui:210
-#, fuzzy, kde-format
-#| msgid "Padding:"
+#, kde-format
 msgid "Pudding"
-msgstr "Wypełnianie:"
+msgstr "Pudding"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_WobblynessLevel)
 #: plugins/wobblywindows/wobblywindows_config.ui:215
 #, kde-format
 msgid "Molasses"
-msgstr ""
+msgstr "Melasa"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_WobblynessLevel)
 #: plugins/wobblywindows/wobblywindows_config.ui:220
 #, kde-format
 msgid "Nitroglycerin"
-msgstr ""
+msgstr "Nitrogliceryna"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_WobblynessLevel)
 #: plugins/wobblywindows/wobblywindows_config.ui:225
@@ -3279,18 +3282,15 @@ msgstr "Rodzaj dopasowywania ciągu znaków do rodzaju okna"
 
 #. i18n: ectx: label, entry (hastransientparent), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:78
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder no entries in the task switcher"
-#| msgid "No open windows"
+#, kde-format
 msgid "Has parent window"
-msgstr "Nie otwarto żadnego okna"
+msgstr "Ma okno nadrzędne"
 
 #. i18n: ectx: label, entry (hastransientparentmatch), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:82
-#, fuzzy, kde-format
-#| msgid "Set window type to"
+#, kde-format
 msgid "Has parent window match type"
-msgstr "Ustawienia rodzaj okna na"
+msgstr "Ma okno nadrzędne jest rodzaju"
 
 #. i18n: ectx: label, entry (types), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:89
@@ -3554,14 +3554,13 @@ msgstr "Rodzaj zasady bez paska nazwy"
 #: rulesettings.kcfg:322
 #, kde-format
 msgid "Decoration policy"
-msgstr ""
+msgstr "Zasady ozdabiania"
 
 #. i18n: ectx: label, entry (decorationpolicyrule), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:332
-#, fuzzy, kde-format
-#| msgid "Active opacity rule type"
+#, kde-format
 msgid "Decoration policy rule type"
-msgstr "Rodzaj zasady nieprzezroczystości uaktywnionego"
+msgstr "Rodzaj zasady dotyczącej ozdabiania"
 
 #. i18n: ectx: label, entry (decocolor), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:339
@@ -3697,22 +3696,20 @@ msgstr "Rodzaj zasady cięcia"
 
 #. i18n: ectx: label, entry (excludefromcapture), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:455
-#, fuzzy, kde-format
-#| msgid "Hide from screencast rule type"
+#, kde-format
 msgid "Hide from screenshots and screen recordings"
-msgstr "Zasada ukryci z udostępnienia ekranu"
+msgstr "Ukryj na zrzutach i nagraniach ekranu"
 
 #. i18n: ectx: label, entry (excludefromcapturerule), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:459
-#, fuzzy, kde-format
-#| msgid "Hide from screencast rule type"
+#, kde-format
 msgid "Hide from screenshots and screen recordings rule type"
-msgstr "Zasada ukryci z udostępnienia ekranu"
+msgstr "Rodzaj zasady ukrywania na zrzutach i nagraniach ekranu"
 
 #: scene/workspacescene.cpp:116
 #, kde-format
 msgid "Toggle “Show Compositing” effect"
-msgstr ""
+msgstr "Włączanie efektu \"Pokaż kompozycje\""
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, ShortcutDialog)
 #: shortcutdialog.ui:14
@@ -3845,7 +3842,7 @@ msgstr "Bez paska &nazwy i obramowania"
 #: useractions.cpp:248
 #, kde-format
 msgid "&Hide from Screenshots and Screen Recordings"
-msgstr ""
+msgstr "Ukryj na zrzutach i nagraniac&h ekranu"
 
 #: useractions.cpp:256
 #, kde-format
@@ -4303,13 +4300,13 @@ msgstr "Wymuś zamknięcie okna"
 #, kde-format
 msgctxt "@action"
 msgid "Center Pointer in Focused Window"
-msgstr ""
+msgstr "Wyśrodkuj wskaźnik na uaktywnionym oknie"
 
 #: useractions.cpp:1018
 #, kde-format
 msgctxt "@action"
 msgid "Center Pointer in Screen"
-msgstr ""
+msgstr "Wyśrodkuj wskaźnik na ekranie"
 
 #: useractions.cpp:1083
 #, kde-format
@@ -4367,11 +4364,13 @@ msgid ""
 "Setting custom modes with too old kde-output-management-v2 protocol versions "
 "is unsupported"
 msgstr ""
+"Ustawianie własnych rozdzielczości na zbyt starej wersji protokołu kde-"
+"output-management-v2 jest nieobsługiwane"
 
 #: wayland/outputmanagement_v2.cpp:575
 #, kde-format
 msgid "abm level is larger than the maximum (4): %1"
-msgstr ""
+msgstr "poziom abm jest większy niż graniczny (4): %1"
 
 #: wayland/outputmanagement_v2.cpp:673
 #, kde-format
@@ -4422,13 +4421,12 @@ msgstr "Posiedzenie nie jest bieżące"
 #: wayland/outputmanagement_v2.cpp:747
 #, kde-format
 msgid "More displays are enabled than are supported by the graphics card."
-msgstr ""
+msgstr "Włączonych jest więcej wyświetlaczy niż obsługuje karta graficzna."
 
 #: wayland/outputmanagement_v2.cpp:750
-#, fuzzy, kde-format
-#| msgid "The driver rejected the output configuration"
+#, kde-format
 msgid "The driver rejected the output configuration: %1"
-msgstr "Sterownik odrzucił ustawienia wyjść"
+msgstr "Sterownik odrzucił ustawienia wyjść: %1"
 
 #: window.cpp:3184
 #, kde-format
@@ -4439,25 +4437,25 @@ msgstr "(Nie odpowiada)"
 #: workspace.cpp:1401
 #, kde-format
 msgid "Built-in Screen"
-msgstr ""
+msgstr "Wbudowany ekran"
 
 #: workspace.cpp:1414
 #, kde-format
 msgctxt "Display label: manufacturer + model name + connector name"
 msgid "%1 %2 %3"
-msgstr ""
+msgstr "%1 %2 %3"
 
 #: workspace.cpp:1424
 #, kde-format
 msgctxt "Display label: manufacturer + model name + serial number"
 msgid "%1 %2 %3"
-msgstr ""
+msgstr "%1 %2 %3"
 
 #: workspace.cpp:1427
 #, kde-format
 msgctxt "Display label: manufacturer + model name"
 msgid "%1 %2"
-msgstr ""
+msgstr "%1 %2"
 
 #: workspace.cpp:1896
 #, kde-format
