@@ -105,6 +105,14 @@
         "Name[zh_TW]": "舊式 X11 應用程式支援"
     },
     "X-KDE-Keywords": "xwayland,global,keys,forward,scale,scaling",
+    "X-KDE-Keywords[bg]": "xwayland,глобално,клавиши,препращане,мащабиране,мащаб",
+    "X-KDE-Keywords[ca]": "xwayland,global,tecles,reenviament,escala,escalat",
+    "X-KDE-Keywords[cs]": "xwayland,globální,klávesy,vpřed,měřítko,škálování",
+    "X-KDE-Keywords[nl]": "xwayland,globaal,sleutels,verder,schaal,schaling",
+    "X-KDE-Keywords[pl]": "xwayland,globalne,klawisze,przekierowywanie,skala,skalowanie",
+    "X-KDE-Keywords[pt_BR]": "xwayland,global,teclas,encaminhar,escala,escalonamento",
+    "X-KDE-Keywords[ru]": "xwayland,global,keys,forward,scale,scaling,глобальный,клавиши,вперёд,масштаб,масштабирование",
+    "X-KDE-Keywords[uk]": "xwayland,global,keys,forward,scale,scaling,іксвейленд,загальне,клавіші,переспрямування,вперед,масштаб,масштабування",
     "X-KDE-OnlyShowOnQtPlatforms": [
         "wayland"
     ],
