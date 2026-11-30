@@ -75,7 +75,6 @@ private:
     qreal m_bounceSizesRatio;
     QString m_currentStartup;
     QMap<QString, Startup> m_startups;
-    bool m_active;
     int m_frame;
     std::chrono::nanoseconds m_elapsed;
     AnimationClock m_clock;

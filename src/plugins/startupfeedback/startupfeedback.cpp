@@ -59,7 +59,6 @@ static const int s_startupDefaultTimeout = 5;
 
 StartupFeedbackEffect::StartupFeedbackEffect()
     : m_bounceSizesRatio(1.0)
-    , m_active(false)
     , m_frame(0)
     , m_elapsed(0)
     , m_type(BouncingFeedback)
@@ -116,7 +115,7 @@ void StartupFeedbackEffect::reconfigure(Effect::ReconfigureFlags flags)
     } else {
         m_type = PassiveFeedback;
     }
-    if (m_active) {
+    if (m_item) {
         stop();
         start(m_startups[m_currentStartup]);
     }
@@ -126,10 +125,10 @@ void StartupFeedbackEffect::prePaintScreen(ScreenPrePaintData &data)
 {
     const auto time = m_clock.tick(data.view);
 
-    if (m_active && effects->isCursorHidden()) {
+    if (m_item && effects->isCursorHidden()) {
         stop();
     }
-    if (m_active) {
+    if (m_item) {
         switch (m_type) {
         case BouncingFeedback: {
             m_elapsed = (m_elapsed + time) % BOUNCE_DURATION;
@@ -158,7 +157,7 @@ void StartupFeedbackEffect::prePaintScreen(ScreenPrePaintData &data)
 
 void StartupFeedbackEffect::postPaintScreen()
 {
-    if (m_active) {
+    if (m_item) {
         m_item->scheduleFrame();
     }
     effects->postPaintScreen();
@@ -225,7 +224,6 @@ void StartupFeedbackEffect::start(const Startup &startup)
     if (!output) {
         return;
     }
-    m_active = true;
 
     // read details about the mouse-cursor theme define per default
     KConfigGroup mousecfg(effects->inputConfig(), QStringLiteral("Mouse"));
@@ -264,10 +262,9 @@ void StartupFeedbackEffect::start(const Startup &startup)
 
 void StartupFeedbackEffect::stop()
 {
-    if (!m_active) {
+    if (!m_item) {
         return;
     }
-    m_active = false;
     m_clock.reset();
     m_item.reset();
 }
@@ -324,7 +321,7 @@ QPointF StartupFeedbackEffect::feedbackOffset() const
 
 bool StartupFeedbackEffect::isActive() const
 {
-    return m_active;
+    return bool(m_item);
 }
 
 } // namespace
