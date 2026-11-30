@@ -27,17 +27,36 @@ void RegionInterface::region_destroy(Resource *resource)
 
 void RegionInterface::region_add(Resource *, int32_t x, int32_t y, int32_t width, int32_t height)
 {
-    m_region += Region(x, y, width, height);
+    if (auto rects = std::get_if<QList<Rect>>(&m_builder)) [[likely]] {
+        *rects += Rect(x, y, width, height);
+    } else if (auto region = std::get_if<Region>(&m_builder)) {
+        *region += Region(x, y, width, height);
+    } else {
+        Q_UNREACHABLE();
+    }
 }
 
 void RegionInterface::region_subtract(Resource *, int32_t x, int32_t y, int32_t width, int32_t height)
 {
-    m_region -= Region(x, y, width, height);
+    if (auto region = std::get_if<Region>(&m_builder)) {
+        *region -= Region(x, y, width, height);
+    } else if (auto rects = std::get_if<QList<Rect>>(&m_builder)) {
+        auto &region = m_builder.emplace<Region>(Region::fromUnsortedRects(*rects));
+        region -= Region(x, y, width, height);
+    } else {
+        Q_UNREACHABLE();
+    }
 }
 
 Region RegionInterface::region() const
 {
-    return m_region;
+    if (const auto region = std::get_if<Region>(&m_builder)) {
+        return *region;
+    } else if (auto rects = std::get_if<QList<Rect>>(&m_builder)) {
+        return m_builder.emplace<Region>(Region::fromUnsortedRects(*rects));
+    } else {
+        Q_UNREACHABLE_RETURN(Region());
+    }
 }
 
 RegionInterface *RegionInterface::get(wl_resource *native)

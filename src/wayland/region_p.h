@@ -28,7 +28,7 @@ protected:
     void region_subtract(Resource *resource, int32_t x, int32_t y, int32_t width, int32_t height) override;
 
 private:
-    Region m_region;
+    mutable std::variant<QList<Rect>, Region> m_builder;
 };
 
 } // namespace KWin
