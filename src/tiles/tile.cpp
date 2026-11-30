@@ -227,11 +227,12 @@ RectF Tile::relativeGeometry() const
 
 RectF Tile::absoluteGeometry() const
 {
-    const RectF geom = workspace()->clientArea(MaximizeArea, m_tiling->output());
-    return RectF(std::round(geom.x() + m_relativeGeometry.x() * geom.width()),
-                 std::round(geom.y() + m_relativeGeometry.y() * geom.height()),
-                 std::round(m_relativeGeometry.width() * geom.width()),
-                 std::round(m_relativeGeometry.height() * geom.height()));
+    const RectF workArea = workspace()->clientArea(MaximizeArea, m_tiling->output());
+
+    return RectF(QPointF(std::lerp(workArea.left(), workArea.right(), m_relativeGeometry.left()),
+                         std::lerp(workArea.top(), workArea.bottom(), m_relativeGeometry.top())),
+                 QPointF(std::lerp(workArea.left(), workArea.right(), m_relativeGeometry.right()),
+                         std::lerp(workArea.top(), workArea.bottom(), m_relativeGeometry.bottom())));
 }
 
 RectF Tile::absoluteGeometryInScreen() const
