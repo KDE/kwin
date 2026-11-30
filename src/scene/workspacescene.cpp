@@ -674,8 +674,8 @@ Region WorkspaceScene::collectDamage()
         Region accumulatedRepaints = layerDamage;
         Region forceTranslucent = layerDamage;
         for (auto &data : m_paintContext.phase2Data) {
-            data.deviceOpaque -= forceTranslucent;
             accumulateRepaints(data.item, painted_delegate, &data.deviceRegion, &accumulatedRepaints, &forceTranslucent);
+            data.deviceOpaque -= forceTranslucent;
         }
         accumulateRepaints(m_overlayItem.get(), painted_delegate, &m_paintContext.deviceDamage, &accumulatedRepaints, &forceTranslucent);
 
