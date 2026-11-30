@@ -95,6 +95,15 @@ static void releaseControl(const QString &sessionPath)
     QDBusConnection::systemBus().asyncCall(message);
 }
 
+static void setType(const QString &sessionPath)
+{
+    QDBusMessage message = QDBusMessage::createMethodCall(s_serviceName, sessionPath,
+                                                          s_sessionInterface,
+                                                          QStringLiteral("SetType"));
+    message.setArguments({QStringLiteral("wayland")});
+    QDBusConnection::systemBus().asyncCall(message);
+}
+
 std::unique_ptr<LogindSession> LogindSession::create()
 {
     if (!QDBusConnection::systemBus().interface()->isServiceRegistered(s_serviceName)) {
@@ -112,6 +121,8 @@ std::unique_ptr<LogindSession> LogindSession::create()
                   qPrintable(sessionPath));
         return nullptr;
     }
+
+    setType(sessionPath);
 
     std::unique_ptr<LogindSession> session{new LogindSession(sessionPath)};
     if (session->initialize()) {
