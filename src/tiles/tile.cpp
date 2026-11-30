@@ -749,11 +749,7 @@ QList<Tile *> Tile::split(KWin::Tile::LayoutDirection newDirection)
 {
     QList<Tile *> splitTiles;
 
-    // If we are m_rootLayoutTile always create children, not siblings
-    if (m_parentTile && (m_parentTile->childCount() < 2 || m_parentTile->layoutDirection() == newDirection)) {
-        // Add a new cell to the current layout
-        setLayoutDirection(newDirection);
-        m_parentTile->setLayoutDirection(newDirection);
+    if (m_parentTile && m_parentTile->layoutDirection() == newDirection) {
         RectF newGeo;
         if (newDirection == LayoutDirection::Horizontal) {
             newGeo = relativeGeometry();
