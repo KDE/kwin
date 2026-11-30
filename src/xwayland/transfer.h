@@ -112,9 +112,9 @@ private:
     xcb_selection_request_event_t m_request;
 
     /* contains all received data portioned in chunks
-     * TODO: explain second QPair component
+     * TODO: explain second std::pair component
      */
-    QList<QPair<QByteArray, int>> m_chunks;
+    QList<std::pair<QByteArray, int>> m_chunks;
 
     bool m_propertyIsSet = false;
     bool m_flushPropertyOnDelete = false;

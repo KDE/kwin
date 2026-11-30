@@ -31,7 +31,7 @@ class QQuickWindow;
 class KConfigGroup;
 
 /// @c true == javascript, @c false == qml
-typedef QList<QPair<bool, QPair<QString, QString>>> LoadScriptList;
+typedef QList<std::pair<bool, std::pair<QString, QString>>> LoadScriptList;
 
 namespace KWin
 {

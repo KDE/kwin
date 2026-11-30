@@ -15,9 +15,9 @@
 #include <QFlags>
 #include <QMap>
 #include <QObject>
-#include <QPair>
 #include <QQueue>
 #include <QStaticPlugin>
+#include <utility>
 
 namespace KWin
 {
@@ -242,7 +242,7 @@ public:
         , m_dequeueScheduled(false)
     {
     }
-    void enqueue(const QPair<QueueType, LoadEffectFlags> value)
+    void enqueue(const std::pair<QueueType, LoadEffectFlags> value)
     {
         m_queue.enqueue(value);
         scheduleDequeue();
@@ -276,7 +276,7 @@ private:
     }
     Loader *m_effectLoader;
     bool m_dequeueScheduled;
-    QQueue<QPair<QueueType, LoadEffectFlags>> m_queue;
+    QQueue<std::pair<QueueType, LoadEffectFlags>> m_queue;
 };
 
 /**

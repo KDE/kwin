@@ -136,7 +136,7 @@ void TransferWltoX::readWlSource()
 {
     if (m_chunks.size() == 0 || m_chunks.last().second == s_incrChunkSize) {
         // append new chunk
-        auto next = QPair<QByteArray, int>();
+        auto next = std::pair<QByteArray, int>();
         next.first.resize(s_incrChunkSize);
         next.second = 0;
         m_chunks.append(next);

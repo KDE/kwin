@@ -214,7 +214,7 @@ void ScriptedEffectLoader::queryAndLoadAll()
         for (const auto &effect : effects) {
             const LoadEffectFlags flags = readConfig(effect.pluginId(), effect.isEnabledByDefault());
             if (flags.testFlag(LoadEffectFlag::Load)) {
-                m_queue->enqueue(qMakePair(effect, flags));
+                m_queue->enqueue(std::make_pair(effect, flags));
             }
         }
         watcher->deleteLater();

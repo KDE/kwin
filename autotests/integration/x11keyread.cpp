@@ -36,7 +36,7 @@ enum class State {
     Press,
     Release,
 } state;
-typedef QPair<State, int> KeyAction;
+typedef std::pair<State, int> KeyAction;
 Q_DECLARE_METATYPE(KeyAction);
 
 /*
