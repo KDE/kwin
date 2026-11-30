@@ -19,7 +19,7 @@ public:
     static RegionInterface *get(wl_resource *native);
     explicit RegionInterface(wl_resource *resource);
 
-    Region region() const;
+    Region region();
 
 protected:
     void region_destroy_resource(Resource *resource) override;
@@ -28,7 +28,10 @@ protected:
     void region_subtract(Resource *resource, int32_t x, int32_t y, int32_t width, int32_t height) override;
 
 private:
+    QList<Rect> m_rects;
     Region m_region;
+    bool m_dirty = false;
+    bool m_complex = false;
 };
 
 } // namespace KWin

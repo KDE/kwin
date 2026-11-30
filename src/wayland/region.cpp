@@ -27,16 +27,27 @@ void RegionInterface::region_destroy(Resource *resource)
 
 void RegionInterface::region_add(Resource *, int32_t x, int32_t y, int32_t width, int32_t height)
 {
-    m_region += Region(x, y, width, height);
+    if (m_complex) {
+        m_region += Region(x, y, width, height);
+    } else {
+        m_dirty = true;
+        m_rects.push_back(Rect(x, y, width, height));
+    }
 }
 
 void RegionInterface::region_subtract(Resource *, int32_t x, int32_t y, int32_t width, int32_t height)
 {
+    m_complex = true;
+    m_dirty = false;
     m_region -= Region(x, y, width, height);
 }
 
-Region RegionInterface::region() const
+Region RegionInterface::region()
 {
+    if (m_dirty) {
+        m_region = Region::fromUnsortedRects(m_rects);
+        m_dirty = false;
+    }
     return m_region;
 }
 

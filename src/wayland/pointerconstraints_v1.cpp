@@ -25,7 +25,7 @@ PointerConstraintsV1InterfacePrivate::PointerConstraintsV1InterfacePrivate(Displ
 
 static Region regionFromResource(::wl_resource *resource)
 {
-    const RegionInterface *region = RegionInterface::get(resource);
+    RegionInterface *region = RegionInterface::get(resource);
     return region ? region->region() : Region();
 }
 
