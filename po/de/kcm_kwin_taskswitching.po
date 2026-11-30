@@ -2,128 +2,132 @@
 # German translation for kwin.
 # Copyright (C) 2026 This file is copyright:
 # This file is distributed under the same license as the kwin package.
+# SPDX-FileCopyrightText: 2026 Philipp Kiemle <l10n.daphipz@fastmail.de>
 msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-18 14:19+0000\n"
-"PO-Revision-Date: 2026-11-11 11:06+0100\n"
-"Last-Translator: Automatically generated\n"
+"PO-Revision-Date: 2026-11-22 22:40+0100\n"
+"Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: kcm.cpp:139 kcm.cpp:214
 #, kde-format
 msgctxt "@title"
 msgid "KWin"
-msgstr ""
+msgstr "KWin"
 
 #: kcm.cpp:144
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows"
-msgstr ""
+msgstr "Zwischen Fenstern wechseln"
 
 #: kcm.cpp:151
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows (Reverse)"
-msgstr ""
+msgstr "Zwischen Fenstern wechseln (Gegenrichtung)"
 
 #: kcm.cpp:158
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows of Current Application"
-msgstr ""
+msgstr "Zwischen Fenstern der aktuellen Anwendung wechseln"
 
 #: kcm.cpp:165
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows of Current Application (Reverse)"
-msgstr ""
+msgstr "Zwischen Fenstern der aktuellen Anwendung wechseln (Gegenrichtung)"
 
 #: kcm.cpp:172
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows Alternative"
-msgstr ""
+msgstr "Alternatives Wechseln zwischen Fenstern"
 
 #: kcm.cpp:179
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows Alternative (Reverse)"
-msgstr ""
+msgstr "Alternatives Wechseln zwischen Fenstern (Gegenrichtung)"
 
 #: kcm.cpp:186
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows of Current Application Alternative"
-msgstr ""
+msgstr "Alternatives Wechseln zwischen Fenstern der aktuellen Anwendung"
 
 #: kcm.cpp:193
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows of Current Application Alternative (Reverse)"
 msgstr ""
+"Alternatives Wechseln zwischen Fenstern der aktuellen Anwendung "
+"(Gegenrichtung)"
 
 #: kcm.cpp:219
 #, kde-format
 msgctxt "@action Overview and Grid View are the name of KWin effects"
 msgid "Cycle through Overview and Grid View"
-msgstr ""
+msgstr "Durch Übersicht und Rasteransicht wechseln"
 
 #: kcm.cpp:225
 #, kde-format
 msgctxt "@action Grid View and Overview are the name of KWin effects"
 msgid "Cycle through Grid View and Overview"
-msgstr ""
+msgstr "Durch Rasteransicht und Übersicht wechseln"
 
 #: kcm.cpp:231
 #, kde-format
 msgctxt "@action Overview is the name of a KWin effect"
 msgid "Toggle Overview"
-msgstr ""
+msgstr "Übersicht umschalten"
 
 #: kcm.cpp:237
 #, kde-format
 msgctxt "@action Grid View is the name of a KWin effect"
 msgid "Toggle Grid View"
-msgstr ""
+msgstr "Rasteransicht umschalten"
 
 #: tabboxlayoutsmodel.cpp:135
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "None"
-msgstr ""
+msgstr "Kein"
 
 #: ui/main.qml:36
 #, kde-format
 msgctxt "@title:tab"
 msgid "Task Switcher"
-msgstr ""
+msgstr "Anwendungsumschalter"
 
 #: ui/main.qml:42
 #, kde-format
 msgctxt "@title:tab"
 msgid "Task Switcher (Alternative)"
-msgstr ""
+msgstr "Anwendungsumschalter (alternativ)"
 
 #: ui/main.qml:48
 #, kde-format
 msgctxt "@title:tab"
 msgid "Overview"
-msgstr ""
+msgstr "Übersicht"
 
 #: ui/main.qml:62
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Focus policy settings limit the functionality of navigating through windows."
-msgstr ""
+msgstr "Fokus-Richtlinien schränken die Funktion des Fensterwechsels ein."
 
 #: ui/main.qml:102
 #, kde-format
@@ -132,12 +136,14 @@ msgid ""
 "The alternative task switcher is a second switcher with its own separate "
 "shortcut, appearance, and behavior settings."
 msgstr ""
+"Der alternative Anwendungsumschalter ist ein zweiter Umschalter mit eigenen, "
+"separaten Einstellungen für Kurzbefehle, Erscheinungsbild und Verhalten."
 
 #: ui/OverviewSettings.qml:20
 #, kde-format
 msgctxt "@label"
 msgid "Overview:"
-msgstr ""
+msgstr "Übersicht:"
 
 #: ui/OverviewSettings.qml:23
 #, kde-format
@@ -146,6 +152,9 @@ msgid ""
 "Swipe up with four fingers on a touchpad or three on a touchscreen, or use "
 "screen edge gestures to toggle the overview"
 msgstr ""
+"Wischen Sie mit vier Fingern auf einem Touchpad oder mit drei Fingern auf "
+"einem Touchscreen nach oben, um die Übersicht ein- und auszublenden. "
+"Alternativ können Sie Gesten am Bildschirmrand verwenden"
 
 #: ui/OverviewSettings.qml:25
 #, kde-format
@@ -155,6 +164,9 @@ msgid ""
 "Press %1, swipe up with four fingers on a touchpad or three on a "
 "touchscreen, or use screen edge gestures to toggle the overview"
 msgstr ""
+"Drücken Sie %1 oder wischen Sie mit vier Fingern auf einem Touchpad oder mit "
+"drei Fingern auf einem Touchscreen nach oben, um die Übersicht ein- und "
+"auszublenden. Alternativ können Sie Gesten am Bildschirmrand verwenden"
 
 #: ui/OverviewSettings.qml:27
 #, kde-format
@@ -165,72 +177,75 @@ msgid ""
 "Press %1 or %2, swipe up with four fingers on a touchpad or three on a "
 "touchscreen, or use screen edge gestures to toggle the overview"
 msgstr ""
+"Drücken Sie %1 oder %2, oder wischen Sie mit vier Fingern auf einem Touchpad "
+"oder mit drei Fingern auf einem Touchscreen nach oben, um die Übersicht ein- "
+"und auszublenden. Alternativ können Sie Gesten am Bildschirmrand verwenden"
 
 #: ui/OverviewSettings.qml:31
 #, kde-format
 msgctxt "@option:check, Enable overview effect"
 msgid "Enable"
-msgstr ""
+msgstr "Aktivieren"
 
 #: ui/OverviewSettings.qml:47
 #, kde-format
 msgctxt "@option:check"
 msgid "Show minimized windows"
-msgstr ""
+msgstr "Minimierte Fenster anzeigen"
 
 #: ui/OverviewSettings.qml:63
 #, kde-format
 msgctxt "@option:check"
 msgid "Search results include windows"
-msgstr ""
+msgstr "Suchergebnisse enthalten Fenster"
 
 #: ui/OverviewSettings.qml:77
 #, kde-format
 msgctxt "@option:check"
 msgid "Organize windows in the Grid view"
-msgstr ""
+msgstr "Fenster in Rasteransicht anordnen"
 
 #: ui/OverviewSettings.qml:94 ui/TabBoxSettings.qml:314
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Shortcuts…"
-msgstr ""
+msgstr "Kurzbefehle einrichten …"
 
 #: ui/OverviewSettings.qml:106
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Screen Edges…"
-msgstr ""
+msgstr "Bildschirmränder einrichten …"
 
 #: ui/OverviewSettings.qml:118
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Touchscreen Gestures…"
-msgstr ""
+msgstr "Touchscreen-Gesten einrichten …"
 
 #: ui/TabBoxSettings.qml:26
 #, kde-format
 msgctxt "@title:group"
 msgid "Appearance"
-msgstr ""
+msgstr "Erscheinungsbild"
 
 #: ui/TabBoxSettings.qml:29
 #, kde-format
 msgctxt "Task switcher style"
 msgid "Switcher style:"
-msgstr ""
+msgstr "Wechsler-Stil:"
 
 #: ui/TabBoxSettings.qml:58
 #, kde-format
 msgctxt "@action:button"
 msgid "Get New…"
-msgstr ""
+msgstr "Neue holen …"
 
 #: ui/TabBoxSettings.qml:67
 #, kde-format
 msgctxt "@action:button"
 msgid "Show Preview"
-msgstr ""
+msgstr "Vorschau anzeigen"
 
 #: ui/TabBoxSettings.qml:82
 #, kde-format
@@ -255,19 +270,19 @@ msgstr ""
 #, kde-format
 msgctxt "@item:inlistbox 'Show on screen:'"
 msgid "Active screen"
-msgstr ""
+msgstr "Aktiver Bildschirm"
 
 #: ui/TabBoxSettings.qml:106
 #, kde-format
 msgctxt "@item:inlistbox 'Show on screen:'"
 msgid "Primary screen"
-msgstr ""
+msgstr "Primärer Bildschirm"
 
 #: ui/TabBoxSettings.qml:121
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Show delay:"
-msgstr ""
+msgstr "Anzeigeverzögerung:"
 
 #: ui/TabBoxSettings.qml:122
 #, kde-format
@@ -276,147 +291,149 @@ msgid ""
 "Time to wait before showing the task switcher. Also applies to the "
 "alternative task switcher."
 msgstr ""
+"Wartezeit, bevor der Anwendungsumschalter angezeigt wird. Gilt auch für den "
+"alternativen Anwendungsumschalter."
 
 #: ui/TabBoxSettings.qml:141
 #, kde-format
 msgctxt "@spinbox:value Task switcher show delay"
 msgid "%1 ms"
-msgstr ""
+msgstr "%1 ms"
 
 #: ui/TabBoxSettings.qml:145
 #, kde-format
 msgctxt "@spinbox:value Task switcher show delay"
 msgid "ms"
-msgstr ""
+msgstr "ms"
 
 #: ui/TabBoxSettings.qml:157
 #, kde-format
 msgctxt "@title:group"
 msgid "Behavior"
-msgstr ""
+msgstr "Verhalten"
 
 #: ui/TabBoxSettings.qml:160
 #, kde-format
 msgctxt "As in, 'Include: “Show Desktop” entry'"
 msgid "Include:"
-msgstr ""
+msgstr "Einschließen:"
 
 #: ui/TabBoxSettings.qml:164
 #, kde-format
 msgctxt "@option:check, 'Include:'"
 msgid "“Show Desktop” entry"
-msgstr ""
+msgstr "„Arbeitsfläche anzeigen“-Eintrag"
 
 #: ui/TabBoxSettings.qml:179
 #, kde-format
 msgctxt "@label"
 msgid "Sort windows by:"
-msgstr ""
+msgstr "Fenster sortieren nach:"
 
 #: ui/TabBoxSettings.qml:186
 #, kde-format
 msgctxt "@item:inlistbox 'Sort windows by:'"
 msgid "Recently used"
-msgstr ""
+msgstr "Kürzlich verwendet"
 
 #: ui/TabBoxSettings.qml:186
 #, kde-format
 msgctxt "@item:inlistbox 'Sort windows by:'"
 msgid "Stacking order"
-msgstr ""
+msgstr "Stapel-Reihenfolge"
 
 #: ui/TabBoxSettings.qml:200
 #, kde-format
 msgctxt "@option:check"
 msgid "Sort minimized windows after unminimized"
-msgstr ""
+msgstr "Minimierte Fenster hinter nicht-minimierten sortieren"
 
 #: ui/TabBoxSettings.qml:215
 #, kde-format
 msgctxt "As in, 'Show windows: From all desktops'"
 msgid "Show windows:"
-msgstr ""
+msgstr "Fenster anzeigen:"
 
 #: ui/TabBoxSettings.qml:222
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From all desktops"
-msgstr ""
+msgstr "Aller Arbeitsflächen"
 
 #: ui/TabBoxSettings.qml:222
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From the current desktop"
-msgstr ""
+msgstr "Der aktuellen Arbeitsfläche"
 
 #: ui/TabBoxSettings.qml:222
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From all other desktops"
-msgstr ""
+msgstr "Aller anderen Arbeitsflächen"
 
 #: ui/TabBoxSettings.qml:241
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From all activities"
-msgstr ""
+msgstr "Aller Aktivitäten"
 
 #: ui/TabBoxSettings.qml:241
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From the current activity"
-msgstr ""
+msgstr "Der aktuellen Aktivität"
 
 #: ui/TabBoxSettings.qml:241
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From all other activities"
-msgstr ""
+msgstr "Aller anderen Aktivitäten"
 
 #: ui/TabBoxSettings.qml:260
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From all screens"
-msgstr ""
+msgstr "Aller Bildschirme"
 
 #: ui/TabBoxSettings.qml:260
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From the current screen"
-msgstr ""
+msgstr "Des aktuellen Bildschirms"
 
 #: ui/TabBoxSettings.qml:260
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From all other screens"
-msgstr ""
+msgstr "Aller anderen Bildschirme"
 
 #: ui/TabBoxSettings.qml:279
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "Regardless of minimization state"
-msgstr ""
+msgstr "Unabhängig vom Minimiert-Status"
 
 #: ui/TabBoxSettings.qml:279
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "That are unminimized"
-msgstr ""
+msgstr "Die nicht minimiert sind"
 
 #: ui/TabBoxSettings.qml:279
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "That are minimized"
-msgstr ""
+msgstr "Die minimiert sind"
 
 #: ui/TabBoxSettings.qml:293
 #, kde-format
 msgctxt "@option:check"
 msgid "Only one window per application"
-msgstr ""
+msgstr "Nur ein Fenster pro Anwendung"
 
 #: ui/TabBoxSettings.qml:312
 #, kde-format
 msgctxt "@label Hint for task switcher usage"
 msgid "Use shortcuts to activate the task switcher"
-msgstr ""
+msgstr "Verwenden Sie Kurzbefehle, um den Anwendungsumschalter zu aktivieren"

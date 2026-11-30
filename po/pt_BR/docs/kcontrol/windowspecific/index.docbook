@@ -1197,7 +1197,7 @@
 ></listitem>
 <listitem
 ><para
->Exibição na tela</para
+>Indicador na tela</para
 ></listitem>
 </itemizedlist>
 
@@ -2203,7 +2203,7 @@
 ></para>
       <para
 >Tradução de Marcus Gama <email
->marcus.gama@gmail.com</email
+>marcus.gama@kde.org</email
 ></para
 > &underFDL; </chapter>
 &documentation.index;
