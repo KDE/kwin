@@ -126,7 +126,8 @@ void DrmAtomicCommit::addBuffer(DrmPlane *plane, const std::shared_ptr<DrmFrameb
     addProperty(plane->fbId, buffer ? buffer->framebufferId() : 0);
     m_buffers[plane] = buffer;
     m_frames[plane] = frame;
-    if (plane->inFenceFd.isValid()) {
+    // commits with IN_FENCE_FD fail on old versions of the proprietary NVidia driver
+    if (plane->inFenceFd.isValid() && !plane->gpu()->drmDevice()->isNvidia()) {
         addProperty(plane->inFenceFd, buffer ? buffer->syncFd().get() : -1);
     }
     m_planes.emplace(plane);
