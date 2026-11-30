@@ -32,15 +32,20 @@ void BackgroundEffectItem::setPixelsToExpandRepaintsBelowOpaqueRegions(uint32_t 
     m_pixelsToExpandRepaintsBelowOpaqueRegions = pixels;
 }
 
-void BackgroundEffectItem::setEffectBoundingRect(const RectF &boundingRect)
+void BackgroundEffectItem::setEffectRegion(const RegionF &region)
 {
-    m_effectBounds = boundingRect;
+    if (m_region == region) {
+        return;
+    }
+    scheduleRepaint(m_region.boundingRect());
+    m_region = region;
     updateGeometry();
+    scheduleRepaint(region.boundingRect());
 }
 
 void BackgroundEffectItem::updateGeometry()
 {
-    setGeometry(m_effectBounds & m_windowItem->windowContainer()->rect());
+    setGeometry(m_region.boundingRect() & m_windowItem->windowContainer()->rect());
 }
 
 }

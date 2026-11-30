@@ -338,7 +338,7 @@ void BlurEffect::updateBlurRegion(EffectWindow *w)
             data.blurItem = std::make_unique<BackgroundEffectItem>(w->windowItem());
         }
         data.blurItem->setPixelsToExpandRepaintsBelowOpaqueRegions(m_expandSize);
-        data.blurItem->setEffectBoundingRect(blurRegion(w).boundingRect());
+        data.blurItem->setEffectRegion(blurRegion(w));
     } else {
         if (auto it = m_windows.find(w); it != m_windows.end()) {
             m_windows.erase(it);

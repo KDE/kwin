@@ -26,7 +26,7 @@ class KWIN_EXPORT BackgroundEffectItem : public Item
 public:
     explicit BackgroundEffectItem(WindowItem *parentItem);
 
-    void setEffectBoundingRect(const RectF &boundingRect);
+    void setEffectRegion(const RegionF &region);
 
     uint32_t pixelsToExpandRepaintsBelowOpaqueRegions() const;
     void setPixelsToExpandRepaintsBelowOpaqueRegions(uint32_t pixels);
@@ -36,7 +36,7 @@ private:
 
     uint32_t m_pixelsToExpandRepaintsBelowOpaqueRegions = 0;
     WindowItem *const m_windowItem;
-    RectF m_effectBounds;
+    RegionF m_region;
 };
 
 }
