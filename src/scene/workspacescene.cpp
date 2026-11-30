@@ -588,7 +588,7 @@ static void accumulateRepaints(Item *item, SceneView *view, Region *windowRepain
         if (accumulatedRepaints->intersects(viewRect)) {
             *windowRepaints |= viewRect;
             *accumulatedRepaints |= viewRect;
-            if (uint32_t pixels = background->pixelsToExpandRepaintsBelowOpaqueRegions()) {
+            if (uint32_t pixels = std::ceil(background->pixelsToExpandRepaintsBelowOpaqueRegions() * view->scale())) {
                 *forceTranslucent |= accumulatedRepaints->grownBy(QMargins(pixels, pixels, pixels, pixels)) & viewRect;
             }
         }
