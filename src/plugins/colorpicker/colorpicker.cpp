@@ -128,12 +128,11 @@ QColor ColorPickerEffect::pick()
             ColorPickerSceneView sceneView(kwinApp()->scene(), screen, &layer, device);
             auto cursorView = std::make_unique<ItemTreeView>(&sceneView, kwinApp()->scene()->cursorItem(), workspace()->outputs().front(), nullptr, nullptr);
             cursorView->setExclusive(true);
-            const Rect pixelDamage = Rect(QPoint(), QSize(1, 1));
             sceneView.setViewport(RectF(p, QSizeF(1, 1)));
             sceneView.prePaint();
-            FileDescriptor sync = sceneView.paint(*beginInfo, QPoint(), pixelDamage, nullptr);
+            auto [sync, damage] = sceneView.paint(*beginInfo, QPoint(), nullptr);
             sceneView.postPaint();
-            if (!layer.endFrame(pixelDamage, FileDescriptor{}, nullptr)) {
+            if (!layer.endFrame(damage, FileDescriptor{}, nullptr)) {
                 return;
             }
 

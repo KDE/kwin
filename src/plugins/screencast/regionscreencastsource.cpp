@@ -89,14 +89,12 @@ std::optional<ScreenCastSource::RenderResult> RegionScreenCastSource::render(Gra
     if (!beginInfo) {
         return std::nullopt;
     }
-    const auto bufferDamage = m_sceneView->collectDamage() & Rect(QPoint(), buffer->size());
-    m_layer->resetRepaints();
-    FileDescriptor sync = m_sceneView->paint(*beginInfo, QPoint(), bufferDamage, nullptr);
-    if (!m_layer->endFrame(bufferDamage, sync.duplicate(), nullptr)) {
+    auto [sync, damage] = m_sceneView->paint(*beginInfo, QPoint(), nullptr);
+    if (!m_layer->endFrame(damage, sync.duplicate(), nullptr)) {
         return std::nullopt;
     }
 
-    return RenderResult{bufferDamage, std::move(sync)};
+    return RenderResult{damage, std::move(sync)};
 }
 
 uint RegionScreenCastSource::refreshRate() const

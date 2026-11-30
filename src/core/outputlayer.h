@@ -79,7 +79,7 @@ public:
     virtual QList<QSize> recommendedSizes() const;
 
     Region deviceRepaints() const;
-    void resetRepaints();
+    Region takeDeviceRepaints();
     void scheduleRepaint(Item *item, std::optional<std::chrono::steady_clock::time_point> targetTime = std::nullopt);
     void addDeviceRepaint(const Region &region);
     bool needsRepaint() const;

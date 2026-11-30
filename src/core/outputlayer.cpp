@@ -73,6 +73,12 @@ Region OutputLayer::deviceRepaints() const
     return m_repaints;
 }
 
+Region OutputLayer::takeDeviceRepaints()
+{
+    m_repaintScheduled = false;
+    return std::exchange(m_repaints, Region{});
+}
+
 void OutputLayer::scheduleRepaint(Item *item, std::optional<std::chrono::steady_clock::time_point> targetTime)
 {
     if (!m_output) {
@@ -95,12 +101,6 @@ void OutputLayer::addDeviceRepaint(const Region &region)
         m_renderLoop->scheduleRepaint(nullptr, this);
     }
     Q_EMIT repaintScheduled();
-}
-
-void OutputLayer::resetRepaints()
-{
-    m_repaintScheduled = false;
-    m_repaints = Region();
 }
 
 bool OutputLayer::needsRepaint() const

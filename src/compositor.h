@@ -112,7 +112,6 @@ protected:
         bool directScanout = false;
         bool directScanoutOnly = false;
         bool highPriority = false;
-        Region surfaceDamage;
         uint32_t requiredAlphaBits;
         std::optional<OutputLayerBeginFrameInfo> beginInfo;
     };

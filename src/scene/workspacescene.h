@@ -49,11 +49,11 @@ public:
      */
     QList<Item *> layerCandidates(ssize_t maxTotalCount) const override;
     void prePaint(SceneView *delegate, OutputFrame *frame) override;
-    Region collectDamage() override;
+    Region collectDamage(const Region &bufferRepair) override;
     void postPaint() override;
-    FileDescriptor paint(const OutputLayerBeginFrameInfo &info,
-                         const QPoint &deviceOffset, const Region &deviceRepaint,
-                         OutputFrame *frame) override;
+    RenderView::PaintResult paint(const OutputLayerBeginFrameInfo &info,
+                                  const QPoint &deviceOffset,
+                                  OutputFrame *frame) override;
     void frame(SceneView *delegate, OutputFrame *frame) override;
     double desiredHdrHeadroom() const override;
 

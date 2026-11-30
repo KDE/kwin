@@ -49,13 +49,16 @@ public:
     virtual RectF viewport() const = 0;
     virtual qreal scale() const = 0;
     virtual SurfaceItem *scanoutCandidate() const = 0;
-    virtual Region collectDamage() = 0;
-    /**
-     * @returns a sync file
-     */
-    virtual FileDescriptor paint(const OutputLayerBeginFrameInfo &info,
-                                 const QPoint &deviceOffset, const Region &deviceRepaint,
-                                 OutputFrame *frame) = 0;
+    virtual Region collectDamage(const Region &bufferRepair) = 0;
+    struct PaintResult
+    {
+        FileDescriptor syncFd;
+        /// repainted area *without* buffer repair
+        Region repaint;
+    };
+    virtual PaintResult paint(const OutputLayerBeginFrameInfo &info,
+                              const QPoint &deviceOffset,
+                              OutputFrame *frame) = 0;
     virtual bool shouldRenderItem(Item *item) const;
     virtual bool shouldRenderHole(Item *item) const;
     virtual bool presentationIsZeroCopy(Item *item) const;
@@ -126,10 +129,10 @@ public:
 
     SurfaceItem *scanoutCandidate() const override;
     virtual void prePaint(OutputFrame *frame = nullptr);
-    Region collectDamage() override;
-    FileDescriptor paint(const OutputLayerBeginFrameInfo &info,
-                         const QPoint &deviceOffset, const Region &deviceRepaint,
-                         OutputFrame *frame) override;
+    Region collectDamage(const Region &bufferRepair) override;
+    PaintResult paint(const OutputLayerBeginFrameInfo &info,
+                      const QPoint &deviceOffset,
+                      OutputFrame *frame) override;
     void postPaint();
     double desiredHdrHeadroom() const override;
 
@@ -179,10 +182,10 @@ public:
     uint refreshRate() const override;
     bool isVisible() const override;
     SurfaceItem *scanoutCandidate() const override;
-    Region collectDamage() override;
-    FileDescriptor paint(const OutputLayerBeginFrameInfo &info,
-                         const QPoint &deviceOffset, const Region &deviceRepaint,
-                         OutputFrame *frame) override;
+    Region collectDamage(const Region &bufferRepair) override;
+    PaintResult paint(const OutputLayerBeginFrameInfo &info,
+                      const QPoint &deviceOffset,
+                      OutputFrame *frame) override;
     bool shouldRenderItem(Item *item) const override;
     void setExclusive(bool enable) override;
     void setUnderlay(bool underlay);
@@ -211,10 +214,10 @@ public:
     RectF viewport() const override;
     bool isVisible() const override;
     SurfaceItem *scanoutCandidate() const override;
-    Region collectDamage() override;
-    FileDescriptor paint(const OutputLayerBeginFrameInfo &info,
-                         const QPoint &deviceOffset, const Region &deviceRepaint,
-                         OutputFrame *frame) override;
+    Region collectDamage(const Region &bufferRepair) override;
+    PaintResult paint(const OutputLayerBeginFrameInfo &info,
+                      const QPoint &deviceOffset,
+                      OutputFrame *frame) override;
     bool shouldRenderItem(Item *item) const override;
     void setExclusive(bool enable) override;
     bool needsRepaint() override;
@@ -268,10 +271,10 @@ public:
 
     virtual QList<Item *> layerCandidates(ssize_t maxTotalCount) const = 0;
     virtual void prePaint(SceneView *view, OutputFrame *frame = nullptr) = 0;
-    virtual Region collectDamage() = 0;
-    virtual FileDescriptor paint(const OutputLayerBeginFrameInfo &info,
-                                 const QPoint &deviceOffset, const Region &deviceRepaint,
-                                 OutputFrame *frame) = 0;
+    virtual Region collectDamage(const Region &bufferRepair) = 0;
+    virtual RenderView::PaintResult paint(const OutputLayerBeginFrameInfo &info,
+                                          const QPoint &deviceOffset,
+                                          OutputFrame *frame) = 0;
     virtual void postPaint() = 0;
     virtual void frame(SceneView *delegate, OutputFrame *frame) = 0;
     virtual double desiredHdrHeadroom() const = 0;

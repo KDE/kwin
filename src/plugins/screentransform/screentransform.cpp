@@ -138,7 +138,7 @@ void ScreenTransformEffect::addOutput(BackendOutput *output)
             .renderTarget = RenderTarget(state.m_prev.framebuffer.get(), output->blendingColor()),
             .repaint = Region::infinite(),
         };
-        scene->paint(beginInfo, QPoint(), delegate.deviceRect(), nullptr);
+        scene->paint(beginInfo, QPoint(), nullptr);
         scene->postPaint();
     });
 }

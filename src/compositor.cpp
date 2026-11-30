@@ -503,11 +503,10 @@ static bool renderLayer(RenderView *view,
                         LogicalOutput *logicalOutput,
                         BackendOutput *backendOutput,
                         const OutputLayerBeginFrameInfo &beginInfo,
-                        const std::shared_ptr<OutputFrame> &frame,
-                        const Region &surfaceDamage)
+                        const std::shared_ptr<OutputFrame> &frame)
 {
-    FileDescriptor sync = view->paint(beginInfo, view->renderOffset(), surfaceDamage, frame.get());
-    return view->layer()->endFrame(surfaceDamage, std::move(sync), frame.get());
+    auto [sync, repaint] = view->paint(beginInfo, view->renderOffset(), frame.get());
+    return view->layer()->endFrame(repaint, std::move(sync), frame.get());
 }
 
 static OutputLayer *findLayer(std::span<OutputLayer *const> layers, OutputLayerType type)
@@ -641,7 +640,6 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
                 .directScanout = false,
                 .directScanoutOnly = false,
                 .highPriority = true,
-                .surfaceDamage = Region(),
                 .requiredAlphaBits = 0,
             });
             if (it != sortedLayers.begin()) {
@@ -693,14 +691,14 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
                         if (!info) {
                             return;
                         }
-                        if (!renderLayer(cursorView, logicalOutput, backendOutput, *info, frame, cursorView->collectDamage())) {
+                        if (!renderLayer(cursorView, logicalOutput, backendOutput, *info, frame)) {
                             return;
                         }
                     }
                     if (backendOutput->presentAsync(outputLayer, maxVrrCursorDelay)) {
                         // prevent composite() from also pushing an update with the cursor layer
                         // to avoid adding cursor updates that are synchronized with primary layer updates
-                        outputLayer->resetRepaints();
+                        outputLayer->takeDeviceRepaints();
                     }
                 });
             } else {
@@ -718,7 +716,6 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
             .directScanout = !isCursor,
             .directScanoutOnly = !isCursor,
             .highPriority = isCursor,
-            .surfaceDamage = Region(),
             .requiredAlphaBits = isCursor ? 8u : 0u,
         });
         view->setUnderlay(underlay);
@@ -925,11 +922,8 @@ void Compositor::composite(RenderLoop *renderLoop)
                 continue;
             }
             toUpdate.insert(layer.view->layer());
-            layer.surfaceDamage |= layer.view->collectDamage();
-            layer.surfaceDamage |= layer.view->layer()->deviceRepaints();
-            layer.view->layer()->resetRepaints();
             if (layer.view->layer()->isEnabled() && !layer.directScanout) {
-                if (!renderLayer(layer.view, logicalOutput, output, *layer.beginInfo, frame, layer.surfaceDamage)) {
+                if (!renderLayer(layer.view, logicalOutput, output, *layer.beginInfo, frame)) {
                     return std::unexpected(OutputError{
                         .code = OutputErrorCode::Other,
                         .message = QStringLiteral("Rendering a layer failed"),

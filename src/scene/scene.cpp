@@ -216,9 +216,9 @@ void SceneView::prePaint(OutputFrame *frame)
     m_scene->prePaint(this, frame);
 }
 
-Region SceneView::collectDamage()
+Region SceneView::collectDamage(const Region &bufferRepair)
 {
-    return m_scene->collectDamage();
+    return m_scene->collectDamage(bufferRepair);
 }
 
 void SceneView::postPaint()
@@ -226,11 +226,11 @@ void SceneView::postPaint()
     m_scene->postPaint();
 }
 
-FileDescriptor SceneView::paint(const OutputLayerBeginFrameInfo &info,
-                                const QPoint &deviceOffset, const Region &deviceDamage,
-                                OutputFrame *frame)
+RenderView::PaintResult SceneView::paint(const OutputLayerBeginFrameInfo &info,
+                                         const QPoint &deviceOffset,
+                                         OutputFrame *frame)
 {
-    return m_scene->paint(info, deviceOffset, deviceDamage, frame);
+    return m_scene->paint(info, deviceOffset, frame);
 }
 
 double SceneView::desiredHdrHeadroom() const
@@ -440,22 +440,26 @@ SurfaceItem *ItemView::scanoutCandidate() const
     return dynamic_cast<SurfaceItem *>(m_item.get());
 }
 
-Region ItemView::collectDamage()
+Region ItemView::collectDamage(const Region &bufferRepair)
 {
-    return m_item->takeDeviceRepaints(this)
-        | m_layer->deviceRepaints();
+    Region ret = m_item->takeDeviceRepaints(this);
+    if (m_layer) {
+        ret |= m_layer->takeDeviceRepaints();
+    }
+    return ret;
 }
 
-FileDescriptor ItemView::paint(const OutputLayerBeginFrameInfo &info,
-                               const QPoint &deviceOffset, const Region &deviceDamage,
-                               OutputFrame *frame)
+RenderView::PaintResult ItemView::paint(const OutputLayerBeginFrameInfo &info,
+                                        const QPoint &deviceOffset,
+                                        OutputFrame *frame)
 {
     auto renderer = m_item->scene()->renderer(renderDevice());
     const auto renderInfo = renderer->beginFrame(info, this, frame);
     if (!renderInfo) {
-        return FileDescriptor{};
+        return PaintResult{};
     }
 
+    const Region deviceDamage = collectDamage(renderInfo->repaint);
     const Region repaint = (renderInfo->repaint | deviceDamage) & renderInfo->renderTarget.transformedRect();
     RenderViewport renderViewport(viewport(), m_logicalOutput->scale(), renderInfo->renderTarget, deviceOffset);
     WindowPaintData data;
@@ -465,9 +469,12 @@ FileDescriptor ItemView::paint(const OutputLayerBeginFrameInfo &info,
         return toRender != m_item;
     }, {});
     if (!success) {
-        return FileDescriptor{};
+        return PaintResult{};
     }
-    return renderer->endFrame(repaint, this, frame);
+    return PaintResult{
+        .syncFd = renderer->endFrame(repaint, this, frame),
+        .repaint = deviceDamage,
+    };
 }
 
 bool ItemView::shouldRenderItem(Item *item) const
@@ -578,35 +585,41 @@ static void accumulateRepaints(Item *item, ItemTreeView *view, Region *repaints)
     }
 }
 
-Region ItemTreeView::collectDamage()
+Region ItemTreeView::collectDamage(const Region &bufferRepair)
 {
     Region ret;
     accumulateRepaints(m_item, this, &ret);
-    ret |= m_layer->deviceRepaints();
+    if (m_layer) {
+        ret |= m_layer->takeDeviceRepaints();
+    }
     // FIXME damage tracking for this layer still has some bugs, this effectively disables it
     ret = Region::infinite();
     return ret;
 }
 
-FileDescriptor ItemTreeView::paint(const OutputLayerBeginFrameInfo &info,
-                                   const QPoint &deviceOffset, const Region &deviceDamage,
-                                   OutputFrame *frame)
+RenderView::PaintResult ItemTreeView::paint(const OutputLayerBeginFrameInfo &info,
+                                            const QPoint &deviceOffset,
+                                            OutputFrame *frame)
 {
     auto renderer = m_item->scene()->renderer(renderDevice());
     const auto renderInfo = renderer->beginFrame(info, this, frame);
     if (!renderInfo) {
-        return FileDescriptor{};
+        return PaintResult{};
     }
 
+    const Region deviceDamage = collectDamage(renderInfo->repaint);
     const Region repaint = (renderInfo->repaint | deviceDamage) & renderInfo->renderTarget.transformedRect();
     RenderViewport renderViewport(viewport(), m_logicalOutput->scale(), renderInfo->renderTarget, deviceOffset);
     WindowPaintData data;
 
     renderer->renderBackground(renderInfo->renderTarget, renderViewport, repaint);
     if (!renderer->renderItem(renderInfo->renderTarget, renderViewport, m_item, 0, repaint, data, {}, {})) {
-        return FileDescriptor{};
+        return PaintResult{};
     }
-    return renderer->endFrame(repaint, this, frame);
+    return PaintResult{
+        .syncFd = renderer->endFrame(repaint, this, frame),
+        .repaint = deviceDamage,
+    };
 }
 
 bool ItemTreeView::shouldRenderItem(Item *item) const

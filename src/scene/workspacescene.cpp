@@ -579,12 +579,12 @@ static void accumulateRepaints(Item *item, SceneView *view, Region *windowRepain
         accumulateRepaints(*childIt, view, windowRepaints, accumulatedRepaints, forceTranslucent);
     }
     if (view->shouldRenderItem(item)) {
-        const Region repaints = item->takeDeviceRepaints(view);
+        const Region repaints = item->takeDeviceRepaints(view) & view->deviceRect();
         *windowRepaints |= repaints;
         *accumulatedRepaints |= repaints;
     }
     if (auto background = qobject_cast<BackgroundEffectItem *>(item)) {
-        const Rect viewRect = view->mapToDeviceCoordinates(item->mapToView(item->rect(), view)).rounded();
+        const Rect viewRect = view->mapToDeviceCoordinates(item->mapToView(item->rect(), view)).rounded() & view->deviceRect();
         if (accumulatedRepaints->intersects(viewRect)) {
             *windowRepaints |= viewRect;
             *accumulatedRepaints |= viewRect;
@@ -661,17 +661,18 @@ void WorkspaceScene::preparePaintSimpleScreen()
     }
 }
 
-Region WorkspaceScene::collectDamage()
+Region WorkspaceScene::collectDamage(const Region &bufferRepair)
 {
+    const Region layerDamage = painted_delegate->layer()->takeDeviceRepaints();
     if (m_paintContext.mask & (PAINT_SCREEN_TRANSFORMED | PAINT_SCREEN_WITH_TRANSFORMED_WINDOWS)) {
         resetRepaintsHelper(m_overlayItem.get(), painted_delegate);
-        m_paintContext.deviceDamage = painted_delegate->deviceRect();
+        m_paintContext.deviceDamage = layerDamage | painted_delegate->deviceRect();
         return m_paintContext.deviceDamage;
     } else {
-        const Region layerDamage = painted_delegate->layer()->deviceRepaints();
-
         // collect all damage, from bottom to top
-        Region accumulatedRepaints = layerDamage;
+        // NOTE that layer damage must not be clipped to painted_delegate->deviceRect(),
+        // since it can contain damage outside the viewport for mirroring purposes
+        Region accumulatedRepaints = layerDamage | bufferRepair;
         Region forceTranslucent = layerDamage;
         for (auto &data : m_paintContext.phase2Data) {
             accumulateRepaints(data.item, painted_delegate, &data.deviceRegion, &accumulatedRepaints, &forceTranslucent);
@@ -695,7 +696,7 @@ Region WorkspaceScene::collectDamage()
             }
         }
 
-        return m_paintContext.deviceDamage & painted_delegate->deviceRect();
+        return m_paintContext.deviceDamage;
     }
 }
 
@@ -708,25 +709,29 @@ void WorkspaceScene::postPaint()
     clearStackingOrder();
 }
 
-FileDescriptor WorkspaceScene::paint(const OutputLayerBeginFrameInfo &info,
-                                     const QPoint &deviceOffset, const Region &deviceRepaint,
-                                     OutputFrame *frame)
+RenderView::PaintResult WorkspaceScene::paint(const OutputLayerBeginFrameInfo &info,
+                                              const QPoint &deviceOffset,
+                                              OutputFrame *frame)
 {
     auto &renderer = m_renderers[painted_delegate->renderDevice()];
 
     auto renderInfo = renderer->beginFrame(info, painted_delegate, frame);
     if (!renderInfo) {
-        return FileDescriptor{};
+        return RenderView::PaintResult{};
     }
 
     RenderViewport viewport(painted_delegate->viewport(), painted_delegate->scale(), renderInfo->renderTarget, deviceOffset);
-    const Region repaint = (renderInfo->repaint | deviceRepaint) & renderInfo->renderTarget.transformedRect();
+    const Region deviceDamage = collectDamage(renderInfo->repaint);
+    const Region repaint = (renderInfo->repaint | deviceDamage) & renderInfo->renderTarget.transformedRect();
     if (!effects->paintScreen(renderInfo->renderTarget, viewport, m_paintContext.mask, repaint, painted_screen)) {
-        return FileDescriptor{};
+        return RenderView::PaintResult{};
     }
 
     Q_EMIT frameRendered();
-    return renderer->endFrame(repaint, painted_delegate, frame);
+    return RenderView::PaintResult{
+        .syncFd = renderer->endFrame(repaint, painted_delegate, frame),
+        .repaint = deviceDamage,
+    };
 }
 
 // the function that'll be eventually called by paintScreen() above
