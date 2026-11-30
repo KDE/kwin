@@ -265,6 +265,15 @@ static bool isCandidate(SurfaceItem *item, const Rect &deviceRect, bool isOpaque
     if (!item || !item->buffer() || !item->buffer()->dmabufAttributes()) {
         return false;
     }
+    // Clients may recreate, resize or rescale a surface on every frame while
+    // its window is being resized. Moving such a surface on and off a hardware
+    // plane, or rescaling it on one, each time is expensive, so only consider
+    // it once its size has settled.
+    constexpr std::chrono::seconds sizeSettleTime(1);
+    const auto lastChange = item->lastSizeChange();
+    if (lastChange && now - *lastChange < sizeSettleTime) {
+        return false;
+    }
     const bool updatesQuickly = item->frameTimeEstimation(now).transform([](const auto t) {
         return t < std::chrono::nanoseconds(1'000'000'000) / 20;
     }).value_or(false);
