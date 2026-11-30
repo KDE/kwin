@@ -466,10 +466,14 @@ static bool prepareDirectScanout(RenderView *view, LogicalOutput *logicalOutput,
     return true;
 }
 
-static bool prepareRendering(RenderView *view, LogicalOutput *logicalOutput, BackendOutput *backendOutput, uint32_t requiredAlphaBits)
+static std::optional<OutputLayerBeginFrameInfo> prepareRendering(RenderView *view,
+                                                                 LogicalOutput *logicalOutput,
+                                                                 BackendOutput *backendOutput,
+                                                                 uint32_t requiredAlphaBits,
+                                                                 const std::shared_ptr<OutputFrame> &frame)
 {
     if (!view->isVisible()) {
-        return false;
+        return std::nullopt;
     }
     auto nativeRect = mapGlobalLogicalToOutputDeviceCoordinates(view->viewport(), logicalOutput, backendOutput);
     // we need to render black bars for mirroring,
@@ -477,7 +481,7 @@ static bool prepareRendering(RenderView *view, LogicalOutput *logicalOutput, Bac
     const QSize renderOffset = backendOutput->transform().map(QSize(view->renderOffset().x(), view->renderOffset().y()));
     nativeRect.adjust(-renderOffset.width(), -renderOffset.height(), renderOffset.width(), renderOffset.height());
     if ((nativeRect & Rect(QPoint(), backendOutput->modeSize())).isEmpty()) {
-        return false;
+        return std::nullopt;
     }
 
     const auto layer = view->layer();
@@ -492,16 +496,17 @@ static bool prepareRendering(RenderView *view, LogicalOutput *logicalOutput, Bac
     layer->setBufferTransform(backendOutput->transform());
     layer->setColor(backendOutput->layerBlendingColor()->withHdrMetadata(reference, usedMaxLuminance), RenderingIntent::AbsoluteColorimetricNoAdaptation, ColorPipeline{});
     layer->setRequiredAlphaBits(requiredAlphaBits);
-    return layer->preparePresentationTest();
+    return layer->beginFrame(frame.get());
 }
 
-static bool renderLayer(RenderView *view, LogicalOutput *logicalOutput, BackendOutput *backendOutput, const std::shared_ptr<OutputFrame> &frame, const Region &surfaceDamage)
+static bool renderLayer(RenderView *view,
+                        LogicalOutput *logicalOutput,
+                        BackendOutput *backendOutput,
+                        const OutputLayerBeginFrameInfo &beginInfo,
+                        const std::shared_ptr<OutputFrame> &frame,
+                        const Region &surfaceDamage)
 {
-    auto beginInfo = view->layer()->beginFrame(frame.get());
-    if (!beginInfo) {
-        return false;
-    }
-    FileDescriptor sync = view->paint(*beginInfo, view->renderOffset(), surfaceDamage, frame.get());
+    FileDescriptor sync = view->paint(beginInfo, view->renderOffset(), surfaceDamage, frame.get());
     return view->layer()->endFrame(surfaceDamage, std::move(sync), frame.get());
 }
 
@@ -682,10 +687,13 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
                     outputLayer->setTargetRect(mapGlobalLogicalToOutputDeviceCoordinates(cursorView->viewport(), logicalOutput, backendOutput));
                     outputLayer->setEnabled(true);
                     if (cursorView->needsRepaint()) {
-                        if (!prepareRendering(cursorView, logicalOutput, backendOutput, 8)) {
+                        // TODO give this a valid frame
+                        std::shared_ptr<OutputFrame> frame;
+                        auto info = prepareRendering(cursorView, logicalOutput, backendOutput, 8, frame);
+                        if (!info) {
                             return;
                         }
-                        if (!renderLayer(cursorView, logicalOutput, backendOutput, nullptr, cursorView->collectDamage())) {
+                        if (!renderLayer(cursorView, logicalOutput, backendOutput, *info, frame, cursorView->collectDamage())) {
                             return;
                         }
                     }
@@ -760,7 +768,11 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
         }
     }
     for (auto &layer : layers) {
-        if (!layer.directScanout && !prepareRendering(layer.view, logicalOutput, backendOutput, layer.requiredAlphaBits)) {
+        if (layer.directScanout) {
+            continue;
+        }
+        layer.beginInfo = prepareRendering(layer.view, logicalOutput, backendOutput, layer.requiredAlphaBits, frame);
+        if (!layer.beginInfo) {
             return std::make_pair(layers, std::unexpected(OutputError{
                                               .code = OutputErrorCode::Other,
                                               .message = QStringLiteral("preparing rendering failed"),
@@ -917,7 +929,7 @@ void Compositor::composite(RenderLoop *renderLoop)
             layer.surfaceDamage |= layer.view->layer()->deviceRepaints();
             layer.view->layer()->resetRepaints();
             if (layer.view->layer()->isEnabled() && !layer.directScanout) {
-                if (!renderLayer(layer.view, logicalOutput, output, frame, layer.surfaceDamage)) {
+                if (!renderLayer(layer.view, logicalOutput, output, *layer.beginInfo, frame, layer.surfaceDamage)) {
                     return std::unexpected(OutputError{
                         .code = OutputErrorCode::Other,
                         .message = QStringLiteral("Rendering a layer failed"),

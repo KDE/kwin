@@ -40,8 +40,8 @@ public:
 private:
     GraphicsBufferRef m_buffer;
     GLFramebuffer *m_framebuffer = nullptr;
-    const OutputTransform m_transform;
-    const std::shared_ptr<ColorDescription> m_colorDescription;
+    OutputTransform m_transform;
+    std::shared_ptr<ColorDescription> m_colorDescription;
 };
 
 } // namespace KWin
