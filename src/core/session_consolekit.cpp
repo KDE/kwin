@@ -94,7 +94,7 @@ static void releaseControl(const QString &sessionPath)
                                                                 s_sessionInterface,
                                                                 QStringLiteral("ReleaseControl"));
 
-    QDBusConnection::systemBus().asyncCall(message);
+    QDBusConnection::systemBus().call(message, QDBus::NoBlock);
 }
 
 std::unique_ptr<ConsoleKitSession> ConsoleKitSession::create()
@@ -197,7 +197,7 @@ void ConsoleKitSession::closeRestricted(int fileDescriptor)
     // major() and minor() macros return ints on FreeBSD instead of uints.
     message.setArguments({uint(major(st.st_rdev)), uint(minor(st.st_rdev))});
 
-    QDBusConnection::systemBus().asyncCall(message);
+    QDBusConnection::systemBus().call(message, QDBus::NoBlock);
 
     close(fileDescriptor);
 }
@@ -209,7 +209,7 @@ void ConsoleKitSession::switchTo(uint terminal)
                                                           QStringLiteral("SwitchTo"));
     message.setArguments({terminal});
 
-    QDBusConnection::systemBus().asyncCall(message);
+    QDBusConnection::systemBus().call(message, QDBus::NoBlock);
 }
 
 std::shared_ptr<FileDescriptor> ConsoleKitSession::delaySleep(const QString &reason)
@@ -334,7 +334,7 @@ void ConsoleKitSession::handlePauseDevice(uint major, uint minor, const QString 
                                                               QStringLiteral("PauseDeviceComplete"));
         message.setArguments({major, minor});
 
-        QDBusConnection::systemBus().asyncCall(message);
+        QDBusConnection::systemBus().call(message, QDBus::NoBlock);
     }
 }
 

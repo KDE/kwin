@@ -92,7 +92,7 @@ static void releaseControl(const QString &sessionPath)
                                                                 s_sessionInterface,
                                                                 QStringLiteral("ReleaseControl"));
 
-    QDBusConnection::systemBus().asyncCall(message);
+    QDBusConnection::systemBus().call(message, QDBus::NoBlock);
 }
 
 static void setType(const QString &sessionPath)
@@ -101,7 +101,7 @@ static void setType(const QString &sessionPath)
                                                           s_sessionInterface,
                                                           QStringLiteral("SetType"));
     message.setArguments({QStringLiteral("wayland")});
-    QDBusConnection::systemBus().asyncCall(message);
+    QDBusConnection::systemBus().call(message, QDBus::NoBlock);
 }
 
 std::unique_ptr<LogindSession> LogindSession::create()
@@ -206,7 +206,7 @@ void LogindSession::closeRestricted(int fileDescriptor)
     // major() and minor() macros return ints on FreeBSD instead of uints.
     message.setArguments({uint(major(st.st_rdev)), uint(minor(st.st_rdev))});
 
-    QDBusConnection::systemBus().asyncCall(message);
+    QDBusConnection::systemBus().call(message, QDBus::NoBlock);
 
     close(fileDescriptor);
 }
@@ -218,7 +218,7 @@ void LogindSession::switchTo(uint terminal)
                                                           QStringLiteral("SwitchTo"));
     message.setArguments({terminal});
 
-    QDBusConnection::systemBus().asyncCall(message);
+    QDBusConnection::systemBus().call(message, QDBus::NoBlock);
 }
 
 std::shared_ptr<FileDescriptor> LogindSession::delaySleep(const QString &reason)
@@ -343,7 +343,7 @@ void LogindSession::handlePauseDevice(uint major, uint minor, const QString &typ
                                                               QStringLiteral("PauseDeviceComplete"));
         message.setArguments({major, minor});
 
-        QDBusConnection::systemBus().asyncCall(message);
+        QDBusConnection::systemBus().call(message, QDBus::NoBlock);
     }
 }
 
