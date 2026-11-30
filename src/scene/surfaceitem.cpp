@@ -33,6 +33,7 @@ void SurfaceItem::setDestinationSize(const QSizeF &size)
 {
     if (m_destinationSize != size) {
         m_destinationSize = size;
+        m_lastSizeChange = std::chrono::steady_clock::now();
         setSize(size);
         discardQuads();
     }
@@ -103,6 +104,7 @@ void SurfaceItem::setBufferSize(const QSize &size)
 {
     if (m_bufferSize != size) {
         m_bufferSize = size;
+        m_lastSizeChange = std::chrono::steady_clock::now();
         discardQuads();
     }
 }
@@ -281,6 +283,11 @@ std::optional<std::chrono::nanoseconds> SurfaceItem::frameTimeEstimation(std::ch
     } else {
         return *m_accumulatedTimeDiffs / m_lastDamageTimeDiffs.size();
     }
+}
+
+std::optional<std::chrono::steady_clock::time_point> SurfaceItem::lastSizeChange() const
+{
+    return m_lastSizeChange;
 }
 
 bool SurfaceItem::hasAlphaChannel() const
