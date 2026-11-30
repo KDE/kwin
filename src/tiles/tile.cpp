@@ -237,11 +237,7 @@ RectF Tile::absoluteGeometry() const
 
 RectF Tile::absoluteGeometryInScreen() const
 {
-    const RectF geom = workspace()->clientArea(MaximizeArea, m_tiling->output());
-    return RectF(std::round(m_relativeGeometry.x() * geom.width()),
-                 std::round(m_relativeGeometry.y() * geom.height()),
-                 std::round(m_relativeGeometry.width() * geom.width()),
-                 std::round(m_relativeGeometry.height() * geom.height()));
+    return absoluteGeometry().translated(-m_tiling->output()->geometryF().topLeft());
 }
 
 RectF Tile::windowGeometry() const
