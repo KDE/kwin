@@ -116,6 +116,7 @@
     "X-KDE-Keywords[pt_BR]": "xwayland,global,teclas,encaminhar,escala,escalonamento",
     "X-KDE-Keywords[ru]": "xwayland,global,keys,forward,scale,scaling,глобальный,клавиши,вперёд,масштаб,масштабирование",
     "X-KDE-Keywords[sl]": "xwayland,globalno,tipke,naprej,merilo,prilagajanje merila",
+    "X-KDE-Keywords[tr]": "xwayland,global,düğmeler,tuşlar,ileri;ölçek;ölçekleme;scale;scaling",
     "X-KDE-Keywords[uk]": "xwayland,global,keys,forward,scale,scaling,іксвейленд,загальне,клавіші,переспрямування,вперед,масштаб,масштабування",
     "X-KDE-OnlyShowOnQtPlatforms": [
         "wayland"
