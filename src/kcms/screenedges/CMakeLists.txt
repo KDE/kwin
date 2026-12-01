@@ -9,8 +9,9 @@ set(kcm_screenedges_SRCS
 )
 
 qt_add_dbus_interface(kcm_screenedges_SRCS ${KWin_SOURCE_DIR}/src/org.kde.kwin.Effects.xml kwin_effects_interface)
+ki18n_wrap_ui(kcm_screenedges_SRCS main.ui)
 
-set(kcm_kwinscreenedges_PART_SRCS main.cpp ${kcm_screenedges_SRCS})
+set(kcm_kwinscreenedges_PART_SRCS main.cpp)
 
 kcmutils_generate_module_data(
     kcm_kwinscreenedges_PART_SRCS
@@ -21,7 +22,6 @@ kcmutils_generate_module_data(
     NAMESPACE KWin
 )
 
-ki18n_wrap_ui(kcm_kwinscreenedges_PART_SRCS main.ui)
 kconfig_add_kcfg_files(kcm_kwinscreenedges_PART_SRCS kwinscreenedgesettings.kcfgc kwinscreenedgescriptsettings.kcfgc kwinscreenedgeeffectsettings.kcfgc)
 kcoreaddons_add_plugin(kcm_kwinscreenedges SOURCES ${kcm_kwinscreenedges_PART_SRCS} INSTALL_NAMESPACE "plasma/kcms/systemsettings_qwidgets")
 set(kcm_screenedges_LIBS
@@ -33,7 +33,12 @@ set(kcm_screenedges_LIBS
     KF6::Package
     KF6::Svg
 )
-target_link_libraries(kcm_kwinscreenedges ${X11_LIBRARIES} ${kcm_screenedges_LIBS})
+
+add_library(kcm_screenedges_common STATIC ${kcm_screenedges_SRCS})
+set_property(TARGET kcm_screenedges_common PROPERTY POSITION_INDEPENDENT_CODE ON)
+target_link_libraries(kcm_screenedges_common ${kcm_screenedges_LIBS})
+
+target_link_libraries(kcm_kwinscreenedges kcm_screenedges_common)
 
 qt_add_dbus_interface(kcm_kwintouchscreen_dbus_SRCS ${KWin_SOURCE_DIR}/src/org.kde.KWin.InputDeviceManager.xml inputdevicemanager_interface)
 
@@ -41,7 +46,6 @@ set(kcm_kwintouchscreenedges_PART_SRCS
     touch.cpp
     kwintouchscreenedgeconfigform.cpp
     kwintouchscreenmoduledata.cpp
-    ${kcm_screenedges_SRCS}
     ${kcm_kwintouchscreen_dbus_SRCS}
 )
 
@@ -54,7 +58,7 @@ kcmutils_generate_module_data(
     NAMESPACE KWin
 )
 
-ki18n_wrap_ui(kcm_kwintouchscreenedges_PART_SRCS main.ui touch.ui)
+ki18n_wrap_ui(kcm_kwintouchscreenedges_PART_SRCS touch.ui)
 kconfig_add_kcfg_files(kcm_kwintouchscreenedges_PART_SRCS kwintouchscreensettings.kcfgc kwintouchscreenscriptsettings.kcfgc kwintouchscreenedgeeffectsettings.kcfgc)
 kcoreaddons_add_plugin(kcm_kwintouchscreen SOURCES ${kcm_kwintouchscreenedges_PART_SRCS} INSTALL_NAMESPACE "plasma/kcms/systemsettings_qwidgets")
-target_link_libraries(kcm_kwintouchscreen ${X11_LIBRARIES} ${kcm_screenedges_LIBS})
+target_link_libraries(kcm_kwintouchscreen kcm_screenedges_common)
