@@ -83,6 +83,12 @@ if(TARGET PW::KScreenLocker)
     target_link_libraries(KWinIntegrationTestFramework PUBLIC PW::KScreenLocker)
 endif()
 
+# The registration of the built-in effects, compiled once for the tests that load them. An object
+# library, as a static library would drop the registration that nothing references.
+add_library(KWinIntegrationTestBuiltinEffects OBJECT)
+target_link_libraries(KWinIntegrationTestBuiltinEffects Qt::Core)
+kcoreaddons_target_static_plugins(KWinIntegrationTestBuiltinEffects NAMESPACE "kwin/effects/plugins")
+
 function(integrationTest)
     set(optionArgs BUILTIN_EFFECTS)
     set(oneValueArgs NAME)
@@ -97,7 +103,7 @@ function(integrationTest)
         endif()
     endforeach()
     if(${ARGS_BUILTIN_EFFECTS})
-        kcoreaddons_target_static_plugins(${ARGS_NAME} NAMESPACE "kwin/effects/plugins")
+        target_link_libraries(${ARGS_NAME} KWinIntegrationTestBuiltinEffects)
     endif()
     add_test(NAME kwin-${ARGS_NAME} COMMAND dbus-run-session ${CMAKE_BINARY_DIR}/bin/${ARGS_NAME})
 
