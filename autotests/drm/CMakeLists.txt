@@ -1,24 +1,5 @@
 set(mockDRM_SRCS
     mock_drm.cpp
-    ../../src/backends/drm/drm_backend.cpp
-    ../../src/backends/drm/drm_blob.cpp
-    ../../src/backends/drm/drm_buffer.cpp
-    ../../src/backends/drm/drm_colorop.cpp
-    ../../src/backends/drm/drm_commit.cpp
-    ../../src/backends/drm/drm_commit_thread.cpp
-    ../../src/backends/drm/drm_connector.cpp
-    ../../src/backends/drm/drm_crtc.cpp
-    ../../src/backends/drm/drm_gpu.cpp
-    ../../src/backends/drm/drm_layer.cpp
-    ../../src/backends/drm/drm_logging.cpp
-    ../../src/backends/drm/drm_object.cpp
-    ../../src/backends/drm/drm_output.cpp
-    ../../src/backends/drm/drm_pipeline.cpp
-    ../../src/backends/drm/drm_pipeline_legacy.cpp
-    ../../src/backends/drm/drm_plane.cpp
-    ../../src/backends/drm/drm_property.cpp
-    ../../src/backends/drm/drm_virtual_layer.cpp
-    ../../src/backends/drm/drm_virtual_output.cpp
     ../../src/wayland/drmlease_v1.cpp
 )
 
