@@ -465,7 +465,8 @@ RegionF BlurEffect::blurRegion(EffectWindow *w) const
             } else if (w->decoration()) {
                 region = content->translated(w->contentsRect().topLeft()) & w->contentsRect();
             } else {
-                region = *content & w->contentsRect();
+                // Relative to the surface, which can start outside the frame (client-side shadows)
+                region = content->translated(w->bufferGeometry().topLeft() - w->frameGeometry().topLeft()) & w->contentsRect();
             }
             if (frame.has_value()) {
                 region += frame.value();
