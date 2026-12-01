@@ -27,11 +27,6 @@ private Q_SLOTS:
 
 void ExternalEffectsTest::initTestCase()
 {
-#if KWIN_TEST_RESTART_COUNT
-    qputenv("KWIN_RESTART_COUNT", QByteArray::number(KWIN_TEST_RESTART_COUNT));
-#else
-    qunsetenv("KWIN_RESTART_COUNT");
-#endif
     qRegisterMetaType<KWin::Effect *>();
     QVERIFY(waylandServer()->init(qAppName()));
 
@@ -56,13 +51,13 @@ void ExternalEffectsTest::testLoadedAtStartup()
     // built-in effects are always loaded
     QVERIFY(effects->isEffectLoaded(QStringLiteral("highlightwindow")));
 
-#if KWIN_TEST_RESTART_COUNT >= 2
-    // kwin keeps crashing, so external effects are not loaded automatically...
-    QVERIFY(!effects->isEffectLoaded(QStringLiteral("externaleffect")));
+    if (qEnvironmentVariableIntValue("KWIN_RESTART_COUNT") >= 2) {
+        // kwin keeps crashing, so external effects are not loaded automatically...
+        QVERIFY(!effects->isEffectLoaded(QStringLiteral("externaleffect")));
 
-    // ...but the user can still load them
-    QVERIFY(effects->loadEffect(QStringLiteral("externaleffect")));
-#endif
+        // ...but the user can still load them
+        QVERIFY(effects->loadEffect(QStringLiteral("externaleffect")));
+    }
     QVERIFY(effects->isEffectLoaded(QStringLiteral("externaleffect")));
 }
 

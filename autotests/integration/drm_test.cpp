@@ -54,6 +54,12 @@ private Q_SLOTS:
     void testDpms();
 };
 
+// testDrmLegacy turns atomic mode setting off with KWIN_DRM_NO_AMS
+static bool atomicModeSetting(BackendOutput *output)
+{
+    return static_cast<DrmOutput *>(output)->connector()->gpu()->atomicModeSetting();
+}
+
 static uint32_t calculateRefreshRate(const drmModeModeInfo &info)
 {
     uint64_t refreshRate = (info.clock * 1000000LL / info.htotal + info.vtotal / 2) / info.vtotal;
@@ -390,15 +396,6 @@ void DrmTest::initTestCase()
         qputenv("KWIN_DRM_DEVICES", nodes);
     }
 
-#ifdef FORCE_DRM_LEGACY
-    qputenv("KWIN_DRM_NO_AMS", "1");
-#endif
-#ifdef FORCE_NO_DRM_MODIFIERS
-    qputenv("KWIN_DRM_USE_MODIFIERS", "0");
-#endif
-#ifdef FORCE_NO_RENDERNODES
-    qputenv("KWIN_RENDER_NODES", "");
-#endif
     // make sure overlays are allowed
     qputenv("KWIN_USE_OVERLAYS", "1");
 
@@ -480,18 +477,18 @@ void DrmTest::testCursorLayer()
     });
     QCOMPARE(enabledLayers, 2);
 
-#ifndef FORCE_DRM_LEGACY
     // NOTE that this *should* in principle work, but in practice doesn't work
     // with all drivers in legacy modesetting. VKMS doesn't report the cursor
     // plane as enabled if it was enabled through the legacy interface
-    const auto state = DrmOutputState::read(output);
-    QVERIFY(state);
-    QVERIFY(state->crtc.has_value());
-    auto enabledPlanes = state->planes | std::views::values | std::views::filter([](const auto &state) {
-        return state.crtcId != 0;
-    });
-    QCOMPARE(std::distance(enabledPlanes.begin(), enabledPlanes.end()), 2);
-#endif
+    if (atomicModeSetting(output)) {
+        const auto state = DrmOutputState::read(output);
+        QVERIFY(state);
+        QVERIFY(state->crtc.has_value());
+        auto enabledPlanes = state->planes | std::views::values | std::views::filter([](const auto &state) {
+            return state.crtcId != 0;
+        });
+        QCOMPARE(std::distance(enabledPlanes.begin(), enabledPlanes.end()), 2);
+    }
 }
 
 static std::optional<DrmPlaneState> findBufferOnPlane(BackendOutput *output, GraphicsBuffer *kwinBuffer)
@@ -525,15 +522,13 @@ void DrmTest::testDirectScanout_data()
 
     QTest::addRow("no scaling") << 1.0 << QSize(output->pixelSize()) << Rect(QPoint(), output->pixelSize());
     QTest::addRow("no effective scaling") << 2.0 << QSize(output->pixelSize()) << Rect(QPoint(), output->pixelSize());
-#ifndef FORCE_DRM_LEGACY
     // TODO maybe also test that direct scanout does *not* happen with these cases and legacy modesetting?
     // VKMS doesn't support plane scaling yet
-    if (static_cast<DrmOutput *>(output)->connector()->gpu()->drmDevice()->driverName() != "vkms") {
+    if (atomicModeSetting(output) && static_cast<DrmOutput *>(output)->connector()->gpu()->drmDevice()->driverName() != "vkms") {
         QTest::addRow("scaled up by 2x") << 2.0 << QSize(output->pixelSize() / 2) << Rect(QPoint(), output->pixelSize() / 2);
         QTest::addRow("scaled up by 2x + partial source") << 2.0 << output->pixelSize() << Rect(QPoint(output->pixelSize().width() / 4, output->pixelSize().height() / 2), output->pixelSize() / 2);
         QTest::addRow("scaled down by 2x") << 2.0 << QSize(output->pixelSize() * 2) << Rect(QPoint(), output->pixelSize() * 2);
     }
-#endif
 }
 
 void DrmTest::testDirectScanout()
@@ -597,15 +592,15 @@ void DrmTest::testDirectScanout()
     const auto state = DrmOutputState::read(output);
     QVERIFY(state);
     QVERIFY(state->crtc.has_value());
-#ifndef FORCE_DRM_LEGACY
-    auto enabledPlanes = state->planes | std::views::values | std::views::filter([](const DrmPlaneState &state) {
-        return state.crtcId != 0;
-    });
-    // NOTE that this *should* in principle work, but in practice doesn't work
-    // with all drivers in legacy modesetting. VKMS doesn't report the cursor
-    // plane as enabled if it was enabled through the legacy interface
-    QCOMPARE(std::distance(enabledPlanes.begin(), enabledPlanes.end()), 2);
-#endif
+    if (atomicModeSetting(output)) {
+        auto enabledPlanes = state->planes | std::views::values | std::views::filter([](const DrmPlaneState &state) {
+            return state.crtcId != 0;
+        });
+        // NOTE that this *should* in principle work, but in practice doesn't work
+        // with all drivers in legacy modesetting. VKMS doesn't report the cursor
+        // plane as enabled if it was enabled through the legacy interface
+        QCOMPARE(std::distance(enabledPlanes.begin(), enabledPlanes.end()), 2);
+    }
 }
 
 void DrmTest::testOverlay_data()
@@ -728,10 +723,10 @@ void DrmTest::testDpms()
     workspace()->requestDpmsState(Workspace::DpmsState::Off);
     QCOMPARE(stateChange.count(), 0);
     QVERIFY(stateChange.wait());
-#ifndef FORCE_DRM_LEGACY
-    QCOMPARE(workspace()->dpmsState(), Workspace::DpmsState::TurningOff);
-    QVERIFY(stateChange.wait());
-#endif
+    if (atomicModeSetting(output)) {
+        QCOMPARE(workspace()->dpmsState(), Workspace::DpmsState::TurningOff);
+        QVERIFY(stateChange.wait());
+    }
     QCOMPARE(workspace()->dpmsState(), Workspace::DpmsState::Off);
 
     state = DrmOutputState::read(output);
