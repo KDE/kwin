@@ -103,8 +103,12 @@ void Transaction::amend(SurfaceInterface *surface, std::function<void(SurfaceSta
 
 void Transaction::merge(Transaction *other)
 {
-    for (size_t i = 0; i < other->m_entries.size(); ++i) {
-        m_entries.emplace_back(std::move(other->m_entries[i]));
+    for (auto &otherEntry : other->m_entries) {
+        if (TransactionEntry *existing = entry(otherEntry.surface)) {
+            otherEntry.state->mergeInto(existing->state.get());
+        } else {
+            m_entries.emplace_back(std::move(otherEntry));
+        }
     }
     other->m_entries.clear();
 }

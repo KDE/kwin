@@ -25,6 +25,7 @@ private Q_SLOTS:
     void cleanup();
 
     void doubleCommitDamage();
+    void testDoubleCommit();
 };
 
 void SubsurfaceTest::initTestCase()
@@ -84,6 +85,32 @@ void SubsurfaceTest::doubleCommitDamage()
     QVERIFY(window.presentWait());
     QCOMPARE(damaged.count(), 1);
     QCOMPARE(damaged.first().last().value<Region>(), Region(0, 0, 5, 5) | Rect(5, 5, 5, 5));
+}
+
+void SubsurfaceTest::testDoubleCommit()
+{
+    // This test verifies that committing a nested subsurface twice
+    // doesn't block the transaction when the parent surface is committed
+    Test::XdgToplevelWindow window;
+    QVERIFY(window.show());
+
+    std::unique_ptr<KWayland::Client::Surface> surface1 = Test::createSurface();
+    const auto subsurface1 = Test::createSubSurface(surface1.get(), window.m_surface.get());
+    Test::render(surface1.get(), QSize(10, 10), Qt::red);
+    std::unique_ptr<KWayland::Client::Surface> surface2 = Test::createSurface();
+    const auto subsurface2 = Test::createSubSurface(surface2.get(), surface1.get());
+    Test::render(surface2.get(), QSize(10, 10), Qt::red);
+    QVERIFY(window.presentWait());
+
+    SurfaceInterface *kwinSurface = window.m_window->surface()->above().front()->surface();
+    QVERIFY(kwinSurface);
+
+    surface2->commit(KWayland::Client::Surface::CommitFlag::None);
+    surface1->commit(KWayland::Client::Surface::CommitFlag::None);
+    surface2->commit(KWayland::Client::Surface::CommitFlag::None);
+    surface1->commit(KWayland::Client::Surface::CommitFlag::None);
+
+    QVERIFY(window.presentWait());
 }
 
 }
