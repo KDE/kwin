@@ -47,15 +47,18 @@ ecm_mark_as_test(testVirtualDesktops)
 # Test ClientMachine
 ########################################################
 if(KWIN_BUILD_X11)
+    add_library(KWinXcbScalingMock STATIC xcb_scaling_mock.cpp)
+    target_link_libraries(KWinXcbScalingMock Qt::GuiPrivate Qt::Widgets KF6::ConfigCore KF6::WindowSystem XCB::XCB)
+
     set(testClientMachine_SRCS
         ../src/client_machine.cpp
         test_client_machine.cpp
-        xcb_scaling_mock.cpp
     )
     add_executable(testClientMachine ${testClientMachine_SRCS})
     set_target_properties(testClientMachine PROPERTIES COMPILE_DEFINITIONS "NO_NONE_WINDOW")
 
     target_link_libraries(testClientMachine
+        KWinXcbScalingMock
         Qt::Concurrent
         Qt::GuiPrivate
         Qt::Test
@@ -75,9 +78,10 @@ if(KWIN_BUILD_X11)
     ########################################################
     # Test XcbWrapper
     ########################################################
-    add_executable(testXcbWrapper test_xcb_wrapper.cpp xcb_scaling_mock.cpp)
+    add_executable(testXcbWrapper test_xcb_wrapper.cpp)
 
     target_link_libraries(testXcbWrapper
+        KWinXcbScalingMock
         Qt::GuiPrivate
         Qt::Test
         Qt::Widgets
@@ -90,9 +94,10 @@ if(KWIN_BUILD_X11)
     add_test(NAME kwin-testXcbWrapper COMMAND testXcbWrapper)
     ecm_mark_as_test(testXcbWrapper)
 
-    add_executable(testXcbSizeHints test_xcb_size_hints.cpp xcb_scaling_mock.cpp)
+    add_executable(testXcbSizeHints test_xcb_size_hints.cpp)
     set_target_properties(testXcbSizeHints PROPERTIES COMPILE_DEFINITIONS "NO_NONE_WINDOW")
     target_link_libraries(testXcbSizeHints
+        KWinXcbScalingMock
         Qt::GuiPrivate
         Qt::Test
         Qt::Widgets
@@ -109,9 +114,10 @@ if(KWIN_BUILD_X11)
     ########################################################
     # Test XcbWindow
     ########################################################
-    add_executable(testXcbWindow test_xcb_window.cpp xcb_scaling_mock.cpp)
+    add_executable(testXcbWindow test_xcb_window.cpp)
 
     target_link_libraries(testXcbWindow
+        KWinXcbScalingMock
         Qt::GuiPrivate
         Qt::Test
         Qt::Widgets
