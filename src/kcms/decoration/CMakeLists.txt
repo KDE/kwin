@@ -3,11 +3,23 @@ add_definitions(-DTRANSLATION_DOMAIN=\"kcm_kwindecoration\")
 
 add_subdirectory(declarative-plugin)
 
+set(kwindecoration_common_SRCS
+    decorationmodel.cpp
+    utils.cpp
+)
+kconfig_add_kcfg_files(kwindecoration_common_SRCS kwindecorationsettings.kcfgc GENERATE_MOC)
+add_library(kwindecoration_common STATIC ${kwindecoration_common_SRCS})
+set_property(TARGET kwindecoration_common PROPERTY POSITION_INDEPENDENT_CODE ON)
+target_link_libraries(kwindecoration_common PUBLIC
+    KDecoration3::KDecoration
+    KF6::I18n
+    KF6::KCMUtils
+    Qt::DBus
+)
+
 set(kcmkwindecoration_SRCS
     declarative-plugin/buttonsmodel.cpp
-    decorationmodel.cpp
     kcm.cpp
-    utils.cpp
 )
 
 kcmutils_generate_module_data(
@@ -18,11 +30,10 @@ kcmutils_generate_module_data(
     SETTINGS_CLASSES KWinDecorationSettings
 )
 
-kconfig_add_kcfg_files(kcmkwindecoration_SRCS kwindecorationsettings.kcfgc GENERATE_MOC)
-
 kcmutils_add_qml_kcm(kcm_kwindecoration SOURCES ${kcmkwindecoration_SRCS})
 
 target_link_libraries(kcm_kwindecoration PRIVATE
+    kwindecoration_common
     KDecoration3::KDecoration
     KF6::I18n
     KF6::KCMUtils
@@ -31,16 +42,10 @@ target_link_libraries(kcm_kwindecoration PRIVATE
     Qt::DBus
 )
 
-set(kwin-applywindowdecoration_SRCS
-    kwin-applywindowdecoration.cpp
-    decorationmodel.cpp
-    utils.cpp
-)
-
-kconfig_add_kcfg_files(kwin-applywindowdecoration_SRCS kwindecorationsettings.kcfgc GENERATE_MOC)
-add_executable(kwin-applywindowdecoration ${kwin-applywindowdecoration_SRCS})
+add_executable(kwin-applywindowdecoration kwin-applywindowdecoration.cpp)
 
 target_link_libraries(kwin-applywindowdecoration
+    kwindecoration_common
     KDecoration3::KDecoration
     Qt::DBus
     KF6::I18n
