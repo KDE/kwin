@@ -111,6 +111,15 @@ ApplicationWayland::ApplicationWayland(int &argc, char **argv)
 
 ApplicationWayland::~ApplicationWayland()
 {
+    if (m_sessionProcess) {
+        disconnect(m_sessionProcess, nullptr, this, nullptr);
+        m_sessionProcess->terminate();
+        if (!m_sessionProcess->waitForFinished(5000)) {
+            m_sessionProcess->kill();
+            m_sessionProcess->waitForFinished();
+        }
+    }
+
     setTerminating();
     if (!waylandServer()) {
         return;
@@ -218,11 +227,12 @@ void ApplicationWayland::startSession()
         QStringList arguments = KShell::splitArgs(m_sessionArgument);
         if (!arguments.isEmpty()) {
             QString program = arguments.takeFirst();
-            QProcess *p = new QProcess(this);
-            p->setProcessChannelMode(QProcess::ForwardedChannels);
-            p->setProcessEnvironment(processStartupEnvironment());
-            connect(p, qOverload<int, QProcess::ExitStatus>(&QProcess::finished), this, [p](int code, QProcess::ExitStatus status) {
-                p->deleteLater();
+            m_sessionProcess = new QProcess(this);
+            m_sessionProcess->setProcessChannelMode(QProcess::ForwardedChannels);
+            m_sessionProcess->setProcessEnvironment(processStartupEnvironment());
+            connect(m_sessionProcess, qOverload<int, QProcess::ExitStatus>(&QProcess::finished), this, [this](int code, QProcess::ExitStatus status) {
+                m_sessionProcess->deleteLater();
+                m_sessionProcess = nullptr;
                 if (status == QProcess::CrashExit) {
                     qWarning() << "Session process has crashed";
                     QCoreApplication::exit(-1);
@@ -235,9 +245,9 @@ void ApplicationWayland::startSession()
 
                 QCoreApplication::exit(code);
             });
-            p->setProgram(program);
-            p->setArguments(arguments);
-            p->start();
+            m_sessionProcess->setProgram(program);
+            m_sessionProcess->setArguments(arguments);
+            m_sessionProcess->start();
         } else {
             qWarning("Failed to launch the session process: %s is an invalid command",
                      qPrintable(m_sessionArgument));

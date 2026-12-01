@@ -15,6 +15,8 @@
 
 #include <vector>
 
+class QProcess;
+
 namespace KWin
 {
 namespace Xwl
@@ -92,6 +94,7 @@ private:
     QStringList m_applicationsToStart;
     QString m_inputMethodServerToStart;
     QString m_sessionArgument;
+    QProcess *m_sessionProcess = nullptr;
 
 #if KWIN_BUILD_X11
     bool m_startXWayland = false;
