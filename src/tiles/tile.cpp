@@ -354,7 +354,7 @@ Tile *Tile::layoutReference(LayoutDirection layout) const
     return nullptr;
 }
 
-void Tile::resizeByPixels(const QPointF &delta, Gravity gravity)
+void Tile::resizeBy(const QPointF &delta, Gravity gravity)
 {
     Qt::Edges edges;
     switch (gravity) {
@@ -387,19 +387,19 @@ void Tile::resizeByPixels(const QPointF &delta, Gravity gravity)
         break;
     }
 
-    resizeByPixels(delta, edges);
+    resizeBy(delta, edges);
 }
 
-void Tile::resizeByPixels(qreal delta, Qt::Edge edge)
+void Tile::resizeBy(qreal delta, Qt::Edge edge)
 {
     if (edge & (Qt::LeftEdge | Qt::RightEdge)) {
-        resizeByPixels(QPointF(delta, 0), edge);
+        resizeBy(QPointF(delta, 0), edge);
     } else if (edge & (Qt::TopEdge | Qt::BottomEdge)) {
-        resizeByPixels(QPointF(0, delta), edge);
+        resizeBy(QPointF(0, delta), edge);
     }
 }
 
-void Tile::resizeByPixels(const QPointF &deltaInPixels, Qt::Edges edges)
+void Tile::resizeBy(const QPointF &deltaInPixels, Qt::Edges edges)
 {
     if (!m_parentTile) {
         return;
@@ -559,7 +559,7 @@ void Tile::resizeByFraction(const QPointF &delta, Qt::Edges edges)
     const QPointF deltaInPixels(delta.x() * parentRectInPixels.width(),
                                 delta.y() * parentRectInPixels.height());
 
-    resizeByPixels(deltaInPixels, edges);
+    resizeBy(deltaInPixels, edges);
 }
 
 void Tile::resizeFraction(const QSizeF &size)

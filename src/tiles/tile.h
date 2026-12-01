@@ -186,14 +186,14 @@ public:
     void visitDescendants(std::function<void(Tile *child)> callback);
 
     /*!
-     * \qmlmethod void Tile::resizeByPixels(real delta, enumeration edge)
+     * \qmlmethod void Tile::resizeBy(real delta, enumeration edge)
      *
      * Resize this tile by the given \a delta pixels along the specified \a edge. The tile size
      * may be left unchanged due to size constraints, etc.
      */
-    Q_INVOKABLE void resizeByPixels(qreal delta, Qt::Edge edge);
-    Q_INVOKABLE void resizeByPixels(const QPointF &deltaInPixels, Qt::Edges edges);
-    void resizeByPixels(const QPointF &delta, Gravity gravity);
+    Q_INVOKABLE void resizeBy(qreal delta, Qt::Edge edge);
+    Q_INVOKABLE void resizeBy(const QPointF &deltaInPixels, Qt::Edges edges);
+    void resizeBy(const QPointF &delta, Gravity gravity);
 
     /*!
      * Resize the tile to match the new \a size. The size is specified as a fraction.

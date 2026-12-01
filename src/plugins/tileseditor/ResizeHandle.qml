@@ -52,11 +52,11 @@ Rectangle {
             switch (handle.edge) {
             case Qt.LeftEdge:
             case Qt.RightEdge:
-                tile.resizeByPixels(dragPoint.x - oldPoint.x, handle.edge);
+                tile.resizeBy(dragPoint.x - oldPoint.x, handle.edge);
                 break;
             case Qt.TopEdge:
             case Qt.BottomEdge:
-                tile.resizeByPixels(dragPoint.y - oldPoint.y, handle.edge);
+                tile.resizeBy(dragPoint.y - oldPoint.y, handle.edge);
                 break;
             }
 

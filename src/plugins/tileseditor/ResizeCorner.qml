@@ -67,20 +67,20 @@ Rectangle {
             }
             switch (handle.corner) {
             case Qt.TopLeftCorner:
-                tile.resizeByPixels(dragPoint.x - oldPoint.x, Qt.LeftEdge);
-                tile.resizeByPixels(dragPoint.y - oldPoint.y, Qt.TopEdge);
+                tile.resizeBy(dragPoint.x - oldPoint.x, Qt.LeftEdge);
+                tile.resizeBy(dragPoint.y - oldPoint.y, Qt.TopEdge);
                 break;
             case Qt.TopRightCorner:
-                tile.resizeByPixels(dragPoint.x - oldPoint.x, Qt.RightEdge);
-                tile.resizeByPixels(dragPoint.y - oldPoint.y, Qt.TopEdge);
+                tile.resizeBy(dragPoint.x - oldPoint.x, Qt.RightEdge);
+                tile.resizeBy(dragPoint.y - oldPoint.y, Qt.TopEdge);
                 break;
             case Qt.BottomLeftCorner:
-                tile.resizeByPixels(dragPoint.x - oldPoint.x, Qt.LeftEdge);
-                tile.resizeByPixels(dragPoint.y - oldPoint.y, Qt.BottomEdge);
+                tile.resizeBy(dragPoint.x - oldPoint.x, Qt.LeftEdge);
+                tile.resizeBy(dragPoint.y - oldPoint.y, Qt.BottomEdge);
                 break;
             case Qt.BottomRightCorner:
-                tile.resizeByPixels(dragPoint.x - oldPoint.x, Qt.RightEdge);
-                tile.resizeByPixels(dragPoint.y - oldPoint.y, Qt.BottomEdge);
+                tile.resizeBy(dragPoint.x - oldPoint.x, Qt.RightEdge);
+                tile.resizeBy(dragPoint.y - oldPoint.y, Qt.BottomEdge);
                 break;
             }
 
