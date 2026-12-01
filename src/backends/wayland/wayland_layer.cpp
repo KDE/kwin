@@ -199,7 +199,7 @@ bool WaylandLayer::earlyScanoutChecks()
     return test();
 }
 
-bool WaylandLayer::importScanoutBuffer(GraphicsBuffer *buffer, const std::shared_ptr<OutputFrame> &frame)
+bool WaylandLayer::importScanoutBuffer(GraphicsBuffer *buffer, FileDescriptor &&syncFd, const std::shared_ptr<OutputFrame> &frame)
 {
     setBuffer(buffer, Region::infinite());
     return true;

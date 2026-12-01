@@ -213,9 +213,9 @@ bool DrmPipelineLayer::earlyScanoutChecks()
     return true;
 }
 
-bool DrmPipelineLayer::importScanoutBuffer(GraphicsBuffer *buffer, const std::shared_ptr<OutputFrame> &frame)
+bool DrmPipelineLayer::importScanoutBuffer(GraphicsBuffer *buffer, FileDescriptor &&syncFd, const std::shared_ptr<OutputFrame> &frame)
 {
-    m_scanoutBuffer = m_gpu->importBuffer(buffer, FileDescriptor{});
+    m_scanoutBuffer = m_gpu->importBuffer(buffer, std::move(syncFd));
     if (m_scanoutBuffer && m_surface) {
         // TODO: Use absolute frame sequence numbers for indexing the DamageJournal. It's more flexible and less error-prone
         m_surface->damageJournal.clear();

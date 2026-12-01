@@ -112,7 +112,7 @@ bool VirtualDrmLayer::earlyScanoutChecks()
     return true;
 }
 
-bool VirtualDrmLayer::importScanoutBuffer(GraphicsBuffer *buffer, const std::shared_ptr<OutputFrame> &frame)
+bool VirtualDrmLayer::importScanoutBuffer(GraphicsBuffer *buffer, FileDescriptor &&syncFd, const std::shared_ptr<OutputFrame> &frame)
 {
     m_scanoutBuffer = buffer;
     return true;

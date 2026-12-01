@@ -113,7 +113,7 @@ bool OutputLayer::earlyScanoutChecks()
     return false;
 }
 
-bool OutputLayer::importScanoutBuffer(GraphicsBuffer *buffer, const std::shared_ptr<OutputFrame> &frame)
+bool OutputLayer::importScanoutBuffer(GraphicsBuffer *buffer, FileDescriptor &&syncFd, const std::shared_ptr<OutputFrame> &frame)
 {
     return false;
 }
