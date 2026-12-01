@@ -11,6 +11,7 @@
 #include "core/drm_formats.h"
 #include "core/rendertarget.h"
 #include "kwin_export.h"
+#include "utils/filedescriptor.h"
 
 #include <QObject>
 #include <QPointer>
@@ -106,7 +107,7 @@ public:
     /**
      * Attempts to import the buffer for direct scanout
      */
-    virtual bool importScanoutBuffer(GraphicsBuffer *buffer, const std::shared_ptr<OutputFrame> &frame);
+    virtual bool importScanoutBuffer(GraphicsBuffer *buffer, FileDescriptor &&syncFd, const std::shared_ptr<OutputFrame> &frame);
     /**
      * Returns the item whose buffer is presented directly by display hardware.
      */

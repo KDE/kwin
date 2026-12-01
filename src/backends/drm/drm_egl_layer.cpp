@@ -135,9 +135,9 @@ bool EglGbmLayer::earlyScanoutChecks()
     return true;
 }
 
-bool EglGbmLayer::importScanoutBuffer(GraphicsBuffer *buffer, const std::shared_ptr<OutputFrame> &frame)
+bool EglGbmLayer::importScanoutBuffer(GraphicsBuffer *buffer, FileDescriptor &&syncFd, const std::shared_ptr<OutputFrame> &frame)
 {
-    m_scanoutBuffer = gpu()->importBuffer(buffer, FileDescriptor{});
+    m_scanoutBuffer = gpu()->importBuffer(buffer, std::move(syncFd));
     if (m_scanoutBuffer) {
         m_surface.forgetDamage(); // TODO: Use absolute frame sequence numbers for indexing the DamageJournal. It's more flexible and less error-prone
     }
