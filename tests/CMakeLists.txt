@@ -39,21 +39,22 @@ include_directories(${CMAKE_CURRENT_BINARY_DIR})
 add_executable(xdgactivationtest-qt6 xdgactivationtest-qt6.cpp)
 target_link_libraries(xdgactivationtest-qt6 Qt6::Widgets)
 
+add_library(KWinFakeOutput STATIC fakeoutput.cpp)
+target_link_libraries(KWinFakeOutput kwin)
+
 set(testServer_SRCS
     waylandservertest.cpp
-    fakeoutput.cpp
     )
 add_executable(testServer ${testServer_SRCS})
-target_link_libraries(testServer kwin Qt::CorePrivate)
+target_link_libraries(testServer KWinFakeOutput kwin Qt::CorePrivate)
 
 find_package(Qt6Widgets ${QT_MIN_VERSION} CONFIG QUIET)
 if (TARGET Qt::Widgets)
     set(testRenderingServer_SRCS
         renderingservertest.cpp
-        fakeoutput.cpp
         )
     add_executable(testRenderingServer ${testRenderingServer_SRCS})
-    target_link_libraries(testRenderingServer kwin Qt::Core Qt::Widgets)
+    target_link_libraries(testRenderingServer KWinFakeOutput kwin Qt::Core Qt::Widgets)
 endif()
 
 add_executable(copyClient copyclient.cpp)

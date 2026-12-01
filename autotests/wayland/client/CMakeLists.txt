@@ -3,10 +3,9 @@
 ########################################################
 set( testWaylandOutput_SRCS
         test_wayland_output.cpp
-        ${PROJECT_SOURCE_DIR}/tests/fakeoutput.cpp
     )
 add_executable(testWaylandOutput ${testWaylandOutput_SRCS})
-target_link_libraries( testWaylandOutput Qt::Test Qt::Gui Plasma::KWaylandClient kwin Wayland::Client Wayland::Server)
+target_link_libraries( testWaylandOutput KWinFakeOutput Qt::Test Qt::Gui Plasma::KWaylandClient kwin Wayland::Client Wayland::Server)
 add_test(NAME kwayland-testWaylandOutput COMMAND testWaylandOutput)
 ecm_mark_as_test(testWaylandOutput)
 
@@ -15,10 +14,9 @@ ecm_mark_as_test(testWaylandOutput)
 ########################################################
 set( testWaylandSurface_SRCS
         test_wayland_surface.cpp
-        ${PROJECT_SOURCE_DIR}/tests/fakeoutput.cpp
     )
 add_executable(testWaylandSurface ${testWaylandSurface_SRCS})
-target_link_libraries( testWaylandSurface Qt::Test Qt::Gui Plasma::KWaylandClient kwin Wayland::Client Wayland::Server)
+target_link_libraries( testWaylandSurface KWinFakeOutput Qt::Test Qt::Gui Plasma::KWaylandClient kwin Wayland::Client Wayland::Server)
 add_test(NAME kwayland-testWaylandSurface COMMAND testWaylandSurface)
 ecm_mark_as_test(testWaylandSurface)
 
@@ -192,9 +190,8 @@ ecm_mark_as_test(testPlasmaActivities)
 ########################################################
 set( testXdgOutput_SRCS
         test_xdg_output.cpp
-        ${PROJECT_SOURCE_DIR}/tests/fakeoutput.cpp
     )
 add_executable(testXdgOutput ${testXdgOutput_SRCS})
-target_link_libraries( testXdgOutput Qt::Test Qt::Gui Plasma::KWaylandClient kwin Wayland::Client Wayland::Server)
+target_link_libraries( testXdgOutput KWinFakeOutput Qt::Test Qt::Gui Plasma::KWaylandClient kwin Wayland::Client Wayland::Server)
 add_test(NAME kwayland-testXdgOutput COMMAND testXdgOutput)
 ecm_mark_as_test(testXdgOutput)
