@@ -1535,6 +1535,15 @@ void OutputConfigurationStore::load()
         if (alreadyExists) {
             continue;
         }
+        // ensure priority values are unique
+        std::ranges::sort(setup.outputs, [](const SetupState &left, const SetupState &right) {
+            return left.priority < right.priority;
+        });
+        int priority = 0;
+        for (SetupState &state : setup.outputs) {
+            state.priority = std::max(state.priority, priority);
+            priority++;
+        }
         m_setups.push_back(setup);
     }
 
