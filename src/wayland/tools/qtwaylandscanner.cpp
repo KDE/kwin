@@ -137,6 +137,10 @@ bool Scanner::parseArguments(int argc, char **argv)
     for (int i = 0; i < argc; ++i)
         args << QByteArray(argv[i]);
 
+    if (args.isEmpty()) {
+        return false;
+    }
+
     m_scannerName = args[0];
 
     if (argc <= 2 || !parseOption(args[1]))
