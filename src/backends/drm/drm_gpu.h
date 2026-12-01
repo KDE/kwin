@@ -45,7 +45,7 @@ class OutputFrame;
 class DrmCommit;
 class RenderDevice;
 
-class DrmLease : public QObject
+class KWIN_EXPORT DrmLease : public QObject
 {
     Q_OBJECT
 
