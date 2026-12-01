@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 09:52+0000\n"
-"PO-Revision-Date: 2026-11-28 07:16-0300\n"
+"PO-Revision-Date: 2026-11-30 09:15-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -59,7 +59,7 @@ msgstr "O mais seguro; atalhos globais não funcionarão em aplicativos X11"
 #, kde-format
 msgctxt "@option:radio Listening for keystrokes is allowed for…"
 msgid "Only the Meta, Control, Alt, and Shift keys"
-msgstr "Apenas teclas Meta, Control, Alt e Shift"
+msgstr "Apenas teclas Meta, Ctrl, Alt e Shift"
 
 #: ui/main.qml:76
 #, kde-format

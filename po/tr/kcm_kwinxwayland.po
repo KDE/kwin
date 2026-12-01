@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 09:52+0000\n"
-"PO-Revision-Date: 2026-10-20 19:43+0300\n"
+"PO-Revision-Date: 2026-11-30 21:23+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -15,16 +15,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 26.08.2\n"
 
 #: ui/main.qml:28
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info:usagetip"
-#| msgid ""
-#| "Legacy X11 apps with global shortcuts and other features accessed while "
-#| "running in the background need to be able to listen for keystrokes all "
-#| "the time.<nl/><nl/>If you use any of these apps, you can choose your "
-#| "preferred balance of security and compatibility here."
+#, kde-kuit-format
 msgctxt "@info:usagetip"
 msgid ""
 "Legacy X11 apps with global shortcuts and other features accessed while "
@@ -34,9 +28,10 @@ msgid ""
 "compatibility here."
 msgstr ""
 "Arka planda çalışan ve global kısayollara ve benzer özelliklere erişen eski "
-"X11 uygulamaları, her zaman düğme basımlarını dinlemeye gereksinim duyarlar."
-"<nl/><nl/>Bu uygulamalardan herhangi birini kullanıyorsanız yeğlediğiniz "
-"güvenlik ayarı ve uyumluluk dengesini buradan kurabilirsiniz."
+"X11 uygulamaları, her zaman düğme basımlarını dinlemeye gereksinim duyarlar. "
+"Bunlar aynı zamanda ekran ölçeklemesini de desteklemezler.<nl/><nl/>Bu "
+"uygulamalardan herhangi birini kullanıyorsanız yeğlediğiniz güvenlik ayarı "
+"ve uyumluluk dengesini buradan kurabilirsiniz."
 
 #: ui/main.qml:49
 #, kde-format
@@ -226,13 +221,13 @@ msgstr ""
 #, kde-format
 msgctxt "@title:group screen scaling/high-dpi"
 msgid "Scaling:"
-msgstr ""
+msgstr "Ölçekleme:"
 
 #: ui/main.qml:213
 #, kde-format
 msgctxt "The apps themselves should scale to fit the displays"
 msgid "Apply scaling themselves"
-msgstr ""
+msgstr "Ölçeklemeyi kendiliğinden uygula"
 
 #: ui/main.qml:223
 #, kde-format
@@ -241,12 +236,14 @@ msgid ""
 "Legacy Applications that support scaling will use it and look crisp, however "
 "those that don’t will not be scaled at all"
 msgstr ""
+"Ölçeklendirmeyi destekleyen eski uygulamalar bunu kullanır ve keskin bir "
+"şekilde görünürler. Desteklemeyenler ise hiçbir şekilde ölçeklenmez."
 
 #: ui/main.qml:228
 #, kde-format
 msgctxt "The system will perform the x11 apps scaling"
 msgid "Scaled by the system"
-msgstr ""
+msgstr "Sistem tarafından ölçeklenir"
 
 #: ui/main.qml:238
 #, kde-format
@@ -255,6 +252,8 @@ msgid ""
 "All legacy applications will be scaled by the system to the correct size, "
 "however they will always look slightly blurry"
 msgstr ""
+"Tüm eski uygulamalar sistem tarafından doğru boyuta ölçeklenirler; ancak "
+"biraz bulanık olarak görüneceklerdir."
 
 #: ui/main.qml:266
 #, kde-format

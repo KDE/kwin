@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-28 01:11+0000\n"
+"POT-Creation-Date: 2026-12-01 01:02+0000\n"
 "PO-Revision-Date: 2026-11-14 11:27+0900\n"
 "Last-Translator: Mint <5602mint@gmail.com>\n"
 "Language-Team: Japanese <kde-jp@kde.org>\n"
@@ -2680,7 +2680,7 @@ msgid "Failed to create PipeWire stream"
 msgstr ""
 
 #: plugins/screenshot/screenshotdbusinterface2.cpp:388
-#: plugins/screenshot/screenshotdbusinterface3.cpp:206
+#: plugins/screenshot/screenshotdbusinterface3.cpp:203
 #, kde-format
 msgid ""
 "Select window to screen shot with left click or enter.\n"
@@ -2688,7 +2688,7 @@ msgid ""
 msgstr ""
 
 #: plugins/screenshot/screenshotdbusinterface2.cpp:406
-#: plugins/screenshot/screenshotdbusinterface3.cpp:221
+#: plugins/screenshot/screenshotdbusinterface3.cpp:218
 #, kde-format
 msgid ""
 "Create screen shot with left click or enter.\n"
@@ -4433,7 +4433,7 @@ msgctxt "Display label: manufacturer + model name"
 msgid "%1 %2"
 msgstr ""
 
-#: workspace.cpp:1896
+#: workspace.cpp:1907
 #, kde-format
 msgctxt "Introductory text shown in the support information."
 msgid ""

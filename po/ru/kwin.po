@@ -23,7 +23,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-28 01:11+0000\n"
+"POT-Creation-Date: 2026-12-01 01:02+0000\n"
 "PO-Revision-Date: 2026-11-13 07:45+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -2709,7 +2709,7 @@ msgid "Failed to create PipeWire stream"
 msgstr "Не удалось создать поток PipeWire"
 
 #: plugins/screenshot/screenshotdbusinterface2.cpp:388
-#: plugins/screenshot/screenshotdbusinterface3.cpp:206
+#: plugins/screenshot/screenshotdbusinterface3.cpp:203
 #, kde-format
 msgid ""
 "Select window to screen shot with left click or enter.\n"
@@ -2720,7 +2720,7 @@ msgstr ""
 "правую кнопку мыши."
 
 #: plugins/screenshot/screenshotdbusinterface2.cpp:406
-#: plugins/screenshot/screenshotdbusinterface3.cpp:221
+#: plugins/screenshot/screenshotdbusinterface3.cpp:218
 #, kde-format
 msgid ""
 "Create screen shot with left click or enter.\n"
@@ -4479,7 +4479,7 @@ msgid "%1 %2"
 msgstr "%1 %2"
 
 # BUGME: please proofread this translation, it's full of worms --aspotashev
-#: workspace.cpp:1896
+#: workspace.cpp:1907
 #, kde-format
 msgctxt "Introductory text shown in the support information."
 msgid ""
