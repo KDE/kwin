@@ -354,14 +354,6 @@ set_package_properties(hwdata PROPERTIES
     URL "https://github.com/vcrhonek/hwdata"
 )
 
-find_package(QAccessibilityClient6 CONFIG)
-set_package_properties(QAccessibilityClient6 PROPERTIES
-    URL "https://commits.kde.org/libqaccessibilityclient"
-    DESCRIPTION "KDE client-side accessibility library"
-    TYPE OPTIONAL
-    PURPOSE "Required to enable accessibility features"
-)
-
 pkg_check_modules(libsystemd IMPORTED_TARGET libsystemd)
 add_feature_info(libsystemd libsystemd_FOUND "Required for detecting sandboxed applications")
 if (TARGET PkgConfig::libsystemd)
@@ -406,7 +398,6 @@ ecm_find_qmlmodule(org.kde.milou)
 
 cmake_dependent_option(KWIN_BUILD_ACTIVITIES "Enable building of KWin with kactivities support" ON "PlasmaActivities_FOUND" OFF)
 cmake_dependent_option(KWIN_BUILD_EIS "Enable building KWin with libeis support" ON "Libeis-1.0_FOUND" OFF)
-cmake_dependent_option(KWIN_BUILD_QACCESSIBILITYCLIENT "Enable building KWin with libqaccessibilitysupport" ON "QAccessibilityClient6_FOUND" OFF)
 cmake_dependent_option(KWIN_BUILD_GAMECONTROLLER "Enable building of KWin Game Controller functionality" ON "libevdev_FOUND" OFF)
 
 include_directories(BEFORE

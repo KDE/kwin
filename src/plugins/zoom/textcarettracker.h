@@ -14,10 +14,6 @@
 #include <QPointF>
 #include <QPointer>
 
-#if KWIN_BUILD_QACCESSIBILITYCLIENT
-#include <qaccessibilityclient/registry.h>
-#endif
-
 namespace KWin
 {
 
@@ -38,14 +34,8 @@ Q_SIGNALS:
     void moved(const QPointF &focus);
 
 private:
-    void subscribeLegacyTextCaretMoved();
-    void unsubscribeLegacyTextCaretMoved();
-
     void tryUpdate();
 
-#if KWIN_BUILD_QACCESSIBILITYCLIENT
-    QAccessibleClient::Registry *m_registry = nullptr;
-#endif
     std::optional<RectF> m_cursorRectangle;
 };
 

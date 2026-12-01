@@ -130,9 +130,6 @@ private:
     bool m_usePatternUpscaler = true;
 
     std::unique_ptr<TextCaretTracker> m_textCaretTracker;
-#if KWIN_BUILD_QACCESSIBILITYCLIENT
-    std::unique_ptr<FocusTracker> m_focusTracker;
-#endif
     std::optional<QPoint> m_focusPoint = std::nullopt;
     QTime m_lastFocusEvent;
     int m_focusDelay = 350; // in milliseconds

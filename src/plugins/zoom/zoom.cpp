@@ -14,7 +14,6 @@
 #include "core/renderviewport.h"
 #include "cursor.h"
 #include "effect/effecthandler.h"
-#include "focustracker.h"
 #include "opengl/glutils.h"
 #include "textcarettracker.h"
 #include "utils/keys.h"
@@ -151,16 +150,6 @@ void ZoomEffect::reconfigure(ReconfigureFlags)
     // Track moving of the mouse.
     m_mouseTracking = MouseTrackingType(ZoomConfig::mouseTracking());
 
-    if (ZoomConfig::enableFocusTracking()) {
-        if (m_targetZoom > 1) {
-            trackFocus();
-        }
-    } else {
-#if KWIN_BUILD_QACCESSIBILITYCLIENT
-        m_focusTracker.reset();
-#endif
-    }
-
     if (ZoomConfig::enableTextCaretTracking()) {
         if (m_targetZoom > 1) {
             trackTextCaret();
@@ -169,7 +158,7 @@ void ZoomEffect::reconfigure(ReconfigureFlags)
         m_textCaretTracker.reset();
     }
 
-    if (!ZoomConfig::enableFocusTracking() && !ZoomConfig::enableTextCaretTracking()) {
+    if (!ZoomConfig::enableTextCaretTracking()) {
         m_focusPoint.reset();
     }
 
@@ -613,9 +602,6 @@ void ZoomEffect::setTargetZoom(double value)
         if (ZoomConfig::enableTextCaretTracking()) {
             trackTextCaret();
         }
-        if (ZoomConfig::enableFocusTracking()) {
-            trackFocus();
-        }
 
         connect(effects, &EffectsHandler::mouseChanged, this, &ZoomEffect::slotMouseChanged);
         m_cursorPoint = effects->cursorPos().toPoint();
@@ -625,9 +611,6 @@ void ZoomEffect::setTargetZoom(double value)
         }
     } else if (!newActive && oldActive) {
         m_textCaretTracker.reset();
-#if KWIN_BUILD_QACCESSIBILITYCLIENT
-        m_focusTracker.reset();
-#endif
         disconnect(effects, &EffectsHandler::mouseChanged, this, &ZoomEffect::slotMouseChanged);
     }
     m_targetZoom = value;
@@ -649,22 +632,6 @@ void ZoomEffect::trackTextCaret()
 {
     m_textCaretTracker = std::make_unique<TextCaretTracker>();
     connect(m_textCaretTracker.get(), &TextCaretTracker::moved, this, &ZoomEffect::moveFocus);
-}
-
-void ZoomEffect::trackFocus()
-{
-#if KWIN_BUILD_QACCESSIBILITYCLIENT
-    // Dbus-based focus tracking is disabled on wayland because libqaccessibilityclient has
-    // blocking dbus calls, which can result in kwin_wayland lockups.
-
-    static bool forceFocusTracking = qEnvironmentVariableIntValue("KWIN_WAYLAND_ZOOM_FORCE_LEGACY_FOCUS_TRACKING");
-    if (!forceFocusTracking) {
-        return;
-    }
-
-    m_focusTracker = std::make_unique<FocusTracker>();
-    connect(m_focusTracker.get(), &FocusTracker::moved, this, &ZoomEffect::moveFocus);
-#endif
 }
 
 } // namespace
