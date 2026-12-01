@@ -19,8 +19,8 @@
 
 #include <QEasingCurve>
 #include <QIcon>
+#include <QPair>
 #include <QSet>
-#include <utility>
 
 #include <QHash>
 #include <QList>
@@ -88,7 +88,7 @@ struct PointerButtonEvent;
 class InputDevice;
 class InputDeviceTabletTool;
 
-typedef std::pair<QString, Effect *> EffectPair;
+typedef QPair<QString, Effect *> EffectPair;
 
 /**
  * EffectWindow::setData() and EffectWindow::data() global roles.

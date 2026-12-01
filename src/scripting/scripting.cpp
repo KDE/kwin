@@ -726,7 +726,7 @@ LoadScriptList KWin::Scripting::queryScriptsToLoad()
             qCDebug(KWIN_SCRIPTING) << "Could not find script file for " << pluginName;
             continue;
         }
-        scriptsToLoad << std::make_pair(javaScript, std::make_pair(file, pluginName));
+        scriptsToLoad << qMakePair(javaScript, qMakePair(file, pluginName));
     }
 
     return scriptsToLoad;

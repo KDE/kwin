@@ -55,7 +55,7 @@ public:
 
     KeyboardShortcutsInhibitManagerV1Interface *q;
     Display *const m_display;
-    QHash<std::pair<SurfaceInterface *, SeatInterface *>, KeyboardShortcutsInhibitorV1Interface *> m_inhibitors;
+    QHash<QPair<SurfaceInterface *, SeatInterface *>, KeyboardShortcutsInhibitorV1Interface *> m_inhibitors;
 
 protected:
     void zwp_keyboard_shortcuts_inhibit_manager_v1_destroy(Resource *resource) override;

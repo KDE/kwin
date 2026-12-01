@@ -170,7 +170,7 @@ void EGLPlatformContext::updateFormatFromContext()
 
     GLint value;
 
-    if (m_format.version() >= std::make_pair(3, 0)) {
+    if (m_format.version() >= qMakePair(3, 0)) {
         glGetIntegerv(GL_CONTEXT_FLAGS, &value);
         if (!(value & GL_CONTEXT_FLAG_FORWARD_COMPATIBLE_BIT)) {
             m_format.setOption(QSurfaceFormat::DeprecatedFunctions);
@@ -182,7 +182,7 @@ void EGLPlatformContext::updateFormatFromContext()
         m_format.setOption(QSurfaceFormat::DeprecatedFunctions);
     }
 
-    if (m_format.version() >= std::make_pair(3, 2)) {
+    if (m_format.version() >= qMakePair(3, 2)) {
         glGetIntegerv(GL_CONTEXT_PROFILE_MASK, &value);
         if (value & GL_CONTEXT_CORE_PROFILE_BIT) {
             m_format.setProfile(QSurfaceFormat::CoreProfile);

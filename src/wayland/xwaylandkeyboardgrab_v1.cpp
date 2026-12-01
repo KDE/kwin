@@ -22,7 +22,7 @@ class XWaylandKeyboardGrabManagerV1InterfacePrivate : QtWaylandServer::zwp_xwayl
 public:
     XWaylandKeyboardGrabManagerV1InterfacePrivate(Display *display, XWaylandKeyboardGrabManagerV1Interface *q);
     XWaylandKeyboardGrabManagerV1Interface *const q;
-    QHash<std::pair<const SurfaceInterface *, const SeatInterface *>, XWaylandKeyboardGrabV1Interface *> m_grabs;
+    QHash<QPair<const SurfaceInterface *, const SeatInterface *>, XWaylandKeyboardGrabV1Interface *> m_grabs;
 
 protected:
     void zwp_xwayland_keyboard_grab_manager_v1_destroy(Resource *resource) override;

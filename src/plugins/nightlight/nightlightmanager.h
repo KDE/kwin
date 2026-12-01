@@ -17,7 +17,7 @@
 
 #include <QDateTime>
 #include <QObject>
-#include <utility>
+#include <QPair>
 
 class KDarkLightScheduleProvider;
 class KSystemClockSkewNotifier;
@@ -30,7 +30,7 @@ class NightLightDBusInterface;
 class NightLightSettings;
 class NightLightState;
 
-typedef std::pair<QDateTime, QDateTime> DateTimes;
+typedef QPair<QDateTime, QDateTime> DateTimes;
 
 /**
  * This enum type is used to specify operation mode of the night light manager.
