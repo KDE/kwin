@@ -320,8 +320,7 @@ void DrmTest::init()
     QVERIFY(Test::setupWaylandConnection(Test::AdditionalWaylandInterface::PresentationTime
                                          | Test::AdditionalWaylandInterface::Seat
                                          | Test::AdditionalWaylandInterface::CursorShapeV1
-                                         | Test::AdditionalWaylandInterface::LinuxDmabuf
-                                         | Test::AdditionalWaylandInterface::Viewporter));
+                                         | Test::AdditionalWaylandInterface::LinuxDmabuf));
 
     const auto allOutputs = kwinApp()->outputBackend()->outputs();
     QVERIFY(!allOutputs.isEmpty());

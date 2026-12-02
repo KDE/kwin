@@ -104,6 +104,8 @@ namespace WaylandClient
 
 class LinuxDmabufV1;
 class Viewporter;
+class Viewport;
+class SinglePixelBufferManager;
 
 }
 
@@ -837,12 +839,11 @@ enum class AdditionalWaylandInterface : uint64_t {
     XdgToplevelDragV1 = 1 << 30,
     LinuxDmabuf = 1ull << 31,
     ColorRepresentation = 1ull << 32,
-    Viewporter = 1ull << 33,
-    AlphaModifierV1 = 1ull << 34,
-    TearingControlV1 = 1ull << 35,
-    CommitTiming = 1ull << 36,
-    PointerWarp = 1ull << 37,
-    XdgToplevelTagV1 = 1ull << 38,
+    AlphaModifierV1 = 1ull << 33,
+    TearingControlV1 = 1ull << 34,
+    CommitTiming = 1ull << 35,
+    PointerWarp = 1ull << 36,
+    XdgToplevelTagV1 = 1ull << 37,
 };
 Q_DECLARE_FLAGS(AdditionalWaylandInterfaces, AdditionalWaylandInterface)
 
@@ -1338,6 +1339,7 @@ struct Connection
     std::unique_ptr<WlSeat> kwinSeat;
     std::unique_ptr<CommitTimingManager> commitTiming;
     std::unique_ptr<PointerWarpV1> pointerWarp;
+    std::unique_ptr<WaylandClient::SinglePixelBufferManager> singlePixel;
 };
 
 void keyboardKeyPressed(quint32 key, quint32 time);
@@ -1726,6 +1728,7 @@ public:
     Connection *m_connection = nullptr;
     std::unique_ptr<KWayland::Client::Surface> m_surface;
     std::unique_ptr<XdgToplevel> m_toplevel;
+    std::unique_ptr<WaylandClient::Viewport> m_viewport;
     Window *m_window = nullptr;
 };
 

@@ -18,8 +18,10 @@
 #include "input_event.h"
 #include "inputmethod.h"
 #include "wayland-client/linuxdmabuf.h"
+#include "wayland-client/singlepixel.h"
 #include "wayland-client/viewporter.h"
 #include "wayland-linux-dmabuf-v1-client-protocol.h"
+#include "wayland-single-pixel-buffer-v1-client-protocol.h"
 #include "wayland-viewporter-client-protocol.h"
 #include "wayland-zkde-screencast-unstable-v1-client-protocol.h"
 #include "wayland/display.h"
@@ -592,9 +594,6 @@ std::unique_ptr<Connection> Connection::setup(int socket, AdditionalWaylandInter
         if (flags & AdditionalWaylandInterface::ColorRepresentation && interface == wp_color_representation_manager_v1_interface.name) {
             c->colorRepresentation = std::make_unique<ColorRepresentationV1>(*c->registry, name, version);
         }
-        if (flags & AdditionalWaylandInterface::Viewporter && interface == wp_viewporter_interface.name) {
-            c->viewporter = std::make_unique<WaylandClient::Viewporter>(*c->registry, name, 1u);
-        }
         if (flags & AdditionalWaylandInterface::AlphaModifierV1 && interface == wp_alpha_modifier_v1_interface.name) {
             c->alphaModifier = std::make_unique<AlphaModifierV1>(*c->registry, name, version);
         }
@@ -609,6 +608,12 @@ std::unique_ptr<Connection> Connection::setup(int socket, AdditionalWaylandInter
         }
         if ((flags & AdditionalWaylandInterface::PointerWarp) && interface == wp_pointer_warp_v1_interface.name) {
             c->pointerWarp = std::make_unique<PointerWarpV1>(*c->registry, name, version);
+        }
+        if (interface == wp_viewporter_interface.name) {
+            c->viewporter = std::make_unique<WaylandClient::Viewporter>(*c->registry, name, 1u);
+        }
+        if (interface == wp_single_pixel_buffer_manager_v1_interface.name) {
+            c->singlePixel = std::make_unique<WaylandClient::SinglePixelBufferManager>(*c->registry, name, version);
         }
     });
 
@@ -758,6 +763,7 @@ Connection::~Connection()
     kwinSeat.reset();
     commitTiming.reset();
     pointerWarp.reset();
+    singlePixel.reset();
 
     delete queue; // Must be destroyed last
     queue = nullptr;
@@ -2933,6 +2939,7 @@ XdgToplevelWindow::XdgToplevelWindow(Connection *connection, const std::function
     : m_connection(connection)
     , m_surface(createSurface(connection->compositor))
     , m_toplevel(createXdgToplevelSurface(connection->xdgShell, m_surface.get(), setup))
+    , m_viewport(connection->viewporter->createViewport(*m_surface))
 {
 }
 
@@ -2942,6 +2949,7 @@ XdgToplevelWindow::XdgToplevelWindow(Connection *connection, const std::function
     , m_toplevel(createXdgToplevelSurface(connection->xdgShell, m_surface.get(), [this, &setup](XdgToplevel *toplevel) {
         setup(m_surface.get(), toplevel);
     }))
+    , m_viewport(connection->viewporter->createViewport(*m_surface))
 {
 }
 
@@ -2956,7 +2964,19 @@ XdgToplevelWindow::~XdgToplevelWindow()
 
 bool XdgToplevelWindow::show(const QSize &size, const QColor &color)
 {
-    m_window = renderAndWaitForShown(m_connection->shm, m_surface.get(), size, color);
+    QSignalSpy windowAddedSpy(workspace(), &Workspace::windowAdded);
+    if (!windowAddedSpy.isValid()) {
+        return false;
+    }
+    m_surface->attachBuffer(m_connection->singlePixel->create(color));
+    m_surface->damageBuffer(QRect(QPoint(0, 0), QSize(1, 1)));
+    m_viewport->setDestination(size);
+    m_surface->commit(KWayland::Client::Surface::CommitFlag::None);
+    flushWaylandConnection();
+    if (!windowAddedSpy.wait()) {
+        return false;
+    }
+    m_window = windowAddedSpy.first().first().value<Window *>();
     return m_window != nullptr;
 }
 
@@ -3013,7 +3033,10 @@ std::optional<QSize> XdgToplevelWindow::handleConfigure(const QColor &color)
         m_surface->commit(KWayland::Client::Surface::CommitFlag::None);
         return ret;
     }
-    Test::render(m_connection->shm, m_surface.get(), toplevelConfigure.last().at(0).toSize(), color);
+    m_surface->attachBuffer(m_connection->singlePixel->create(color));
+    m_surface->damageBuffer(QRect(QPoint(0, 0), QSize(1, 1)));
+    m_viewport->setDestination(ret);
+    m_surface->commit(KWayland::Client::Surface::CommitFlag::None);
     QSignalSpy frameGeometryChanged(m_window, &KWin::Window::frameGeometryChanged);
     if (!frameGeometryChanged.wait()) {
         return std::nullopt;

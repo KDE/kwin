@@ -6,8 +6,9 @@ qt6_generate_wayland_protocol_client_sources(KWinIntegrationTestFramework
     PRIVATE_CODE
     NO_INCLUDE_CORE_ONLY
     FILES
-        ${WaylandProtocols_DATADIR}/unstable/input-method/input-method-unstable-v1.xml
         ${WaylandProtocols_DATADIR}/stable/linux-dmabuf/linux-dmabuf-v1.xml
+        ${WaylandProtocols_DATADIR}/staging/single-pixel-buffer/single-pixel-buffer-v1.xml
+        ${WaylandProtocols_DATADIR}/unstable/input-method/input-method-unstable-v1.xml
 )
 qt6_generate_wayland_protocol_client_sources(KWinIntegrationTestFramework
     PRIVATE_CODE
