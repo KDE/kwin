@@ -3119,14 +3119,14 @@ void TestXdgShellWindowRules::testScreenForce()
     changeSet->enabled = false;
     QVERIFY(workspace()->applyOutputConfiguration(config));
 
-    QVERIFY(!outputs.at(1)->isEnabled());
+    QVERIFY(!outputs.at(1)->currentEnable());
     QCOMPARE(m_window->output()->name(), outputs.at(0)->name());
 
     // Enable the output and check that the window is moved there again
     changeSet->enabled = true;
     QVERIFY(workspace()->applyOutputConfiguration(config));
 
-    QVERIFY(outputs.at(1)->isEnabled());
+    QVERIFY(outputs.at(1)->currentEnable());
     QCOMPARE(m_window->output()->name(), outputs.at(1)->name());
 
     // Close and reopen the window.

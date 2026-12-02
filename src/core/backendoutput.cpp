@@ -247,6 +247,7 @@ void BackendOutput::applyChanges(const OutputConfiguration &config)
 
     State next = m_state;
     next.enabled = props->enabled.value_or(m_state.enabled);
+    next.enableSetting = props->enableSetting.value_or(m_state.enableSetting);
     next.transform = props->transform.value_or(m_state.transform);
     next.position = props->pos.value_or(m_state.position);
     next.scale = props->scale.value_or(m_state.scale);
@@ -279,9 +280,14 @@ void BackendOutput::resize(const QSize &size, std::optional<qreal> scale)
     Q_ASSERT(false);
 }
 
-bool BackendOutput::isEnabled() const
+bool BackendOutput::currentEnable() const
 {
     return m_state.enabled;
+}
+
+bool BackendOutput::enableSetting() const
+{
+    return m_state.enableSetting;
 }
 
 QString BackendOutput::description() const

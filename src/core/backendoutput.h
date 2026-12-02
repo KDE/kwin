@@ -157,7 +157,8 @@ public:
     /**
      * Returns @c true if the output is enabled; otherwise returns @c false.
      */
-    bool isEnabled() const;
+    bool currentEnable() const;
+    bool enableSetting() const;
 
     /**
      * Returns the position setting of this output
@@ -485,6 +486,7 @@ protected:
         DpmsMode dpmsMode = DpmsMode::On;
         SubPixel subPixel = SubPixel::Unknown;
         bool enabled = false;
+        bool enableSetting = false;
         uint32_t overscan = 0;
         RgbRange rgbRange = RgbRange::Automatic;
         bool wideColorGamut = false;

@@ -1188,16 +1188,16 @@ void OutputChangesTest::testLaptopLidClosed()
 
     auto timestamp = 1ms;
     Q_EMIT lidSwitch->switchToggle(SwitchState::Off, timestamp++, lidSwitch.get());
-    QVERIFY(internal->isEnabled());
-    QVERIFY(external->isEnabled());
+    QVERIFY(internal->currentEnable());
+    QVERIFY(external->currentEnable());
 
     Q_EMIT lidSwitch->switchToggle(SwitchState::On, timestamp++, lidSwitch.get());
-    QVERIFY(!internal->isEnabled());
-    QVERIFY(external->isEnabled());
+    QVERIFY(!internal->currentEnable());
+    QVERIFY(external->currentEnable());
 
     Q_EMIT lidSwitch->switchToggle(SwitchState::Off, timestamp++, lidSwitch.get());
-    QVERIFY(internal->isEnabled());
-    QVERIFY(external->isEnabled());
+    QVERIFY(internal->currentEnable());
+    QVERIFY(external->currentEnable());
 
     input()->removeInputDevice(lidSwitch.get());
 }
@@ -2327,13 +2327,13 @@ void OutputChangesTest::testMirroring()
 
     auto timestamp = 1ms;
     Q_EMIT lidSwitch.switchToggle(SwitchState::On, timestamp++, &lidSwitch);
-    QVERIFY(!internal->isEnabled());
-    QVERIFY(external->isEnabled());
+    QVERIFY(!internal->currentEnable());
+    QVERIFY(external->currentEnable());
     QCOMPARE(external->deviceOffset(), QPoint());
 
     Q_EMIT lidSwitch.switchToggle(SwitchState::Off, timestamp++, &lidSwitch);
-    QVERIFY(internal->isEnabled());
-    QVERIFY(external->isEnabled());
+    QVERIFY(internal->currentEnable());
+    QVERIFY(external->currentEnable());
     QCOMPARE(external->deviceOffset(), deviceOffset);
 
     input()->removeInputDevice(&lidSwitch);
@@ -2589,7 +2589,7 @@ void OutputChangesTest::testFailureToApply()
 
     backend->setOutputChangeCheck([](const OutputConfiguration &config) -> std::expected<void, OutputError> {
         for (const auto &[output, changeSet] : config.m_properties) {
-            if (output->name() == "Virtual-TEST-2" && changeSet->enabled.value_or(output->isEnabled())) {
+            if (output->name() == "Virtual-TEST-2" && changeSet->enabled.value_or(output->currentEnable())) {
                 return std::unexpected(OutputError{
                     .code = OutputErrorCode::Other,
                     .message = QStringLiteral("test failed"),
@@ -2608,7 +2608,7 @@ void OutputChangesTest::testFailureToApply()
 
     backend->setOutputChangeCheck({});
 
-    QVERIFY(!hotplug->isEnabled());
+    QVERIFY(!hotplug->currentEnable());
     QEXPECT_FAIL("", "This is currently broken", TestFailMode::Abort);
     QCOMPARE(hotplug->uuid(), uuid);
     QCOMPARE(hotplug->scaleSetting(), 2.0);
