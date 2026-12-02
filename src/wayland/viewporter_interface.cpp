@@ -105,7 +105,7 @@ void ViewportInterface::wp_viewport_set_source(Resource *resource, wl_fixed_t x_
     }
 
     SurfaceInterfacePrivate *surfacePrivate = SurfaceInterfacePrivate::get(surface);
-    surfacePrivate->pending->viewport.sourceGeometry = RectF(x, y, width, height).scaled(1.0 / surface->clientToCompositorScale());
+    surfacePrivate->pending->viewport.sourceGeometry = RectF(x, y, width, height);
     surfacePrivate->pending->committed |= SurfaceState::Field::SourceGeometry;
 }
 
