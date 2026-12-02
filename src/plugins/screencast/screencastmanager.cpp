@@ -64,7 +64,13 @@ void ScreencastManager::streamVirtualOutput(ScreencastStreamV1Interface *stream,
                                             double scale,
                                             ScreencastV1Interface::CursorMode mode)
 {
-    auto output = kwinApp()->outputBackend()->createVirtualOutput(name, description, size, scale);
+    auto output = kwinApp()->outputBackend()->createVirtualOutput(OutputBackend::VirtualOutputParams{
+        .name = name,
+        .description = description,
+        .size = size,
+        .scale = scale,
+        .allowDisabling = false,
+    });
     // Only the stream that created the virtual output can resize it. Other streams of the
     // same output, e.g. a screen share started through the portal, must not change it.
     streamOutput(stream, workspace()->findOutput(output), mode, true);

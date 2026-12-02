@@ -56,7 +56,15 @@ public:
      */
     virtual QString supportInformation() const;
 
-    virtual BackendOutput *createVirtualOutput(const QString &name, const QString &description, const QSize &size, qreal scale);
+    struct VirtualOutputParams
+    {
+        QString name;
+        QString description;
+        QSize size;
+        qreal scale = 1.0;
+        bool allowDisabling = true;
+    };
+    virtual BackendOutput *createVirtualOutput(const VirtualOutputParams &params);
     virtual void removeVirtualOutput(BackendOutput *output);
 
     /**

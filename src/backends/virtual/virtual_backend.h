@@ -30,7 +30,7 @@ public:
 
     bool initialize() override;
 
-    BackendOutput *createVirtualOutput(const QString &name, const QString &description, const QSize &size, qreal scale) override;
+    BackendOutput *createVirtualOutput(const VirtualOutputParams &params) override;
     void removeVirtualOutput(BackendOutput *output) override;
 
     struct OutputInfo
