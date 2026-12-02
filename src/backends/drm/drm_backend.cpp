@@ -389,8 +389,7 @@ size_t DrmBackend::gpuCount() const
 
 std::expected<void, OutputError> DrmBackend::applyOutputChanges(const OutputConfiguration &config)
 {
-    QList<DrmOutput *> toBeEnabled;
-    QList<DrmOutput *> toBeDisabled;
+    QList<DrmOutput *> changed;
     for (const auto &gpu : m_gpus) {
         const auto outputs = gpu->drmOutputs();
         for (DrmOutput *output : outputs) {
@@ -399,32 +398,18 @@ std::expected<void, OutputError> DrmBackend::applyOutputChanges(const OutputConf
             }
             if (const auto changeset = config.constChangeSet(output)) {
                 output->queueChanges(changeset);
-                if (changeset->enabled.value_or(output->currentEnable())) {
-                    toBeEnabled << output;
-                } else {
-                    toBeDisabled << output;
-                }
+                changed.push_back(output);
             }
         }
         const auto ret = gpu->testPendingConfiguration();
         if (!ret) {
-            for (DrmOutput *output : std::as_const(toBeEnabled)) {
-                output->revertQueuedChanges();
-            }
-            for (DrmOutput *output : std::as_const(toBeDisabled)) {
+            for (DrmOutput *output : std::as_const(changed)) {
                 output->revertQueuedChanges();
             }
             return ret;
         }
     }
-    // first, apply changes to drm outputs.
-    // This may remove the placeholder output and thus change m_outputs!
-    for (DrmOutput *output : std::as_const(toBeEnabled)) {
-        if (const auto changeset = config.constChangeSet(output)) {
-            output->applyQueuedChanges(changeset);
-        }
-    }
-    for (DrmOutput *output : std::as_const(toBeDisabled)) {
+    for (DrmOutput *output : std::as_const(changed)) {
         if (const auto changeset = config.constChangeSet(output)) {
             output->applyQueuedChanges(changeset);
         }
@@ -432,7 +417,6 @@ std::expected<void, OutputError> DrmBackend::applyOutputChanges(const OutputConf
     for (const auto &gpu : m_gpus) {
         gpu->releaseUnusedBuffers();
     }
-    // only then apply changes to the virtual outputs
     for (DrmVirtualOutput *output : std::as_const(m_virtualOutputs)) {
         output->applyChanges(config);
     }

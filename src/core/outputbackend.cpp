@@ -35,21 +35,7 @@ std::unique_ptr<InputBackend> OutputBackend::createInputBackend()
 std::expected<void, OutputError> OutputBackend::applyOutputChanges(const OutputConfiguration &config)
 {
     const auto availableOutputs = outputs();
-    QList<BackendOutput *> toBeEnabledOutputs;
-    QList<BackendOutput *> toBeDisabledOutputs;
     for (BackendOutput *output : availableOutputs) {
-        if (const auto changeset = config.constChangeSet(output)) {
-            if (changeset->enabled.value_or(output->currentEnable())) {
-                toBeEnabledOutputs << output;
-            } else {
-                toBeDisabledOutputs << output;
-            }
-        }
-    }
-    for (BackendOutput *output : toBeEnabledOutputs) {
-        output->applyChanges(config);
-    }
-    for (BackendOutput *output : toBeDisabledOutputs) {
         output->applyChanges(config);
     }
     return {};
