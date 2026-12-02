@@ -46,7 +46,7 @@ public:
     Session *session() const override;
 
     QString supportInformation() const override;
-    BackendOutput *createVirtualOutput(const QString &name, const QString &description, const QSize &size, double scale) override;
+    BackendOutput *createVirtualOutput(const VirtualOutputParams &params) override;
     void removeVirtualOutput(BackendOutput *output) override;
 
     DrmGpu *findGpu(dev_t deviceId) const;

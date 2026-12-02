@@ -64,7 +64,13 @@ void ScreencastManager::streamVirtualOutput(ScreencastStreamV1Interface *stream,
                                             double scale,
                                             ScreencastV1Interface::CursorMode mode)
 {
-    auto output = kwinApp()->outputBackend()->createVirtualOutput(name, description, size, scale);
+    auto output = kwinApp()->outputBackend()->createVirtualOutput(OutputBackend::VirtualOutputParams{
+        .name = name,
+        .description = description,
+        .size = size,
+        .scale = scale,
+        .allowDisabling = false,
+    });
     streamOutput(stream, workspace()->findOutput(output), mode);
     connect(stream, &ScreencastStreamV1Interface::finished, output, [output] {
         kwinApp()->outputBackend()->removeVirtualOutput(output);

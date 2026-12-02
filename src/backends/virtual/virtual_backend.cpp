@@ -36,14 +36,18 @@ bool VirtualBackend::initialize()
     return true;
 }
 
-BackendOutput *VirtualBackend::createVirtualOutput(const QString &name, const QString &description, const QSize &size, qreal scale)
+BackendOutput *VirtualBackend::createVirtualOutput(const VirtualOutputParams &params)
 {
-    return addOutput(OutputInfo{
-        .size = size,
-        .scale = scale,
+    OutputInfo info{
+        .size = params.size,
+        .scale = params.scale,
         .capabilities = BackendOutput::Capability::CustomModes,
-        .connectorName = QStringLiteral("Virtual-") + name,
-    });
+        .connectorName = QStringLiteral("Virtual-") + params.name,
+    };
+    if (params.allowDisabling) {
+        info.capabilities |= BackendOutput::Capability::Disable;
+    }
+    return addOutput(info);
 }
 
 void VirtualBackend::removeVirtualOutput(BackendOutput *output)

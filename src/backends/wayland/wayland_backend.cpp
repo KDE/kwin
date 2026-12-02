@@ -624,9 +624,13 @@ QList<BackendOutput *> WaylandBackend::outputs() const
     return m_outputs | std::ranges::to<QList<BackendOutput *>>();
 }
 
-BackendOutput *WaylandBackend::createVirtualOutput(const QString &name, const QString &description, const QSize &size, double scale)
+BackendOutput *WaylandBackend::createVirtualOutput(const VirtualOutputParams &params)
 {
-    const auto output = createOutput(name, size * scale, scale, false, {});
+    BackendOutput::Capabilities caps;
+    if (params.allowDisabling) {
+        caps |= BackendOutput::Capability::Disable;
+    }
+    const auto output = createOutput(params.name, params.size * params.scale, params.scale, false, caps);
     Q_EMIT outputsQueried();
     return output;
 }

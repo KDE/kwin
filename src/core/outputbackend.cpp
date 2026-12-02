@@ -66,7 +66,7 @@ BackendOutput *OutputBackend::findOutput(const QString &name) const
     return nullptr;
 }
 
-BackendOutput *OutputBackend::createVirtualOutput(const QString &name, const QString &description, const QSize &size, double scale)
+BackendOutput *OutputBackend::createVirtualOutput(const VirtualOutputParams &params)
 {
     return nullptr;
 }

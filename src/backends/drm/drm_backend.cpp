@@ -346,9 +346,13 @@ QString DrmBackend::supportInformation() const
     return supportInfo;
 }
 
-BackendOutput *DrmBackend::createVirtualOutput(const QString &name, const QString &description, const QSize &size, double scale)
+BackendOutput *DrmBackend::createVirtualOutput(const VirtualOutputParams &params)
 {
-    const auto ret = new DrmVirtualOutput(this, name, description, size, scale, BackendOutput::Capability::CustomModes);
+    BackendOutput::Capabilities caps = BackendOutput::Capability::CustomModes;
+    if (params.allowDisabling) {
+        caps |= BackendOutput::Capability::Disable;
+    }
+    const auto ret = new DrmVirtualOutput(this, params.name, params.description, params.size, params.scale, caps);
     m_virtualOutputs.push_back(ret);
     if (m_renderBackend) {
         ret->recreateLayer();
