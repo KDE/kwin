@@ -51,14 +51,12 @@ MouseMarkEffect::~MouseMarkEffect()
 {
 }
 
-static int width_2 = 1;
 void MouseMarkEffect::reconfigure(ReconfigureFlags)
 {
     m_freedraw_modifiers = Qt::KeyboardModifiers();
     m_arrowdraw_modifiers = Qt::KeyboardModifiers();
     MouseMarkConfig::self()->read();
     width = MouseMarkConfig::lineWidth();
-    width_2 = width / 2;
     color = MouseMarkConfig::color();
     color.setAlphaF(1.0);
     if (MouseMarkConfig::freedrawshift()) {
