@@ -44,6 +44,7 @@ namespace KWin::WaylandClient
 
 class LinuxDmabufV1;
 class Viewporter;
+class SinglePixelBufferManager;
 
 }
 
@@ -82,7 +83,7 @@ public:
     ColorManager *colorManager() const;
     wp_fractional_scale_manager_v1 *fractionalScale() const;
     WaylandClient::Viewporter *viewporter() const;
-    wp_single_pixel_buffer_manager_v1 *singlePixelManager() const;
+    WaylandClient::SinglePixelBufferManager *singlePixelManager() const;
     xdg_toplevel_icon_manager_v1 *toplevelIconManager() const;
     zwp_keyboard_shortcuts_inhibit_manager_v1 *keyboardShortcutsInhibitManager() const;
 
@@ -100,7 +101,7 @@ private:
     wp_tearing_control_manager_v1 *m_tearingControl = nullptr;
     wp_fractional_scale_manager_v1 *m_fractionalScaleV1 = nullptr;
     std::unique_ptr<WaylandClient::Viewporter> m_viewporter;
-    wp_single_pixel_buffer_manager_v1 *m_singlePixelManager = nullptr;
+    std::unique_ptr<WaylandClient::SinglePixelBufferManager> m_singlePixelManager;
     xdg_toplevel_icon_manager_v1 *m_toplevelIconManager = nullptr;
     zwp_keyboard_shortcuts_inhibit_manager_v1 *m_keyboardShortcutsInhibitManager = nullptr;
     std::unique_ptr<ColorManager> m_colorManager;

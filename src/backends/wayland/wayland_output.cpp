@@ -13,6 +13,7 @@
 #include "core/outputlayer.h"
 #include "core/renderbackend.h"
 #include "core/renderloop_p.h"
+#include "wayland-client/singlepixel.h"
 #include "wayland-client/viewporter.h"
 #include "wayland_backend.h"
 #include "wayland_display.h"
@@ -28,7 +29,6 @@
 #include "wayland-fractional-scale-v1-client-protocol.h"
 #include "wayland-keyboard-shortcuts-inhibit-unstable-v1-client-protocol.h"
 #include "wayland-presentation-time-client-protocol.h"
-#include "wayland-single-pixel-buffer-v1-client-protocol.h"
 #include "wayland-tearing-control-v1-client-protocol.h"
 #include "wayland-xdg-toplevel-icon-v1-client-protocol.h"
 #include "workspace.h"
@@ -310,7 +310,7 @@ std::expected<void, OutputError> WaylandOutput::present(const QList<OutputLayer 
     }
     if (!m_mapped) {
         // we only ever want a black background
-        auto buffer = wp_single_pixel_buffer_manager_v1_create_u32_rgba_buffer(m_backend->display()->singlePixelManager(), 0, 0, 0, 0xFFFFFFFF);
+        auto buffer = m_backend->display()->singlePixelManager()->create(Qt::black);
         m_surface->attachBuffer(buffer);
         m_mapped = true;
     }

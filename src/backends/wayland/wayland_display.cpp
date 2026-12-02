@@ -7,6 +7,7 @@
 #include "wayland_display.h"
 #include "utils/memorymap.h"
 #include "wayland-client/linuxdmabuf.h"
+#include "wayland-client/singlepixel.h"
 #include "wayland-client/viewporter.h"
 #include "wayland_logging.h"
 
@@ -182,6 +183,7 @@ WaylandDisplay::~WaylandDisplay()
     m_linuxDmabuf.reset();
     m_colorManager.reset();
     m_viewporter.reset();
+    m_singlePixelManager.reset();
 
     if (m_shm) {
         wl_shm_destroy(m_shm);
@@ -194,9 +196,6 @@ WaylandDisplay::~WaylandDisplay()
     }
     if (m_fractionalScaleV1) {
         wp_fractional_scale_manager_v1_destroy(m_fractionalScaleV1);
-    }
-    if (m_singlePixelManager) {
-        wp_single_pixel_buffer_manager_v1_destroy(m_singlePixelManager);
     }
     if (m_toplevelIconManager) {
         xdg_toplevel_icon_manager_v1_destroy(m_toplevelIconManager);
@@ -360,9 +359,9 @@ wp_fractional_scale_manager_v1 *WaylandDisplay::fractionalScale() const
     return m_fractionalScaleV1;
 }
 
-wp_single_pixel_buffer_manager_v1 *WaylandDisplay::singlePixelManager() const
+WaylandClient::SinglePixelBufferManager *WaylandDisplay::singlePixelManager() const
 {
-    return m_singlePixelManager;
+    return m_singlePixelManager.get();
 }
 
 xdg_toplevel_icon_manager_v1 *WaylandDisplay::toplevelIconManager() const
@@ -426,7 +425,7 @@ void WaylandDisplay::registry_global(void *data, wl_registry *registry, uint32_t
         display->m_subCompositor = std::make_unique<KWayland::Client::SubCompositor>();
         display->m_subCompositor->setup(static_cast<wl_subcompositor *>(wl_registry_bind(registry, name, &wl_subcompositor_interface, 1)));
     } else if (strcmp(interface, wp_single_pixel_buffer_manager_v1_interface.name) == 0) {
-        display->m_singlePixelManager = reinterpret_cast<wp_single_pixel_buffer_manager_v1 *>(wl_registry_bind(registry, name, &wp_single_pixel_buffer_manager_v1_interface, 1));
+        display->m_singlePixelManager = std::make_unique<WaylandClient::SinglePixelBufferManager>(registry, name, 1);
     } else if (strcmp(interface, xdg_toplevel_icon_manager_v1_interface.name) == 0) {
         display->m_toplevelIconManager = reinterpret_cast<xdg_toplevel_icon_manager_v1 *>(wl_registry_bind(registry, name, &xdg_toplevel_icon_manager_v1_interface, 1));
     } else if (strcmp(interface, zwp_keyboard_shortcuts_inhibit_manager_v1_interface.name) == 0) {
