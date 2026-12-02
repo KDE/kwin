@@ -389,6 +389,7 @@ size_t DrmBackend::gpuCount() const
 
 std::expected<void, OutputError> DrmBackend::applyOutputChanges(const OutputConfiguration &config)
 {
+    std::expected<void, OutputError> ret;
     QList<DrmOutput *> changed;
     for (const auto &gpu : m_gpus) {
         const auto outputs = gpu->drmOutputs();
@@ -401,8 +402,8 @@ std::expected<void, OutputError> DrmBackend::applyOutputChanges(const OutputConf
                 changed.push_back(output);
             }
         }
-        const auto ret = gpu->testPendingConfiguration();
-        if (!ret) {
+        ret = gpu->testPendingConfiguration();
+        if (!ret && !config.forceApply) {
             for (DrmOutput *output : std::as_const(changed)) {
                 output->revertQueuedChanges();
             }
@@ -420,7 +421,7 @@ std::expected<void, OutputError> DrmBackend::applyOutputChanges(const OutputConf
     for (DrmVirtualOutput *output : std::as_const(m_virtualOutputs)) {
         output->applyChanges(config);
     }
-    return {};
+    return ret;
 }
 
 void DrmBackend::createOutputLayers(RenderBackend *renderBackend)

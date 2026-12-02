@@ -727,65 +727,108 @@ void Workspace::updateOutputConfiguration()
         return;
     }
 
-    const bool alreadyHaveEnabledOutputs = std::ranges::any_of(outputs, &BackendOutput::currentEnable);
+    auto opt = m_outputConfigStore->queryConfig(outputs, OutputConfigurationStore::Parameters{
+                                                             .isLidClosed = m_lidSwitchTracker->isLidClosed(),
+                                                             .orientation = m_orientationSensor->reading(),
+                                                             .isTabletMode = kwinApp()->tabletModeManager()->effectiveTabletMode(),
+                                                             .isSoftwareRendered = Compositor::self()->primaryDevice()->isSoftwareDevice(),
+                                                         });
+    if (!opt) {
+        // nothing to do
+        return;
+    }
+    auto &[cfg, type] = *opt;
 
-    QList<BackendOutput *> toEnable = outputs;
-    std::expected<void, OutputError> result;
-    do {
-        auto opt = m_outputConfigStore->queryConfig(toEnable, OutputConfigurationStore::Parameters{
-                                                                  .isLidClosed = m_lidSwitchTracker->isLidClosed(),
-                                                                  .orientation = m_orientationSensor->reading(),
-                                                                  .isTabletMode = kwinApp()->tabletModeManager()->effectiveTabletMode(),
-                                                                  .isSoftwareRendered = Compositor::self()->primaryDevice()->isSoftwareDevice(),
-                                                              });
-        if (!opt) {
-            return;
-        }
-        auto &[cfg, type] = *opt;
-
-        for (const auto &output : outputs) {
-            if (!toEnable.contains(output)) {
-                cfg.changeSet(output)->enabled = false;
+    const auto maybeShowOSD = [&]() {
+        if (type == OutputConfigurationStore::ConfigType::Generated) {
+            const bool hasInternal = std::ranges::any_of(outputs, &BackendOutput::isInternal);
+            if (hasInternal && outputs.size() == 2 && kwinApp()->supportsGlobalShortcuts() && !QStandardPaths::isTestModeEnabled()) {
+                // show the OSD with output configuration presets
+                QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kscreen.osdService"),
+                                                                      QStringLiteral("/org/kde/kscreen/osdService"),
+                                                                      QStringLiteral("org.kde.kscreen.osdService"),
+                                                                      QStringLiteral("showActionSelector"));
+                QDBusConnection::sessionBus().asyncCall(message);
             }
         }
+    };
 
-        result = applyOutputConfiguration(cfg);
-        if (result) {
-            if (type == OutputConfigurationStore::ConfigType::Generated) {
-                const bool hasInternal = std::any_of(outputs.begin(), outputs.end(), [](BackendOutput *o) {
-                    return o->isInternal();
-                });
-                if (hasInternal && outputs.size() == 2 && kwinApp()->supportsGlobalShortcuts()
-                    && !QStandardPaths::isTestModeEnabled()) {
-                    // show the OSD with output configuration presets
-                    QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kscreen.osdService"),
-                                                                          QStringLiteral("/org/kde/kscreen/osdService"),
-                                                                          QStringLiteral("org.kde.kscreen.osdService"),
-                                                                          QStringLiteral("showActionSelector"));
-                    QDBusConnection::sessionBus().asyncCall(message);
+    auto result = applyOutputConfiguration(cfg);
+    if (result) {
+        maybeShowOSD();
+        return;
+    }
+
+    const auto attemptFallbacks = [&]() {
+        if (result.error().code == OutputErrorCode::NotActive) {
+            // Nothing we can (or should) do here.
+            // Once the session becomes active, we'll try again.
+            return;
+        }
+
+        // if any outputs were already enabled, just disabling the new ones will most likely work
+        if (std::ranges::any_of(outputs, &BackendOutput::currentEnable)) {
+            for (BackendOutput *output : outputs) {
+                if (!output->currentEnable()) {
+                    const auto change = cfg.changeSet(output);
+                    change->enabled = false;
+                    change->enableSetting = false;
                 }
             }
-            return;
-        }
-        if (result.error().code != OutputErrorCode::NotActive) {
-            if (alreadyHaveEnabledOutputs) {
-                // just keeping the old output configuration is preferable
-                break;
+            result = applyOutputConfiguration(cfg);
+            if (result) {
+                maybeShowOSD();
+                return;
+            } else if (result.error().code == OutputErrorCode::NotActive) {
+                return;
             }
-            toEnable.removeLast();
         }
-    } while (result.error().code != OutputErrorCode::NotActive && !toEnable.isEmpty() && !alreadyHaveEnabledOutputs);
+
+        // if not, or if that failed, try with only one output enabled at a time
+        for (BackendOutput *output : outputs) {
+            for (BackendOutput *other : outputs) {
+                const auto change = cfg.changeSet(other);
+                change->enabled = output == other;
+            }
+            result = applyOutputConfiguration(cfg);
+            if (result) {
+                maybeShowOSD();
+                if (type == OutputConfigurationStore::ConfigType::Generated) {
+                    // for new configs, persist the workaround,
+                    // so we don't have to attempt it again every time
+                    for (BackendOutput *other : outputs) {
+                        const auto change = cfg.changeSet(other);
+                        change->enableSetting = change->enabled;
+                    }
+                }
+                return;
+            } else if (result.error().code == OutputErrorCode::NotActive) {
+                return;
+            }
+        }
+    };
+    attemptFallbacks();
+
+    if (result) {
+        return;
+    }
 
     qCCritical(KWIN_CORE, "Applying output configuration failed: %s", qPrintable(result.error().message));
-    // Update the output order to a fallback list, to avoid dangling pointers
-    updateOutputOrder();
-    // If applying the output configuration failed, brightness devices weren't assigned either.
-    // To prevent dangling pointers, unset removed brightness brightness devices here
-    const auto devices = waylandServer()->externalBrightness()->devices();
+
+    // Not applying any output configuration can lead to really serious problems,
+    // like unintentionally modifying output settings, and leaving outputs with
+    // an empty UUID can lead to critical issues as well.
+    // To avoid that, fall back to temporarily disabling all outputs. The enable
+    // setting is unchanged, so they will be re-enabled on the next config change
     for (BackendOutput *output : outputs) {
-        if (output->brightnessDevice() && !devices.contains(output->brightnessDevice())) {
-            output->unsetBrightnessDevice();
+        if (output->capabilities() & BackendOutput::Capability::Disable) {
+            cfg.changeSet(output)->enabled = false;
         }
+    }
+    cfg.forceApply = true;
+    result = applyOutputConfiguration(cfg);
+    if (!result) {
+        qCCritical(KWIN_CORE, "Disabling all outputs failed: %s", qPrintable(result.error().message));
     }
 }
 

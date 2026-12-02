@@ -8,6 +8,7 @@
 */
 #include "virtual_backend.h"
 
+#include "core/outputconfiguration.h"
 #include "virtual_layer.h"
 #include "virtual_output.h"
 
@@ -133,6 +134,9 @@ std::expected<void, OutputError> VirtualBackend::applyOutputChanges(const Output
     if (m_outputChangeCheck) {
         auto err = m_outputChangeCheck(config);
         if (!err.has_value()) {
+            if (config.forceApply) {
+                std::ignore = OutputBackend::applyOutputChanges(config);
+            }
             return err;
         }
     }
