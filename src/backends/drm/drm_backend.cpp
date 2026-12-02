@@ -360,6 +360,7 @@ size_t DrmBackend::gpuCount() const
 
 std::expected<void, OutputError> DrmBackend::testOutputChanges(const OutputConfiguration &config)
 {
+    std::expected<void, OutputError> ret;
     for (const auto &gpu : m_gpus) {
         const auto outputs = gpu->drmOutputs();
         for (DrmOutput *output : outputs) {
@@ -372,8 +373,8 @@ std::expected<void, OutputError> DrmBackend::testOutputChanges(const OutputConfi
         }
     }
     for (const auto &gpu : m_gpus) {
-        const auto ret = gpu->testPendingConfiguration();
-        if (!ret) {
+        ret = gpu->testPendingConfiguration();
+        if (!ret && !config.forceApply) {
             return ret;
         }
     }
