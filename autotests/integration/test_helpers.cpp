@@ -1104,7 +1104,7 @@ void render(KWayland::Client::ShmPool *shm, KWayland::Client::Surface *surface, 
 {
     QImage img(size, format);
     img.fill(color);
-    render(surface, img);
+    render(shm, surface, img);
 }
 
 void render(KWayland::Client::Surface *surface, const QImage &img)
