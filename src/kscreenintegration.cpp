@@ -205,6 +205,7 @@ std::optional<OutputConfiguration> readOutputConfig(const QList<BackendOutput *>
         if (!outputInfo.isEmpty() || globalOutputInfo.has_value()) {
             // settings that are per output setup:
             props->enabled = outputInfo["enabled"].toBool(true);
+            props->enabledSetting = props->enabled;
             if (outputInfo["primary"].toBool()) {
                 if (!*props->enabled) {
                     qCWarning(KWIN_CORE) << "KScreen config would disable the primary output!";
@@ -247,6 +248,7 @@ std::optional<OutputConfiguration> readOutputConfig(const QList<BackendOutput *>
             }
         } else {
             props->enabled = true;
+            props->enabledSetting = true;
             props->pos = pos;
             props->transform = output->panelOrientation();
         }
@@ -259,7 +261,7 @@ std::optional<OutputConfiguration> readOutputConfig(const QList<BackendOutput *>
     }
 
     bool allDisabled = std::all_of(outputs.begin(), outputs.end(), [&cfg](const auto &output) {
-        return !cfg.changeSet(output)->enabled.value_or(output->isEnabled());
+        return !cfg.changeSet(output)->enabled.value_or(output->currentEnabled());
     });
     if (allDisabled) {
         qCWarning(KWIN_CORE) << "KScreen config would disable all outputs!";

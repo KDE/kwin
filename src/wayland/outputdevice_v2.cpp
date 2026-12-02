@@ -888,7 +888,7 @@ void OutputDeviceV2Interface::updateEdid()
 
 void OutputDeviceV2Interface::updateEnabled()
 {
-    bool enabled = d->m_handle->isEnabled();
+    bool enabled = d->m_handle->currentEnabled();
     if (d->m_enabled != enabled) {
         d->m_enabled = enabled;
         const auto clientResources = d->resourceMap();

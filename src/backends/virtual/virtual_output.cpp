@@ -86,6 +86,7 @@ void VirtualOutput::applyChanges(const OutputConfiguration &config)
 
     State next = m_state;
     next.enabled = props->enabled.value_or(m_state.enabled);
+    next.enabledSetting = props->enabledSetting.value_or(m_state.enabledSetting);
     next.transform = props->transform.value_or(m_state.transform);
     next.position = props->pos.value_or(m_state.position);
     next.scale = props->scale.value_or(m_state.scale);

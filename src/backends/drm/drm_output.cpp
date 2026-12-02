@@ -550,6 +550,7 @@ bool DrmOutput::queueChanges(const std::shared_ptr<OutputChangeSet> &props)
 {
     m_nextState = m_state;
     m_nextState->enabled = props->enabled.value_or(m_state.enabled);
+    m_nextState->enabledSetting = props->enabledSetting.value_or(m_state.enabledSetting);
     m_nextState->position = props->pos.value_or(m_state.position);
     m_nextState->scale = props->scale.value_or(m_state.scale);
     m_nextState->scaleSetting = props->scaleSetting.value_or(m_state.scaleSetting);

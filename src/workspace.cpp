@@ -560,6 +560,14 @@ std::expected<void, OutputError> Workspace::applyOutputConfiguration(OutputConfi
         }
     }
 
+    // enable outputs again that were disabled as a fallback
+    for (BackendOutput *output : m_backendOutputs) {
+        auto changeSet = config.changeSet(output);
+        if (!changeSet->enabled.has_value() && !changeSet->enabledSetting.has_value()) {
+            changeSet->enabled = output->enabledSetting();
+        }
+    }
+
     // if the configuration contains a diabled output, but the output is not disable-able, abort
     for (BackendOutput *output : m_backendOutputs) {
         if (config.changeSet(output)->enabled == false && !(output->capabilities() & BackendOutput::Capability::Disable)) {
@@ -713,9 +721,7 @@ void Workspace::updateOutputConfiguration()
         return;
     }
 
-    const bool alreadyHaveEnabledOutputs = std::ranges::any_of(outputs, [](BackendOutput *o) {
-        return o->isEnabled();
-    });
+    const bool alreadyHaveEnabledOutputs = std::ranges::any_of(outputs, &BackendOutput::currentEnabled);
 
     QList<BackendOutput *> toEnable = outputs;
     std::expected<void, OutputError> result;
@@ -1363,7 +1369,7 @@ LogicalOutput *Workspace::findOutput(LogicalOutput *reference, Direction directi
 
 static bool wantsToManage(const BackendOutput *output)
 {
-    return output->isEnabled() && !output->isNonDesktop();
+    return output->currentEnabled() && !output->isNonDesktop();
 }
 
 LogicalOutput *Workspace::findOutput(const BackendOutput *backendOutput) const
@@ -1481,7 +1487,7 @@ void Workspace::updateOutputs()
         const auto replicationSource = std::ranges::find_if(m_backendOutputs, [output](BackendOutput *other) {
             return other->uuid() == output->replicationSource();
         });
-        if (replicationSource != m_backendOutputs.end() && (*replicationSource)->isEnabled()) {
+        if (replicationSource != m_backendOutputs.end() && (*replicationSource)->currentEnabled()) {
             continue;
         }
         newRelevantBackendOutputs.append(output);
@@ -2063,9 +2069,9 @@ QString Workspace::supportInformation() const
         support.append(QStringLiteral("Screen %1:\n").arg(i));
         support.append(QStringLiteral("---------\n"));
         support.append(QStringLiteral("Name: %1\n").arg(output->name()));
-        support.append(QStringLiteral("Enabled: %1\n").arg(output->isEnabled()));
+        support.append(QStringLiteral("Enabled: %1\n").arg(output->currentEnabled()));
         support.append(QStringLiteral("Scanout Device: %1\n").arg(output->scanoutDevice() ? output->scanoutDevice()->path() : QString()));
-        if (output->isEnabled()) {
+        if (output->currentEnabled()) {
             support.append(QStringLiteral("Geometry: %1,%2,%3x%4\n")
                                .arg(geo.x())
                                .arg(geo.y())
