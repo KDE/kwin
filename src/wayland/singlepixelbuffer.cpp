@@ -82,7 +82,11 @@ const SinglePixelAttributes *SinglePixelClientBuffer::singlePixelAttributes() co
 
 uint32_t SinglePixelClientBuffer::format() const
 {
-    return DRM_FORMAT_ARGB16161616;
+    if (hasAlphaChannel()) {
+        return DRM_FORMAT_ARGB8888;
+    } else {
+        return DRM_FORMAT_XRGB8888;
+    }
 }
 
 uint64_t SinglePixelClientBuffer::modifier() const
