@@ -249,7 +249,6 @@ void StartupFeedbackEffect::start(const Startup &startup)
     }
     // get ratio for bouncing cursor so we don't need to manually calculate the sizes for each icon size
     switch (m_type) {
-    case NoFeedback:
     case BlinkingFeedback:
         m_bounceSizesRatio = 1.0;
         break;
@@ -257,6 +256,9 @@ void StartupFeedbackEffect::start(const Startup &startup)
     case PassiveFeedback:
         m_bounceSizesRatio = iconSize / 16.0;
         break;
+    case NoFeedback:
+    case SpinnerFeedback:
+        Q_UNREACHABLE();
     }
 
     m_item = std::make_unique<ImageItem>(effects->scene()->cursorItem());
