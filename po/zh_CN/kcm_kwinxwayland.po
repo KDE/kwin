@@ -18,13 +18,7 @@ msgstr ""
 "X-Crowdin-File-ID: 43323\n"
 
 #: ui/main.qml:28
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info:usagetip"
-#| msgid ""
-#| "Legacy X11 apps with global shortcuts and other features accessed while "
-#| "running in the background need to be able to listen for keystrokes all "
-#| "the time.<nl/><nl/>If you use any of these apps, you can choose your "
-#| "preferred balance of security and compatibility here."
+#, kde-kuit-format
 msgctxt "@info:usagetip"
 msgid ""
 "Legacy X11 apps with global shortcuts and other features accessed while "
@@ -34,8 +28,8 @@ msgid ""
 "compatibility here."
 msgstr ""
 "旧式 X11 应用程序在后台运行时，为了正常使用全局快捷键和其他功能，它们必须能够"
-"始终监听按键。<nl/><nl/>如果您正在使用这类应用程序，可在此处的设置中对安全性"
-"和兼容性进行权衡。"
+"始终监听按键。此类程序通常不支持屏幕缩放。<nl/><nl/>如果您正在使用这类应用程"
+"序，可在此处的设置中对安全性和兼容性进行权衡。"
 
 #: ui/main.qml:49
 #, kde-format
@@ -210,13 +204,13 @@ msgstr ""
 #, kde-format
 msgctxt "@title:group screen scaling/high-dpi"
 msgid "Scaling:"
-msgstr ""
+msgstr "缩放："
 
 #: ui/main.qml:213
 #, kde-format
 msgctxt "The apps themselves should scale to fit the displays"
 msgid "Apply scaling themselves"
-msgstr ""
+msgstr "由应用程序进行缩放"
 
 #: ui/main.qml:223
 #, kde-format
@@ -225,12 +219,14 @@ msgid ""
 "Legacy Applications that support scaling will use it and look crisp, however "
 "those that don’t will not be scaled at all"
 msgstr ""
+"支持缩放的旧式应用程序将使用内建的缩放功能得到清晰的显示效果，但是不支持缩放"
+"的应用程序将不会进行缩放。"
 
 #: ui/main.qml:228
 #, kde-format
 msgctxt "The system will perform the x11 apps scaling"
 msgid "Scaled by the system"
-msgstr ""
+msgstr "由系统进行缩放"
 
 #: ui/main.qml:238
 #, kde-format
@@ -238,7 +234,7 @@ msgctxt "@info:usagetip"
 msgid ""
 "All legacy applications will be scaled by the system to the correct size, "
 "however they will always look slightly blurry"
-msgstr ""
+msgstr "所有旧式应用程序将由系统缩放到正确的大小，但它们将总是略显模糊。"
 
 #: ui/main.qml:266
 #, kde-format
