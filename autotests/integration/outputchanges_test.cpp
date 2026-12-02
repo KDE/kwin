@@ -158,7 +158,10 @@ private Q_SLOTS:
     void testDpmsWakeDuringSleep();
     void testTemporaryDpmsHotplugEnableChange();
 
-    void testFailureToApply();
+    void testFailureToApplyOneNewOutput();
+    void testFailureToApplyThreeNewOutputs();
+    void testFailureToApplyAllOutputs_data();
+    void testFailureToApplyAllOutputs();
 };
 
 void OutputChangesTest::initTestCase()
@@ -2558,7 +2561,7 @@ void OutputChangesTest::testTemporaryDpmsHotplugEnableChange()
     QCOMPARE(workspace()->dpmsState(), Workspace::DpmsState::Off);
 }
 
-void OutputChangesTest::testFailureToApply()
+void OutputChangesTest::testFailureToApplyOneNewOutput()
 {
     // This test verifies that failing to turn on a hotplugged output
     // properly falls back to the previous config without causing problems
@@ -2614,6 +2617,136 @@ void OutputChangesTest::testFailureToApply()
     QCOMPARE(hotplug->priority(), 5);
 
     backend->removeVirtualOutput(hotplug);
+}
+
+void OutputChangesTest::testFailureToApplyThreeNewOutputs()
+{
+    // This test verifies that if multiple outputs are hotplugged,
+    // but only one can be enabled, workspace does exactly that
+    workspace()->outputConfigureStore()->clear();
+
+    auto backend = qobject_cast<VirtualBackend *>(kwinApp()->outputBackend());
+    backend->setVirtualOutputs({});
+
+    backend->setOutputChangeCheck([](const OutputConfiguration &config) -> std::expected<void, OutputError> {
+        for (const auto &[output, changeSet] : config.m_properties) {
+            if (output->name() != "TEST-3" && changeSet->enabled.value_or(output->currentEnable())) {
+                return std::unexpected(OutputError{
+                    .code = OutputErrorCode::Other,
+                    .message = QStringLiteral("test failed"),
+                });
+            }
+        }
+        return {};
+    });
+
+    Test::setOutputConfig({
+        Test::OutputInfo{
+            .geometry = Rect(0, 0, 1280, 1200),
+            .connectorName = QStringLiteral("TEST-1"),
+        },
+        Test::OutputInfo{
+            .geometry = Rect(0, 0, 1280, 1200),
+            .connectorName = QStringLiteral("TEST-2"),
+        },
+        Test::OutputInfo{
+            .geometry = Rect(0, 0, 1280, 1200),
+            .connectorName = QStringLiteral("TEST-3"),
+        },
+    });
+
+    QCOMPARE(workspace()->outputs().size(), 1);
+    QCOMPARE(workspace()->outputs()[0]->name(), "TEST-3");
+
+    backend->setOutputChangeCheck({});
+}
+
+enum class ResolveMethod {
+    UserConfig,
+    Hotplug,
+};
+
+void OutputChangesTest::testFailureToApplyAllOutputs_data()
+{
+    QTest::addColumn<ResolveMethod>("resolveMethod");
+
+    QTest::addRow("Config change") << ResolveMethod::UserConfig;
+    QTest::addRow("udev event") << ResolveMethod::Hotplug;
+}
+
+void OutputChangesTest::testFailureToApplyAllOutputs()
+{
+    // This test verifies that failing to apply all output changes
+    // doesn't lead to lost output settings or empty UUIDs
+    workspace()->outputConfigureStore()->clear();
+    auto backend = qobject_cast<VirtualBackend *>(kwinApp()->outputBackend());
+
+    Test::setOutputConfig({
+        Test::OutputInfo{
+            .geometry = Rect(0, 0, 1280, 1200),
+            .connectorName = QStringLiteral("TEST-1"),
+        },
+    });
+    {
+        OutputConfiguration config;
+        auto changeset = config.changeSet(backend->outputs()[0]);
+        changeset->scaleSetting = 2.0;
+        changeset->priority = 5;
+        QVERIFY(workspace()->applyOutputConfiguration(config));
+    }
+    const QString uuid = backend->outputs()[0]->uuid();
+
+    backend->setOutputChangeCheck([](const OutputConfiguration &config) -> std::expected<void, OutputError> {
+        return std::unexpected(OutputError{
+            .code = OutputErrorCode::NotActive,
+            .message = QStringLiteral("test failed"),
+        });
+    });
+
+    Test::setOutputConfig({
+        Test::OutputInfo{
+            .geometry = Rect(0, 0, 1280, 1200),
+            .connectorName = QStringLiteral("TEST-1"),
+        },
+        Test::OutputInfo{
+            .geometry = Rect(0, 0, 1280, 1200),
+            .connectorName = QStringLiteral("TEST-2"),
+        },
+    });
+
+    BackendOutput *one = backend->outputs()[0];
+    QCOMPARE(one->name(), "TEST-1");
+    QVERIFY(!one->currentEnable());
+    QCOMPARE(one->uuid(), uuid);
+    QCOMPARE(one->scaleSetting(), 2.0);
+    QCOMPARE(one->priority(), 5);
+
+    BackendOutput *two = backend->outputs()[0];
+    QVERIFY(!two->currentEnable());
+    QVERIFY(!two->uuid().isEmpty());
+
+    QCOMPARE(workspace()->outputs().size(), 1);
+    QVERIFY(workspace()->outputs()[0]->isPlaceholder());
+
+    backend->setOutputChangeCheck({});
+
+    // The next output change should re-enable the outputs
+    QFETCH(ResolveMethod, resolveMethod);
+    if (resolveMethod == ResolveMethod::Hotplug) {
+        const auto tmp = backend->createVirtualOutput(OutputBackend::VirtualOutputParams{
+            .name = "TEST-4",
+            .size = QSize(1280, 1200),
+        });
+        backend->removeVirtualOutput(tmp);
+    } else {
+        OutputConfiguration config;
+        auto changeset = config.changeSet(backend->outputs()[0]);
+        changeset->scaleSetting = 1.0;
+        QVERIFY(workspace()->applyOutputConfiguration(config));
+    }
+
+    QVERIFY(one->currentEnable());
+    QVERIFY(two->currentEnable());
 }
 
 } // namespace KWin
