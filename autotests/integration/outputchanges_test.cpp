@@ -2609,7 +2609,6 @@ void OutputChangesTest::testFailureToApply()
     backend->setOutputChangeCheck({});
 
     QVERIFY(!hotplug->currentEnable());
-    QEXPECT_FAIL("", "This is currently broken", TestFailMode::Abort);
     QCOMPARE(hotplug->uuid(), uuid);
     QCOMPARE(hotplug->scaleSetting(), 2.0);
     QCOMPARE(hotplug->priority(), 5);

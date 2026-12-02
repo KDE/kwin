@@ -95,6 +95,12 @@ public:
     };
     Source source = Source::System;
 
+    /**
+     * Whether or not the configuration should be applied even
+     * if testing it failed, as a fallback when everything else fails.
+     */
+    bool forceApply = false;
+
     std::unordered_map<BackendOutput *, std::shared_ptr<OutputChangeSet>> m_properties;
 };
 
