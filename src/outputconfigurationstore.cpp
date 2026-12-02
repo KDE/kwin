@@ -18,11 +18,15 @@
 #include "utils/orientationsensor.h"
 #include "workspace.h"
 
+#include <QDBusConnection>
+#include <QDBusMessage>
+#include <QDBusVariant>
 #include <QDir>
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QStandardPaths>
 #include <drm_mode.h>
 #include <ranges>
 
@@ -884,6 +888,24 @@ std::shared_ptr<OutputMode> OutputConfigurationStore::chooseMode(BackendOutput *
     }
 }
 
+static QString queryChassis()
+{
+    if (QStandardPaths::isTestModeEnabled()) {
+        return QString();
+    }
+    QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.hostname1"),
+                                                          QStringLiteral("/org/freedesktop/hostname1"),
+                                                          QStringLiteral("org.freedesktop.DBus.Properties"),
+                                                          QStringLiteral("Get"));
+    message << QStringLiteral("org.freedesktop.hostname1") << QStringLiteral("Chassis");
+    QDBusMessage reply = QDBusConnection::systemBus().call(message, QDBus::Block, 1000);
+    if (reply.type() != QDBusMessage::ReplyMessage || reply.arguments().isEmpty()) {
+        qCDebug(KWIN_OUTPUT_CONFIG) << "Could not query the chassis type from hostnamed:" << reply.errorMessage();
+        return QString();
+    }
+    return reply.arguments().constFirst().value<QDBusVariant>().variant().toString();
+}
+
 double OutputConfigurationStore::chooseScale(BackendOutput *output, const QSize &modeSize) const
 {
     if (output->physicalSize().height() < 3 || output->physicalSize().width() < 3) {
@@ -907,11 +929,17 @@ double OutputConfigurationStore::chooseScale(BackendOutput *output, const QSize 
         const bool hasLaptopLid = std::ranges::any_of(input()->devices(), [](const auto &device) {
             return device->isLidSwitch();
         });
-        if (hasLaptopLid) {
+        // NOTE that phones and tablets may expose their hall sensor as a lid switch,
+        // so the chassis type reported by hostnamed (systemd only) takes precedence over the lid
+        static const QString chassisType = queryChassis();
+        bool isPhone = chassisType == QLatin1String("handset") || chassisType == QLatin1String("watch");
+        bool isTablet = chassisType == QLatin1String("tablet");
+        bool isLaptop = !isPhone && !isTablet && hasLaptopLid;
+        if (isLaptop) {
             // laptop screens: usually closer to the face than desktop monitors
             targetDpi = 125;
             minSize = 800;
-        } else if (std::min(output->physicalSize().width(), output->physicalSize().height()) > 90) {
+        } else if (isTablet || (!isPhone && std::min(output->physicalSize().width(), output->physicalSize().height()) > 90)) {
             // tablets and handhelds: closer than laptops, but need a larger minimum size than phones
             targetDpi = 130;
             minSize = 720;
