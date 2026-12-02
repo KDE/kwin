@@ -152,7 +152,9 @@ void OutputConfigurationV2Interface::kde_output_configuration_v2_enable(Resource
         return;
     }
     if (OutputDeviceV2Interface *output = OutputDeviceV2Interface::get(outputdevice)) {
-        config.changeSet(output->handle())->enabled = enable;
+        const auto change = config.changeSet(output->handle());
+        change->enabled = enable;
+        change->enableSetting = enable;
     }
 }
 
@@ -681,10 +683,10 @@ void OutputConfigurationV2Interface::kde_output_configuration_v2_apply(Resource 
     const auto allOutputs = kwinApp()->outputBackend()->outputs();
     const bool allDisabled = !std::any_of(allOutputs.begin(), allOutputs.end(), [this](BackendOutput *output) {
         const auto changeset = config.constChangeSet(output);
-        if (changeset && changeset->enabled.has_value()) {
-            return *changeset->enabled;
+        if (changeset && changeset->enableSetting.has_value()) {
+            return *changeset->enableSetting;
         } else {
-            return output->isEnabled();
+            return output->enableSetting();
         }
     });
     if (allDisabled) {
@@ -718,7 +720,7 @@ void OutputConfigurationV2Interface::kde_output_configuration_v2_apply(Resource 
             // KScreen in some cases moves disabled screens to negative positions, to preserve their
             // relative position vs. the still enabled outputs. Until that's changed, we have to allow
             // disabled outputs to be in negative positions
-            const bool enabled = changeset->enabled.value_or(output->isEnabled());
+            const bool enabled = changeset->enabled.value_or(output->currentEnable());
             if (!enabled && (changeset->pos->x() < -1000000 || changeset->pos->y() < -1000000)) {
                 sendFailure(resource, i18n("Position of output %1 is way too negative (%2, %3)", output->name(), changeset->pos->x(), changeset->pos->y()));
                 return;

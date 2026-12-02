@@ -39,7 +39,7 @@ std::expected<void, OutputError> OutputBackend::applyOutputChanges(const OutputC
     QList<BackendOutput *> toBeDisabledOutputs;
     for (BackendOutput *output : availableOutputs) {
         if (const auto changeset = config.constChangeSet(output)) {
-            if (changeset->enabled.value_or(output->isEnabled())) {
+            if (changeset->enabled.value_or(output->currentEnable())) {
                 toBeEnabledOutputs << output;
             } else {
                 toBeDisabledOutputs << output;

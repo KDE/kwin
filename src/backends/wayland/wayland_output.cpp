@@ -377,6 +377,7 @@ void WaylandOutput::applyChanges(const OutputConfiguration &config)
     }
     State next = m_state;
     next.enabled = props->enabled.value_or(m_state.enabled);
+    next.enableSetting = props->enableSetting.value_or(m_state.enableSetting);
     next.transform = props->transform.value_or(m_state.transform);
     next.position = props->pos.value_or(m_state.position);
     // intentionally ignored, as it would get overwritten
@@ -496,7 +497,7 @@ void WaylandOutput::updateWindowTitle()
     QString title = i18nc("Title of nested KWin Wayland with Wayland socket identifier as argument",
                           "KDE Wayland Compositor %1", name());
 
-    if (!isEnabled()) {
+    if (!currentEnable()) {
         title += i18n("- Output disabled");
     } else if (dpmsMode() != DpmsMode::On) {
         title += i18n("- Output dimmed");

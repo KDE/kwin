@@ -399,7 +399,7 @@ std::expected<void, OutputError> DrmBackend::applyOutputChanges(const OutputConf
             }
             if (const auto changeset = config.constChangeSet(output)) {
                 output->queueChanges(changeset);
-                if (changeset->enabled.value_or(output->isEnabled())) {
+                if (changeset->enabled.value_or(output->currentEnable())) {
                     toBeEnabled << output;
                 } else {
                     toBeDisabled << output;

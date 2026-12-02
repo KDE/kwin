@@ -28,6 +28,7 @@ public:
     std::optional<OutputModeline> desiredMode;
     std::optional<QList<OutputModeline>> customModes;
     std::optional<bool> enabled;
+    std::optional<bool> enableSetting;
     std::optional<QPoint> pos;
     std::optional<double> scale;
     std::optional<double> scaleSetting;

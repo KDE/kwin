@@ -96,7 +96,7 @@ std::optional<std::pair<OutputConfiguration, OutputConfigurationStore::ConfigTyp
 void OutputConfigurationStore::applyOrientationReading(OutputConfiguration &config, const QList<BackendOutput *> &outputs, AccelerometerOrientation orientation, bool isTabletMode)
 {
     const auto output = std::find_if(outputs.begin(), outputs.end(), [&config](BackendOutput *output) {
-        return output->isInternal() && config.changeSet(output)->enabled.value_or(output->isEnabled());
+        return output->isInternal() && config.changeSet(output)->enabled.value_or(output->currentEnable());
     });
     if (output == outputs.end()) {
         return;
@@ -158,7 +158,7 @@ static QPoint calculateRenderOffset(QSize srcPixelSize, double srcScale, QSize d
 void OutputConfigurationStore::applyMirroring(OutputConfiguration &config, const QList<BackendOutput *> &outputs)
 {
     const auto enabledOutputs = outputs | std::views::filter([&config](BackendOutput *output) {
-        return config.changeSet(output)->enabled.value_or(output->isEnabled());
+        return config.changeSet(output)->enabled.value_or(output->currentEnable());
     }) | std::ranges::to<QList>();
     for (BackendOutput *output : enabledOutputs) {
         auto cfg = config.changeSet(output);
@@ -413,7 +413,7 @@ void OutputConfigurationStore::storeConfig(const QList<BackendOutput *> &allOutp
         *outputIt = SetupState{
             .outputIndex = *outputIndex,
             .position = output->position(),
-            .enabled = output->isEnabled(),
+            .enabled = output->enableSetting(),
             .priority = int(output->priority()),
             .replicationSource = output->replicationSource(),
         };
@@ -490,6 +490,7 @@ OutputConfiguration OutputConfigurationStore::setupToConfig(Setup *setup, const 
             .desiredMode = state.mode,
             .customModes = state.customModes,
             .enabled = setupState.enabled,
+            .enableSetting = setupState.enabled,
             .pos = setupState.position,
             .scale = scaleSetting,
             .scaleSetting = scaleSetting,
@@ -546,14 +547,15 @@ std::optional<OutputConfiguration> OutputConfigurationStore::generateLidClosedCo
     BackendOutput *const internalOutput = *internalIt;
     auto config = setupToConfig(setup->setup, setup->globalOutputIndices);
     auto internalChangeset = config.changeSet(internalOutput);
-    if (!internalChangeset->enabled.value_or(internalOutput->isEnabled())) {
+    if (!internalChangeset->enabled.value_or(internalOutput->currentEnable())) {
         return config;
     }
 
     internalChangeset->enabled = false;
+    internalChangeset->enableSetting = false;
 
     const bool anyEnabled = std::any_of(outputs.begin(), outputs.end(), [&config = config](BackendOutput *output) {
-        return config.changeSet(output)->enabled.value_or(output->isEnabled());
+        return config.changeSet(output)->enabled.value_or(output->currentEnable());
     });
     if (!anyEnabled) {
         return std::nullopt;
@@ -680,7 +682,7 @@ OutputConfiguration OutputConfigurationStore::generateConfig(const QList<Backend
         }
 
         const auto outputIndex = findOutputIndex(output, outputs);
-        const bool enable = kscreenChangeSet.enabled.value_or(!params.isLidClosed || !output->isInternal() || outputs.size() == 1);
+        const bool enable = kscreenChangeSet.enableSetting.value_or(!params.isLidClosed || !output->isInternal() || outputs.size() == 1);
         const OutputState existingData = outputIndex ? m_outputs[*outputIndex] : OutputState{};
 
         std::optional<OutputModeline> modeline;
@@ -746,6 +748,7 @@ OutputConfiguration OutputConfigurationStore::generateConfig(const QList<Backend
             .desiredMode = modeline,
             .customModes = existingData.customModes,
             .enabled = setupState ? setupState->enabled : enable,
+            .enableSetting = setupState ? setupState->enabled : enable,
             .pos = setupState ? setupState->position : rightMostPosition,
             // kscreen scale is unreliable because it gets overwritten with the value 1 on Xorg,
             // and we don't know if it's from Xorg or the 5.27 Wayland session... so just ignore it
@@ -1807,7 +1810,7 @@ void OutputConfigurationStore::save()
 bool OutputConfigurationStore::isAutoRotateActive(const QList<BackendOutput *> &outputs, bool isTabletMode) const
 {
     const auto internalIt = std::find_if(outputs.begin(), outputs.end(), [](BackendOutput *output) {
-        return output->isInternal() && output->isEnabled();
+        return output->isInternal() && output->currentEnable();
     });
     if (internalIt == outputs.end()) {
         return false;
@@ -1831,7 +1834,7 @@ bool OutputConfigurationStore::isAutoRotateActive(const QList<BackendOutput *> &
 bool OutputConfigurationStore::isAutoBrightnessActive(const QList<BackendOutput *> &outputs) const
 {
     return std::ranges::any_of(outputs, [](BackendOutput *output) {
-        return output->isEnabled()
+        return output->currentEnable()
             && output->automaticBrightness()
             && output->dpmsMode() == BackendOutput::DpmsMode::On;
     });
