@@ -68,7 +68,7 @@ void TestDbusInterface::initTestCase()
 
 void TestDbusInterface::init()
 {
-    QVERIFY(Test::setupWaylandConnection());
+    QVERIFY(Test::setupWaylandConnection(Test::AdditionalWaylandInterface::XdgToplevelTagV1));
 }
 
 void TestDbusInterface::cleanup()
@@ -107,12 +107,17 @@ void TestDbusInterface::testGetWindowInfoXdgShellClient()
     shellSurface->set_app_id(QStringLiteral("org.kde.foo"));
     shellSurface->set_title(QStringLiteral("Test window"));
 
+    const QString tag = QStringLiteral("Test tag");
+    QVERIFY(Test::toplevelTagManager());
+    Test::toplevelTagManager()->set_toplevel_tag(shellSurface->object(), tag);
+
     // now let's render
     Test::render(surface.get(), QSize(100, 50), Qt::blue);
     QVERIFY(windowAddedSpy.isEmpty());
     QVERIFY(windowAddedSpy.wait());
     auto window = windowAddedSpy.first().first().value<Window *>();
     QVERIFY(window);
+    QCOMPARE(window->tag(), tag);
 
     const QVariantMap expectedData = {
         {QStringLiteral("type"), int(NET::Normal)},
@@ -146,6 +151,7 @@ void TestDbusInterface::testGetWindowInfoXdgShellClient()
         {QStringLiteral("excludeFromCapture"), false},
         {QStringLiteral("hasTransientParent"), false},
         {QStringLiteral("pid"), getpid()},
+        {QStringLiteral("tag"), tag},
     };
 
     // let's get the window info
@@ -290,6 +296,7 @@ void TestDbusInterface::testGetWindowInfoX11Client()
         {QStringLiteral("excludeFromCapture"), false},
         {QStringLiteral("hasTransientParent"), false},
         {QStringLiteral("pid"), getpid()},
+        {QStringLiteral("tag"), QString()},
     };
 
     // let's get the window info

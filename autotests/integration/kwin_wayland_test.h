@@ -56,6 +56,7 @@
 #include "qwayland-xdg-session-management-v1.h"
 #include "qwayland-xdg-shell.h"
 #include "qwayland-xdg-toplevel-drag-v1.h"
+#include "qwayland-xdg-toplevel-tag-v1.h"
 #include "qwayland-zkde-screencast-unstable-v1.h"
 
 namespace KWayland
@@ -795,6 +796,13 @@ public:
     std::unique_ptr<XdgToplevelDragV1> createDrag(KWayland::Client::DataSource *source);
 };
 
+class XdgToplevelTagManagerV1 : public QtWayland::xdg_toplevel_tag_manager_v1
+{
+public:
+    XdgToplevelTagManagerV1(::wl_registry *registry, uint32_t id, int version);
+    ~XdgToplevelTagManagerV1() override;
+};
+
 enum class AdditionalWaylandInterface : uint64_t {
     Seat = 1 << 0,
     DataDeviceManager = 1 << 1,
@@ -834,6 +842,7 @@ enum class AdditionalWaylandInterface : uint64_t {
     TearingControlV1 = 1ull << 35,
     CommitTiming = 1ull << 36,
     PointerWarp = 1ull << 37,
+    XdgToplevelTagV1 = 1ull << 38,
 };
 Q_DECLARE_FLAGS(AdditionalWaylandInterfaces, AdditionalWaylandInterface)
 
@@ -1319,6 +1328,7 @@ struct Connection
     std::unique_ptr<KeyStateV1> keyState;
     std::unique_ptr<WpPrimarySelectionDeviceManagerV1> primarySelectionManager;
     std::unique_ptr<XdgToplevelDragManagerV1> toplevelDragManager;
+    std::unique_ptr<XdgToplevelTagManagerV1> toplevelTagManager;
     std::unique_ptr<WaylandClient::LinuxDmabufV1> linuxDmabuf;
     std::unique_ptr<ColorRepresentationV1> colorRepresentation;
     std::unique_ptr<WaylandClient::Viewporter> viewporter;
@@ -1404,6 +1414,7 @@ WpTabletManagerV2 *tabletManager();
 KeyStateV1 *keyState();
 WpPrimarySelectionDeviceManagerV1 *primarySelectionManager();
 XdgToplevelDragManagerV1 *toplevelDragManager();
+XdgToplevelTagManagerV1 *toplevelTagManager();
 WaylandClient::LinuxDmabufV1 *linuxDmabuf();
 ColorRepresentationV1 *colorRepresentation();
 WaylandClient::Viewporter *viewporter();

@@ -149,6 +149,7 @@ QVariantMap clientToVariantMap(const Window *c)
         {QStringLiteral("excludeFromCapture"), c->excludeFromCapture()},
         {QStringLiteral("hasTransientParent"), bool(c->transientFor())},
         {QStringLiteral("pid"), c->pid()},
+        {QStringLiteral("tag"), c->tag()},
     };
 }
 

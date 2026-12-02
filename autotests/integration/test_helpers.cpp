@@ -581,6 +581,11 @@ std::unique_ptr<Connection> Connection::setup(int socket, AdditionalWaylandInter
                 c->toplevelDragManager = std::make_unique<XdgToplevelDragManagerV1>(*c->registry, name, version);
             }
         }
+        if (flags & AdditionalWaylandInterface::XdgToplevelTagV1) {
+            if (interface == xdg_toplevel_tag_manager_v1_interface.name) {
+                c->toplevelTagManager = std::make_unique<XdgToplevelTagManagerV1>(*c->registry, name, version);
+            }
+        }
         if (flags & AdditionalWaylandInterface::LinuxDmabuf && interface == zwp_linux_dmabuf_v1_interface.name) {
             c->linuxDmabuf = std::make_unique<WaylandClient::LinuxDmabufV1>(*c->registry, name, version);
         }
@@ -744,6 +749,7 @@ Connection::~Connection()
     keyState.reset();
     primarySelectionManager.reset();
     toplevelDragManager.reset();
+    toplevelTagManager.reset();
     linuxDmabuf.reset();
     colorRepresentation.reset();
     viewporter.reset();
@@ -954,6 +960,11 @@ WpPrimarySelectionDeviceManagerV1 *primarySelectionManager()
 XdgToplevelDragManagerV1 *toplevelDragManager()
 {
     return s_waylandConnection->toplevelDragManager.get();
+}
+
+XdgToplevelTagManagerV1 *toplevelTagManager()
+{
+    return s_waylandConnection->toplevelTagManager.get();
 }
 
 WaylandClient::LinuxDmabufV1 *linuxDmabuf()
@@ -2411,6 +2422,16 @@ XdgToplevelDragV1::XdgToplevelDragV1(::xdg_toplevel_drag_v1 *id)
 }
 
 XdgToplevelDragV1::~XdgToplevelDragV1()
+{
+    destroy();
+}
+
+XdgToplevelTagManagerV1::XdgToplevelTagManagerV1(::wl_registry *registry, uint32_t id, int version)
+    : QtWayland::xdg_toplevel_tag_manager_v1(registry, id, version)
+{
+}
+
+XdgToplevelTagManagerV1::~XdgToplevelTagManagerV1()
 {
     destroy();
 }
