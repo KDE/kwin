@@ -206,12 +206,12 @@ std::optional<OutputConfiguration> readOutputConfig(const QList<BackendOutput *>
             // settings that are per output setup:
             props->enabled = outputInfo["enabled"].toBool(true);
             if (outputInfo["primary"].toBool()) {
-                if (!props->enabled) {
+                if (!*props->enabled) {
                     qCWarning(KWIN_CORE) << "KScreen config would disable the primary output!";
                     return std::nullopt;
                 }
             } else if (int prio = outputInfo["priority"].toInt(); prio > 0) {
-                if (!props->enabled) {
+                if (!*props->enabled) {
                     qCWarning(KWIN_CORE) << "KScreen config would disable an output with priority!";
                     return std::nullopt;
                 }
