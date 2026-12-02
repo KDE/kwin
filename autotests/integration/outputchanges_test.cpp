@@ -2144,7 +2144,10 @@ void OutputChangesTest::testCursorRestoration()
         },
     });
 
-    BackendOutput *tmp = kwinApp()->virtualBackend()->createVirtualOutput("DP-1", "", QSize(5120, 1440), 1.0);
+    BackendOutput *tmp = kwinApp()->virtualBackend()->createVirtualOutput(VirtualBackend::OutputParams{
+        .name = QStringLiteral("DP-1"),
+        .size = QSize(5120, 1440),
+    });
 
     auto outputs = workspace()->backendOutputs();
 
@@ -2162,7 +2165,10 @@ void OutputChangesTest::testCursorRestoration()
     QCOMPARE(input()->pointer()->pos(), outputs[0]->position() + QPoint(1500, 1000));
 
     // same when it's added back
-    tmp = kwinApp()->virtualBackend()->createVirtualOutput("DP-1", "", QSize(5120, 1440), 1.0);
+    tmp = kwinApp()->virtualBackend()->createVirtualOutput(VirtualBackend::OutputParams{
+        .name = QStringLiteral("DP-1"),
+        .size = QSize(5120, 1440),
+    });
     outputs = workspace()->backendOutputs();
     QCOMPARE(input()->pointer()->pos(), outputs[0]->position() + QPoint(1500, 1000));
 }

@@ -75,7 +75,13 @@ void ScreencastManager::streamVirtualOutput(ScreencastStreamV1Interface *wayland
                                             double scale,
                                             ScreencastV1Interface::CursorMode mode)
 {
-    auto backendOutput = kwinApp()->virtualBackend()->createVirtualOutput(name, description, size, scale);
+    auto backendOutput = kwinApp()->virtualBackend()->createVirtualOutput(VirtualBackend::OutputParams{
+        .name = name,
+        .description = description,
+        .size = size,
+        .scale = scale,
+        .allowDisabling = false,
+    });
     auto logicalOutput = workspace()->findOutput(backendOutput);
 
     auto source = new OutputScreenCastSource(logicalOutput, getPid(waylandStream));
