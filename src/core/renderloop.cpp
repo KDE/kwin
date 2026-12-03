@@ -24,9 +24,8 @@ RenderLoopPrivate *RenderLoopPrivate::get(RenderLoop *loop)
 
 static const bool s_printDebugInfo = qEnvironmentVariableIntValue("KWIN_LOG_PERFORMANCE_DATA") != 0;
 
-RenderLoopPrivate::RenderLoopPrivate(RenderLoop *q, BackendOutput *output)
+RenderLoopPrivate::RenderLoopPrivate(RenderLoop *q)
     : q(q)
-    , output(output)
 {
     QObject::connect(&compositeTimer, &PreciseTimer::timeout, q, [this] {
         dispatch();
@@ -161,8 +160,8 @@ void RenderLoopPrivate::notifyFrameDropped()
 
 void RenderLoopPrivate::notifyFrameCompleted(std::chrono::nanoseconds timestamp, std::optional<RenderTimeSpan> renderTime, PresentationMode mode, OutputFrame *frame)
 {
-    if (output && s_printDebugInfo && !m_debugOutput) {
-        m_debugOutput = std::fstream(qPrintable("kwin perf statistics " + output->name() + ".csv"), std::ios::out);
+    if (!m_name.isEmpty() && s_printDebugInfo && !m_debugOutput) {
+        m_debugOutput = std::fstream(qPrintable("kwin perf statistics " + m_name + ".csv"), std::ios::out);
         *m_debugOutput << "target pageflip timestamp,pageflip timestamp,scheduled wakeup,render start,render end,safety margin,refresh duration,vrr,tearing,predicted render time\n";
     }
     if (m_debugOutput) {
@@ -224,8 +223,8 @@ void RenderLoopPrivate::dispatch()
     Q_EMIT q->frameRequested(q);
 }
 
-RenderLoop::RenderLoop(BackendOutput *output)
-    : d(std::make_unique<RenderLoopPrivate>(this, output))
+RenderLoop::RenderLoop()
+    : d(std::make_unique<RenderLoopPrivate>(this))
 {
 }
 
@@ -357,6 +356,11 @@ void RenderLoop::setMaxPendingFrameCount(uint32_t maxCount)
 std::chrono::nanoseconds RenderLoop::predictedRenderTime() const
 {
     return d->renderJournal.result();
+}
+
+void RenderLoop::setName(const QString &name)
+{
+    d->m_name = name;
 }
 
 } // namespace KWin
