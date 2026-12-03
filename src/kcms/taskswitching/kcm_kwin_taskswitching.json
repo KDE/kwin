@@ -79,7 +79,8 @@
         "Name[sr]": "Пребацивање задатака",
         "Name[tr]": "Görev Değiştirme",
         "Name[uk]": "Перемикання задач",
-        "Name[zh_CN]": "任务切换"
+        "Name[zh_CN]": "任务切换",
+        "Name[zh_TW]": "工作切換"
     },
     "X-DocPath": "kcontrol/kwintabbox/index.html",
     "X-KDE-Keywords": "window,windows,switcher,window switcher,switching,window switching,alttab,alt-tab,alt+tab,alt tab,apps changer,application changer,app,task,switch,task switcher",

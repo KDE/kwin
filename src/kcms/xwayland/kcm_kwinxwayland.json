@@ -119,6 +119,7 @@
     "X-KDE-Keywords[tr]": "xwayland,global,düğmeler,tuşlar,ileri;ölçek;ölçekleme;scale;scaling",
     "X-KDE-Keywords[uk]": "xwayland,global,keys,forward,scale,scaling,іксвейленд,загальне,клавіші,переспрямування,вперед,масштаб,масштабування",
     "X-KDE-Keywords[zh_CN]": "xwayland,global,keys,forward,scale,scaling,quanju,anjian,jianwei,zhuanfa,suofang,全局,按键,键位,转发,缩放",
+    "X-KDE-Keywords[zh_TW]": "xwayland,全域,案件,轉送,縮放",
     "X-KDE-OnlyShowOnQtPlatforms": [
         "wayland"
     ],
