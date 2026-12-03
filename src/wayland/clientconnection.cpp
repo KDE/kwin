@@ -69,6 +69,7 @@ public:
     gid_t group = 0;
     QString executablePath;
     QString securityContextAppId;
+    bool layerShellAuthorized = false;
     qreal scaleOverride = 1.0;
     bool sandboxed = false;
     bool tearingDown = false;
@@ -190,13 +191,24 @@ qreal ClientConnection::scaleOverride() const
 
 void ClientConnection::setSecurityContextAppId(const QString &appId)
 {
+    setSecurityContextAppId(appId, false);
+}
+
+void ClientConnection::setSecurityContextAppId(const QString &appId, bool layerShellAuthorized)
+{
     d->securityContextAppId = appId;
+    d->layerShellAuthorized = layerShellAuthorized;
     d->sandboxed = true;
 }
 
 QString ClientConnection::securityContextAppId() const
 {
     return d->securityContextAppId;
+}
+
+bool ClientConnection::isLayerShellAuthorized() const
+{
+    return d->layerShellAuthorized;
 }
 
 ClientConnection *ClientConnection::get(wl_client *native)

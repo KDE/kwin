@@ -158,6 +158,9 @@ public:
         }
 
         if (client->isSandboxed()) {
+            if (interfaceName == QByteArrayLiteral("zwlr_layer_shell_v1")) {
+                return client->isLayerShellAuthorized();
+            }
             return !restrictedInterfaces.contains(interfaceName);
         }
 

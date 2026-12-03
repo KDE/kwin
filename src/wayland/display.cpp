@@ -23,7 +23,15 @@
 
 #include <QAbstractEventDispatcher>
 #include <QCoreApplication>
+#include <QDBusConnection>
+#include <QDBusMessage>
+#include <QDBusMetaType>
+#include <QDBusPendingCallWatcher>
+#include <QDBusPendingReply>
+#include <QDBusVariant>
 #include <QDebug>
+#include <QMap>
+#include <QStringList>
 
 namespace KWin
 {
@@ -244,6 +252,38 @@ SecurityContext::SecurityContext(Display *display, FileDescriptor &&listenFd, Fi
         return;
     }
 
+    using AppIdPermissionsMap = QMap<QString, QStringList>;
+    qDBusRegisterMetaType<AppIdPermissionsMap>();
+
+    QDBusMessage message = QDBusMessage::createMethodCall(
+        QStringLiteral("org.freedesktop.impl.portal.PermissionStore"),
+        QStringLiteral("/org/freedesktop/impl/portal/PermissionStore"),
+        QStringLiteral("org.freedesktop.impl.portal.PermissionStore"),
+        QStringLiteral("Lookup"));
+    message << QStringLiteral("kde-authorized") << QStringLiteral("wayland-layer-shell");
+
+    auto watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message, 1000), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher]() {
+        const QDBusPendingReply<AppIdPermissionsMap, QDBusVariant> reply = *watcher;
+        if (reply.isError()) {
+            qCWarning(KWIN_CORE) << "Failed to look up wayland-layer-shell permissions:" << reply.error().message();
+        } else {
+            const AppIdPermissionsMap appIdPermissions = reply.argumentAt<0>();
+            m_isLayerShellAuthorized = appIdPermissions.value(m_appId).contains(QStringLiteral("yes"));
+        }
+
+        watcher->deleteLater();
+        startListening();
+    });
+}
+
+bool SecurityContext::isLayerShellAuthorized() const
+{
+    return m_isLayerShellAuthorized;
+}
+
+void SecurityContext::startListening()
+{
     auto listenFdListener = new QSocketNotifier(m_listenFd.get(), QSocketNotifier::Read, this);
     connect(listenFdListener, &QSocketNotifier::activated, this, &SecurityContext::onListenFdActivated);
 }
@@ -267,7 +307,7 @@ void SecurityContext::onListenFdActivated(QSocketDescriptor socketDescriptor)
         return;
     }
 
-    client->setSecurityContextAppId(m_appId);
+    client->setSecurityContextAppId(m_appId, m_isLayerShellAuthorized);
 }
 
 void SecurityContext::onCloseFdActivated()

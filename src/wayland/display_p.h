@@ -61,13 +61,17 @@ public:
     SecurityContext(Display *display, FileDescriptor &&listenFd, FileDescriptor &&closeFd, const QString &appId);
     ~SecurityContext() override;
 
+    bool isLayerShellAuthorized() const;
+
 private:
     void onCloseFdActivated();
     void onListenFdActivated(QSocketDescriptor descriptor);
+    void startListening();
     Display *m_display;
     FileDescriptor m_listenFd;
     FileDescriptor m_closeFd;
     QString m_appId;
+    bool m_isLayerShellAuthorized = false;
 };
 
 } // namespace KWin

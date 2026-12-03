@@ -134,7 +134,9 @@ public:
     qreal scaleOverride() const;
 
     void setSecurityContextAppId(const QString &appId);
+    void setSecurityContextAppId(const QString &appId, bool layerShellAuthorized);
     QString securityContextAppId() const;
+    bool isLayerShellAuthorized() const;
 
     /**
      * Returns the associated client connection object for the specified @a native wl_client object.
