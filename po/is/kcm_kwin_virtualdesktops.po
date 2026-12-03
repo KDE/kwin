@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcm_kwindesktop\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-16 00:50+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2026-04-16 11:36+0000\n"
 "Last-Translator: Sveinn í Felli <sv1@fellsnet.is>\n"
 "Language-Team: Icelandic\n"
@@ -105,40 +105,72 @@ msgstr ""
 msgid "Row %1"
 msgstr "Röð %1"
 
-#: ui/main.qml:210
+#: ui/main.qml:207
 #, kde-format
-msgid "Options:"
-msgstr "Valkostir:"
+msgctxt "@title:group"
+msgid "Behavior:"
+msgstr ""
 
-#: ui/main.qml:212
-#, kde-format
+#: ui/main.qml:211
+#, fuzzy, kde-format
+#| msgid "Navigation wraps around"
+msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "Fletting fer hringinn"
 
-#: ui/main.qml:226
-#, kde-format
+#: ui/main.qml:224
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"Switching past the last desktop in a row or column wraps around to the first "
+"one in that row or column."
+msgstr ""
+
+#: ui/main.qml:232
+#, fuzzy, kde-format
+#| msgid "Switch desktops independently for each screen"
+msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr "Skipta á milli skjáborða sjálfstætt á hverjum skjá"
 
-#: ui/main.qml:244
-#, kde-format
-msgid "Show animation when switching:"
-msgstr "Sýna hreyfiáhrif þegar skipt er á milli:"
+#: ui/main.qml:246
+#, fuzzy, kde-format
+#| msgid "Switching"
+msgctxt "@title:group"
+msgid "When switching:"
+msgstr "Skipting"
 
-#: ui/main.qml:295
-#, kde-format
-msgid "Show on-screen display when switching:"
+#: ui/main.qml:250
+#, fuzzy, kde-format
+#| msgid "No Animation"
+msgctxt "@label"
+msgid "Show animation"
+msgstr "Engar hreyfingar"
+
+#: ui/main.qml:292
+#, fuzzy, kde-format
+#| msgid "Show on-screen display when switching:"
+msgctxt "@label"
+msgid "Show on-screen display"
 msgstr "Sýna yfirlagsmynd á skjá þegar skipt er á milli:"
 
-#: ui/main.qml:314
+#: ui/main.qml:310
 #, kde-format
 msgid "%1 ms"
 msgstr "%1 msek."
 
-#: ui/main.qml:338
-#, kde-format
+#: ui/main.qml:330
+#, fuzzy, kde-format
+#| msgid "Show desktop layout indicators"
+msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "Sýna táknvísa fyrir framsetningu skjáborðs"
+
+#~ msgid "Options:"
+#~ msgstr "Valkostir:"
+
+#~ msgid "Show animation when switching:"
+#~ msgstr "Sýna hreyfiáhrif þegar skipt er á milli:"
 
 #~ msgid "1 Row"
 #~ msgid_plural "%1 Rows"
@@ -196,9 +228,6 @@ msgstr "Sýna táknvísa fyrir framsetningu skjáborðs"
 #~ msgid "Switch to Desktop %1"
 #~ msgstr "Skipta á skjáborð %1"
 
-#~ msgid "No Animation"
-#~ msgstr "Engar hreyfingar"
-
 #~ msgid "Layout"
 #~ msgstr "Framsetning"
 
@@ -218,9 +247,6 @@ msgstr "Sýna táknvísa fyrir framsetningu skjáborðs"
 
 #~ msgid "Desktop Names"
 #~ msgstr "Nöfn skjáborða"
-
-#~ msgid "Switching"
-#~ msgstr "Skipting"
 
 #~ msgid ""
 #~ "Enable this option if you want keyboard or active desktop border "

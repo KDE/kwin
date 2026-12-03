@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcm_kwindesktop\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-16 00:50+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2010-01-29 13:58+0530\n"
 "Last-Translator: Rajesh Ranjan <rajesh672@gmail.com>\n"
 "Language-Team: Maithili <maithili.sf.net>\n"
@@ -102,38 +102,61 @@ msgstr ""
 msgid "Row %1"
 msgstr ""
 
-#: ui/main.qml:210
+#: ui/main.qml:207
 #, kde-format
-msgid "Options:"
+msgctxt "@title:group"
+msgid "Behavior:"
 msgstr ""
 
-#: ui/main.qml:212
+#: ui/main.qml:211
 #, fuzzy, kde-format
+msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "डेस्कटाप"
 
-#: ui/main.qml:226
+#: ui/main.qml:224
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"Switching past the last desktop in a row or column wraps around to the first "
+"one in that row or column."
+msgstr ""
+
+#: ui/main.qml:232
 #, kde-format
+msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr ""
 
-#: ui/main.qml:244
-#, kde-format
-msgid "Show animation when switching:"
-msgstr ""
+#: ui/main.qml:246
+#, fuzzy, kde-format
+#| msgid "Switching"
+msgctxt "@title:group"
+msgid "When switching:"
+msgstr "स्विचिंग"
 
-#: ui/main.qml:295
-#, kde-format
-msgid "Show on-screen display when switching:"
-msgstr ""
+#: ui/main.qml:250
+#, fuzzy, kde-format
+#| msgid "No Animation"
+msgctxt "@label"
+msgid "Show animation"
+msgstr "कोनो एनीमेशन नहि"
 
-#: ui/main.qml:314
+#: ui/main.qml:292
+#, fuzzy, kde-format
+#| msgid "Desktop Switch On-Screen Display"
+msgctxt "@label"
+msgid "Show on-screen display"
+msgstr "ऑन स्क्रीन प्रदर्शन डेस्कटॉप स्विच"
+
+#: ui/main.qml:310
 #, kde-format
 msgid "%1 ms"
 msgstr ""
 
-#: ui/main.qml:338
+#: ui/main.qml:330
 #, fuzzy, kde-format
+msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "देखाबू"
 
@@ -179,9 +202,6 @@ msgstr "देखाबू"
 #~ msgid "Switch to Desktop %1"
 #~ msgstr "डेस्कटाप %1 बदलू"
 
-#~ msgid "No Animation"
-#~ msgstr "कोनो एनीमेशन नहि"
-
 #, fuzzy
 #~ msgid "No suitable Shortcut for Desktop %1 found"
 #~ msgstr "नहि शार्टकट क'लेल डेस्कटाप पाबलक"
@@ -215,9 +235,6 @@ msgstr "देखाबू"
 #~ msgid "Desktop Names"
 #~ msgstr "डेस्कटाप नाम "
 
-#~ msgid "Switching"
-#~ msgstr "स्विचिंग"
-
 #, fuzzy
 #~ msgid ""
 #~ "Enable this option if you want keyboard or active desktop border "
@@ -230,9 +247,6 @@ msgstr "देखाबू"
 
 #~ msgid "Animation:"
 #~ msgstr "एनीमेशन:"
-
-#~ msgid "Desktop Switch On-Screen Display"
-#~ msgstr "ऑन स्क्रीन प्रदर्शन डेस्कटॉप स्विच"
 
 #~ msgid "Duration:"
 #~ msgstr "अवधि:"

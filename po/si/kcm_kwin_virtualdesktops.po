@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcm_kwindesktop\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-16 00:50+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2009-10-31 14:32+0530\n"
 "Last-Translator: gayankalhara <gkgkalhara@gmail.com>\n"
 "Language-Team: Sinhala <kde-i18n-doc@kde.org>\n"
@@ -100,38 +100,62 @@ msgstr ""
 msgid "Row %1"
 msgstr ""
 
-#: ui/main.qml:210
+#: ui/main.qml:207
 #, kde-format
-msgid "Options:"
+msgctxt "@title:group"
+msgid "Behavior:"
 msgstr ""
 
-#: ui/main.qml:212
+#: ui/main.qml:211
 #, kde-format
+msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr ""
 
-#: ui/main.qml:226
+#: ui/main.qml:224
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"Switching past the last desktop in a row or column wraps around to the first "
+"one in that row or column."
+msgstr ""
+
+#: ui/main.qml:232
 #, kde-format
+msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr ""
 
-#: ui/main.qml:244
-#, kde-format
-msgid "Show animation when switching:"
-msgstr ""
+#: ui/main.qml:246
+#, fuzzy, kde-format
+#| msgid "Switching"
+msgctxt "@title:group"
+msgid "When switching:"
+msgstr "මාරුවීම"
 
-#: ui/main.qml:295
-#, kde-format
-msgid "Show on-screen display when switching:"
-msgstr ""
+#: ui/main.qml:250
+#, fuzzy, kde-format
+#| msgid "No Animation"
+msgctxt "@label"
+msgid "Show animation"
+msgstr "සජීවීකරණ නොමැත"
 
-#: ui/main.qml:314
+#: ui/main.qml:292
+#, fuzzy, kde-format
+#| msgid "Desktop Switch On-Screen Display"
+msgctxt "@label"
+msgid "Show on-screen display"
+msgstr "වැඩතල මාරුව තිරය මත දර්ශනය"
+
+#: ui/main.qml:310
 #, kde-format
 msgid "%1 ms"
 msgstr ""
 
-#: ui/main.qml:338
-#, kde-format
+#: ui/main.qml:330
+#, fuzzy, kde-format
+#| msgid "Show desktop layout indicators"
+msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "වැඩතල ආකෘති දර්ශක පෙන්වන්න"
 
@@ -177,9 +201,6 @@ msgstr "වැඩතල ආකෘති දර්ශක පෙන්වන්න
 #~ msgid "Switch to Desktop %1"
 #~ msgstr "%1 වැඩතලයට මාරුවෙන්න"
 
-#~ msgid "No Animation"
-#~ msgstr "සජීවීකරණ නොමැත"
-
 #~ msgid "No suitable Shortcut for Desktop %1 found"
 #~ msgstr "%1 වැඩතලය සඳහා සුදුසු කෙට මඟක් නොමැත"
 
@@ -215,17 +236,11 @@ msgstr "වැඩතල ආකෘති දර්ශක පෙන්වන්න
 #~ msgid "Desktop Names"
 #~ msgstr "වැඩතල නාම"
 
-#~ msgid "Switching"
-#~ msgstr "මාරුවීම"
-
 #~ msgid "Desktop Effect Animation"
 #~ msgstr "වැඩතල අලංකරණ සජීවීකරණ"
 
 #~ msgid "Animation:"
 #~ msgstr "සජීවීකරණ:"
-
-#~ msgid "Desktop Switch On-Screen Display"
-#~ msgstr "වැඩතල මාරුව තිරය මත දර්ශනය"
 
 #~ msgid "Duration:"
 #~ msgstr "කාල සීමාව:"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcm_kwindesktop\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-16 00:50+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2024-01-28 15:23-0600\n"
 "Last-Translator: A S Alam <aalam@punlinux.org>\n"
 "Language-Team: Punjabi <kde-i18n-doc@kde.org>\n"
@@ -104,40 +104,68 @@ msgstr ""
 msgid "Row %1"
 msgstr "ਕਤਾਰ %1"
 
-#: ui/main.qml:210
+#: ui/main.qml:207
 #, kde-format
-msgid "Options:"
-msgstr "ਚੋਣਾਂ:"
+msgctxt "@title:group"
+msgid "Behavior:"
+msgstr ""
 
-#: ui/main.qml:212
-#, kde-format
+#: ui/main.qml:211
+#, fuzzy, kde-format
+#| msgid "Navigation wraps around"
+msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "ਨੇਵੀਗੇਸ਼ਨ ਪਾਸਿਓ ਸਮੇਟੋ"
 
-#: ui/main.qml:226
+#: ui/main.qml:224
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"Switching past the last desktop in a row or column wraps around to the first "
+"one in that row or column."
+msgstr ""
+
+#: ui/main.qml:232
 #, kde-format
+msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr ""
 
-#: ui/main.qml:244
-#, kde-format
-msgid "Show animation when switching:"
-msgstr ""
+#: ui/main.qml:246
+#, fuzzy, kde-format
+#| msgid "Switching"
+msgctxt "@title:group"
+msgid "When switching:"
+msgstr "ਬਦਲਣਾ"
 
-#: ui/main.qml:295
-#, kde-format
-msgid "Show on-screen display when switching:"
-msgstr ""
+#: ui/main.qml:250
+#, fuzzy, kde-format
+#| msgid "No Animation"
+msgctxt "@label"
+msgid "Show animation"
+msgstr "ਐਨੀਮੇਸ਼ਨ ਨਹੀਂ"
 
-#: ui/main.qml:314
+#: ui/main.qml:292
+#, fuzzy, kde-format
+#| msgid "Desktop Switch On-Screen Display"
+msgctxt "@label"
+msgid "Show on-screen display"
+msgstr "ਡੈਸਕਟਾਪ ਬਦਲਣਾ ਆਨ-ਸਕਰੀਨ ਵੇਖੋ"
+
+#: ui/main.qml:310
 #, kde-format
 msgid "%1 ms"
 msgstr "%1 ਮਿਲੀਸਕਿੰਟ"
 
-#: ui/main.qml:338
-#, kde-format
+#: ui/main.qml:330
+#, fuzzy, kde-format
+#| msgid "Show desktop layout indicators"
+msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "ਡੈਸਕਟਾਪ ਲੇਆਉਟ ਇੰਡੀਕੇਟਰ ਵੇਖੋ"
+
+#~ msgid "Options:"
+#~ msgstr "ਚੋਣਾਂ:"
 
 #~ msgid "1 Row"
 #~ msgid_plural "%1 Rows"
@@ -200,9 +228,6 @@ msgstr "ਡੈਸਕਟਾਪ ਲੇਆਉਟ ਇੰਡੀਕੇਟਰ ਵੇਖ
 #~ msgid "Switch to Desktop %1"
 #~ msgstr "ਡੈਸਕਟਾਪ %1 ਉੱਤੇ ਜਾਓ"
 
-#~ msgid "No Animation"
-#~ msgstr "ਐਨੀਮੇਸ਼ਨ ਨਹੀਂ"
-
 #~ msgid "No suitable Shortcut for Desktop %1 found"
 #~ msgstr "ਡੈਸਕਟਾਪ %1 ਲਈ ਕੋਈ ਢੁੱਕਵਾਂ ਸ਼ਾਰਟਕੱਟ ਨਹੀਂ ਲੱਭਿਆ"
 
@@ -232,17 +257,11 @@ msgstr "ਡੈਸਕਟਾਪ ਲੇਆਉਟ ਇੰਡੀਕੇਟਰ ਵੇਖ
 #~ msgid "Desktop Names"
 #~ msgstr "ਡੈਸਕਟਾਪ ਨਾਂ"
 
-#~ msgid "Switching"
-#~ msgstr "ਬਦਲਣਾ"
-
 #~ msgid "Desktop Effect Animation"
 #~ msgstr "ਡੈਸਕਟਾਪ ਪਰਭਾਵ ਐਨੀਮੇਸ਼ਨ"
 
 #~ msgid "Animation:"
 #~ msgstr "ਐਨੀਮੇਸ਼ਨ:"
-
-#~ msgid "Desktop Switch On-Screen Display"
-#~ msgstr "ਡੈਸਕਟਾਪ ਬਦਲਣਾ ਆਨ-ਸਕਰੀਨ ਵੇਖੋ"
 
 #~ msgid "Duration:"
 #~ msgstr "ਅੰਤਰਾਲ:"

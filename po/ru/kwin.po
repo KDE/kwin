@@ -23,7 +23,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:02+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2026-11-13 07:45+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -191,279 +191,279 @@ msgid "Couldn't invert tone curves of ICC profile \"%1\""
 msgstr "Не удалось инвертировать тоновые кривые профиля ICC «%1»"
 
 # BUGME: strings from kwin.git/debug_console.ui are not translatable --aspotashev
-#: debug_console.cpp:87
+#: debug_console.cpp:86
 #, kde-format
 msgid "Timestamp"
 msgstr "Временная метка"
 
 # BUGME: strings from kwin.git/debug_console.ui are not translatable --aspotashev
-#: debug_console.cpp:92
+#: debug_console.cpp:91
 #, kde-format
 msgid "Timestamp (µsec)"
 msgstr "Временная метка (мкс)"
 
-#: debug_console.cpp:99
+#: debug_console.cpp:98
 #, kde-format
 msgctxt "A mouse button"
 msgid "Left"
 msgstr "Левая"
 
-#: debug_console.cpp:101
+#: debug_console.cpp:100
 #, kde-format
 msgctxt "A mouse button"
 msgid "Right"
 msgstr "Правая"
 
-#: debug_console.cpp:103
+#: debug_console.cpp:102
 #, kde-format
 msgctxt "A mouse button"
 msgid "Middle"
 msgstr "Средняя"
 
-#: debug_console.cpp:105
+#: debug_console.cpp:104
 #, kde-format
 msgctxt "A mouse button"
 msgid "Back"
 msgstr "Назад"
 
-#: debug_console.cpp:107
+#: debug_console.cpp:106
 #, kde-format
 msgctxt "A mouse button"
 msgid "Forward"
 msgstr "Вперёд"
 
-#: debug_console.cpp:109
+#: debug_console.cpp:108
 #, kde-format
 msgctxt "A mouse button"
 msgid "Task"
 msgstr "Задача"
 
-#: debug_console.cpp:111
+#: debug_console.cpp:110
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 4"
 msgstr "Доп. кнопка 4"
 
-#: debug_console.cpp:113
+#: debug_console.cpp:112
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 5"
 msgstr "Доп. кнопка 5"
 
-#: debug_console.cpp:115
+#: debug_console.cpp:114
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 6"
 msgstr "Доп. кнопка 6"
 
-#: debug_console.cpp:117
+#: debug_console.cpp:116
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 7"
 msgstr "Доп. кнопка 7"
 
-#: debug_console.cpp:119
+#: debug_console.cpp:118
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 8"
 msgstr "Доп. кнопка 8"
 
-#: debug_console.cpp:121
+#: debug_console.cpp:120
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 9"
 msgstr "Доп. кнопка 9"
 
-#: debug_console.cpp:123
+#: debug_console.cpp:122
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 10"
 msgstr "Доп. кнопка 10"
 
-#: debug_console.cpp:125
+#: debug_console.cpp:124
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 11"
 msgstr "Доп. кнопка 11"
 
-#: debug_console.cpp:127
+#: debug_console.cpp:126
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 12"
 msgstr "Доп. кнопка 12"
 
-#: debug_console.cpp:129
+#: debug_console.cpp:128
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 13"
 msgstr "Доп. кнопка 13"
 
-#: debug_console.cpp:131
+#: debug_console.cpp:130
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 14"
 msgstr "Доп. кнопка 14"
 
-#: debug_console.cpp:133
+#: debug_console.cpp:132
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 15"
 msgstr "Доп. кнопка 15"
 
-#: debug_console.cpp:135
+#: debug_console.cpp:134
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 16"
 msgstr "Доп. кнопка 16"
 
-#: debug_console.cpp:137
+#: debug_console.cpp:136
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 17"
 msgstr "Доп. кнопка 17"
 
-#: debug_console.cpp:139
+#: debug_console.cpp:138
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 18"
 msgstr "Доп. кнопка 18"
 
-#: debug_console.cpp:141
+#: debug_console.cpp:140
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 19"
 msgstr "Доп. кнопка 19"
 
-#: debug_console.cpp:143
+#: debug_console.cpp:142
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 20"
 msgstr "Доп. кнопка 20"
 
-#: debug_console.cpp:145
+#: debug_console.cpp:144
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 21"
 msgstr "Доп. кнопка 21"
 
-#: debug_console.cpp:147
+#: debug_console.cpp:146
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 22"
 msgstr "Доп. кнопка 22"
 
-#: debug_console.cpp:149
+#: debug_console.cpp:148
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 23"
 msgstr "Доп. кнопка 23"
 
-#: debug_console.cpp:151
+#: debug_console.cpp:150
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 24"
 msgstr "Доп. кнопка 24"
 
-#: debug_console.cpp:160 debug_console.cpp:162
+#: debug_console.cpp:159 debug_console.cpp:161
 #, kde-format
 msgid "Input Device"
 msgstr "Устройство ввода"
 
-#: debug_console.cpp:160
+#: debug_console.cpp:159
 #, kde-format
 msgctxt "The input device of the event is not known"
 msgid "Unknown"
 msgstr "Неизвестное"
 
-#: debug_console.cpp:195
+#: debug_console.cpp:194
 #, kde-format
 msgctxt "A mouse pointer motion event"
 msgid "Pointer Motion"
 msgstr "Движение указателя"
 
 # Использую термин "перемещение" из кинематики (англ.: displacement) --aspotashev
-#: debug_console.cpp:200
+#: debug_console.cpp:199
 #, kde-format
 msgctxt "The relative mouse movement"
 msgid "Delta"
 msgstr "Перемещение"
 
 # Использую термин "перемещение" из кинематики (англ.: displacement) --aspotashev
-#: debug_console.cpp:204
+#: debug_console.cpp:203
 #, kde-format
 msgctxt "The relative mouse movement"
 msgid "Delta (not accelerated)"
 msgstr "Перемещение (без ускорения)"
 
-#: debug_console.cpp:207
+#: debug_console.cpp:206
 #, kde-format
 msgctxt "The global mouse pointer position"
 msgid "Global Position"
 msgstr "Абсолютное положение"
 
-#: debug_console.cpp:221
+#: debug_console.cpp:220
 #, kde-format
 msgctxt "A mouse pointer button press event"
 msgid "Pointer Button Press"
 msgstr "Нажатие кнопки мыши"
 
-#: debug_console.cpp:224 debug_console.cpp:231
+#: debug_console.cpp:223 debug_console.cpp:230
 #, kde-format
 msgctxt "A button in a mouse press/release event"
 msgid "Button"
 msgstr "Кнопка"
 
 # Это код, который прилетает из функции libinput_event_pointer_get_button() библиотеки libinput. --aspotashev
-#: debug_console.cpp:225 debug_console.cpp:232
+#: debug_console.cpp:224 debug_console.cpp:231
 #, kde-format
 msgctxt "A button in a mouse press/release event"
 msgid "Native Button code"
 msgstr "Низкоуровневый код кнопки"
 
-#: debug_console.cpp:226 debug_console.cpp:233
+#: debug_console.cpp:225 debug_console.cpp:232
 #, kde-format
 msgctxt "All currently pressed buttons in a mouse press/release event"
 msgid "Pressed Buttons"
 msgstr "Нажатые кнопки"
 
-#: debug_console.cpp:228
+#: debug_console.cpp:227
 #, kde-format
 msgctxt "A mouse pointer button release event"
 msgid "Pointer Button Release"
 msgstr "Отпускание кнопки мыши"
 
-#: debug_console.cpp:245
+#: debug_console.cpp:244
 #, kde-format
 msgctxt "A mouse pointer axis (wheel) event"
 msgid "Pointer Axis"
 msgstr "Вращение колеса мыши"
 
-#: debug_console.cpp:248
+#: debug_console.cpp:247
 #, kde-format
 msgctxt "The orientation of a pointer axis event"
 msgid "Orientation"
 msgstr "Направление"
 
-#: debug_console.cpp:249
+#: debug_console.cpp:248
 #, kde-format
 msgctxt "An orientation of a pointer axis event"
 msgid "Horizontal"
 msgstr "По горизонтали"
 
-#: debug_console.cpp:250
+#: debug_console.cpp:249
 #, kde-format
 msgctxt "An orientation of a pointer axis event"
 msgid "Vertical"
 msgstr "По вертикали"
 
 # Использую термин "перемещение" из кинематики (англ.: displacement) --aspotashev
-#: debug_console.cpp:251
+#: debug_console.cpp:250
 #, kde-format
 msgctxt "The angle delta of a pointer axis event"
 msgid "Delta"
 msgstr "Угол поворота"
 
-#: debug_console.cpp:252
+#: debug_console.cpp:251
 #, kde-format
 msgctxt ""
 "The normalized V120 angle delta of a pointer axis event. V120 is a technical "
@@ -471,651 +471,651 @@ msgctxt ""
 msgid "Delta (V120)"
 msgstr "Угол поворота (V120)"
 
-#: debug_console.cpp:267
+#: debug_console.cpp:266
 #, kde-format
 msgctxt "A key press event"
 msgid "Key Press"
 msgstr "Нажатие клавиши"
 
-#: debug_console.cpp:270
+#: debug_console.cpp:269
 #, kde-format
 msgctxt "A key release event"
 msgid "Key Release"
 msgstr "Отпускание клавиши"
 
-#: debug_console.cpp:279
+#: debug_console.cpp:278
 #, kde-format
 msgctxt "A keyboard modifier"
 msgid "Shift"
 msgstr "Shift"
 
-#: debug_console.cpp:283
+#: debug_console.cpp:282
 #, kde-format
 msgctxt "A keyboard modifier"
 msgid "Control"
 msgstr "Ctrl"
 
-#: debug_console.cpp:287
+#: debug_console.cpp:286
 #, kde-format
 msgctxt "A keyboard modifier"
 msgid "Alt"
 msgstr "Alt"
 
-#: debug_console.cpp:291
+#: debug_console.cpp:290
 #, kde-format
 msgctxt "A keyboard modifier"
 msgid "Meta"
 msgstr "Meta"
 
-#: debug_console.cpp:295
+#: debug_console.cpp:294
 #, kde-format
 msgctxt "A keyboard modifier"
 msgid "Keypad"
 msgstr "Дополнительная клавиатура"
 
-#: debug_console.cpp:299
+#: debug_console.cpp:298
 #, kde-format
 msgctxt "A keyboard modifier"
 msgid "Group-switch"
 msgstr "Групповой переключатель"
 
-#: debug_console.cpp:305
+#: debug_console.cpp:304
 #, kde-format
 msgctxt "Whether the event is an automatic key repeat"
 msgid "Repeat"
 msgstr "Автоповтор"
 
-#: debug_console.cpp:309
+#: debug_console.cpp:308
 #, kde-format
 msgctxt "The code reported by the kernel"
 msgid "Keycode"
 msgstr "Код клавиши"
 
-#: debug_console.cpp:310
+#: debug_console.cpp:309
 #, kde-format
 msgctxt "Key according to Qt"
 msgid "Qt::Key code"
 msgstr "Код Qt::Key"
 
-#: debug_console.cpp:311
+#: debug_console.cpp:310
 #, kde-format
 msgctxt "The translated code to an Xkb symbol"
 msgid "Xkb symbol"
 msgstr "Символ XKB"
 
-#: debug_console.cpp:312
+#: debug_console.cpp:311
 #, kde-format
 msgctxt "The translated code interpreted as text"
 msgid "Utf8"
 msgstr "UTF-8"
 
-#: debug_console.cpp:313
+#: debug_console.cpp:312
 #, kde-format
 msgctxt "The currently active modifiers"
 msgid "Modifiers"
 msgstr "Клавиши-модификаторы"
 
-#: debug_console.cpp:325
+#: debug_console.cpp:324
 #, kde-format
 msgctxt "A touch down event"
 msgid "Touch down"
 msgstr "Прикосновение"
 
-#: debug_console.cpp:327 debug_console.cpp:342 debug_console.cpp:357
+#: debug_console.cpp:326 debug_console.cpp:341 debug_console.cpp:356
 #, kde-format
 msgctxt "The id of the touch point in the touch event"
 msgid "Point identifier"
 msgstr "Идентификатор точки"
 
-#: debug_console.cpp:328 debug_console.cpp:343
+#: debug_console.cpp:327 debug_console.cpp:342
 #, kde-format
 msgctxt "The global position of the touch point"
 msgid "Global position"
 msgstr "Абсолютное положение"
 
-#: debug_console.cpp:340
+#: debug_console.cpp:339
 #, kde-format
 msgctxt "A touch motion event"
 msgid "Touch Motion"
 msgstr "Движение точки касания"
 
-#: debug_console.cpp:355
+#: debug_console.cpp:354
 #, kde-format
 msgctxt "A touch up event"
 msgid "Touch Up"
 msgstr "Окончание касания"
 
-#: debug_console.cpp:368
+#: debug_console.cpp:367
 #, kde-format
 msgctxt "A pinch gesture is started"
 msgid "Pinch start"
 msgstr "Начало сжатия"
 
-#: debug_console.cpp:370
+#: debug_console.cpp:369
 #, kde-format
 msgctxt "Number of fingers in this pinch gesture"
 msgid "Finger count"
 msgstr "Количество пальцев"
 
-#: debug_console.cpp:381
+#: debug_console.cpp:380
 #, kde-format
 msgctxt "A pinch gesture is updated"
 msgid "Pinch update"
 msgstr "Обновление сжатия"
 
-#: debug_console.cpp:383
+#: debug_console.cpp:382
 #, kde-format
 msgctxt "Current scale in pinch gesture"
 msgid "Scale"
 msgstr "Масштаб"
 
-#: debug_console.cpp:384
+#: debug_console.cpp:383
 #, kde-format
 msgctxt "Current angle in pinch gesture"
 msgid "Angle delta"
 msgstr "Изменение угла"
 
 # Использую термин "перемещение" из кинематики (англ.: displacement) --aspotashev
-#: debug_console.cpp:385
+#: debug_console.cpp:384
 #, kde-format
 msgctxt "Current delta in pinch gesture"
 msgid "Delta x"
 msgstr "Перемещение по x"
 
 # Использую термин "перемещение" из кинематики (англ.: displacement) --aspotashev
-#: debug_console.cpp:386
+#: debug_console.cpp:385
 #, kde-format
 msgctxt "Current delta in pinch gesture"
 msgid "Delta y"
 msgstr "Перемещение по y"
 
-#: debug_console.cpp:397
+#: debug_console.cpp:396
 #, kde-format
 msgctxt "A pinch gesture ended"
 msgid "Pinch end"
 msgstr "Завершение сжатия"
 
-#: debug_console.cpp:409
+#: debug_console.cpp:408
 #, kde-format
 msgctxt "A pinch gesture got cancelled"
 msgid "Pinch cancelled"
 msgstr "Отмена сжатия"
 
-#: debug_console.cpp:421
+#: debug_console.cpp:420
 #, kde-format
 msgctxt "A swipe gesture is started"
 msgid "Swipe start"
 msgstr "Начало проведения"
 
-#: debug_console.cpp:423
+#: debug_console.cpp:422
 #, kde-format
 msgctxt "Number of fingers in this swipe gesture"
 msgid "Finger count"
 msgstr "Количество пальцев"
 
-#: debug_console.cpp:434
+#: debug_console.cpp:433
 #, kde-format
 msgctxt "A swipe gesture is updated"
 msgid "Swipe update"
 msgstr "Обновление проведения"
 
 # Использую термин "перемещение" из кинематики (англ.: displacement) --aspotashev
-#: debug_console.cpp:436
+#: debug_console.cpp:435
 #, kde-format
 msgctxt "Current delta in swipe gesture"
 msgid "Delta x"
 msgstr "Перемещение по x"
 
 # Использую термин "перемещение" из кинематики (англ.: displacement) --aspotashev
-#: debug_console.cpp:437
+#: debug_console.cpp:436
 #, kde-format
 msgctxt "Current delta in swipe gesture"
 msgid "Delta y"
 msgstr "Перемещение по y"
 
-#: debug_console.cpp:448
+#: debug_console.cpp:447
 #, kde-format
 msgctxt "A swipe gesture ended"
 msgid "Swipe end"
 msgstr "Завершение проведения"
 
-#: debug_console.cpp:460
+#: debug_console.cpp:459
 #, kde-format
 msgctxt "A swipe gesture got cancelled"
 msgid "Swipe cancelled"
 msgstr "Отмена проведения"
 
-#: debug_console.cpp:472
+#: debug_console.cpp:471
 #, kde-format
 msgctxt "A hold gesture is started"
 msgid "Hold start"
 msgstr "Начало удержания"
 
-#: debug_console.cpp:474
+#: debug_console.cpp:473
 #, kde-format
 msgctxt "Number of fingers in this hold gesture"
 msgid "Finger count"
 msgstr "Количество пальцев"
 
-#: debug_console.cpp:485
+#: debug_console.cpp:484
 #, kde-format
 msgctxt "A hold gesture ended"
 msgid "Hold end"
 msgstr "Завершение удержания"
 
-#: debug_console.cpp:497
+#: debug_console.cpp:496
 #, kde-format
 msgctxt "A hold gesture got cancelled"
 msgid "Hold cancelled"
 msgstr "Отмена удержания"
 
-#: debug_console.cpp:509
+#: debug_console.cpp:508
 #, kde-format
 msgctxt "A hardware switch (e.g. notebook lid) got toggled"
 msgid "Switch toggled"
 msgstr "Срабатывание переключателя"
 
-#: debug_console.cpp:515
+#: debug_console.cpp:514
 #, kde-format
 msgctxt "Name of a hardware switch"
 msgid "Notebook lid"
 msgstr "Крышка ноутбука"
 
-#: debug_console.cpp:517
+#: debug_console.cpp:516
 #, kde-format
 msgctxt "Name of a hardware switch"
 msgid "Tablet mode"
 msgstr "Режим планшета"
 
-#: debug_console.cpp:519
+#: debug_console.cpp:518
 #, kde-format
 msgctxt "A hardware switch"
 msgid "Switch"
 msgstr "Переключатель"
 
-#: debug_console.cpp:523
+#: debug_console.cpp:522
 #, kde-format
 msgctxt "The hardware switch got turned off"
 msgid "Off"
 msgstr "Выключено"
 
-#: debug_console.cpp:526
+#: debug_console.cpp:525
 #, kde-format
 msgctxt "The hardware switch got turned on"
 msgid "On"
 msgstr "Включено"
 
-#: debug_console.cpp:531
+#: debug_console.cpp:530
 #, kde-format
 msgctxt "State of a hardware switch (on/off)"
 msgid "State"
 msgstr "Состояние"
 
-#: debug_console.cpp:540
+#: debug_console.cpp:539
 #, kde-format
 msgid "Tablet Tool Proximity"
 msgstr "Близость стилуса"
 
-#: debug_console.cpp:544
+#: debug_console.cpp:543
 #, kde-format
 msgid "Proximity"
 msgstr "Близость"
 
-#: debug_console.cpp:544
+#: debug_console.cpp:543
 #, kde-format
 msgid "In"
 msgstr "Вход"
 
-#: debug_console.cpp:544
+#: debug_console.cpp:543
 #, kde-format
 msgid "Out"
 msgstr "Выход"
 
-#: debug_console.cpp:545 debug_console.cpp:563 debug_console.cpp:583
-#: debug_console.cpp:633 debug_console.cpp:650
+#: debug_console.cpp:544 debug_console.cpp:562 debug_console.cpp:582
+#: debug_console.cpp:632 debug_console.cpp:649
 #, kde-format
 msgid "Position"
 msgstr "Положение"
 
-#: debug_console.cpp:547 debug_console.cpp:565 debug_console.cpp:585
+#: debug_console.cpp:546 debug_console.cpp:564 debug_console.cpp:584
 #, kde-format
 msgid "Tilt"
 msgstr "Наклон"
 
-#: debug_console.cpp:549 debug_console.cpp:567 debug_console.cpp:587
+#: debug_console.cpp:548 debug_console.cpp:566 debug_console.cpp:586
 #, kde-format
 msgid "Rotation"
 msgstr "Поворот"
 
-#: debug_console.cpp:550 debug_console.cpp:569
+#: debug_console.cpp:549 debug_console.cpp:568
 #, kde-format
 msgid "Distance"
 msgstr "Расстояние"
 
-#: debug_console.cpp:559
+#: debug_console.cpp:558
 #, kde-format
 msgid "Tablet Tool Axis"
 msgstr "Ось стилуса"
 
-#: debug_console.cpp:568 debug_console.cpp:588
+#: debug_console.cpp:567 debug_console.cpp:587
 #, kde-format
 msgid "Pressure"
 msgstr "Нажим"
 
-#: debug_console.cpp:578
+#: debug_console.cpp:577
 #, kde-format
 msgid "Tablet Tool Tip"
 msgstr "Наконечник стилуса"
 
-#: debug_console.cpp:582
+#: debug_console.cpp:581
 #, kde-format
 msgid "Tip"
 msgstr "Наконечник"
 
-#: debug_console.cpp:582
+#: debug_console.cpp:581
 #, kde-format
 msgid "Down"
 msgstr "Вниз"
 
-#: debug_console.cpp:582
+#: debug_console.cpp:581
 #, kde-format
 msgid "Up"
 msgstr "Вверх"
 
-#: debug_console.cpp:589
+#: debug_console.cpp:588
 #, kde-format
 msgid "Slider Position"
 msgstr "Положение ползунка"
 
-#: debug_console.cpp:598
+#: debug_console.cpp:597
 #, kde-format
 msgid "Tablet Tool Button"
 msgstr "Кнопка стилуса"
 
-#: debug_console.cpp:600 debug_console.cpp:615
+#: debug_console.cpp:599 debug_console.cpp:614
 #, kde-format
 msgid "Button"
 msgstr "Кнопка"
 
-#: debug_console.cpp:601 debug_console.cpp:616
+#: debug_console.cpp:600 debug_console.cpp:615
 #, kde-format
 msgid "Pressed"
 msgstr "Нажато"
 
-#: debug_console.cpp:602 debug_console.cpp:620 debug_console.cpp:637
-#: debug_console.cpp:654 debug_console.cpp:668
+#: debug_console.cpp:601 debug_console.cpp:619 debug_console.cpp:636
+#: debug_console.cpp:653 debug_console.cpp:667
 #, kde-format
 msgid "Tablet"
 msgstr "Планшет"
 
-#: debug_console.cpp:613
+#: debug_console.cpp:612
 #, kde-format
 msgid "Tablet Pad Button"
 msgstr "Кнопка планшета"
 
-#: debug_console.cpp:617 debug_console.cpp:635 debug_console.cpp:652
+#: debug_console.cpp:616 debug_console.cpp:634 debug_console.cpp:651
 #, kde-format
 msgid "Group"
 msgstr "Группа"
 
-#: debug_console.cpp:618 debug_console.cpp:636 debug_console.cpp:653
+#: debug_console.cpp:617 debug_console.cpp:635 debug_console.cpp:652
 #, kde-format
 msgid "Mode"
 msgstr "Режим"
 
-#: debug_console.cpp:619
+#: debug_console.cpp:618
 #, kde-format
 msgid "Is Mode Switch"
 msgstr "Переключатель режима"
 
-#: debug_console.cpp:630
+#: debug_console.cpp:629
 #, kde-format
 msgid "Tablet Pad Strip"
 msgstr "Сенсорная полоса планшета"
 
-#: debug_console.cpp:632 debug_console.cpp:649 debug_console.cpp:666
+#: debug_console.cpp:631 debug_console.cpp:648 debug_console.cpp:665
 #, kde-format
 msgid "Number"
 msgstr "Число"
 
-#: debug_console.cpp:634 debug_console.cpp:651
+#: debug_console.cpp:633 debug_console.cpp:650
 #, kde-format
 msgid "isFinger"
 msgstr "Палец"
 
-#: debug_console.cpp:647
+#: debug_console.cpp:646
 #, kde-format
 msgid "Tablet Pad Ring"
 msgstr "Сенсорное кольцо планшета"
 
-#: debug_console.cpp:664
+#: debug_console.cpp:663
 #, kde-format
 msgid "Tablet Pad Dial"
 msgstr "Поворотная кнопка планшета"
 
-#: debug_console.cpp:667
+#: debug_console.cpp:666
 #, kde-format
 msgid "Delta"
 msgstr "Разность"
 
-#: debug_console.cpp:721
+#: debug_console.cpp:720
 #, kde-format
 msgctxt "@label"
 msgid "Effects"
 msgstr "Эффекты"
 
-#: debug_console.cpp:977
+#: debug_console.cpp:976
 #, kde-format
 msgid "No Mouse Buttons"
 msgstr "Нет кнопок мыши"
 
-#: debug_console.cpp:981
+#: debug_console.cpp:980
 #, kde-format
 msgctxt "Mouse Button"
 msgid "left"
 msgstr "левая"
 
-#: debug_console.cpp:984
+#: debug_console.cpp:983
 #, kde-format
 msgctxt "Mouse Button"
 msgid "right"
 msgstr "правая"
 
-#: debug_console.cpp:987
+#: debug_console.cpp:986
 #, kde-format
 msgctxt "Mouse Button"
 msgid "middle"
 msgstr "средняя"
 
-#: debug_console.cpp:990
+#: debug_console.cpp:989
 #, kde-format
 msgctxt "Mouse Button"
 msgid "back"
 msgstr "назад"
 
-#: debug_console.cpp:993
+#: debug_console.cpp:992
 #, kde-format
 msgctxt "Mouse Button"
 msgid "forward"
 msgstr "вперёд"
 
-#: debug_console.cpp:996
+#: debug_console.cpp:995
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 1"
 msgstr "доп. 1"
 
-#: debug_console.cpp:999
+#: debug_console.cpp:998
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 2"
 msgstr "доп. 2"
 
-#: debug_console.cpp:1002
+#: debug_console.cpp:1001
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 3"
 msgstr "доп. 3"
 
-#: debug_console.cpp:1005
+#: debug_console.cpp:1004
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 4"
 msgstr "доп. 4"
 
-#: debug_console.cpp:1008
+#: debug_console.cpp:1007
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 5"
 msgstr "доп. 5"
 
-#: debug_console.cpp:1011
+#: debug_console.cpp:1010
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 6"
 msgstr "доп. 6"
 
-#: debug_console.cpp:1014
+#: debug_console.cpp:1013
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 7"
 msgstr "доп. 7"
 
-#: debug_console.cpp:1017
+#: debug_console.cpp:1016
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 8"
 msgstr "доп. 8"
 
-#: debug_console.cpp:1020
+#: debug_console.cpp:1019
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 9"
 msgstr "доп. 9"
 
-#: debug_console.cpp:1023
+#: debug_console.cpp:1022
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 10"
 msgstr "доп. 10"
 
-#: debug_console.cpp:1026
+#: debug_console.cpp:1025
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 11"
 msgstr "доп. 11"
 
-#: debug_console.cpp:1029
+#: debug_console.cpp:1028
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 12"
 msgstr "доп. 12"
 
-#: debug_console.cpp:1032
+#: debug_console.cpp:1031
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 13"
 msgstr "доп. 13"
 
-#: debug_console.cpp:1035
+#: debug_console.cpp:1034
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 14"
 msgstr "доп. 14"
 
-#: debug_console.cpp:1038
+#: debug_console.cpp:1037
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 15"
 msgstr "доп. 15"
 
-#: debug_console.cpp:1041
+#: debug_console.cpp:1040
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 16"
 msgstr "доп. 16"
 
-#: debug_console.cpp:1044
+#: debug_console.cpp:1043
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 17"
 msgstr "доп. 17"
 
-#: debug_console.cpp:1047
+#: debug_console.cpp:1046
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 18"
 msgstr "доп. 18"
 
-#: debug_console.cpp:1050
+#: debug_console.cpp:1049
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 19"
 msgstr "доп. 19"
 
-#: debug_console.cpp:1053
+#: debug_console.cpp:1052
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 20"
 msgstr "доп. 20"
 
-#: debug_console.cpp:1056
+#: debug_console.cpp:1055
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 21"
 msgstr "доп. 21"
 
-#: debug_console.cpp:1059
+#: debug_console.cpp:1058
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 22"
 msgstr "доп. 22"
 
-#: debug_console.cpp:1062
+#: debug_console.cpp:1061
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 23"
 msgstr "доп. 23"
 
-#: debug_console.cpp:1065
+#: debug_console.cpp:1064
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 24"
 msgstr "доп. 24"
 
-#: debug_console.cpp:1068
+#: debug_console.cpp:1067
 #, kde-format
 msgctxt "Mouse Button"
 msgid "task"
 msgstr "задача"
 
-#: debug_console.cpp:1457
+#: debug_console.cpp:1456
 #, kde-format
 msgid "X11 Windows"
 msgstr "Окна X11"
 
-#: debug_console.cpp:1459
+#: debug_console.cpp:1458
 #, kde-format
 msgid "X11 Unmanaged Windows"
 msgstr "Неуправляемые окна X11"
 
-#: debug_console.cpp:1461
+#: debug_console.cpp:1460
 #, kde-format
 msgid "Wayland Windows"
 msgstr "Окна Wayland"
 
-#: debug_console.cpp:1463
+#: debug_console.cpp:1462
 #, kde-format
 msgid "Internal Windows"
 msgstr "Внутренние окна"
 
-#: debug_console.cpp:1820
+#: debug_console.cpp:1819
 #, kde-format
 msgctxt "@action:button unload an effect"
 msgid "Unload"
 msgstr "Выгрузить"
 
-#: debug_console.cpp:1824
+#: debug_console.cpp:1823
 #, kde-format
 msgctxt "@action:button load an effect"
 msgid "Load"
@@ -1796,7 +1796,7 @@ msgstr "Насыщенность:"
 msgid "None"
 msgstr "Не активировать"
 
-#: plugins/colorpicker/colorpicker.cpp:152
+#: plugins/colorpicker/colorpicker.cpp:151
 #, kde-format
 msgid ""
 "Select a position for color picking with left click or enter.\n"
@@ -2872,23 +2872,17 @@ msgstr "Загрузить макет…"
 msgid "Close"
 msgstr "Закрыть"
 
-#: plugins/tileseditor/TileDelegate.qml:167
+#: plugins/tileseditor/TileDelegate.qml:109
 #, kde-format
 msgid "Split Left/Right"
 msgstr "Разделить на левую и правую части"
 
-#: plugins/tileseditor/TileDelegate.qml:174
+#: plugins/tileseditor/TileDelegate.qml:116
 #, kde-format
 msgid "Split Top/Bottom"
 msgstr "Разделить на верхнюю и нижнюю части"
 
-#: plugins/tileseditor/TileDelegate.qml:182
-#: plugins/tileseditor/TileDelegate.qml:211
-#, kde-format
-msgid "Add Floating Tile"
-msgstr "Добавить плавающий блок"
-
-#: plugins/tileseditor/TileDelegate.qml:191
+#: plugins/tileseditor/TileDelegate.qml:125
 #, kde-format
 msgid "Delete"
 msgstr "Удалить"
@@ -3173,22 +3167,22 @@ msgstr "Нитроглицерин"
 msgid "Custom"
 msgstr "Пользовательское"
 
-#: plugins/zoom/zoom.cpp:89
+#: plugins/zoom/zoom.cpp:88
 #, kde-format
 msgid "Move Zoomed Area to Left"
 msgstr "Переместить увеличенную область влево"
 
-#: plugins/zoom/zoom.cpp:96
+#: plugins/zoom/zoom.cpp:95
 #, kde-format
 msgid "Move Zoomed Area to Right"
 msgstr "Переместить увеличенную область вправо"
 
-#: plugins/zoom/zoom.cpp:105
+#: plugins/zoom/zoom.cpp:104
 #, kde-format
 msgid "Move Zoomed Area Upwards"
 msgstr "Переместить увеличенную область вверх"
 
-#: plugins/zoom/zoom.cpp:112
+#: plugins/zoom/zoom.cpp:111
 #, kde-format
 msgid "Move Zoomed Area Downwards"
 msgstr "Переместить увеличенную область вниз"
@@ -4449,37 +4443,37 @@ msgstr "Включено больше экранов, чем поддержив�
 msgid "The driver rejected the output configuration: %1"
 msgstr "Конфигурация вывода отклонена драйвером: %1"
 
-#: window.cpp:3184
+#: window.cpp:3185
 #, kde-format
 msgctxt "Application is not responding, appended to window title"
 msgid "(Not Responding)"
 msgstr "(не отвечает)"
 
-#: workspace.cpp:1401
+#: workspace.cpp:1403
 #, kde-format
 msgid "Built-in Screen"
 msgstr "Встроенный экран"
 
-#: workspace.cpp:1414
+#: workspace.cpp:1416
 #, kde-format
 msgctxt "Display label: manufacturer + model name + connector name"
 msgid "%1 %2 %3"
 msgstr "%1 %2 %3"
 
-#: workspace.cpp:1424
+#: workspace.cpp:1426
 #, kde-format
 msgctxt "Display label: manufacturer + model name + serial number"
 msgid "%1 %2 %3"
 msgstr "%1 %2 %3"
 
-#: workspace.cpp:1427
+#: workspace.cpp:1429
 #, kde-format
 msgctxt "Display label: manufacturer + model name"
 msgid "%1 %2"
 msgstr "%1 %2"
 
 # BUGME: please proofread this translation, it's full of worms --aspotashev
-#: workspace.cpp:1907
+#: workspace.cpp:1909
 #, kde-format
 msgctxt "Introductory text shown in the support information."
 msgid ""
@@ -4506,6 +4500,9 @@ msgstr ""
 #, kde-format
 msgid "Xwayland has crashed"
 msgstr "Произошло аварийное завершение Xwayland"
+
+#~ msgid "Add Floating Tile"
+#~ msgstr "Добавить плавающий блок"
 
 #~ msgid "Unsupported compositing type"
 #~ msgstr "Неподдерживаемый тип компоновки"

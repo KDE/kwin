@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcm_kwindesktop\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-16 00:50+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2009-12-30 00:49+0530\n"
 "Last-Translator: Runa Bhattacharjee <runab@redhat.com>\n"
 "Language-Team: Bengali INDIA <anubad@lists.ankur.org.in>\n"
@@ -102,38 +102,61 @@ msgstr ""
 msgid "Row %1"
 msgstr ""
 
-#: ui/main.qml:210
+#: ui/main.qml:207
 #, kde-format
-msgid "Options:"
+msgctxt "@title:group"
+msgid "Behavior:"
 msgstr ""
 
-#: ui/main.qml:212
+#: ui/main.qml:211
 #, kde-format
+msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr ""
 
-#: ui/main.qml:226
+#: ui/main.qml:224
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"Switching past the last desktop in a row or column wraps around to the first "
+"one in that row or column."
+msgstr ""
+
+#: ui/main.qml:232
 #, kde-format
+msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr ""
 
-#: ui/main.qml:244
+#: ui/main.qml:246
+#, fuzzy, kde-format
+#| msgid "Switching"
+msgctxt "@title:group"
+msgid "When switching:"
+msgstr "অদলবদল"
+
+#: ui/main.qml:250
+#, fuzzy, kde-format
+#| msgid "No Animation"
+msgctxt "@label"
+msgid "Show animation"
+msgstr "অ্যানিমেশন বিহীন"
+
+#: ui/main.qml:292
 #, kde-format
-msgid "Show animation when switching:"
+msgctxt "@label"
+msgid "Show on-screen display"
 msgstr ""
 
-#: ui/main.qml:295
-#, kde-format
-msgid "Show on-screen display when switching:"
-msgstr ""
-
-#: ui/main.qml:314
+#: ui/main.qml:310
 #, kde-format
 msgid "%1 ms"
 msgstr ""
 
-#: ui/main.qml:338
-#, kde-format
+#: ui/main.qml:330
+#, fuzzy, kde-format
+#| msgid "Show desktop layout indicators"
+msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "ডেস্কটপ বিন্যাসের সংকেত প্রদর্শন করা হবে"
 
@@ -157,9 +180,6 @@ msgstr "ডেস্কটপ বিন্যাসের সংকেত প্
 
 #~ msgid "Switch to Desktop %1"
 #~ msgstr "ডেস্কটপ %1-এ পরিবর্তন করুন"
-
-#~ msgid "No Animation"
-#~ msgstr "অ্যানিমেশন বিহীন"
 
 #~ msgid "No suitable Shortcut for Desktop %1 found"
 #~ msgstr "ডেস্কটপ %1-র জন্য কোনো প্রযোজ্য শর্ট-কাট পাওয়া যায়নি"
@@ -191,9 +211,6 @@ msgstr "ডেস্কটপ বিন্যাসের সংকেত প্
 
 #~ msgid "Desktop Names"
 #~ msgstr "ডেস্কটপের নাম"
-
-#~ msgid "Switching"
-#~ msgstr "অদলবদল"
 
 #~ msgid "Desktop Effect Animation"
 #~ msgstr "ডেস্কটপ ইফেক্টের অ্যানিমেশন"

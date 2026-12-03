@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcm_kwindesktop\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-16 00:50+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2011-01-04 20:49+0800\n"
 "Last-Translator: Sharuzzaman Ahmat Raslan <sharuzzaman@gmail.com>\n"
 "Language-Team: Malay <kedidiemas@yahoogroups.com>\n"
@@ -102,38 +102,60 @@ msgstr ""
 msgid "Row %1"
 msgstr ""
 
-#: ui/main.qml:210
+#: ui/main.qml:207
 #, kde-format
-msgid "Options:"
+msgctxt "@title:group"
+msgid "Behavior:"
 msgstr ""
 
-#: ui/main.qml:212
+#: ui/main.qml:211
 #, kde-format
+msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr ""
 
-#: ui/main.qml:226
+#: ui/main.qml:224
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"Switching past the last desktop in a row or column wraps around to the first "
+"one in that row or column."
+msgstr ""
+
+#: ui/main.qml:232
 #, kde-format
+msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr ""
 
-#: ui/main.qml:244
+#: ui/main.qml:246
+#, fuzzy, kde-format
+#| msgid "Desktop Switching"
+msgctxt "@title:group"
+msgid "When switching:"
+msgstr "Penukaran Ruang Kerja"
+
+#: ui/main.qml:250
+#, fuzzy, kde-format
+#| msgid "Animation:"
+msgctxt "@label"
+msgid "Show animation"
+msgstr "Animasi:"
+
+#: ui/main.qml:292
 #, kde-format
-msgid "Show animation when switching:"
+msgctxt "@label"
+msgid "Show on-screen display"
 msgstr ""
 
-#: ui/main.qml:295
-#, kde-format
-msgid "Show on-screen display when switching:"
-msgstr ""
-
-#: ui/main.qml:314
+#: ui/main.qml:310
 #, kde-format
 msgid "%1 ms"
 msgstr ""
 
-#: ui/main.qml:338
+#: ui/main.qml:330
 #, kde-format
+msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr ""
 
@@ -174,9 +196,6 @@ msgstr ""
 #~ msgid "Switch One Desktop Down"
 #~ msgstr "Tukar Satu Ruang Kerja ke Bawah"
 
-#~ msgid "Desktop Switching"
-#~ msgstr "Penukaran Ruang Kerja"
-
 #, fuzzy
 #~| msgid "Desktop %1"
 #~ msgid "Switch to Desktop %1"
@@ -213,9 +232,6 @@ msgstr ""
 #~ "Aktifkan opsyen ini jika anda ingin navigasi sempadan desktop aktif atau "
 #~ "kekunci di luar tepi desktop membawa anda ke tepi yang bertentangan "
 #~ "dengan desktop baru."
-
-#~ msgid "Animation:"
-#~ msgstr "Animasi:"
 
 #~ msgid "Duration:"
 #~ msgstr "Tempoh:"

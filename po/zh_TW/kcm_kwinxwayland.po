@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 09:52+0000\n"
-"PO-Revision-Date: 2026-11-03 21:08+0900\n"
+"PO-Revision-Date: 2026-12-02 17:44+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: zh_TW\n"
@@ -15,16 +15,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Lokalize 26.11.70\n"
+"X-Generator: Lokalize 27.03.70\n"
 
 #: ui/main.qml:28
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info:usagetip"
-#| msgid ""
-#| "Legacy X11 apps with global shortcuts and other features accessed while "
-#| "running in the background need to be able to listen for keystrokes all "
-#| "the time.<nl/><nl/>If you use any of these apps, you can choose your "
-#| "preferred balance of security and compatibility here."
+#, kde-kuit-format
 msgctxt "@info:usagetip"
 msgid ""
 "Legacy X11 apps with global shortcuts and other features accessed while "
@@ -34,8 +28,8 @@ msgid ""
 "compatibility here."
 msgstr ""
 "提供全域快捷鍵等在背景存取的功能的舊式 X11 應用程式需要隨時聆聽按鍵事件才能提"
-"供該功能。<nl/><nl/>如果您使用這種應用程式，您可以在此選擇在安全性與相容性之"
-"間您所偏好的平衡。"
+"供該功能。它們也經常不支援螢幕縮放。<nl/><nl/>如果您使用這種應用程式，您可以"
+"在此選擇在安全性與相容性之間您所偏好的平衡。"
 
 #: ui/main.qml:49
 #, kde-format
@@ -212,13 +206,13 @@ msgstr ""
 #, kde-format
 msgctxt "@title:group screen scaling/high-dpi"
 msgid "Scaling:"
-msgstr ""
+msgstr "縮放："
 
 #: ui/main.qml:213
 #, kde-format
 msgctxt "The apps themselves should scale to fit the displays"
 msgid "Apply scaling themselves"
-msgstr ""
+msgstr "讓它們自行套用縮放"
 
 #: ui/main.qml:223
 #, kde-format
@@ -227,12 +221,14 @@ msgid ""
 "Legacy Applications that support scaling will use it and look crisp, however "
 "those that don’t will not be scaled at all"
 msgstr ""
+"支援縮放的舊式應用程式將自行進行縮放並以清晰方式呈現，但不支援的就完全不會被"
+"縮放"
 
 #: ui/main.qml:228
 #, kde-format
 msgctxt "The system will perform the x11 apps scaling"
 msgid "Scaled by the system"
-msgstr ""
+msgstr "由系統縮放"
 
 #: ui/main.qml:238
 #, kde-format
@@ -240,7 +236,7 @@ msgctxt "@info:usagetip"
 msgid ""
 "All legacy applications will be scaled by the system to the correct size, "
 "however they will always look slightly blurry"
-msgstr ""
+msgstr "所有舊式應用程式都會由系統縮放到正確大小，但它們全部都會有一點模糊"
 
 #: ui/main.qml:266
 #, kde-format

@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcm_kwindesktop\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-16 00:50+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2024-09-19 17:36+0300\n"
 "Last-Translator: Antonis Geralis <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -110,40 +110,71 @@ msgstr ""
 msgid "Row %1"
 msgstr "Γραμμή %1"
 
-#: ui/main.qml:210
+#: ui/main.qml:207
 #, kde-format
-msgid "Options:"
-msgstr "Επιλογές:"
+msgctxt "@title:group"
+msgid "Behavior:"
+msgstr ""
 
-#: ui/main.qml:212
-#, kde-format
+#: ui/main.qml:211
+#, fuzzy, kde-format
+#| msgid "Navigation wraps around"
+msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "Η πλοήγηση περιτυλίγεται γύρω του"
 
-#: ui/main.qml:226
+#: ui/main.qml:224
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"Switching past the last desktop in a row or column wraps around to the first "
+"one in that row or column."
+msgstr ""
+
+#: ui/main.qml:232
 #, fuzzy, kde-format
+msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr "Ανεξάρτητη εναλλαγή επιφανειών εργασίας για κάθε οθόνη"
 
-#: ui/main.qml:244
-#, kde-format
-msgid "Show animation when switching:"
-msgstr "Εμφάνιση εφέ κίνησης κατά την εναλλαγή:"
+#: ui/main.qml:246
+#, fuzzy, kde-format
+#| msgid "Switching"
+msgctxt "@title:group"
+msgid "When switching:"
+msgstr "Εναλλαγή"
 
-#: ui/main.qml:295
-#, kde-format
-msgid "Show on-screen display when switching:"
+#: ui/main.qml:250
+#, fuzzy, kde-format
+#| msgid "No Animation"
+msgctxt "@label"
+msgid "Show animation"
+msgstr "Χωρίς εφέ"
+
+#: ui/main.qml:292
+#, fuzzy, kde-format
+#| msgid "Show on-screen display when switching:"
+msgctxt "@label"
+msgid "Show on-screen display"
 msgstr "Εμφάνιση απεικόνιση οθόνης κατά την εναλλαγή:"
 
-#: ui/main.qml:314
+#: ui/main.qml:310
 #, kde-format
 msgid "%1 ms"
 msgstr "%1 ms"
 
-#: ui/main.qml:338
-#, kde-format
+#: ui/main.qml:330
+#, fuzzy, kde-format
+#| msgid "Show desktop layout indicators"
+msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "Εμφάνιση της ένδειξης της διάταξης της επιφάνειας εργασίας"
+
+#~ msgid "Options:"
+#~ msgstr "Επιλογές:"
+
+#~ msgid "Show animation when switching:"
+#~ msgstr "Εμφάνιση εφέ κίνησης κατά την εναλλαγή:"
 
 #, fuzzy
 #~| msgid "Desktops"
@@ -200,9 +231,6 @@ msgstr "Εμφάνιση της ένδειξης της διάταξης της 
 #~ msgid "Switch to Desktop %1"
 #~ msgstr "Εναλλαγή στην Επιφάνεια εργασίας %1"
 
-#~ msgid "No Animation"
-#~ msgstr "Χωρίς εφέ"
-
 #~ msgid "No suitable Shortcut for Desktop %1 found"
 #~ msgstr "Δε βρέθηκε κατάλληλη συντόμευση για την επιφάνεια εργασίας %1"
 
@@ -234,9 +262,6 @@ msgstr "Εμφάνιση της ένδειξης της διάταξης της 
 
 #~ msgid "Desktop Names"
 #~ msgstr "Ονόματα επιφανειών εργασίας"
-
-#~ msgid "Switching"
-#~ msgstr "Εναλλαγή"
 
 #~ msgid ""
 #~ "Enable this option if you want keyboard or active desktop border "

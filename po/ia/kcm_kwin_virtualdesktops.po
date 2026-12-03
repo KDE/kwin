@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-16 00:50+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2026-04-14 12:34+0200\n"
 "Last-Translator: giovanni <g.sora@tiscali.it>\n"
 "Language-Team: Interlingua <kde-i18n-doc@kde.org>\n"
@@ -102,40 +102,72 @@ msgstr ""
 msgid "Row %1"
 msgstr "Rango %1"
 
-#: ui/main.qml:210
+#: ui/main.qml:207
 #, kde-format
-msgid "Options:"
-msgstr "Optiones:"
+msgctxt "@title:group"
+msgid "Behavior:"
+msgstr ""
 
-#: ui/main.qml:212
-#, kde-format
+#: ui/main.qml:211
+#, fuzzy, kde-format
+#| msgid "Navigation wraps around"
+msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "Inveloppamento (wrap around) de navigation"
 
-#: ui/main.qml:226
-#, kde-format
+#: ui/main.qml:224
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"Switching past the last desktop in a row or column wraps around to the first "
+"one in that row or column."
+msgstr ""
+
+#: ui/main.qml:232
+#, fuzzy, kde-format
+#| msgid "Switch desktops independently for each screen"
+msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr "Commuta scriptorios independentemente per cata schermo"
 
-#: ui/main.qml:244
-#, kde-format
-msgid "Show animation when switching:"
-msgstr "Monstra animation quando commuta:"
+#: ui/main.qml:246
+#, fuzzy, kde-format
+#| msgid "Switching"
+msgctxt "@title:group"
+msgid "When switching:"
+msgstr "Commutar"
 
-#: ui/main.qml:295
-#, kde-format
-msgid "Show on-screen display when switching:"
+#: ui/main.qml:250
+#, fuzzy, kde-format
+#| msgid "No Animation"
+msgctxt "@label"
+msgid "Show animation"
+msgstr "Nulle animation"
+
+#: ui/main.qml:292
+#, fuzzy, kde-format
+#| msgid "Show on-screen display when switching:"
+msgctxt "@label"
+msgid "Show on-screen display"
 msgstr "Monstra On Screen Display  quando commutante:"
 
-#: ui/main.qml:314
+#: ui/main.qml:310
 #, kde-format
 msgid "%1 ms"
 msgstr "%1ms"
 
-#: ui/main.qml:338
-#, kde-format
+#: ui/main.qml:330
+#, fuzzy, kde-format
+#| msgid "Show desktop layout indicators"
+msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "Monstra indicatores de disposition de scriptorio"
+
+#~ msgid "Options:"
+#~ msgstr "Optiones:"
+
+#~ msgid "Show animation when switching:"
+#~ msgstr "Monstra animation quando commuta:"
 
 #~ msgid "1 Row"
 #~ msgid_plural "%1 Rows"
@@ -205,9 +237,6 @@ msgstr "Monstra indicatores de disposition de scriptorio"
 #~ msgid "Switch to Desktop %1"
 #~ msgstr "Commuta a scriptorio %1"
 
-#~ msgid "No Animation"
-#~ msgstr "Nulle animation"
-
 #~ msgid "No suitable Shortcut for Desktop %1 found"
 #~ msgstr "Il non trovava alcun via breve adequate pro scriptorio %1"
 
@@ -238,9 +267,6 @@ msgstr "Monstra indicatores de disposition de scriptorio"
 
 #~ msgid "Desktop Names"
 #~ msgstr "Nomines de scriptorio"
-
-#~ msgid "Switching"
-#~ msgstr "Commutar"
 
 #~ msgid ""
 #~ "Enable this option if you want keyboard or active desktop border "

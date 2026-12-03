@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcm_kwindesktop\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-16 00:50+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2024-07-14 20:34+0200\n"
 "Last-Translator: rasmus rosendahl-kaa <rasmus@rosendahl-kaa.name>\n"
 "Language-Team: Danish <kde-i18n-doc@kde.org>\n"
@@ -107,40 +107,71 @@ msgstr ""
 msgid "Row %1"
 msgstr "Række %1"
 
-#: ui/main.qml:210
+#: ui/main.qml:207
 #, kde-format
-msgid "Options:"
-msgstr "Indstillinger:"
+msgctxt "@title:group"
+msgid "Behavior:"
+msgstr ""
 
-#: ui/main.qml:212
-#, kde-format
+#: ui/main.qml:211
+#, fuzzy, kde-format
+#| msgid "Navigation wraps around"
+msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "Navigering starter forfra når slutningen er nået"
 
-#: ui/main.qml:226
+#: ui/main.qml:224
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"Switching past the last desktop in a row or column wraps around to the first "
+"one in that row or column."
+msgstr ""
+
+#: ui/main.qml:232
 #, kde-format
+msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr ""
 
-#: ui/main.qml:244
-#, kde-format
-msgid "Show animation when switching:"
-msgstr "Vis animation når der skiftes:"
+#: ui/main.qml:246
+#, fuzzy, kde-format
+#| msgid "Switching"
+msgctxt "@title:group"
+msgid "When switching:"
+msgstr "Skift"
 
-#: ui/main.qml:295
-#, kde-format
-msgid "Show on-screen display when switching:"
+#: ui/main.qml:250
+#, fuzzy, kde-format
+#| msgid "No Animation"
+msgctxt "@label"
+msgid "Show animation"
+msgstr "Ingen animation"
+
+#: ui/main.qml:292
+#, fuzzy, kde-format
+#| msgid "Show on-screen display when switching:"
+msgctxt "@label"
+msgid "Show on-screen display"
 msgstr "Vis skærmdisplay når der skiftes:"
 
-#: ui/main.qml:314
+#: ui/main.qml:310
 #, kde-format
 msgid "%1 ms"
 msgstr "%1 ms"
 
-#: ui/main.qml:338
-#, kde-format
+#: ui/main.qml:330
+#, fuzzy, kde-format
+#| msgid "Show desktop layout indicators"
+msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "Vis indikatorer af skrivebordslayout"
+
+#~ msgid "Options:"
+#~ msgstr "Indstillinger:"
+
+#~ msgid "Show animation when switching:"
+#~ msgstr "Vis animation når der skiftes:"
 
 #~ msgid "1 Row"
 #~ msgid_plural "%1 Rows"
@@ -213,9 +244,6 @@ msgstr "Vis indikatorer af skrivebordslayout"
 #~ msgid "Switch to Desktop %1"
 #~ msgstr "Skift til skrivebord %1"
 
-#~ msgid "No Animation"
-#~ msgstr "Ingen animation"
-
 #~ msgid "No suitable Shortcut for Desktop %1 found"
 #~ msgstr "Ingen egnet genvej til skrivebord %1 fundet"
 
@@ -245,9 +273,6 @@ msgstr "Vis indikatorer af skrivebordslayout"
 
 #~ msgid "Desktop Names"
 #~ msgstr "Skrivebordsnavne"
-
-#~ msgid "Switching"
-#~ msgstr "Skift"
 
 #~ msgid ""
 #~ "Enable this option if you want keyboard or active desktop border "

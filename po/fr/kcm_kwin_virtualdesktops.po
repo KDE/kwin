@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-16 00:50+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2026-04-15 17:16+0200\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
@@ -106,40 +106,72 @@ msgstr ""
 msgid "Row %1"
 msgstr "Ligne %1"
 
-#: ui/main.qml:210
+#: ui/main.qml:207
 #, kde-format
-msgid "Options:"
-msgstr "Options :"
+msgctxt "@title:group"
+msgid "Behavior:"
+msgstr ""
 
-#: ui/main.qml:212
-#, kde-format
+#: ui/main.qml:211
+#, fuzzy, kde-format
+#| msgid "Navigation wraps around"
+msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "Navigation circulaire entre les bureaux"
 
-#: ui/main.qml:226
-#, kde-format
+#: ui/main.qml:224
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"Switching past the last desktop in a row or column wraps around to the first "
+"one in that row or column."
+msgstr ""
+
+#: ui/main.qml:232
+#, fuzzy, kde-format
+#| msgid "Switch desktops independently for each screen"
+msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr "Basculer de bureaux indépendamment pour chaque écran"
 
-#: ui/main.qml:244
-#, kde-format
-msgid "Show animation when switching:"
-msgstr "Afficher une animation au changement :"
+#: ui/main.qml:246
+#, fuzzy, kde-format
+#| msgid "Switching"
+msgctxt "@title:group"
+msgid "When switching:"
+msgstr "Changement de bureau"
 
-#: ui/main.qml:295
-#, kde-format
-msgid "Show on-screen display when switching:"
+#: ui/main.qml:250
+#, fuzzy, kde-format
+#| msgid "No Animation"
+msgctxt "@label"
+msgid "Show animation"
+msgstr "Aucune animation"
+
+#: ui/main.qml:292
+#, fuzzy, kde-format
+#| msgid "Show on-screen display when switching:"
+msgctxt "@label"
+msgid "Show on-screen display"
 msgstr "Affichage sur l'écran (OSD) indiquant le changement de bureau :"
 
-#: ui/main.qml:314
+#: ui/main.qml:310
 #, kde-format
 msgid "%1 ms"
 msgstr "%1 ms"
 
-#: ui/main.qml:338
-#, kde-format
+#: ui/main.qml:330
+#, fuzzy, kde-format
+#| msgid "Show desktop layout indicators"
+msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "Afficher les indicateurs de disposition des bureaux"
+
+#~ msgid "Options:"
+#~ msgstr "Options :"
+
+#~ msgid "Show animation when switching:"
+#~ msgstr "Afficher une animation au changement :"
 
 #~ msgid "1 Row"
 #~ msgid_plural "%1 Rows"
@@ -216,9 +248,6 @@ msgstr "Afficher les indicateurs de disposition des bureaux"
 #~ msgid "Switch to Desktop %1"
 #~ msgstr "Aller au bureau %1"
 
-#~ msgid "No Animation"
-#~ msgstr "Aucune animation"
-
 #~ msgid "No suitable Shortcut for Desktop %1 found"
 #~ msgstr "Impossible de trouver un raccourci adéquat pour le bureau %1"
 
@@ -249,9 +278,6 @@ msgstr "Afficher les indicateurs de disposition des bureaux"
 
 #~ msgid "Desktop Names"
 #~ msgstr "Noms des bureaux"
-
-#~ msgid "Switching"
-#~ msgstr "Changement de bureau"
 
 #~ msgid ""
 #~ "Enable this option if you want keyboard or active desktop border "

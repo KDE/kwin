@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KDE 4.0\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-16 00:50+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2026-05-30 21:45+0200\n"
 "Last-Translator: Kristof Kiszel <ulysses@fsf.hu>\n"
 "Language-Team: Hungarian <kde-l10n-hu@kde.org>\n"
@@ -103,40 +103,72 @@ msgstr ""
 msgid "Row %1"
 msgstr "%1. sor"
 
-#: ui/main.qml:210
+#: ui/main.qml:207
 #, kde-format
-msgid "Options:"
-msgstr "Beállítások:"
+msgctxt "@title:group"
+msgid "Behavior:"
+msgstr ""
 
-#: ui/main.qml:212
-#, kde-format
+#: ui/main.qml:211
+#, fuzzy, kde-format
+#| msgid "Navigation wraps around"
+msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "Körkörös navigáció"
 
-#: ui/main.qml:226
-#, kde-format
+#: ui/main.qml:224
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"Switching past the last desktop in a row or column wraps around to the first "
+"one in that row or column."
+msgstr ""
+
+#: ui/main.qml:232
+#, fuzzy, kde-format
+#| msgid "Switch desktops independently for each screen"
+msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr "Asztalok váltása egymástól függetlenül minden képernyőn"
 
-#: ui/main.qml:244
-#, kde-format
-msgid "Show animation when switching:"
-msgstr "Animáció váltáskor:"
+#: ui/main.qml:246
+#, fuzzy, kde-format
+#| msgid "Switching"
+msgctxt "@title:group"
+msgid "When switching:"
+msgstr "Váltás"
 
-#: ui/main.qml:295
-#, kde-format
-msgid "Show on-screen display when switching:"
+#: ui/main.qml:250
+#, fuzzy, kde-format
+#| msgid "No Animation"
+msgctxt "@label"
+msgid "Show animation"
+msgstr "Nincs animáció"
+
+#: ui/main.qml:292
+#, fuzzy, kde-format
+#| msgid "Show on-screen display when switching:"
+msgctxt "@label"
+msgid "Show on-screen display"
 msgstr "Miniatűr megjelenítése váltáskor:"
 
-#: ui/main.qml:314
+#: ui/main.qml:310
 #, kde-format
 msgid "%1 ms"
 msgstr "%1 ms"
 
-#: ui/main.qml:338
-#, kde-format
+#: ui/main.qml:330
+#, fuzzy, kde-format
+#| msgid "Show desktop layout indicators"
+msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "Asztalelrendezés-jelzők megjelenítése"
+
+#~ msgid "Options:"
+#~ msgstr "Beállítások:"
+
+#~ msgid "Show animation when switching:"
+#~ msgstr "Animáció váltáskor:"
 
 #~ msgid "1 Row"
 #~ msgid_plural "%1 Rows"
@@ -206,9 +238,6 @@ msgstr "Asztalelrendezés-jelzők megjelenítése"
 #~ msgid "Switch to Desktop %1"
 #~ msgstr "Váltás a(z) %1. asztalra"
 
-#~ msgid "No Animation"
-#~ msgstr "Nincs animáció"
-
 #~ msgid "No suitable Shortcut for Desktop %1 found"
 #~ msgstr "Nem található megfelelő gyorsbillentyű a(z) %1. asztalhoz"
 
@@ -239,9 +268,6 @@ msgstr "Asztalelrendezés-jelzők megjelenítése"
 
 #~ msgid "Desktop Names"
 #~ msgstr "Asztalnevek"
-
-#~ msgid "Switching"
-#~ msgstr "Váltás"
 
 #~ msgid ""
 #~ "Enable this option if you want keyboard or active desktop border "

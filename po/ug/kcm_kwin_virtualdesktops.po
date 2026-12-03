@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcm_kwindesktop\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-16 00:50+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2026-09-24 19:34-0400\n"
 "Last-Translator: Abduqadir Abliz <sahranbay@gmail.com>\n"
 "Language-Team: Uyghur Computer Science Association <UKIJ@yahoogroups.com>\n"
@@ -100,40 +100,72 @@ msgstr ""
 msgid "Row %1"
 msgstr "%1-قۇر"
 
-#: ui/main.qml:210
+#: ui/main.qml:207
 #, kde-format
-msgid "Options:"
-msgstr "تاللانما:"
+msgctxt "@title:group"
+msgid "Behavior:"
+msgstr ""
 
-#: ui/main.qml:212
-#, kde-format
+#: ui/main.qml:211
+#, fuzzy, kde-format
+#| msgid "Navigation wraps around"
+msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "دەۋرىي يول باشلايدۇ"
 
-#: ui/main.qml:226
-#, kde-format
+#: ui/main.qml:224
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"Switching past the last desktop in a row or column wraps around to the first "
+"one in that row or column."
+msgstr ""
+
+#: ui/main.qml:232
+#, fuzzy, kde-format
+#| msgid "Switch desktops independently for each screen"
+msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr "ئۈستەلئۈستىنى ھەر بىر ئېكرانغا مۇستەقىل ئالماشتۇرىدۇ"
 
-#: ui/main.qml:244
-#, kde-format
-msgid "Show animation when switching:"
-msgstr "ئالماشتۇرغاندا جانلاندۇرۇمنى كۆرسىتىدۇ:"
+#: ui/main.qml:246
+#, fuzzy, kde-format
+#| msgid "Switching"
+msgctxt "@title:group"
+msgid "When switching:"
+msgstr "ئالماشتۇرۇش"
 
-#: ui/main.qml:295
-#, kde-format
-msgid "Show on-screen display when switching:"
+#: ui/main.qml:250
+#, fuzzy, kde-format
+#| msgid "No Animation"
+msgctxt "@label"
+msgid "Show animation"
+msgstr "جانلاندۇرۇم يوق"
+
+#: ui/main.qml:292
+#, fuzzy, kde-format
+#| msgid "Show on-screen display when switching:"
+msgctxt "@label"
+msgid "Show on-screen display"
 msgstr "ئالماشتۇرغاندا ئېكراندا كۆرسىتىدۇ:"
 
-#: ui/main.qml:314
+#: ui/main.qml:310
 #, kde-format
 msgid "%1 ms"
 msgstr "%1 ms"
 
-#: ui/main.qml:338
-#, kde-format
+#: ui/main.qml:330
+#, fuzzy, kde-format
+#| msgid "Show desktop layout indicators"
+msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "ئۈستەلئۈستى جايلاشتۇرۇش كۆرسەتكۈچىنى كۆرسىتىدۇ"
+
+#~ msgid "Options:"
+#~ msgstr "تاللانما:"
+
+#~ msgid "Show animation when switching:"
+#~ msgstr "ئالماشتۇرغاندا جانلاندۇرۇمنى كۆرسىتىدۇ:"
 
 #~| msgid "Desktops"
 #~ msgid "Virtual Desktops"
@@ -178,9 +210,6 @@ msgstr "ئۈستەلئۈستى جايلاشتۇرۇش كۆرسەتكۈچىنى �
 #~ msgid "Switch to Desktop %1"
 #~ msgstr "ئۈستەلئۈستى %1 غا ئالماشتۇر"
 
-#~ msgid "No Animation"
-#~ msgstr "جانلاندۇرۇم يوق"
-
 #~ msgid "Layout"
 #~ msgstr "جايلاشتۇرۇش"
 
@@ -194,9 +223,6 @@ msgstr "ئۈستەلئۈستى جايلاشتۇرۇش كۆرسەتكۈچىنى �
 
 #~ msgid "Desktop Names"
 #~ msgstr "ئۈستەلئۈستى ئاتى"
-
-#~ msgid "Switching"
-#~ msgstr "ئالماشتۇرۇش"
 
 #~ msgid "Animation:"
 #~ msgstr "جانلاندۇرۇم:"

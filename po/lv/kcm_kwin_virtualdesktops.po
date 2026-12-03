@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcm_kwindesktop\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-16 00:50+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2026-11-23 11:19+0200\n"
 "Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
@@ -108,40 +108,72 @@ msgstr ""
 msgid "Row %1"
 msgstr "Rinda %1"
 
-#: ui/main.qml:210
+#: ui/main.qml:207
 #, kde-format
-msgid "Options:"
-msgstr "Opcijas:"
+msgctxt "@title:group"
+msgid "Behavior:"
+msgstr ""
 
-#: ui/main.qml:212
-#, kde-format
+#: ui/main.qml:211
+#, fuzzy, kde-format
+#| msgid "Navigation wraps around"
+msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "Darbvirsmas navigācija iet uz riņķi"
 
-#: ui/main.qml:226
-#, kde-format
+#: ui/main.qml:224
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"Switching past the last desktop in a row or column wraps around to the first "
+"one in that row or column."
+msgstr ""
+
+#: ui/main.qml:232
+#, fuzzy, kde-format
+#| msgid "Switch desktops independently for each screen"
+msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr "Pārslēgt darbvirsmas katrā ekrānā neatkarīgi"
 
-#: ui/main.qml:244
-#, kde-format
-msgid "Show animation when switching:"
-msgstr "Pārslēdzoties rādīt animāciju:"
+#: ui/main.qml:246
+#, fuzzy, kde-format
+#| msgid "Switching"
+msgctxt "@title:group"
+msgid "When switching:"
+msgstr "Pārslēgšanās"
 
-#: ui/main.qml:295
-#, kde-format
-msgid "Show on-screen display when switching:"
+#: ui/main.qml:250
+#, fuzzy, kde-format
+#| msgid "No Animation"
+msgctxt "@label"
+msgid "Show animation"
+msgstr "Nav animācijas"
+
+#: ui/main.qml:292
+#, fuzzy, kde-format
+#| msgid "Show on-screen display when switching:"
+msgctxt "@label"
+msgid "Show on-screen display"
 msgstr "Pārslēdzoties virs programmām rādīt lodziņu:"
 
-#: ui/main.qml:314
+#: ui/main.qml:310
 #, kde-format
 msgid "%1 ms"
 msgstr "%1 ms"
 
-#: ui/main.qml:338
-#, kde-format
+#: ui/main.qml:330
+#, fuzzy, kde-format
+#| msgid "Show desktop layout indicators"
+msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "Rādīt darbvirsmas izkārtojuma indikatorus"
+
+#~ msgid "Options:"
+#~ msgstr "Opcijas:"
+
+#~ msgid "Show animation when switching:"
+#~ msgstr "Pārslēdzoties rādīt animāciju:"
 
 #~ msgid "1 Row"
 #~ msgid_plural "%1 Rows"
@@ -207,9 +239,6 @@ msgstr "Rādīt darbvirsmas izkārtojuma indikatorus"
 #~ msgid "Switch to Desktop %1"
 #~ msgstr "Pārslēgties uz %1. darbvirsmu"
 
-#~ msgid "No Animation"
-#~ msgstr "Nav animācijas"
-
 #~ msgid "No suitable Shortcut for Desktop %1 found"
 #~ msgstr "Nav atrasts piemērots īsceļš %1. darbvirsmai"
 
@@ -239,9 +268,6 @@ msgstr "Rādīt darbvirsmas izkārtojuma indikatorus"
 
 #~ msgid "Desktop Names"
 #~ msgstr "Darbvirsmu nosaukumi"
-
-#~ msgid "Switching"
-#~ msgstr "Pārslēgšanās"
 
 #~ msgid ""
 #~ "Enable this option if you want keyboard or active desktop border "
