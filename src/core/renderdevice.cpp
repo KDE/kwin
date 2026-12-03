@@ -554,4 +554,14 @@ bool RenderDevice::download(GraphicsBuffer *source, FileDescriptor &&sync, QImag
     return true;
 }
 
+bool RenderDevice::isCompatible(GraphicsBuffer *buffer) const
+{
+    const auto dma = buffer->dmabufAttributes();
+    if (dma) {
+        return dma->device == m_deviceId || GpuManager::self()->compatibleRenderDevice(dma->device) == this;
+    } else {
+        return true;
+    }
+}
+
 }

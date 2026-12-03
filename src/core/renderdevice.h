@@ -103,6 +103,14 @@ public:
      */
     bool download(GraphicsBuffer *source, FileDescriptor &&sync, QImage &target);
 
+    /**
+     * @returns true if the buffer is compatible with this device
+     *               and can be used as an image
+     *          false if accessing it may require special handling,
+     *                such as taking different strides into account
+     */
+    bool isCompatible(GraphicsBuffer *buffer) const;
+
     static std::unique_ptr<RenderDevice> open(const QString &path, int authenticatedFd = -1);
     /**
      * @returns a RenderDevice without a drm device, using udmabuf for allocations
