@@ -32,7 +32,7 @@ class KWIN_EXPORT RenderLoop : public QObject
     Q_OBJECT
 
 public:
-    explicit RenderLoop(BackendOutput *output);
+    explicit RenderLoop();
     ~RenderLoop() override;
 
     /**
@@ -116,6 +116,9 @@ public:
     void setRepaintDriver(Item *item);
 
     void timerEvent(QTimerEvent *event) override;
+
+    /// used for debug logging
+    void setName(const QString &name);
 
 Q_SIGNALS:
     /**
