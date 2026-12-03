@@ -279,12 +279,20 @@ RectF WorkspaceWrapper::clientArea(ClientAreaOption option, const KWin::Window *
     if (!c) {
         return RectF();
     }
+    if (option < PlacementArea || option > ScreenArea) {
+        qCWarning(KWIN_SCRIPTING) << "Invalid option passed to clientArea:" << static_cast<int>(option);
+        return RectF();
+    }
     return Workspace::self()->clientArea(static_cast<clientAreaOption>(option), c);
 }
 
 RectF WorkspaceWrapper::clientArea(ClientAreaOption option, KWin::Window *c) const
 {
     if (!c) {
+        return RectF();
+    }
+    if (option < PlacementArea || option > ScreenArea) {
+        qCWarning(KWIN_SCRIPTING) << "Invalid option passed to clientArea:" << static_cast<int>(option);
         return RectF();
     }
     return Workspace::self()->clientArea(static_cast<clientAreaOption>(option), c);
@@ -295,6 +303,10 @@ RectF WorkspaceWrapper::clientArea(ClientAreaOption option, LogicalOutput *outpu
     if (!output) {
         qCWarning(KWIN_SCRIPTING) << "clientArea needs a valid output:" << output << "argument";
         return QRect();
+    }
+    if (option < PlacementArea || option > ScreenArea) {
+        qCWarning(KWIN_SCRIPTING) << "Invalid option passed to clientArea:" << static_cast<int>(option);
+        return RectF();
     }
     return workspace()->clientArea(static_cast<clientAreaOption>(option), output);
 }
@@ -474,6 +486,14 @@ QSize WorkspaceWrapper::virtualScreenSize() const
 
 void WorkspaceWrapper::sendClientToScreen(Window *client, LogicalOutput *output)
 {
+    if (!client) {
+        qCWarning(KWIN_SCRIPTING) << "Invalid client passed to sendClientToScreen";
+        return;
+    }
+    if (!output) {
+        qCWarning(KWIN_SCRIPTING) << "Invalid output passed to sendClientToScreen";
+        return;
+    }
     client->sendToOutput(output);
 }
 
