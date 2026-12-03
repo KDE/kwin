@@ -94,6 +94,12 @@ bool IccShader::setProfile(const std::shared_ptr<IccProfile> &profile, const std
             // wants is CIEXYZ -> add the (absolute colorimetric) transform to that
             toXYZD50 = IccProfile::s_connectionSpace.containerColorimetry().toXYZ() * toXYZD50;
             auto it = tag->ops.begin();
+            if (it != tag->ops.end() && std::holds_alternative<ColorMultiplier>(it->operation)) {
+                QMatrix4x4 scale;
+                scale.scale(std::get<ColorMultiplier>(it->operation).factors);
+                toXYZD50 = scale * toXYZD50;
+                it++;
+            }
             if (it != tag->ops.end() && std::holds_alternative<std::shared_ptr<ColorTransformation>>(it->operation)) {
                 const auto sample = [&op = std::get<std::shared_ptr<ColorTransformation>>(it->operation)](size_t x) {
                     const float relativeX = x / double(lutSize - 1);
@@ -259,7 +265,7 @@ void IccShader::setUniforms(const std::shared_ptr<IccProfile> &profile, const st
         m_M->bind();
     } else {
         m_shader->setUniform(m_locations.msize, 0);
-        m_shader->setUniform(m_locations.msampler, 1);
+        m_shader->setUniform(m_locations.msampler, 2);
         glBindTexture(GL_TEXTURE_2D, 0);
     }
 
