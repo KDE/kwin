@@ -355,3 +355,40 @@ add_test(NAME kcm_kwinxwayland_smoketest COMMAND kcmshell6 --smoke-test kcm_kwin
 set_tests_properties(kcm_kwinxwayland_smoketest PROPERTIES
     ENVIRONMENT_MODIFICATION QT_PLUGIN_PATH=path_list_prepend:${CMAKE_BINARY_DIR}/bin
 )
+
+# Precompiled Qt headers for the tests, which all compile with the flags of this folder.
+if(ENABLE_PCH)
+    file(CONFIGURE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/kwin_test_pch.cpp CONTENT "")
+    add_library(kwin_test_pch OBJECT ${CMAKE_CURRENT_BINARY_DIR}/kwin_test_pch.cpp)
+    target_link_libraries(kwin_test_pch PRIVATE Qt6::Core)
+    target_precompile_headers(kwin_test_pch PRIVATE
+        <QByteArray> <QCoreApplication> <QDataStream> <QDebug> <QHash> <QLatin1StringView>
+        <QList> <QLoggingCategory> <QMap> <QMetaType> <QObject> <QPointer>
+        <QRect> <QSize> <QString> <QStringList> <QTimer> <QVariant>
+    )
+
+    function(kwin_reuse_test_pch directory)
+        get_property(targets DIRECTORY ${directory} PROPERTY BUILDSYSTEM_TARGETS)
+        foreach(target ${targets})
+            get_target_property(type ${target} TYPE)
+            get_target_property(position_independent ${target} POSITION_INDEPENDENT_CODE)
+            if(NOT type MATCHES "^(EXECUTABLE|STATIC_LIBRARY)$" OR position_independent)
+                continue()
+            endif()
+            # The host has no C header, which CMake would also give to the C sources.
+            get_target_property(sources ${target} SOURCES)
+            foreach(source ${sources})
+                if(source MATCHES "\\.c$")
+                    get_filename_component(source ${source} ABSOLUTE BASE_DIR ${directory})
+                    set_source_files_properties(${source} TARGET_DIRECTORY ${target} PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+                endif()
+            endforeach()
+            target_precompile_headers(${target} REUSE_FROM kwin_test_pch)
+        endforeach()
+        get_property(subdirectories DIRECTORY ${directory} PROPERTY SUBDIRECTORIES)
+        foreach(subdirectory ${subdirectories})
+            kwin_reuse_test_pch(${subdirectory})
+        endforeach()
+    endfunction()
+    kwin_reuse_test_pch(${CMAKE_CURRENT_SOURCE_DIR})
+endif()
