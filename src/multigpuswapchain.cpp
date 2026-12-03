@@ -548,9 +548,20 @@ std::optional<MultiGpuSwapchain::Ret> VulkanMultiGpuCopy::copy(GraphicsBuffer *b
         return std::nullopt;
     }
 
+    // NOTE we can't have both source and destination as VkBuffer, since there's
+    // no fitting command for copying between two image-like buffers in Vulkan.
+    const bool useBufferCopy = useTransferQueue && buffer->format() == m_swapchain->format();
+    const bool dstBufferAsBuffer = useBufferCopy
+        && !buffer->hostDataAttributes()
+        && m_swapchain->modifier() == DRM_FORMAT_MOD_LINEAR
+        && !m_device->isCompatibleAsImage(m_currentSlot->buffer());
+    const bool srcBufferAsBuffer = useBufferCopy
+        && !dstBufferAsBuffer
+        && buffer->modifier() == DRM_FORMAT_MOD_LINEAR
+        && !m_device->isCompatibleAsImage(buffer);
+
     std::shared_ptr<VulkanBuffer> dstBuffer;
-    if (!buffer->hostDataAttributes() && useTransferQueue
-        && buffer->format() == m_swapchain->format() && m_swapchain->modifier() == DRM_FORMAT_MOD_LINEAR) {
+    if (dstBufferAsBuffer) {
         dstBuffer = copyVk->importBufferAsBuffer(m_currentSlot->buffer());
     }
     std::shared_ptr<VulkanTexture> dstTexture;
@@ -563,10 +574,8 @@ std::optional<MultiGpuSwapchain::Ret> VulkanMultiGpuCopy::copy(GraphicsBuffer *b
         return std::nullopt;
     }
 
-    // NOTE we can't have both source and destination as VkBuffer, since there's
-    // no fitting command for copying between two image-like buffers in Vulkan
     std::shared_ptr<VulkanBuffer> srcBuffer;
-    if (!dstBuffer && useTransferQueue && buffer->format() == m_swapchain->format() && buffer->modifier() == DRM_FORMAT_MOD_LINEAR) {
+    if (srcBufferAsBuffer) {
         srcBuffer = copyVk->importBufferAsBuffer(buffer);
     }
     std::shared_ptr<VulkanTexture> srcTexture;
