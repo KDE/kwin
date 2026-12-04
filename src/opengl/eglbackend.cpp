@@ -205,6 +205,11 @@ bool EglBackend::testImportBuffer(GraphicsBuffer *buffer, dev_t targetDevice)
     return device->eglDisplay()->importBufferAsImage(buffer) != EGL_NO_IMAGE_KHR;
 }
 
+bool EglBackend::testImportFramebuffer(GraphicsBuffer *buffer)
+{
+    return m_context->importDmaBufAsFbo(buffer);
+}
+
 FormatModifierMap EglBackend::supportedFormats() const
 {
     return m_renderDevice->eglDisplay()->nonExternalOnlySupportedDrmFormats();

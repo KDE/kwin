@@ -44,6 +44,7 @@ public:
     RenderDevice *renderDevice() const override;
 
     bool testImportBuffer(GraphicsBuffer *buffer, dev_t targetDevice) override;
+    bool testImportFramebuffer(GraphicsBuffer *buffer) override;
     FormatModifierMap supportedFormats() const override;
 
     QList<LinuxDmaBufV1Feedback::Tranche> tranches() const;
