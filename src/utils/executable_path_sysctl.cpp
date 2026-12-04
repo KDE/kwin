@@ -16,7 +16,10 @@ QString executablePathFromPid(pid_t pid)
     char buf[MAXPATHLEN];
     size_t cb = sizeof(buf);
     if (sysctl(mib, 4, buf, &cb, nullptr, 0) == 0) {
-        return QString::fromLocal8Bit(realpath(buf, nullptr));
+        char resolvedPathBuffer[MAXPATHLEN];
+        if (const char *resolvedPath = realpath(buf, resolvedPathBuffer)) {
+            return QString::fromLocal8Bit(resolvedPath);
+        }
     }
     return QString();
 }
