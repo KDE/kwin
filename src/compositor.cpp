@@ -772,7 +772,21 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
                                           }));
         }
     }
-    return std::make_pair(layers, backendOutput->testPresentation(frame));
+
+    // non-VSync presentation modes may not always work,
+    // so downgrade it to simple modes if necessary
+    frame->setPresentationMode(frame->desiredPresentationMode());
+    auto result = backendOutput->testPresentation(frame);
+    if (!result && frame->presentationMode() == PresentationMode::AdaptiveAsync) {
+        frame->setPresentationMode(PresentationMode::AdaptiveSync);
+        result = backendOutput->testPresentation(frame);
+    }
+    if (!result && frame->presentationMode() != PresentationMode::VSync) {
+        frame->setPresentationMode(PresentationMode::VSync);
+        result = backendOutput->testPresentation(frame);
+    }
+
+    return std::make_pair(layers, result);
 }
 
 static SurfaceItem *selectRepaintDriver(LogicalOutput *logicalOutput, Item *item, std::chrono::steady_clock::time_point timestamp)
@@ -885,9 +899,9 @@ void Compositor::composite(RenderLoop *renderLoop)
     const bool vrr = (output->capabilities() & BackendOutput::Capability::Vrr) && (output->vrrPolicy() == VrrPolicy::Always || (output->vrrPolicy() == VrrPolicy::Automatic && wantsAdaptiveSync));
     const bool tearing = (output->capabilities() & BackendOutput::Capability::Tearing) && options->allowTearing() && activeFullscreenItem && activeWindow->wantsTearing(isTearingRequested(activeFullscreenItem));
     if (vrr) {
-        frame->setPresentationMode(tearing ? PresentationMode::AdaptiveAsync : PresentationMode::AdaptiveSync);
+        frame->setDesiredPresentationMode(tearing ? PresentationMode::AdaptiveAsync : PresentationMode::AdaptiveSync);
     } else {
-        frame->setPresentationMode(tearing ? PresentationMode::Async : PresentationMode::VSync);
+        frame->setDesiredPresentationMode(tearing ? PresentationMode::Async : PresentationMode::VSync);
     }
 
     primaryView->prePaint(frame.get());

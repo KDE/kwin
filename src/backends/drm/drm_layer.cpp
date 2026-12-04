@@ -115,6 +115,9 @@ std::optional<OutputLayerBeginFrameInfo> DrmPipelineLayer::beginFrame(OutputFram
 {
     m_scanoutBuffer.reset();
     const bool tearing = frame && (frame->presentationMode() == PresentationMode::Async || frame->presentationMode() == PresentationMode::AdaptiveAsync);
+    if (drmOutput()->shouldDisableNonPrimaryPlanes() && type() != OutputLayerType::Primary) {
+        return std::nullopt;
+    }
     const auto formats = tearing && !supportedAsyncDrmFormats().isEmpty() ? supportedAsyncDrmFormats() : supportedDrmFormats();
 
     if (!checkSurface(targetRect().size(), formats, drmOutput()->colorPowerTradeoff(), m_requiredAlphaBits)) {
