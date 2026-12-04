@@ -105,6 +105,7 @@ protected:
     void addOutput(LogicalOutput *logicalOutput, BackendOutput *backendOutput);
     void removeOutput(BackendOutput *output);
     void assignOutputLayers(LogicalOutput *logicalOutput, BackendOutput *backendOutput);
+    void updateDpmsState();
 
     struct OutputState
     {
@@ -112,6 +113,7 @@ protected:
         std::unordered_map<OutputLayer *, std::unique_ptr<ItemView>> overlayViews;
         std::unordered_map<OutputLayer *, std::unique_ptr<QTimer>> overlayTimers;
         bool brokenCursor = false;
+        bool dpmsOff = false;
     };
 
     struct LayerData

@@ -388,13 +388,6 @@ void WaylandOutput::applyChanges(const OutputConfiguration &config)
     next.uuid = props->uuid.value_or(m_state.uuid);
     next.replicationSource = props->replicationSource.value_or(m_state.replicationSource);
     next.dpmsMode = props->dpmsMode.value_or(m_state.dpmsMode);
-    if (next.dpmsMode != m_state.dpmsMode) {
-        if (next.dpmsMode == DpmsMode::On) {
-            m_renderLoop->uninhibit();
-        } else {
-            m_renderLoop->inhibit();
-        }
-    }
     next.priority = props->priority.value_or(m_state.priority);
     if (next.transform != m_state.transform) {
         for (auto &layer : m_layers) {

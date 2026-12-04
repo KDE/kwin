@@ -645,17 +645,10 @@ void DrmOutput::applyQueuedChanges(const std::shared_ptr<OutputChangeSet> &props
     maybeScheduleRepaints(*m_nextState);
     const bool nextOff = m_nextState->dpmsMode != DpmsMode::On;
     const bool currentOff = m_state.dpmsMode != DpmsMode::On;
-    if (nextOff != currentOff) {
-        if (m_nextState->dpmsMode == DpmsMode::On) {
-            m_renderLoop->uninhibit();
-        } else {
-            // NOTE that legacy modesetting applies dpms in the "test" before this
-            // method gets called, so we have to special case legacy vs. atomic here
-            if (m_state.dpmsMode == DpmsMode::On && m_gpu->atomicModeSetting()) {
-                m_nextState->dpmsMode = DpmsMode::TurningOff;
-            }
-            m_renderLoop->inhibit();
-        }
+    // NOTE that legacy modesetting applies dpms in the "test" before this
+    // method gets called, so we have to special case legacy vs. atomic here
+    if (nextOff != currentOff && m_nextState->dpmsMode == DpmsMode::Off && m_gpu->atomicModeSetting()) {
+        m_nextState->dpmsMode = DpmsMode::TurningOff;
     }
     setState(*m_nextState);
     m_nextState.reset();
