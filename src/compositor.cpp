@@ -1068,6 +1068,7 @@ void Compositor::handleOutputsChanged()
             addOutput(logicalOutput, output);
         }
     }
+    updateDpmsState();
 }
 
 void Compositor::addOutput(LogicalOutput *logicalOutput, BackendOutput *backendOutput)
@@ -1077,6 +1078,7 @@ void Compositor::addOutput(LogicalOutput *logicalOutput, BackendOutput *backendO
     }
     assignOutputLayers(logicalOutput, backendOutput);
     connect(backendOutput->renderLoop(), &RenderLoop::frameRequested, this, &Compositor::handleFrameRequested);
+    connect(backendOutput, &BackendOutput::dpmsModeChanged, this, &Compositor::updateDpmsState);
 }
 
 void Compositor::removeOutput(BackendOutput *output)
@@ -1120,6 +1122,22 @@ void Compositor::assignOutputLayers(LogicalOutput *logicalOutput, BackendOutput 
 
     backendOutput->renderLoop()->setMaxPendingFrameCount(backendOutput->maxPendingFrameCount());
     backendOutput->renderLoop()->setRefreshRate(backendOutput->refreshRate());
+}
+
+void Compositor::updateDpmsState()
+{
+    for (auto &[output, state] : m_outputs) {
+        const bool off = output->dpmsMode() == BackendOutput::DpmsMode::Off;
+        if (off == state.dpmsOff) {
+            continue;
+        }
+        state.dpmsOff = off;
+        if (off) {
+            output->renderLoop()->inhibit();
+        } else {
+            output->renderLoop()->uninhibit();
+        }
+    }
 }
 
 } // namespace KWin
