@@ -492,7 +492,8 @@ uint32_t DrmPipeline::calculateUnderscan()
     return hborder;
 }
 
-std::expected<void, OutputError> DrmPipeline::presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay)
+std::expected<void, OutputError> DrmPipeline::presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay,
+                                                           const std::shared_ptr<OutputFrame> &frame)
 {
     if (needsModeset() || !m_pending.crtc || !m_pending.active) {
         return std::unexpected(OutputError{
@@ -512,14 +513,14 @@ std::expected<void, OutputError> DrmPipeline::presentAsync(OutputLayer *layer, s
     const auto drmLayer = static_cast<DrmPipelineLayer *>(layer);
     if (drmLayer->plane()) {
         // test the full state, to take pending commits into account
-        auto err = DrmPipeline::commitPipelinesAtomic({this}, gpu(), CommitMode::Test, nullptr, {});
+        auto err = DrmPipeline::commitPipelinesAtomic({this}, gpu(), CommitMode::Test, frame, {});
         if (!err.has_value()) {
             return err;
         }
         // only give the actual state update to the commit thread, so that it can potentially reorder the commits
         auto partialUpdate = std::make_unique<DrmAtomicCommit>(gpu(), QList{this});
         partialUpdate->requestPageflipEvent(m_pending.crtc->id());
-        err = prepareAtomicPlane(partialUpdate.get(), drmLayer->plane(), drmLayer, nullptr);
+        err = prepareAtomicPlane(partialUpdate.get(), drmLayer->plane(), drmLayer, frame);
         if (!err.has_value()) {
             return err;
         }
@@ -551,7 +552,6 @@ DrmGpu *DrmPipeline::gpu() const
 
 void DrmPipeline::pageFlipped(std::chrono::nanoseconds timestamp)
 {
-    RenderLoopPrivate::get(m_output->renderLoop())->notifyVblank(timestamp);
     const auto safetyMargin = m_commitThread->pageFlipped(timestamp);
     // the commit thread adjusts the safety margin on every commit
     m_output->renderLoop()->setPresentationSafetyMargin(safetyMargin);

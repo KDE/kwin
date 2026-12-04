@@ -54,7 +54,8 @@ public:
     void applyPendingChanges();
     void revertPendingChanges();
 
-    std::expected<void, OutputError> presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay);
+    std::expected<void, OutputError> presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay,
+                                                  const std::shared_ptr<OutputFrame> &frame);
 
     DrmConnector *connector() const;
     DrmGpu *gpu() const;

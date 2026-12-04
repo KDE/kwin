@@ -202,6 +202,15 @@ uint32_t BackendOutput::refreshRate() const
     return m_state.currentMode ? m_state.currentMode->refreshRate() : 0;
 }
 
+std::chrono::nanoseconds BackendOutput::refreshDuration() const
+{
+    if (m_state.currentMode) {
+        return std::chrono::nanoseconds(1'000'000'000'000 / m_state.currentMode->refreshRate());
+    } else {
+        return std::chrono::nanoseconds::zero();
+    }
+}
+
 QSize BackendOutput::modeSize() const
 {
     return m_state.currentMode ? m_state.currentMode->size() : QSize();
@@ -687,7 +696,8 @@ std::optional<uint32_t> BackendOutput::minVrrRefreshRateHz() const
     return m_information.minVrrRefreshRateHz;
 }
 
-std::expected<void, OutputError> BackendOutput::presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay)
+std::expected<void, OutputError> BackendOutput::presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay,
+                                                             const std::shared_ptr<OutputFrame> &frame)
 {
     return std::unexpected(OutputError{
         .code = OutputErrorCode::Other,

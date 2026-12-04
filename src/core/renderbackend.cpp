@@ -57,9 +57,14 @@ OutputFrame::OutputFrame(RenderLoop *loop, std::chrono::nanoseconds refreshDurat
 OutputFrame::~OutputFrame()
 {
     Q_ASSERT(QThread::currentThread() == QCoreApplication::instance()->thread());
-    if (!m_presented && m_loop) {
+    if (!m_presented && m_scheduledByRenderloop && m_loop) {
         RenderLoopPrivate::get(m_loop)->notifyFrameDropped();
     }
+}
+
+void OutputFrame::setScheduledByRenderloop(bool scheduledByRenderloop)
+{
+    m_scheduledByRenderloop = scheduledByRenderloop;
 }
 
 void OutputFrame::addFeedback(std::shared_ptr<PresentationFeedback> &&feedback, PresentationFeedbackFlags flags)
@@ -120,7 +125,11 @@ void OutputFrame::presented(std::chrono::nanoseconds timestamp, PresentationMode
 
     const auto renderTime = queryRenderTime();
     if (m_loop) {
-        RenderLoopPrivate::get(m_loop)->notifyFrameCompleted(timestamp, renderTime, mode, this);
+        if (m_scheduledByRenderloop) {
+            RenderLoopPrivate::get(m_loop)->notifyFrameCompleted(timestamp, renderTime, mode, this);
+        } else {
+            RenderLoopPrivate::get(m_loop)->notifyVblank(timestamp);
+        }
     }
     for (const auto &[feedback, flags] : m_feedbacks) {
         feedback->presented(this, timestamp, mode, flags);

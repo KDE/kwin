@@ -168,6 +168,7 @@ public:
      * Returns the approximate vertical refresh rate of this output, in mHz.
      */
     uint32_t refreshRate() const;
+    std::chrono::nanoseconds refreshDuration() const;
 
     /**
      * Returns whether this output is connected through an internal connector,
@@ -305,7 +306,8 @@ public:
     virtual void setAutoRotateAvailable(bool isAvailable);
     virtual void setAutoBrightnessAvailable(bool isAvailable);
 
-    virtual std::expected<void, OutputError> presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay);
+    virtual std::expected<void, OutputError> presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay,
+                                                          const std::shared_ptr<OutputFrame> &frame);
     virtual std::expected<void, OutputError> testPresentation(const std::shared_ptr<OutputFrame> &frame) = 0;
     virtual std::expected<void, OutputError> present(const QList<OutputLayer *> &layersToUpdate, const std::shared_ptr<OutputFrame> &frame) = 0;
     virtual void repairPresentation();

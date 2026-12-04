@@ -44,6 +44,8 @@ public:
 
     std::expected<void, OutputError> testPresentation(const std::shared_ptr<OutputFrame> &frame) override;
     std::expected<void, OutputError> present(const QList<OutputLayer *> &layersToUpdate, const std::shared_ptr<OutputFrame> &frame) override;
+    std::expected<void, OutputError> presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay,
+                                                  const std::shared_ptr<OutputFrame> &frame) override;
     void repairPresentation() override;
     bool recommendsOverlayUse() const override;
     QList<OutputLayer *> compatibleOutputLayers() const override;
@@ -53,7 +55,6 @@ public:
     void revertQueuedChanges();
 
     bool shouldDisableNonPrimaryPlanes() const;
-    std::expected<void, OutputError> presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay) override;
     void setAutoRotateAvailable(bool isAvailable) override;
     void setAutoBrightnessAvailable(bool isAvailable) override;
 

@@ -115,7 +115,8 @@ bool DrmOutput::shouldDisableNonPrimaryPlanes() const
     return m_desiredPresentationMode == PresentationMode::Async || m_desiredPresentationMode == PresentationMode::AdaptiveAsync;
 }
 
-std::expected<void, OutputError> DrmOutput::presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay)
+std::expected<void, OutputError> DrmOutput::presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay,
+                                                         const std::shared_ptr<OutputFrame> &frame)
 {
     if (!m_pipeline) {
         // this can happen when the output gets hot-unplugged
@@ -131,7 +132,7 @@ std::expected<void, OutputError> DrmOutput::presentAsync(OutputLayer *layer, std
             .message = QStringLiteral("Can't use non-primary planes with tearing"),
         });
     }
-    return m_pipeline->presentAsync(layer, allowedVrrDelay);
+    return m_pipeline->presentAsync(layer, allowedVrrDelay, frame);
 }
 
 DrmPlane::Transformations outputToPlaneTransform(OutputTransform transform)
