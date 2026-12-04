@@ -356,7 +356,6 @@ void WaylandOutput::framePresented(std::chrono::nanoseconds timestamp, uint32_t 
         next.modes = {mode};
         next.currentMode = mode;
         setState(next);
-        m_renderLoop->setRefreshRate(m_refreshRate);
     }
     const auto &frame = m_frames.front();
     std::optional<std::chrono::nanoseconds> safetyMargin;
@@ -441,8 +440,6 @@ std::expected<void, OutputError> WaylandOutput::presentAsync(OutputLayer *layer,
 
 void WaylandOutput::init(const QSize &pixelSize, qreal scale, bool fullscreen)
 {
-    m_renderLoop->setRefreshRate(m_refreshRate);
-
     auto mode = std::make_shared<OutputMode>(OutputModeline(pixelSize, m_refreshRate));
 
     State initialState;

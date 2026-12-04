@@ -27,8 +27,6 @@ DrmVirtualOutput::DrmVirtualOutput(DrmBackend *backend, const QString &name, con
     connect(m_vsyncMonitor.get(), &VsyncSource::vblankOccurred, this, &DrmVirtualOutput::vblank);
 
     auto mode = std::make_shared<OutputMode>(OutputModeline(size, 60000, OutputModeline::Flag::Preferred));
-    m_renderLoop->setRefreshRate(mode->refreshRate());
-
     setInformation(Information{
         .name = QStringLiteral("Virtual-") + name,
         .model = description,
@@ -139,7 +137,6 @@ void DrmVirtualOutput::applyChanges(const OutputConfiguration &config)
     }
 
     setState(next);
-    m_renderLoop->setRefreshRate(next.currentMode->refreshRate());
     m_vsyncMonitor->setRefreshRate(next.currentMode->refreshRate());
 
     Q_EMIT changed();

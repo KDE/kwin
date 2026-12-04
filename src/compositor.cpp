@@ -1146,6 +1146,7 @@ void Compositor::assignOutputLayers(LogicalOutput *logicalOutput, BackendOutput 
     state.overlayTimers.clear();
 
     backendOutput->renderLoop()->setMaxPendingFrameCount(backendOutput->maxPendingFrameCount());
+    backendOutput->renderLoop()->setRefreshRate(backendOutput->refreshRate());
 }
 
 } // namespace KWin

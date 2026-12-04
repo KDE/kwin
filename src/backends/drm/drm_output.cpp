@@ -671,8 +671,6 @@ void DrmOutput::applyQueuedChanges(const std::shared_ptr<OutputChangeSet> &props
         m_gpu->maybeModeset(nullptr, nullptr);
     }
 
-    m_renderLoop->setRefreshRate(refreshRate());
-
     if (m_state.brightnessDevice && m_state.highDynamicRange && isInternal()) {
         // This is usually not necessary with external monitors, as they default to 100% in HDR mode on their own,
         // and is known to even cause problems with some buggy ones.
