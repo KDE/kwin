@@ -10,7 +10,7 @@ namespace KWin
 {
 
 ColorPickerSceneView::ColorPickerSceneView(Scene *scene, LogicalOutput *logicalOutput, OutputLayer *layer, RenderDevice *renderDevice)
-    : SceneView(scene, logicalOutput, nullptr, layer, renderDevice)
+    : SceneView(scene, logicalOutput, nullptr, layer, renderDevice, nullptr)
     , m_presentationTimestamp(std::chrono::steady_clock::now().time_since_epoch())
 {
 }

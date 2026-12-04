@@ -12,8 +12,6 @@ ScreencastLayer::ScreencastLayer(LogicalOutput *output, const FormatModifierMap 
     : OutputLayer(output->backendOutput(), OutputLayerType::Primary)
     , m_formats(formats)
 {
-    // prevent the layer from scheduling frames on the actual output
-    setRenderLoop(nullptr);
 }
 
 void ScreencastLayer::setFramebuffer(GraphicsBuffer *buffer, const Region &bufferDamage)

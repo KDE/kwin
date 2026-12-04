@@ -114,7 +114,8 @@ void OutputScreenCastSource::resume()
         m_sceneView->setRefreshRate(m_output->refreshRate());
     });
 
-    m_cursorView = std::make_unique<ItemTreeView>(m_sceneView.get(), kwinApp()->scene()->cursorItem(), m_output, nullptr, nullptr);
+    m_cursorView = std::make_unique<ItemTreeView>(m_sceneView.get(), kwinApp()->scene()->cursorItem(), m_output,
+                                                  nullptr, nullptr, nullptr);
     m_cursorView->setExclusive(!m_renderCursor);
 
     connect(m_layer.get(), &OutputLayer::repaintScheduled, this, &OutputScreenCastSource::frame);

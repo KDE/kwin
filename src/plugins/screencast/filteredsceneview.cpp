@@ -13,7 +13,7 @@ namespace KWin
 {
 
 FilteredSceneView::FilteredSceneView(Scene *scene, LogicalOutput *output, OutputLayer *layer, RenderDevice *renderDevice, std::optional<pid_t> pidToHide)
-    : SceneView(scene, output, nullptr, layer, renderDevice)
+    : SceneView(scene, output, nullptr, layer, renderDevice, nullptr)
 {
     addWindowFilter([pidToHide](Window *window) {
         if (pidToHide.has_value() && *pidToHide == window->pid()) {

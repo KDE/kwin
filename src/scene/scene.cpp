@@ -20,12 +20,18 @@
 namespace KWin
 {
 
-RenderView::RenderView(LogicalOutput *logicalOutput, BackendOutput *backendOutput, OutputLayer *layer, RenderDevice *renderDevice)
+RenderView::RenderView(LogicalOutput *logicalOutput, BackendOutput *backendOutput,
+                       OutputLayer *layer, RenderDevice *renderDevice,
+                       RenderLoop *loop)
     : m_logicalOutput(logicalOutput)
     , m_backendOutput(backendOutput)
     , m_layer(layer)
     , m_renderDevice(renderDevice)
+    , m_renderLoop(loop)
 {
+    if (m_layer) {
+        m_layer->setRenderLoop(loop);
+    }
 }
 
 LogicalOutput *RenderView::logicalOutput() const
@@ -46,6 +52,9 @@ OutputLayer *RenderView::layer() const
 void RenderView::setLayer(OutputLayer *layer)
 {
     m_layer = layer;
+    if (layer) {
+        layer->setRenderLoop(m_renderLoop);
+    }
 }
 
 RenderDevice *RenderView::renderDevice() const
@@ -193,8 +202,10 @@ Item *RenderView::repaintDriver() const
     return nullptr;
 }
 
-SceneView::SceneView(Scene *scene, LogicalOutput *logicalOutput, BackendOutput *backendOutput, OutputLayer *layer, RenderDevice *renderDevice)
-    : RenderView(logicalOutput, backendOutput, layer, renderDevice)
+SceneView::SceneView(Scene *scene, LogicalOutput *logicalOutput,
+                     BackendOutput *backendOutput, OutputLayer *layer,
+                     RenderDevice *renderDevice, RenderLoop *loop)
+    : RenderView(logicalOutput, backendOutput, layer, renderDevice, loop)
     , m_scene(scene)
     , m_nextPresentationTimestamp(std::chrono::steady_clock::now().time_since_epoch())
 {
@@ -358,8 +369,10 @@ bool SceneView::shouldHideItem(Item *item) const
     }
 }
 
-ItemView::ItemView(SceneView *parentView, Item *item, LogicalOutput *logicalOutput, BackendOutput *backendOutput, OutputLayer *layer)
-    : RenderView(logicalOutput, backendOutput, layer, parentView->renderDevice())
+ItemView::ItemView(SceneView *parentView, Item *item,
+                   LogicalOutput *logicalOutput, BackendOutput *backendOutput,
+                   OutputLayer *layer, RenderLoop *loop)
+    : RenderView(logicalOutput, backendOutput, layer, parentView->renderDevice(), loop)
     , m_parentView(parentView)
     , m_item(item)
 {
@@ -542,8 +555,10 @@ double ItemView::desiredHdrHeadroom() const
     return max / color->referenceLuminance();
 }
 
-ItemTreeView::ItemTreeView(SceneView *parentView, Item *item, LogicalOutput *logicalOutput, BackendOutput *backendOutput, OutputLayer *layer)
-    : ItemView(parentView, item, logicalOutput, backendOutput, layer)
+ItemTreeView::ItemTreeView(SceneView *parentView, Item *item,
+                           LogicalOutput *logicalOutput, BackendOutput *backendOutput,
+                           OutputLayer *layer, RenderLoop *loop)
+    : ItemView(parentView, item, logicalOutput, backendOutput, layer, loop)
 {
 }
 

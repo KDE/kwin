@@ -654,7 +654,7 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
         if (!view || view->item() != item) {
             if (isCursor) {
                 // special handling for the cursor
-                view = std::make_unique<ItemTreeView>(sceneView, item, logicalOutput, backendOutput, layer);
+                view = std::make_unique<ItemTreeView>(sceneView, item, logicalOutput, backendOutput, layer, backendOutput->renderLoop());
                 const auto &timer = timers[layer] = std::make_unique<QTimer>();
                 timer->setSingleShot(true);
                 timer->setInterval(0);
@@ -699,7 +699,7 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
                     }
                 });
             } else {
-                view = std::make_unique<ItemView>(sceneView, item, logicalOutput, backendOutput, layer);
+                view = std::make_unique<ItemView>(sceneView, item, logicalOutput, backendOutput, layer, backendOutput->renderLoop());
                 timers.erase(layer);
             }
         } else {
@@ -1115,7 +1115,7 @@ void Compositor::assignOutputLayers(LogicalOutput *logicalOutput, BackendOutput 
     if (sceneView) {
         sceneView->setLayer(primaryLayer);
     } else {
-        sceneView = std::make_unique<SceneView>(kwinApp()->scene(), logicalOutput, backendOutput, primaryLayer, m_primaryDevice);
+        sceneView = std::make_unique<SceneView>(kwinApp()->scene(), logicalOutput, backendOutput, primaryLayer, m_primaryDevice, backendOutput->renderLoop());
         sceneView->setScale(backendOutput->scale());
         sceneView->setRenderOffset(backendOutput->deviceOffset());
         const auto updateViewport = [view = sceneView.get(), logicalOutput, backendOutput]() {

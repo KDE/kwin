@@ -121,10 +121,11 @@ std::optional<ScreenShotBuffer> ScreenShotManager::takeScreenShot(LogicalOutput 
         return std::nullopt;
     }
 
-    SceneView sceneView(kwinApp()->scene(), screen, nullptr, &layer, device);
+    SceneView sceneView(kwinApp()->scene(), screen, nullptr, &layer, device, nullptr);
     std::unique_ptr<ItemTreeView> cursorView;
     if (!(flags & ScreenShotIncludeCursor)) {
-        cursorView = std::make_unique<ItemTreeView>(&sceneView, kwinApp()->scene()->cursorItem(), workspace()->outputs().front(), nullptr, nullptr);
+        cursorView = std::make_unique<ItemTreeView>(&sceneView, kwinApp()->scene()->cursorItem(), workspace()->outputs().front(),
+                                                    nullptr, nullptr, nullptr);
         cursorView->setExclusive(true);
     }
     sceneView.addWindowFilter([pidToHide](Window *window) {
@@ -184,10 +185,11 @@ std::optional<ScreenShotBuffer> ScreenShotManager::takeScreenShot(const Rect &ar
         return std::nullopt;
     }
 
-    SceneView sceneView(kwinApp()->scene(), workspace()->outputs().front(), nullptr, &layer, device);
+    SceneView sceneView(kwinApp()->scene(), workspace()->outputs().front(), nullptr, &layer, device, nullptr);
     std::unique_ptr<ItemTreeView> cursorView;
     if (!(flags & ScreenShotIncludeCursor)) {
-        cursorView = std::make_unique<ItemTreeView>(&sceneView, kwinApp()->scene()->cursorItem(), workspace()->outputs().front(), nullptr, nullptr);
+        cursorView = std::make_unique<ItemTreeView>(&sceneView, kwinApp()->scene()->cursorItem(), workspace()->outputs().front(),
+                                                    nullptr, nullptr, nullptr);
         cursorView->setExclusive(true);
     }
     sceneView.addWindowFilter([pidToHide](Window *window) {

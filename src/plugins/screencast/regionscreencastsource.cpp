@@ -144,7 +144,8 @@ void RegionScreenCastSource::resume()
     m_sceneView->setScale(m_scale);
     m_sceneView->setRefreshRate(refreshRate());
 
-    m_cursorView = std::make_unique<ItemTreeView>(m_sceneView.get(), kwinApp()->scene()->cursorItem(), workspace()->outputs().front(), nullptr, nullptr);
+    m_cursorView = std::make_unique<ItemTreeView>(m_sceneView.get(), kwinApp()->scene()->cursorItem(), workspace()->outputs().front(),
+                                                  nullptr, nullptr, nullptr);
     m_cursorView->setExclusive(!m_renderCursor);
 
     m_active = true;
