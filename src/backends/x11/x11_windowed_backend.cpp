@@ -598,7 +598,7 @@ void X11WindowedBackend::handleExpose(xcb_expose_event_t *event)
     X11WindowedOutput *output = findOutput(event->window);
     if (output) {
         output->addExposedArea(Rect(event->x, event->y, event->width, event->height));
-        output->renderLoop()->scheduleRepaint();
+        output->compatibleOutputLayers()[0]->scheduleRepaint(nullptr);
     }
 }
 
