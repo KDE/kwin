@@ -535,9 +535,7 @@ std::expected<void, OutputError> DrmPipeline::presentAsync(OutputLayer *layer, s
 void DrmPipeline::applyPendingChanges()
 {
     m_next = m_pending;
-    const auto safetyMargin = m_commitThread->setModeInfo(m_pending.mode->refreshRate(), m_pending.mode->vblankTime());
-    m_output->renderLoop()->setPresentationSafetyMargin(safetyMargin);
-    m_output->renderLoop()->setRefreshRate(m_pending.mode->refreshRate());
+    m_commitThread->setModeInfo(m_pending.mode->refreshRate(), m_pending.mode->vblankTime());
 }
 
 DrmConnector *DrmPipeline::connector() const
@@ -552,9 +550,7 @@ DrmGpu *DrmPipeline::gpu() const
 
 void DrmPipeline::pageFlipped(std::chrono::nanoseconds timestamp)
 {
-    const auto safetyMargin = m_commitThread->pageFlipped(timestamp);
-    // the commit thread adjusts the safety margin on every commit
-    m_output->renderLoop()->setPresentationSafetyMargin(safetyMargin);
+    m_commitThread->pageFlipped(timestamp);
     m_output->maybeUpdateDpmsState();
     if (gpu()->needsModeset()) {
         gpu()->maybeModeset(nullptr, nullptr);

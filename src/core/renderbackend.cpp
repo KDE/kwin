@@ -118,13 +118,17 @@ std::optional<RenderTimeSpan> OutputFrame::queryCpuRenderTime() const
     return ret;
 }
 
-void OutputFrame::presented(std::chrono::nanoseconds timestamp, PresentationMode mode)
+void OutputFrame::presented(std::chrono::nanoseconds timestamp, PresentationMode mode,
+                            std::optional<std::chrono::nanoseconds> safetyMargin)
 {
     Q_ASSERT(!m_presented);
     m_presented = true;
 
     const auto renderTime = queryRenderTime();
     if (m_loop) {
+        if (safetyMargin) {
+            m_loop->setPresentationSafetyMargin(*safetyMargin);
+        }
         if (m_scheduledByRenderloop) {
             RenderLoopPrivate::get(m_loop)->notifyFrameCompleted(timestamp, renderTime, mode, this);
         } else {
@@ -189,6 +193,11 @@ std::chrono::nanoseconds OutputFrame::refreshDuration() const
 std::chrono::nanoseconds OutputFrame::predictedRenderTime() const
 {
     return m_predictedRenderTime;
+}
+
+RenderLoop *OutputFrame::renderLoop() const
+{
+    return m_loop;
 }
 
 std::optional<double> OutputFrame::brightness() const

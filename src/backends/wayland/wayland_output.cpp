@@ -359,15 +359,16 @@ void WaylandOutput::framePresented(std::chrono::nanoseconds timestamp, uint32_t 
         m_renderLoop->setRefreshRate(m_refreshRate);
     }
     const auto &frame = m_frames.front();
+    std::optional<std::chrono::nanoseconds> safetyMargin;
     if (auto t = frame.frameCallbackTime) {
         // NOTE that the frame callback gets signaled *after* the host compositor
         // is done compositing the frame on the CPU side, not before!
         // This is the best estimate we currently have for the commit deadline, but
         // it should be replaced with something more accurate when possible.
         const auto difference = timestamp - t->time_since_epoch();
-        m_renderLoop->setPresentationSafetyMargin(difference + std::chrono::milliseconds(1));
+        safetyMargin = difference + std::chrono::milliseconds(1);
     }
-    frame.outputFrame->presented(timestamp, PresentationMode::VSync);
+    frame.outputFrame->presented(timestamp, PresentationMode::VSync, safetyMargin);
     m_frames.pop_front();
 }
 

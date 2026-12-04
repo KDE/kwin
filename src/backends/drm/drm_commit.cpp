@@ -78,6 +78,11 @@ void DrmCommit::setDefunct()
     m_defunct = true;
 }
 
+void DrmCommit::setSafetyMargin(std::chrono::nanoseconds safety)
+{
+    m_safetyMargin = safety;
+}
+
 std::expected<void, OutputError> DrmCommit::errnoToError()
 {
     switch (errno) {
@@ -240,7 +245,7 @@ void DrmAtomicCommit::pageFlipped(std::chrono::nanoseconds timestamp)
         }
     }
     for (const auto &frame : frames) {
-        frame->presented(timestamp, m_mode);
+        frame->presented(timestamp, m_mode, m_safetyMargin);
     }
     m_frames.clear();
     // Iterate a copy: pageFlipped() can reset DrmCommitThread::m_committed, which
@@ -377,7 +382,7 @@ void DrmLegacyCommit::pageFlipped(std::chrono::nanoseconds timestamp)
         return;
     }
     if (m_frame) {
-        m_frame->presented(timestamp, m_mode);
+        m_frame->presented(timestamp, m_mode, m_safetyMargin);
         m_frame.reset();
     }
     m_pipeline->pageFlipped(timestamp);
