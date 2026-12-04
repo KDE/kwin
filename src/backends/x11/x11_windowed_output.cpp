@@ -203,9 +203,7 @@ QPoint X11WindowedOutput::hostPosition() const
 void X11WindowedOutput::init(const QSize &pixelSize, qreal scale, bool fullscreen)
 {
     const int refreshRate = 60000; // TODO: get refresh rate via randr
-    m_renderLoop->setRefreshRate(refreshRate);
-
-    auto mode = std::make_shared<OutputMode>(OutputModeline(pixelSize, m_renderLoop->refreshRate()));
+    auto mode = std::make_shared<OutputMode>(OutputModeline(pixelSize, refreshRate));
 
     State initialState;
     initialState.modes = {mode};
@@ -295,7 +293,7 @@ void X11WindowedOutput::initXInputForWindow()
 
 void X11WindowedOutput::setSize(const QSize &pixelSize)
 {
-    auto mode = std::make_shared<OutputMode>(OutputModeline(pixelSize, m_renderLoop->refreshRate()));
+    auto mode = std::make_shared<OutputMode>(OutputModeline(pixelSize, refreshRate()));
 
     State next = m_state;
     next.modes = {mode};

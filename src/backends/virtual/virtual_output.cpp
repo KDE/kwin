@@ -67,7 +67,6 @@ void VirtualOutput::init(const QSize &pixelSize, qreal scale, const QList<Output
         modeList.push_back(std::make_shared<OutputMode>(OutputModeline(pixelSize, 60000, OutputModeline::Flag::Preferred)));
     }
 
-    m_renderLoop->setRefreshRate(modeList.front()->refreshRate());
     m_vsyncMonitor->setRefreshRate(modeList.front()->refreshRate());
     setState(State{
         .scale = scale,
@@ -133,7 +132,6 @@ void VirtualOutput::applyChanges(const OutputConfiguration &config)
     next.uuid = props->uuid.value_or(next.uuid);
 
     setState(next);
-    m_renderLoop->setRefreshRate(next.currentMode->refreshRate());
     m_vsyncMonitor->setRefreshRate(next.currentMode->refreshRate());
 
     Q_EMIT changed();
