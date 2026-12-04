@@ -76,10 +76,8 @@ Compositor::Compositor(QObject *workspace)
 
     m_renderLoopDrivenAnimationDriver->install();
     connect(m_renderLoopDrivenAnimationDriver, &RenderLoopDrivenQAnimationDriver::started, this, [this]() {
-        // foreach output, schedule repaint on render loop
-        for (const auto &it : m_primaryViews) {
-            RenderLoop *loop = it.first;
-            loop->scheduleRepaint();
+        for (const auto &[output, view] : m_primaryViews) {
+            output->renderLoop()->scheduleRepaint();
         }
     });
 
@@ -155,7 +153,7 @@ RenderDevice *Compositor::primaryDevice() const
 
 SceneView *Compositor::sceneView(BackendOutput *output) const
 {
-    const auto it = m_primaryViews.find(output->renderLoop());
+    const auto it = m_primaryViews.find(output);
     return it == m_primaryViews.end() ? nullptr : it->second.get();
 }
 
@@ -363,11 +361,9 @@ void Compositor::stop()
     disconnect(workspace(), &Workspace::outputsChanged, this, &Compositor::handleOutputsChanged);
     disconnect(kwinApp()->outputBackend(), &OutputBackend::outputRemoved, this, &Compositor::removeOutput);
 
-    const auto loops = m_primaryViews | std::views::transform([](const auto &pair) {
-        return pair.first;
-    }) | std::ranges::to<QList>();
-    for (RenderLoop *loop : loops) {
-        removeOutput(findOutput(loop));
+    const auto loops = m_primaryViews | std::views::keys | std::ranges::to<QList>();
+    for (BackendOutput *output : loops) {
+        removeOutput(output);
     }
 
     const auto &devices = GpuManager::self()->renderDevices();
@@ -616,8 +612,8 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
 {
     QList<OutputLayer *> unusedOutputLayers = outputLayers;
     QList<LayerData> layers;
-    auto &overlayViews = m_overlayViews[backendOutput->renderLoop()];
-    auto &timers = m_overlayTimers[backendOutput->renderLoop()];
+    auto &overlayViews = m_overlayViews[backendOutput];
+    auto &timers = m_overlayTimers[backendOutput];
 
     auto sortedLayers = assignments | std::views::keys | std::ranges::to<QList>();
     std::ranges::sort(sortedLayers, [](OutputLayer *left, OutputLayer *right) {
@@ -808,7 +804,7 @@ void Compositor::composite(RenderLoop *renderLoop)
     WorkspaceScene *scene = kwinApp()->scene();
     BackendOutput *output = findOutput(renderLoop);
     LogicalOutput *logicalOutput = workspace()->findOutput(output);
-    const auto primaryView = m_primaryViews[renderLoop].get();
+    const auto primaryView = m_primaryViews[output].get();
     fTraceDuration("Paint (", output->name(), ")");
 
     // This must come first.
@@ -888,8 +884,8 @@ void Compositor::composite(RenderLoop *renderLoop)
     QList<OutputLayer *> unusedOutputLayers = output->compatibleOutputLayers();
 
     const bool overlaysAllowed = m_allowOverlaysEnv.value_or(output->recommendsOverlayUse());
-    QList<OutputLayer *> allowedOutputLayers = unusedOutputLayers | std::views::filter([this, renderLoop, overlaysAllowed](OutputLayer *layer) {
-        return (!m_brokenCursors.contains(renderLoop) || layer->type() != OutputLayerType::CursorOnly)
+    QList<OutputLayer *> allowedOutputLayers = unusedOutputLayers | std::views::filter([this, output, overlaysAllowed](OutputLayer *layer) {
+        return (!m_brokenCursors.contains(output) || layer->type() != OutputLayerType::CursorOnly)
             && (overlaysAllowed || layer->type() != OutputLayerType::GenericLayer);
     }) | std::ranges::to<QList>();
     std::ranges::sort(allowedOutputLayers, [](OutputLayer *left, OutputLayer *right) {
@@ -1011,7 +1007,7 @@ void Compositor::composite(RenderLoop *renderLoop)
                 // presentation can't be tested.
                 // TODO move this to the drm backend?
                 qCWarning(KWIN_CORE, "Disabling hardware cursor because of presentation failure");
-                m_brokenCursors.insert(renderLoop);
+                m_brokenCursors.insert(output);
             }
         }
     }
@@ -1048,8 +1044,8 @@ void Compositor::composite(RenderLoop *renderLoop)
 
 void Compositor::handleOutputsChanged()
 {
-    for (auto &[loop, layer] : m_primaryViews) {
-        disconnect(loop, &RenderLoop::frameRequested, this, &Compositor::handleFrameRequested);
+    for (auto &[output, layer] : m_primaryViews) {
+        disconnect(output->renderLoop(), &RenderLoop::frameRequested, this, &Compositor::handleFrameRequested);
     }
     m_overlayTimers.clear();
     m_overlayViews.clear();
@@ -1077,10 +1073,10 @@ void Compositor::removeOutput(BackendOutput *output)
         return;
     }
     disconnect(output->renderLoop(), &RenderLoop::frameRequested, this, &Compositor::handleFrameRequested);
-    m_overlayTimers.erase(output->renderLoop());
-    m_overlayViews.erase(output->renderLoop());
-    m_primaryViews.erase(output->renderLoop());
-    m_brokenCursors.erase(output->renderLoop());
+    m_overlayTimers.erase(output);
+    m_overlayViews.erase(output);
+    m_primaryViews.erase(output);
+    m_brokenCursors.erase(output);
 }
 
 void Compositor::assignOutputLayers(LogicalOutput *logicalOutput, BackendOutput *backendOutput)
@@ -1088,7 +1084,7 @@ void Compositor::assignOutputLayers(LogicalOutput *logicalOutput, BackendOutput 
     const auto layers = backendOutput->compatibleOutputLayers();
     const auto primaryLayer = findLayer(layers, OutputLayerType::Primary);
     Q_ASSERT(primaryLayer);
-    auto &sceneView = m_primaryViews[backendOutput->renderLoop()];
+    auto &sceneView = m_primaryViews[backendOutput];
     if (sceneView) {
         sceneView->setLayer(primaryLayer);
     } else {
@@ -1110,8 +1106,8 @@ void Compositor::assignOutputLayers(LogicalOutput *logicalOutput, BackendOutput 
         });
     }
     // will be re-assigned in the next composite() pass
-    m_overlayViews.erase(backendOutput->renderLoop());
-    m_overlayTimers.erase(backendOutput->renderLoop());
+    m_overlayViews.erase(backendOutput);
+    m_overlayTimers.erase(backendOutput);
 }
 
 } // namespace KWin
