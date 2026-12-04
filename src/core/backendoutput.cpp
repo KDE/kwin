@@ -109,8 +109,7 @@ std::optional<AutoBrightnessCurve> AutoBrightnessCurve::fromArray(const QJsonArr
 }
 
 BackendOutput::BackendOutput(DrmDevice *scanoutDevice)
-    : m_renderLoop(std::make_unique<RenderLoop>())
-    , m_scanoutDevice(scanoutDevice)
+    : m_scanoutDevice(scanoutDevice)
 {
 }
 
@@ -302,7 +301,6 @@ void BackendOutput::setInformation(const Information &information)
 {
     const auto oldInfo = m_information;
     m_information = information;
-    m_renderLoop->setName(information.name);
     if (oldInfo.capabilities != information.capabilities) {
         Q_EMIT capabilitiesChanged();
     }
@@ -790,11 +788,6 @@ QList<OutputModeline> BackendOutput::customModes() const
 uint32_t BackendOutput::abmLevel() const
 {
     return m_state.abmLevel;
-}
-
-RenderLoop *BackendOutput::renderLoop() const
-{
-    return m_renderLoop.get();
 }
 
 DrmDevice *BackendOutput::scanoutDevice() const

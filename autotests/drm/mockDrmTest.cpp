@@ -531,8 +531,9 @@ void DrmTest::testModeset()
     QCOMPARE(gpu->drmOutputs().size(), 1);
     const auto output = gpu->drmOutputs().front();
     const auto layer = output->compatibleOutputLayers().front();
-    output->renderLoop()->prepareNewFrame();
-    const auto frame = std::make_shared<OutputFrame>(output->renderLoop(), output->refreshDuration());
+    const auto loop = std::make_unique<RenderLoop>();
+    loop->prepareNewFrame();
+    const auto frame = std::make_shared<OutputFrame>(loop.get(), output->refreshDuration());
     layer->beginFrame(frame.get());
     layer->endFrame(Region::infinite(), FileDescriptor{}, frame.get());
     QVERIFY(output->present({layer}, frame));

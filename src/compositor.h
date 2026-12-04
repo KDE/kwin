@@ -109,6 +109,7 @@ protected:
 
     struct OutputState
     {
+        std::unique_ptr<RenderLoop> loop;
         std::unique_ptr<SceneView> sceneView;
         std::unordered_map<OutputLayer *, std::unique_ptr<ItemView>> overlayViews;
         std::unordered_map<OutputLayer *, std::unique_ptr<QTimer>> overlayTimers;

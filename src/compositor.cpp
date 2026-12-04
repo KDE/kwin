@@ -77,7 +77,7 @@ Compositor::Compositor(QObject *workspace)
     m_renderLoopDrivenAnimationDriver->install();
     connect(m_renderLoopDrivenAnimationDriver, &RenderLoopDrivenQAnimationDriver::started, this, [this]() {
         for (const auto &[output, state] : m_outputs) {
-            output->renderLoop()->scheduleRepaint();
+            state.loop->scheduleRepaint();
         }
     });
 
@@ -115,9 +115,8 @@ Compositor::~Compositor()
 
 BackendOutput *Compositor::findOutput(RenderLoop *loop) const
 {
-    const auto outputs = kwinApp()->outputBackend()->outputs();
-    for (BackendOutput *output : outputs) {
-        if (output->renderLoop() == loop) {
+    for (const auto &[output, state] : m_outputs) {
+        if (state.loop.get() == loop) {
             return output;
         }
     }
@@ -653,13 +652,13 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
         if (!view || view->item() != item) {
             if (isCursor) {
                 // special handling for the cursor
-                view = std::make_unique<ItemTreeView>(sceneView, item, logicalOutput, backendOutput, layer, backendOutput->renderLoop());
+                view = std::make_unique<ItemTreeView>(sceneView, item, logicalOutput, backendOutput, layer, state.loop.get());
                 const auto &timer = state.overlayTimers[layer] = std::make_unique<QTimer>();
                 timer->setSingleShot(true);
                 timer->setInterval(0);
 
                 connect(layer, &OutputLayer::repaintScheduled, timer.get(), qOverload<>(&QTimer::start));
-                connect(timer.get(), &QTimer::timeout, view.get(), [logicalOutput, backendOutput, cursorView = view.get()]() {
+                connect(timer.get(), &QTimer::timeout, view.get(), [logicalOutput, backendOutput, loop = state.loop.get(), cursorView = view.get()]() {
                     // this just deals with moving the plane asynchronously, for improved latency.
                     // enabling and disabling the cursor image still happen in composite()
                     const auto outputLayer = cursorView->layer();
@@ -670,7 +669,7 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
                         return;
                     }
                     std::optional<std::chrono::nanoseconds> maxVrrCursorDelay;
-                    if (backendOutput->renderLoop()->repaintDriver()) {
+                    if (loop->repaintDriver()) {
                         const auto effectiveMinRate = backendOutput->minVrrRefreshRateHz().transform([](uint32_t value) {
                             // this is intentionally using a tiny bit higher refresh rate than the minimum
                             // so that slight differences in timing don't drop us below the minimum
@@ -680,7 +679,7 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
                     }
                     outputLayer->setTargetRect(mapGlobalLogicalToOutputDeviceCoordinates(cursorView->viewport(), logicalOutput, backendOutput));
                     outputLayer->setEnabled(true);
-                    auto frame = std::make_shared<OutputFrame>(backendOutput->renderLoop(), backendOutput->refreshDuration());
+                    auto frame = std::make_shared<OutputFrame>(loop, backendOutput->refreshDuration());
                     frame->setRenderLoopPresentation(false);
                     if (cursorView->needsRepaint()) {
                         auto info = prepareRendering(cursorView, logicalOutput, backendOutput, 8, frame);
@@ -698,7 +697,7 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
                     }
                 });
             } else {
-                view = std::make_unique<ItemView>(sceneView, item, logicalOutput, backendOutput, layer, backendOutput->renderLoop());
+                view = std::make_unique<ItemView>(sceneView, item, logicalOutput, backendOutput, layer, state.loop.get());
                 state.overlayTimers.erase(layer);
             }
         } else {
@@ -1058,9 +1057,6 @@ void Compositor::composite(RenderLoop *renderLoop)
 
 void Compositor::handleOutputsChanged()
 {
-    for (auto &[output, state] : m_outputs) {
-        disconnect(output->renderLoop(), &RenderLoop::frameRequested, this, &Compositor::handleFrameRequested);
-    }
     m_outputs.clear();
     const auto outputs = kwinApp()->outputBackend()->outputs();
     for (BackendOutput *output : outputs) {
@@ -1077,7 +1073,6 @@ void Compositor::addOutput(LogicalOutput *logicalOutput, BackendOutput *backendO
         return;
     }
     assignOutputLayers(logicalOutput, backendOutput);
-    connect(backendOutput->renderLoop(), &RenderLoop::frameRequested, this, &Compositor::handleFrameRequested);
     connect(backendOutput, &BackendOutput::dpmsModeChanged, this, &Compositor::updateDpmsState);
 }
 
@@ -1086,7 +1081,6 @@ void Compositor::removeOutput(BackendOutput *output)
     if (output->isPlaceholder()) {
         return;
     }
-    disconnect(output->renderLoop(), &RenderLoop::frameRequested, this, &Compositor::handleFrameRequested);
     m_outputs.erase(output);
 }
 
@@ -1096,10 +1090,14 @@ void Compositor::assignOutputLayers(LogicalOutput *logicalOutput, BackendOutput 
     const auto primaryLayer = findLayer(layers, OutputLayerType::Primary);
     Q_ASSERT(primaryLayer);
     auto &state = m_outputs[backendOutput];
+    if (!state.loop) {
+        state.loop = std::make_unique<RenderLoop>();
+        connect(state.loop.get(), &RenderLoop::frameRequested, this, &Compositor::handleFrameRequested);
+    }
     if (state.sceneView) {
         state.sceneView->setLayer(primaryLayer);
     } else {
-        state.sceneView = std::make_unique<SceneView>(kwinApp()->scene(), logicalOutput, backendOutput, primaryLayer, m_primaryDevice, backendOutput->renderLoop());
+        state.sceneView = std::make_unique<SceneView>(kwinApp()->scene(), logicalOutput, backendOutput, primaryLayer, m_primaryDevice, state.loop.get());
         state.sceneView->setScale(backendOutput->scale());
         state.sceneView->setRenderOffset(backendOutput->deviceOffset());
         const auto updateViewport = [view = state.sceneView.get(), logicalOutput, backendOutput]() {
@@ -1120,9 +1118,10 @@ void Compositor::assignOutputLayers(LogicalOutput *logicalOutput, BackendOutput 
     state.overlayViews.clear();
     state.overlayTimers.clear();
 
-    backendOutput->renderLoop()->setMaxPendingFrameCount(backendOutput->maxPendingFrameCount());
-    backendOutput->renderLoop()->setRefreshRate(backendOutput->refreshRate());
-    backendOutput->renderLoop()->scheduleRepaint();
+    state.loop->setMaxPendingFrameCount(backendOutput->maxPendingFrameCount());
+    state.loop->setRefreshRate(backendOutput->refreshRate());
+    state.loop->setName(backendOutput->name());
+    state.loop->scheduleRepaint();
 }
 
 void Compositor::updateDpmsState()
@@ -1134,9 +1133,9 @@ void Compositor::updateDpmsState()
         }
         state.dpmsOff = off;
         if (off) {
-            output->renderLoop()->inhibit();
+            state.loop->inhibit();
         } else {
-            output->renderLoop()->uninhibit();
+            state.loop->uninhibit();
         }
     }
 }
