@@ -1151,6 +1151,7 @@ void Compositor::assignOutputLayers(LogicalOutput *logicalOutput, BackendOutput 
 
     backendOutput->renderLoop()->setMaxPendingFrameCount(backendOutput->maxPendingFrameCount());
     backendOutput->renderLoop()->setRefreshRate(backendOutput->refreshRate());
+    backendOutput->renderLoop()->scheduleRepaint();
 }
 
 void Compositor::updateDpmsState()
