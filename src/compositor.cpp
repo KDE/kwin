@@ -268,6 +268,8 @@ bool Compositor::attemptOpenGLCompositing()
     if (!backend->init()) {
         if (!m_primaryDevice) {
             device = GpuManager::self()->softwareDevice();
+            // NOTE it's important to tear down the backend before creating another one!
+            backend.reset();
             backend = kwinApp()->outputBackend()->createOpenGLBackend(device);
             if (backend->init()) {
                 qCWarning(KWIN_CORE, "Falling back to a software device!");
