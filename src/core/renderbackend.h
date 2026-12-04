@@ -84,7 +84,8 @@ public:
     explicit OutputFrame(RenderLoop *loop, std::chrono::nanoseconds refreshDuration);
     ~OutputFrame();
 
-    void presented(std::chrono::nanoseconds timestamp, PresentationMode mode);
+    void presented(std::chrono::nanoseconds timestamp, PresentationMode mode,
+                   std::optional<std::chrono::nanoseconds> safetyMargin = std::nullopt);
 
     void addFeedback(std::shared_ptr<PresentationFeedback> &&feedback, PresentationFeedbackFlags flags);
 
@@ -109,6 +110,7 @@ public:
     std::chrono::steady_clock::time_point scheduledWakeupTime() const;
     std::chrono::nanoseconds refreshDuration() const;
     std::chrono::nanoseconds predictedRenderTime() const;
+    RenderLoop *renderLoop() const;
 
     std::optional<double> brightness() const;
     void setBrightness(double brightness);

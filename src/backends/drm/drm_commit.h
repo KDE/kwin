@@ -45,6 +45,8 @@ public:
     virtual void pageFlipped(std::chrono::nanoseconds timestamp) = 0;
     void setDefunct();
 
+    void setSafetyMargin(std::chrono::nanoseconds safety);
+
     static DrmCommit *take(uintptr_t id);
 
     static std::expected<void, OutputError> errnoToError();
@@ -57,6 +59,7 @@ protected:
 
     DrmGpu *const m_gpu;
     bool m_defunct = false;
+    std::optional<std::chrono::nanoseconds> m_safetyMargin;
 
 private:
     std::optional<uintptr_t> m_id;

@@ -181,6 +181,7 @@ void DrmCommitThread::submit()
         const auto maximumReasonableMargin = std::min<std::chrono::nanoseconds>(3ms, m_minVblankInterval / 2);
         m_additionalSafetyMargin = std::clamp(m_additionalSafetyMargin, 0ns, maximumReasonableMargin);
         m_safetyMargin = m_baseSafetyMargin + m_additionalSafetyMargin;
+        commit->setSafetyMargin(m_safetyMargin);
     } else {
         if (m_commits.size() > 1) {
             // the failure may have been because of the reordering of commits
@@ -354,6 +355,9 @@ void DrmCommitThread::addCommit(std::unique_ptr<DrmAtomicCommit> &&commit)
 void DrmCommitThread::setPendingCommit(std::unique_ptr<DrmLegacyCommit> &&commit)
 {
     m_committed = std::move(commit);
+    if (m_committed) {
+        m_committed->setSafetyMargin(m_safetyMargin);
+    }
 }
 
 void DrmCommitThread::clearDroppedCommits()
@@ -366,7 +370,7 @@ void DrmCommitThread::clearDroppedCommits()
 // is actually applied. Waiting for the commit returning seems to work on Intel and AMD, but not with NVidia
 static const std::chrono::microseconds s_safetyMarginMinimum{environmentVariableIntValue("KWIN_DRM_OVERRIDE_SAFETY_MARGIN").value_or(1000)};
 
-std::chrono::nanoseconds DrmCommitThread::setModeInfo(uint32_t maximum, std::chrono::nanoseconds vblankTime)
+void DrmCommitThread::setModeInfo(uint32_t maximum, std::chrono::nanoseconds vblankTime)
 {
     std::unique_lock lock(m_mutex);
     m_minVblankInterval = std::chrono::nanoseconds(1'000'000'000'000ull / maximum);
@@ -374,10 +378,9 @@ std::chrono::nanoseconds DrmCommitThread::setModeInfo(uint32_t maximum, std::chr
     // the 1.5ms on top of that was chosen experimentally, for the time it takes to commit + scheduling inaccuracies
     m_baseSafetyMargin = vblankTime + s_safetyMarginMinimum;
     m_safetyMargin = m_baseSafetyMargin + m_additionalSafetyMargin;
-    return m_safetyMargin;
 }
 
-std::chrono::nanoseconds DrmCommitThread::pageFlipped(std::chrono::nanoseconds timestamp)
+void DrmCommitThread::pageFlipped(std::chrono::nanoseconds timestamp)
 {
     std::unique_lock lock(m_mutex);
     if (m_pageflipTimeoutDetected) {
@@ -390,7 +393,6 @@ std::chrono::nanoseconds DrmCommitThread::pageFlipped(std::chrono::nanoseconds t
         m_targetPageflipTime = estimateNextVblank(std::chrono::steady_clock::now());
         m_commitPending.notify_all();
     }
-    return m_safetyMargin;
 }
 
 bool DrmCommitThread::pageflipsPending()

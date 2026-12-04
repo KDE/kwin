@@ -35,14 +35,8 @@ public:
     void addCommit(std::unique_ptr<DrmAtomicCommit> &&commit);
     void setPendingCommit(std::unique_ptr<DrmLegacyCommit> &&commit);
 
-    /**
-     * @return the updated presentation safety margin
-     */
-    std::chrono::nanoseconds setModeInfo(uint32_t maximum, std::chrono::nanoseconds vblankTime);
-    /**
-     * @return the current presentation safety margin
-     */
-    std::chrono::nanoseconds pageFlipped(std::chrono::nanoseconds timestamp);
+    void setModeInfo(uint32_t maximum, std::chrono::nanoseconds vblankTime);
+    void pageFlipped(std::chrono::nanoseconds timestamp);
     bool pageflipsPending();
 
 private:
