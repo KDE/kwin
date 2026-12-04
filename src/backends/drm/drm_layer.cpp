@@ -445,6 +445,17 @@ std::shared_ptr<DrmFramebuffer> DrmPipelineLayer::renderTestBuffer(Surface *surf
     if (!slot) {
         return nullptr;
     }
+    if (!m_backend->testImportFramebuffer(slot->buffer())) {
+        if (!m_backend->supportedFormats().containsFormat(slot->buffer()->format(), slot->buffer()->modifier())) {
+            qFatal("Something else went really badly wrong... %s (%lx)",
+                   qPrintable(FormatInfo::drmFormatName(slot->buffer()->format())),
+                   slot->buffer()->modifier());
+        }
+        qCCritical(KWIN_DRM, "The renderer claims format %s (%lx) as supported, but fails to import it!",
+                   qPrintable(FormatInfo::drmFormatName(slot->buffer()->format())),
+                   slot->buffer()->modifier());
+        return nullptr;
+    }
     FileDescriptor sync;
     if (!m_gpu->atomicModeSetting()) {
         sync = m_gpu->renderDevice()->clearBuffer(slot->buffer());

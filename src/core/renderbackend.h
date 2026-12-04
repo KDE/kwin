@@ -145,6 +145,7 @@ public:
     virtual RenderDevice *renderDevice() const;
 
     virtual bool testImportBuffer(GraphicsBuffer *buffer, dev_t targetDevice);
+    virtual bool testImportFramebuffer(GraphicsBuffer *buffer) = 0;
     virtual FormatModifierMap supportedFormats() const;
 };
 
