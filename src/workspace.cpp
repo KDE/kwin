@@ -598,10 +598,6 @@ std::expected<void, OutputError> Workspace::applyOutputConfiguration(OutputConfi
 
     updateXwaylandScale();
 
-    for (LogicalOutput *output : std::as_const(m_outputs)) {
-        output->backendOutput()->renderLoop()->scheduleRepaint();
-    }
-
     return {};
 }
 
