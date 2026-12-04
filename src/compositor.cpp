@@ -1130,6 +1130,8 @@ void Compositor::assignOutputLayers(LogicalOutput *logicalOutput, BackendOutput 
     // will be re-assigned in the next composite() pass
     state.overlayViews.clear();
     state.overlayTimers.clear();
+
+    backendOutput->renderLoop()->setMaxPendingFrameCount(backendOutput->maxPendingFrameCount());
 }
 
 } // namespace KWin

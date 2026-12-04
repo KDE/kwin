@@ -38,7 +38,9 @@
 namespace KWin
 {
 
-static const auto s_disableTripleBuffering = environmentVariableBoolValue("KWIN_DRM_DISABLE_TRIPLE_BUFFERING");
+static const auto s_enableTripleBuffering = environmentVariableBoolValue("KWIN_DRM_DISABLE_TRIPLE_BUFFERING").transform([](bool value) {
+    return !value;
+});
 
 DrmOutput::DrmOutput(const std::shared_ptr<DrmConnector> &conn, DrmPipeline *pipeline)
     : BackendOutput(pipeline->gpu()->drmDevice())
@@ -47,9 +49,6 @@ DrmOutput::DrmOutput(const std::shared_ptr<DrmConnector> &conn, DrmPipeline *pip
     , m_connector(conn)
 {
     m_pipeline->setOutput(this);
-    if (m_gpu->atomicModeSetting() && !s_disableTripleBuffering.value_or(false)) {
-        m_renderLoop->setMaxPendingFrameCount(2);
-    }
 
     const Edid *edid = m_connector->edid();
     setInformation(Information{
@@ -923,6 +922,11 @@ void DrmOutput::maybeScheduleRepaints(const State &next)
 bool DrmOutput::needsShadowBuffer() const
 {
     return m_needsShadowBuffer;
+}
+
+uint32_t DrmOutput::maxPendingFrameCount() const
+{
+    return s_enableTripleBuffering.value_or(m_gpu->atomicModeSetting()) ? 2 : 1;
 }
 
 void DrmOutput::removePipeline()
