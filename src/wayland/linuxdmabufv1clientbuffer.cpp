@@ -15,7 +15,9 @@
 #include "core/drmdevice.h"
 #include "core/gpumanager.h"
 #include "core/renderbackend.h"
+#include "core/renderdevice.h"
 #include "linuxdmabufv1clientbuffer_p.h"
+#include "opengl/egldisplay.h"
 #include "surface_p.h"
 #include "utils/common.h"
 
@@ -29,6 +31,35 @@ namespace KWin
 {
 
 static const int s_version = 6;
+
+/**
+ * Clients must be told about the node the GPU actually
+ * renders with, or Mesa falls back to software rendering.
+ */
+static dev_t toClientDevice(dev_t internalId)
+{
+    if (RenderDevice *device = GpuManager::s_self->findDevice(internalId)) {
+        if (EglDisplay *display = device->eglDisplay()) {
+            if (const auto renderNode = display->renderDevNode()) {
+                return *renderNode;
+            }
+        }
+    }
+    return internalId;
+}
+
+static dev_t fromClientDevice(dev_t clientId)
+{
+    if (GpuManager::s_self->findDevice(clientId)) {
+        return clientId;
+    }
+    for (const auto &device : GpuManager::s_self->renderDevices()) {
+        if (EglDisplay *display = device->eglDisplay(); display && display->renderDevNode() == clientId) {
+            return device->deviceId();
+        }
+    }
+    return clientId;
+}
 
 LinuxDmaBufV1ClientBufferIntegrationPrivate::LinuxDmaBufV1ClientBufferIntegrationPrivate(LinuxDmaBufV1ClientBufferIntegration *q, Display *display)
     : QtWaylandServer::zwp_linux_dmabuf_v1(*display, s_version)
@@ -285,7 +316,7 @@ void LinuxDmaBufParamsV1::zwp_linux_buffer_params_v1_set_sampling_device(Resourc
         wl_resource_post_error(resource->handle, error_invalid_dev_t_size, "Incomplete dev_t sent!");
         return;
     }
-    m_targetDevice = *reinterpret_cast<dev_t *>(device->data);
+    m_targetDevice = fromClientDevice(*reinterpret_cast<dev_t *>(device->data));
 }
 
 bool LinuxDmaBufParamsV1::test(Resource *resource)
@@ -569,7 +600,8 @@ void LinuxDmaBufV1FeedbackPrivate::send(Resource *resource)
     send_format_table(resource->handle, m_bufferintegration->table->file.fd(), m_bufferintegration->table->file.size());
     if (resource->version() < ZWP_LINUX_BUFFER_PARAMS_V1_SET_SAMPLING_DEVICE_SINCE_VERSION) {
         QByteArray bytes;
-        bytes.append(reinterpret_cast<const char *>(&mainDevice), sizeof(dev_t));
+        const dev_t clientMainDevice = toClientDevice(mainDevice);
+        bytes.append(reinterpret_cast<const char *>(&clientMainDevice), sizeof(dev_t));
         send_main_device(resource->handle, bytes);
     }
     const auto sendTranche = [this, resource, mainDevice](const LinuxDmaBufV1Feedback::Tranche &tranche) {
@@ -581,7 +613,8 @@ void LinuxDmaBufV1FeedbackPrivate::send(Resource *resource)
             return;
         }
         QByteArray targetDevice;
-        targetDevice.append(reinterpret_cast<const char *>(&tranche.device), sizeof(dev_t));
+        const dev_t clientDevice = (tranche.flags & LinuxDmaBufV1Feedback::TrancheFlag::Scanout) ? tranche.device : toClientDevice(tranche.device);
+        targetDevice.append(reinterpret_cast<const char *>(&clientDevice), sizeof(dev_t));
         QByteArray indices;
         for (auto it = tranche.formatTable.begin(); it != tranche.formatTable.end(); it++) {
             const uint32_t format = it.key();
