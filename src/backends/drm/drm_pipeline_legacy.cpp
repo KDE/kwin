@@ -143,11 +143,6 @@ std::expected<void, OutputError> DrmPipeline::applyPendingChangesLegacy()
                 .message = QStringLiteral("Legacy modesetting can't sync color changes to pageflips"),
             });
         }
-        const bool shouldEnableVrr = m_pending.presentationMode == PresentationMode::AdaptiveSync || m_pending.presentationMode == PresentationMode::AdaptiveAsync;
-        if (m_pending.crtc->vrrEnabled.isValid() && !m_pending.crtc->vrrEnabled.setPropertyLegacy(shouldEnableVrr)) {
-            qCWarning(KWIN_DRM) << "Setting vrr failed!" << strerror(errno);
-            return DrmCommit::errnoToError();
-        }
         if (m_connector->broadcastRGB.isValid()) {
             m_connector->broadcastRGB.setEnumLegacy(DrmConnector::rgbRangeToBroadcastRgb(m_pending.rgbRange));
         }
