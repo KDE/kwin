@@ -13,8 +13,8 @@ msgstr ""
 "Project-Id-Version: kcm_kwindesktop\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:03+0000\n"
-"PO-Revision-Date: 2026-06-18 17:59+0200\n"
-"Last-Translator: Alexander Yavorskiy <kekcuha@gmail.com>\n"
+"PO-Revision-Date: 2026-12-03 07:49+0200\n"
+"Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -116,11 +116,10 @@ msgstr "Строка %1"
 #, kde-format
 msgctxt "@title:group"
 msgid "Behavior:"
-msgstr ""
+msgstr "Поведение:"
 
 #: ui/main.qml:211
-#, fuzzy, kde-format
-#| msgid "Navigation wraps around"
+#, kde-format
 msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "Переключать по кругу"
@@ -132,34 +131,32 @@ msgid ""
 "Switching past the last desktop in a row or column wraps around to the first "
 "one in that row or column."
 msgstr ""
+"После последнего рабочего стола в строке или столбце переключение "
+"продолжается с первого рабочего стола этой строки или столбца."
 
 #: ui/main.qml:232
-#, fuzzy, kde-format
-#| msgid "Switch desktops independently for each screen"
+#, kde-format
 msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr "Переключать рабочие столы независимо для каждого экрана"
 
 #: ui/main.qml:246
-#, fuzzy, kde-format
-#| msgid "Switching"
+#, kde-format
 msgctxt "@title:group"
 msgid "When switching:"
-msgstr "Переключение"
+msgstr "При переключении:"
 
 #: ui/main.qml:250
-#, fuzzy, kde-format
-#| msgid "No Animation"
+#, kde-format
 msgctxt "@label"
 msgid "Show animation"
-msgstr "Без анимации"
+msgstr "Показывать анимацию"
 
 #: ui/main.qml:292
-#, fuzzy, kde-format
-#| msgid "Show on-screen display when switching:"
+#, kde-format
 msgctxt "@label"
 msgid "Show on-screen display"
-msgstr "Показывать экранное уведомление при переключении:"
+msgstr "Показывать экранное уведомление"
 
 #: ui/main.qml:310
 #, kde-format
@@ -167,8 +164,7 @@ msgid "%1 ms"
 msgstr "%1 мс"
 
 #: ui/main.qml:330
-#, fuzzy, kde-format
-#| msgid "Show desktop layout indicators"
+#, kde-format
 msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "Показывать схему расположения рабочих столов"

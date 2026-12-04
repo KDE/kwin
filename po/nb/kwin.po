@@ -4521,6 +4521,3 @@ msgstr ""
 #, kde-format
 msgid "Xwayland has crashed"
 msgstr "XWayland krasjet"
-
-#~ msgid "Add Floating Tile"
-#~ msgstr "Legg til flytende flis"

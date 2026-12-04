@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:03+0000\n"
-"PO-Revision-Date: 2026-04-14 09:34+0200\n"
+"PO-Revision-Date: 2026-12-03 13:55+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -109,11 +109,10 @@ msgstr "Fila %1"
 #, kde-format
 msgctxt "@title:group"
 msgid "Behavior:"
-msgstr ""
+msgstr "Comportament:"
 
 #: ui/main.qml:211
-#, fuzzy, kde-format
-#| msgid "Navigation wraps around"
+#, kde-format
 msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "La navegació dona la volta"
@@ -125,34 +124,32 @@ msgid ""
 "Switching past the last desktop in a row or column wraps around to the first "
 "one in that row or column."
 msgstr ""
+"En canviar més enllà de l'últim escriptori en una fila o columna dona la "
+"volta cap al primer d'aquesta fila o columna."
 
 #: ui/main.qml:232
-#, fuzzy, kde-format
-#| msgid "Switch desktops independently for each screen"
+#, kde-format
 msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr "Canvia els escriptoris de forma independent per a cada pantalla"
 
 #: ui/main.qml:246
-#, fuzzy, kde-format
-#| msgid "Show animation when switching:"
+#, kde-format
 msgctxt "@title:group"
 msgid "When switching:"
-msgstr "En canviar, mostra l'animació:"
+msgstr "En canviar:"
 
 #: ui/main.qml:250
-#, fuzzy, kde-format
-#| msgid "Show animation when switching:"
+#, kde-format
 msgctxt "@label"
 msgid "Show animation"
-msgstr "En canviar, mostra l'animació:"
+msgstr "Mostra una animació"
 
 #: ui/main.qml:292
-#, fuzzy, kde-format
-#| msgid "Show on-screen display when switching:"
+#, kde-format
 msgctxt "@label"
 msgid "Show on-screen display"
-msgstr "En canviar, mostra a la pantalla:"
+msgstr "Mostra una visualització a la pantalla"
 
 #: ui/main.qml:310
 #, kde-format
@@ -160,8 +157,7 @@ msgid "%1 ms"
 msgstr "%1 ms"
 
 #: ui/main.qml:330
-#, fuzzy, kde-format
-#| msgid "Show desktop layout indicators"
+#, kde-format
 msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "Mostra els indicadors de la disposició dels escriptoris"

@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:03+0000\n"
-"PO-Revision-Date: 2026-11-26 18:14+0300\n"
+"PO-Revision-Date: 2026-12-03 21:02+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -3194,7 +3194,7 @@ msgstr "Pencere sınıfı (uygulama)"
 #: rulesettings.kcfg:27
 #, kde-format
 msgid "Window class string match type"
-msgstr "Pencere sınıfı dizi eşleşmesi türü"
+msgstr "Pencere sınıfı dizgesi eşleşme türü"
 
 #. i18n: ectx: label, entry (wmclasscomplete), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:33
@@ -3212,7 +3212,7 @@ msgstr "Pencere rolü"
 #: rulesettings.kcfg:41
 #, kde-format
 msgid "Window role string match type"
-msgstr "Pencere sınıfı dizisi eşleşmesi türü"
+msgstr "Pencere sınıfı dizgesi eşleşme türü"
 
 #. i18n: ectx: label, entry (title), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:48
@@ -3224,7 +3224,7 @@ msgstr "Pencere başlığı"
 #: rulesettings.kcfg:51
 #, kde-format
 msgid "Window title string match type"
-msgstr "Pencere başlık dizisi eşleşmesi türü"
+msgstr "Pencere başlık dizgesi eşleşme türü"
 
 #. i18n: ectx: label, entry (clientmachine), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:58
@@ -3236,7 +3236,7 @@ msgstr "Makine (makine adı)"
 #: rulesettings.kcfg:61
 #, kde-format
 msgid "Machine string match type"
-msgstr "Makine dizisi eşleşme türü"
+msgstr "Makine dizgesi eşleşme türü"
 
 #. i18n: ectx: label, entry (tag), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:68
@@ -3248,7 +3248,7 @@ msgstr "Pencere künyesi"
 #: rulesettings.kcfg:71
 #, kde-format
 msgid "Window tag string match type"
-msgstr "Pencere künyesi dizisi eşleşme türü"
+msgstr "Pencere künyesi dizgesi eşleşme türü"
 
 #. i18n: ectx: label, entry (hastransientparent), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:78

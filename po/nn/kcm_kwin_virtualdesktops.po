@@ -163,6 +163,3 @@ msgstr "%1 ms"
 msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "Vis skrivebordoppsett-indikatorar"
-
-#~ msgid "Options:"
-#~ msgstr "Val:"
