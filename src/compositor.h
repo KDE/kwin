@@ -106,6 +106,14 @@ protected:
     void removeOutput(BackendOutput *output);
     void assignOutputLayers(LogicalOutput *logicalOutput, BackendOutput *backendOutput);
 
+    struct OutputState
+    {
+        std::unique_ptr<SceneView> sceneView;
+        std::unordered_map<OutputLayer *, std::unique_ptr<ItemView>> overlayViews;
+        std::unordered_map<OutputLayer *, std::unique_ptr<QTimer>> overlayTimers;
+        bool brokenCursor = false;
+    };
+
     struct LayerData
     {
         RenderView *view;
@@ -115,7 +123,7 @@ protected:
         uint32_t requiredAlphaBits;
         std::optional<OutputLayerBeginFrameInfo> beginInfo;
     };
-    std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> setupLayers(SceneView *primaryView,
+    std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> setupLayers(OutputState &state,
                                                                                           LogicalOutput *logicalOutput,
                                                                                           BackendOutput *backendOutput,
                                                                                           const QList<OutputLayer *> &outputLayers,
@@ -125,10 +133,7 @@ protected:
 
     State m_state = State::Off;
     std::unique_ptr<RenderBackend> m_backend;
-    std::unordered_map<BackendOutput *, std::unique_ptr<SceneView>> m_primaryViews;
-    std::unordered_map<BackendOutput *, std::unordered_map<OutputLayer *, std::unique_ptr<ItemView>>> m_overlayViews;
-    std::unordered_map<BackendOutput *, std::unordered_map<OutputLayer *, std::unique_ptr<QTimer>>> m_overlayTimers;
-    std::unordered_set<BackendOutput *> m_brokenCursors;
+    std::unordered_map<BackendOutput *, OutputState> m_outputs;
     std::optional<bool> m_allowOverlaysEnv;
     RenderLoopDrivenQAnimationDriver *m_renderLoopDrivenAnimationDriver;
     RenderDevice *m_primaryDevice = nullptr;

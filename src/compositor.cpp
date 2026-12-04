@@ -76,7 +76,7 @@ Compositor::Compositor(QObject *workspace)
 
     m_renderLoopDrivenAnimationDriver->install();
     connect(m_renderLoopDrivenAnimationDriver, &RenderLoopDrivenQAnimationDriver::started, this, [this]() {
-        for (const auto &[output, view] : m_primaryViews) {
+        for (const auto &[output, state] : m_outputs) {
             output->renderLoop()->scheduleRepaint();
         }
     });
@@ -153,8 +153,8 @@ RenderDevice *Compositor::primaryDevice() const
 
 SceneView *Compositor::sceneView(BackendOutput *output) const
 {
-    const auto it = m_primaryViews.find(output);
-    return it == m_primaryViews.end() ? nullptr : it->second.get();
+    const auto it = m_outputs.find(output);
+    return it == m_outputs.end() ? nullptr : it->second.sceneView.get();
 }
 
 static QVariantHash collectCrashInformation(const EglBackend *backend)
@@ -361,7 +361,7 @@ void Compositor::stop()
     disconnect(workspace(), &Workspace::outputsChanged, this, &Compositor::handleOutputsChanged);
     disconnect(kwinApp()->outputBackend(), &OutputBackend::outputRemoved, this, &Compositor::removeOutput);
 
-    const auto loops = m_primaryViews | std::views::keys | std::ranges::to<QList>();
+    const auto loops = m_outputs | std::views::keys | std::ranges::to<QList>();
     for (BackendOutput *output : loops) {
         removeOutput(output);
     }
@@ -602,7 +602,7 @@ static std::optional<std::unordered_map<OutputLayer *, Item *>> assignLayers(Ren
     return std::nullopt;
 }
 
-std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compositor::setupLayers(SceneView *sceneView,
+std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compositor::setupLayers(OutputState &state,
                                                                                                   LogicalOutput *logicalOutput,
                                                                                                   BackendOutput *backendOutput,
                                                                                                   const QList<OutputLayer *> &outputLayers,
@@ -612,8 +612,7 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
 {
     QList<OutputLayer *> unusedOutputLayers = outputLayers;
     QList<LayerData> layers;
-    auto &overlayViews = m_overlayViews[backendOutput];
-    auto &timers = m_overlayTimers[backendOutput];
+    SceneView *sceneView = state.sceneView.get();
 
     auto sortedLayers = assignments | std::views::keys | std::ranges::to<QList>();
     std::ranges::sort(sortedLayers, [](OutputLayer *left, OutputLayer *right) {
@@ -645,17 +644,17 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
                 // TODO also make sure we still use more than 8 color bits when possible?
                 layers.back().requiredAlphaBits = 8;
             }
-            overlayViews.erase(layer);
-            timers.erase(layer);
+            state.overlayViews.erase(layer);
+            state.overlayTimers.erase(layer);
             unusedOutputLayers.removeOne(layer);
             continue;
         }
-        auto &view = overlayViews[layer];
+        auto &view = state.overlayViews[layer];
         if (!view || view->item() != item) {
             if (isCursor) {
                 // special handling for the cursor
                 view = std::make_unique<ItemTreeView>(sceneView, item, logicalOutput, backendOutput, layer, backendOutput->renderLoop());
-                const auto &timer = timers[layer] = std::make_unique<QTimer>();
+                const auto &timer = state.overlayTimers[layer] = std::make_unique<QTimer>();
                 timer->setSingleShot(true);
                 timer->setInterval(0);
 
@@ -700,11 +699,11 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
                 });
             } else {
                 view = std::make_unique<ItemView>(sceneView, item, logicalOutput, backendOutput, layer, backendOutput->renderLoop());
-                timers.erase(layer);
+                state.overlayTimers.erase(layer);
             }
         } else {
-            const auto it = timers.find(layer);
-            if (it != timers.end()) {
+            const auto it = state.overlayTimers.find(layer);
+            if (it != state.overlayTimers.end()) {
                 it->second->stop();
             }
         }
@@ -721,8 +720,8 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
 
     // disable entirely unused output layers
     for (OutputLayer *layer : unusedOutputLayers) {
-        overlayViews.erase(layer);
-        timers.erase(layer);
+        state.overlayViews.erase(layer);
+        state.overlayTimers.erase(layer);
         layer->setEnabled(false);
         // TODO only add the layer to `toUpdate` when necessary
         toUpdate.insert(layer);
@@ -831,7 +830,8 @@ void Compositor::composite(RenderLoop *renderLoop)
     WorkspaceScene *scene = kwinApp()->scene();
     BackendOutput *output = findOutput(renderLoop);
     LogicalOutput *logicalOutput = workspace()->findOutput(output);
-    const auto primaryView = m_primaryViews[output].get();
+    auto &state = m_outputs[output];
+    SceneView *primaryView = state.sceneView.get();
     fTraceDuration("Paint (", output->name(), ")");
 
     // This must come first.
@@ -911,8 +911,8 @@ void Compositor::composite(RenderLoop *renderLoop)
     QList<OutputLayer *> unusedOutputLayers = output->compatibleOutputLayers();
 
     const bool overlaysAllowed = m_allowOverlaysEnv.value_or(output->recommendsOverlayUse());
-    QList<OutputLayer *> allowedOutputLayers = unusedOutputLayers | std::views::filter([this, output, overlaysAllowed](OutputLayer *layer) {
-        return (!m_brokenCursors.contains(output) || layer->type() != OutputLayerType::CursorOnly)
+    QList<OutputLayer *> allowedOutputLayers = unusedOutputLayers | std::views::filter([&](OutputLayer *layer) {
+        return (!state.brokenCursor || layer->type() != OutputLayerType::CursorOnly)
             && (overlaysAllowed || layer->type() != OutputLayerType::GenericLayer);
     }) | std::ranges::to<QList>();
     std::ranges::sort(allowedOutputLayers, [](OutputLayer *left, OutputLayer *right) {
@@ -939,7 +939,7 @@ void Compositor::composite(RenderLoop *renderLoop)
     }
 
     std::unordered_set<OutputLayer *> toUpdate;
-    auto [layers, result] = setupLayers(primaryView, logicalOutput, output, allowedOutputLayers,
+    auto [layers, result] = setupLayers(state, logicalOutput, output, allowedOutputLayers,
                                         *idealLayerAssignments, frame, toUpdate);
 
     // test and downgrade the configuration until the test is successful
@@ -950,7 +950,7 @@ void Compositor::composite(RenderLoop *renderLoop)
         });
         if (!fallback1) {
             idealLayerAssignments = assignLayers(primaryView, scenePlusCursor, allowedOutputLayers);
-            std::tie(layers, result) = setupLayers(primaryView, logicalOutput, output, allowedOutputLayers,
+            std::tie(layers, result) = setupLayers(state, logicalOutput, output, allowedOutputLayers,
                                                    *idealLayerAssignments, frame, toUpdate);
         }
 
@@ -958,7 +958,7 @@ void Compositor::composite(RenderLoop *renderLoop)
         const bool fallback2 = layers.size() == 1 && layers.front().view == primaryView;
         if (!result && !fallback2) {
             idealLayerAssignments = assignLayers(primaryView, sceneOnly, allowedOutputLayers);
-            std::tie(layers, result) = setupLayers(primaryView, logicalOutput, output, allowedOutputLayers,
+            std::tie(layers, result) = setupLayers(state, logicalOutput, output, allowedOutputLayers,
                                                    *idealLayerAssignments, frame, toUpdate);
         }
     }
@@ -1017,7 +1017,7 @@ void Compositor::composite(RenderLoop *renderLoop)
         });
         if (!fallback1) {
             idealLayerAssignments = assignLayers(primaryView, scenePlusCursor, allowedOutputLayers);
-            std::tie(layers, result) = setupLayers(primaryView, logicalOutput, output, allowedOutputLayers, *idealLayerAssignments, frame, toUpdate);
+            std::tie(layers, result) = setupLayers(state, logicalOutput, output, allowedOutputLayers, *idealLayerAssignments, frame, toUpdate);
             result = result.and_then(renderLayers).and_then(present);
         }
 
@@ -1025,7 +1025,7 @@ void Compositor::composite(RenderLoop *renderLoop)
         const bool fallback2 = layers.size() == 1 && layers.front().view == primaryView;
         if (!result && !fallback2) {
             idealLayerAssignments = assignLayers(primaryView, sceneOnly, allowedOutputLayers);
-            std::tie(layers, result) = setupLayers(primaryView, logicalOutput, output, allowedOutputLayers, *idealLayerAssignments, frame, toUpdate);
+            std::tie(layers, result) = setupLayers(state, logicalOutput, output, allowedOutputLayers, *idealLayerAssignments, frame, toUpdate);
             result = result.and_then(renderLayers).and_then(present);
             if (result && !fallback1) {
                 // Disabling the cursor layer helped... so disable it permanently,
@@ -1034,7 +1034,7 @@ void Compositor::composite(RenderLoop *renderLoop)
                 // presentation can't be tested.
                 // TODO move this to the drm backend?
                 qCWarning(KWIN_CORE, "Disabling hardware cursor because of presentation failure");
-                m_brokenCursors.insert(output);
+                state.brokenCursor = true;
             }
         }
     }
@@ -1071,12 +1071,10 @@ void Compositor::composite(RenderLoop *renderLoop)
 
 void Compositor::handleOutputsChanged()
 {
-    for (auto &[output, layer] : m_primaryViews) {
+    for (auto &[output, state] : m_outputs) {
         disconnect(output->renderLoop(), &RenderLoop::frameRequested, this, &Compositor::handleFrameRequested);
     }
-    m_overlayTimers.clear();
-    m_overlayViews.clear();
-    m_primaryViews.clear();
+    m_outputs.clear();
     const auto outputs = kwinApp()->outputBackend()->outputs();
     for (BackendOutput *output : outputs) {
         if (LogicalOutput *logicalOutput = workspace()->findOutput(output)) {
@@ -1100,10 +1098,7 @@ void Compositor::removeOutput(BackendOutput *output)
         return;
     }
     disconnect(output->renderLoop(), &RenderLoop::frameRequested, this, &Compositor::handleFrameRequested);
-    m_overlayTimers.erase(output);
-    m_overlayViews.erase(output);
-    m_primaryViews.erase(output);
-    m_brokenCursors.erase(output);
+    m_outputs.erase(output);
 }
 
 void Compositor::assignOutputLayers(LogicalOutput *logicalOutput, BackendOutput *backendOutput)
@@ -1111,30 +1106,30 @@ void Compositor::assignOutputLayers(LogicalOutput *logicalOutput, BackendOutput 
     const auto layers = backendOutput->compatibleOutputLayers();
     const auto primaryLayer = findLayer(layers, OutputLayerType::Primary);
     Q_ASSERT(primaryLayer);
-    auto &sceneView = m_primaryViews[backendOutput];
-    if (sceneView) {
-        sceneView->setLayer(primaryLayer);
+    auto &state = m_outputs[backendOutput];
+    if (state.sceneView) {
+        state.sceneView->setLayer(primaryLayer);
     } else {
-        sceneView = std::make_unique<SceneView>(kwinApp()->scene(), logicalOutput, backendOutput, primaryLayer, m_primaryDevice, backendOutput->renderLoop());
-        sceneView->setScale(backendOutput->scale());
-        sceneView->setRenderOffset(backendOutput->deviceOffset());
-        const auto updateViewport = [view = sceneView.get(), logicalOutput, backendOutput]() {
+        state.sceneView = std::make_unique<SceneView>(kwinApp()->scene(), logicalOutput, backendOutput, primaryLayer, m_primaryDevice, backendOutput->renderLoop());
+        state.sceneView->setScale(backendOutput->scale());
+        state.sceneView->setRenderOffset(backendOutput->deviceOffset());
+        const auto updateViewport = [view = state.sceneView.get(), logicalOutput, backendOutput]() {
             // this matches how the renderer snaps elements to the pixel grid
             const Rect scaled = logicalOutput->geometryF().scaled(backendOutput->scale()).rounded();
             view->setViewport(scaled.scaled(1.0 / backendOutput->scale()));
         };
         updateViewport();
-        connect(logicalOutput, &LogicalOutput::geometryChanged, sceneView.get(), updateViewport);
-        connect(backendOutput, &BackendOutput::scaleChanged, sceneView.get(), [view = sceneView.get(), backendOutput]() {
+        connect(logicalOutput, &LogicalOutput::geometryChanged, state.sceneView.get(), updateViewport);
+        connect(backendOutput, &BackendOutput::scaleChanged, state.sceneView.get(), [view = state.sceneView.get(), backendOutput]() {
             view->setScale(backendOutput->scale());
         });
-        connect(backendOutput, &BackendOutput::deviceOffsetChanged, sceneView.get(), [view = sceneView.get(), backendOutput]() {
+        connect(backendOutput, &BackendOutput::deviceOffsetChanged, state.sceneView.get(), [view = state.sceneView.get(), backendOutput]() {
             view->setRenderOffset(backendOutput->deviceOffset());
         });
     }
     // will be re-assigned in the next composite() pass
-    m_overlayViews.erase(backendOutput);
-    m_overlayTimers.erase(backendOutput);
+    state.overlayViews.clear();
+    state.overlayTimers.clear();
 }
 
 } // namespace KWin
