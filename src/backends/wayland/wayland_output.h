@@ -88,7 +88,8 @@ public:
     WaylandOutput(const QString &name, Capabilities capabilities, WaylandBackend *backend);
     ~WaylandOutput() override;
 
-    std::expected<void, OutputError> presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay) override;
+    std::expected<void, OutputError> presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay,
+                                                  const std::shared_ptr<OutputFrame> &frame) override;
 
     void init(const QSize &pixelSize, qreal scale, bool fullscreen);
 

@@ -91,6 +91,8 @@ public:
     void setContentType(ContentType type);
     std::optional<ContentType> contentType() const;
 
+    void setRenderLoopPresentation(bool scheduledByRenderloop);
+
     /**
      * The desired presentation mode allows the backend to make configuration
      * changes to make that desired mode work in a future frame
@@ -140,6 +142,7 @@ private:
     std::optional<double> m_brightness;
     std::optional<double> m_dimmingFactor;
     std::optional<double> m_artificialHdrHeadroom;
+    bool m_scheduledByRenderloop = true;
 };
 
 /**

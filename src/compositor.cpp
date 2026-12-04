@@ -680,9 +680,9 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
                     }
                     outputLayer->setTargetRect(mapGlobalLogicalToOutputDeviceCoordinates(cursorView->viewport(), logicalOutput, backendOutput));
                     outputLayer->setEnabled(true);
+                    auto frame = std::make_shared<OutputFrame>(backendOutput->renderLoop(), backendOutput->refreshDuration());
+                    frame->setRenderLoopPresentation(false);
                     if (cursorView->needsRepaint()) {
-                        // TODO give this a valid frame
-                        std::shared_ptr<OutputFrame> frame;
                         auto info = prepareRendering(cursorView, logicalOutput, backendOutput, 8, frame);
                         if (!info) {
                             return;
@@ -691,7 +691,7 @@ std::pair<QList<Compositor::LayerData>, std::expected<void, OutputError>> Compos
                             return;
                         }
                     }
-                    if (backendOutput->presentAsync(outputLayer, maxVrrCursorDelay)) {
+                    if (backendOutput->presentAsync(outputLayer, maxVrrCursorDelay, frame)) {
                         // prevent composite() from also pushing an update with the cursor layer
                         // to avoid adding cursor updates that are synchronized with primary layer updates
                         outputLayer->takeDeviceRepaints();
@@ -830,7 +830,7 @@ void Compositor::composite(RenderLoop *renderLoop)
     }
 
     auto totalTimeQuery = std::make_unique<CpuRenderTimeQuery>();
-    auto frame = std::make_shared<OutputFrame>(renderLoop, std::chrono::nanoseconds(1'000'000'000'000 / output->refreshRate()));
+    auto frame = std::make_shared<OutputFrame>(renderLoop, output->refreshDuration());
     std::optional<double> desiredArtificalHdrHeadroom;
 
     // brightness animations should be skipped when

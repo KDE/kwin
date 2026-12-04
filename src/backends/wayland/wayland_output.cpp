@@ -424,7 +424,8 @@ WaylandBackend *WaylandOutput::backend() const
     return m_backend;
 }
 
-std::expected<void, OutputError> WaylandOutput::presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay)
+std::expected<void, OutputError> WaylandOutput::presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay,
+                                                             const std::shared_ptr<OutputFrame> &frame)
 {
     // the host compositor moves the cursor, there's nothing to do
     if (layer->type() == OutputLayerType::CursorOnly) {

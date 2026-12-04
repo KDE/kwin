@@ -532,7 +532,7 @@ void DrmTest::testModeset()
     const auto output = gpu->drmOutputs().front();
     const auto layer = output->compatibleOutputLayers().front();
     output->renderLoop()->prepareNewFrame();
-    const auto frame = std::make_shared<OutputFrame>(output->renderLoop(), std::chrono::nanoseconds(1'000'000'000'000 / output->refreshRate()));
+    const auto frame = std::make_shared<OutputFrame>(output->renderLoop(), output->refreshDuration());
     layer->beginFrame(frame.get());
     layer->endFrame(Region::infinite(), FileDescriptor{}, frame.get());
     QVERIFY(output->present({layer}, frame));

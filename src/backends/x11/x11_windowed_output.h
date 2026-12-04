@@ -102,7 +102,8 @@ public:
      */
     QPointF mapFromGlobal(const QPointF &pos) const;
 
-    std::expected<void, OutputError> presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay) override;
+    std::expected<void, OutputError> presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay,
+                                                  const std::shared_ptr<OutputFrame> &frame) override;
 
     Region exposedArea() const;
     void addExposedArea(const Rect &rect);

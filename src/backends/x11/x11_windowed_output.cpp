@@ -340,7 +340,8 @@ QPointF X11WindowedOutput::mapFromGlobal(const QPointF &pos) const
     return (pos - hostPosition() + internalPosition()) / scale();
 }
 
-std::expected<void, OutputError> X11WindowedOutput::presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay)
+std::expected<void, OutputError> X11WindowedOutput::presentAsync(OutputLayer *layer, std::optional<std::chrono::nanoseconds> allowedVrrDelay,
+                                                                 const std::shared_ptr<OutputFrame> &frame)
 {
     // Xorg moves the cursor, there's nothing to do
     if (layer->type() == OutputLayerType::CursorOnly) {
