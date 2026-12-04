@@ -699,6 +699,11 @@ void BackendOutput::repairPresentation()
 {
 }
 
+uint32_t BackendOutput::maxPendingFrameCount() const
+{
+    return 1;
+}
+
 const std::shared_ptr<ColorDescription> &BackendOutput::blendingColor() const
 {
     return m_state.blendingColor;

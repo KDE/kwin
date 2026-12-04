@@ -69,6 +69,7 @@ public:
     void resetPostBlendPipeline() override;
 
     bool needsShadowBuffer() const override;
+    uint32_t maxPendingFrameCount() const override;
 
     void removePipeline();
     void maybeUpdateDpmsState();

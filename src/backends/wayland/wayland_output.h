@@ -109,6 +109,7 @@ public:
 
     void setOutputLayers(std::vector<std::unique_ptr<OutputLayer>> &&layers);
     QList<OutputLayer *> compatibleOutputLayers() const override;
+    uint32_t maxPendingFrameCount() const override;
 
 Q_SIGNALS:
     void closeRequested();

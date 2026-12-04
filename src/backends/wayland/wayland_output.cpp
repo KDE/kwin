@@ -125,7 +125,6 @@ WaylandOutput::WaylandOutput(const QString &name, Capabilities capabilities, Way
     , m_backend(backend)
     , m_cursor(std::make_unique<WaylandCursor>(backend))
 {
-    m_renderLoop->setMaxPendingFrameCount(2);
     if (KWayland::Client::XdgDecorationManager *manager = m_backend->display()->xdgDecorationManager()) {
         m_xdgDecoration.reset(manager->getToplevelDecoration(m_xdgShellSurface.get()));
         m_xdgDecoration->setMode(KWayland::Client::XdgDecoration::Mode::ServerSide);
@@ -568,6 +567,11 @@ void WaylandOutput::setOutputLayers(std::vector<std::unique_ptr<OutputLayer>> &&
 QList<OutputLayer *> WaylandOutput::compatibleOutputLayers() const
 {
     return m_layers | std::views::transform(&std::unique_ptr<OutputLayer>::get) | std::ranges::to<QList>();
+}
+
+uint32_t WaylandOutput::maxPendingFrameCount() const
+{
+    return 2;
 }
 
 }
