@@ -527,8 +527,9 @@ double WorkspaceScene::desiredHdrHeadroom() const
 
 void WorkspaceScene::frame(SceneView *delegate, OutputFrame *frame)
 {
+    Q_ASSERT(frame);
+    const auto frameTime = std::chrono::duration_cast<std::chrono::milliseconds>(frame->renderLoop()->lastPresentationTimestamp());
     LogicalOutput *logicalOutput = delegate->logicalOutput();
-    const auto frameTime = std::chrono::duration_cast<std::chrono::milliseconds>(logicalOutput->backendOutput()->renderLoop()->lastPresentationTimestamp());
     m_containerItem->framePainted(delegate, logicalOutput, frame, frameTime);
     if (m_overlayItem) {
         m_overlayItem->framePainted(delegate, logicalOutput, frame, frameTime);

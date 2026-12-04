@@ -205,13 +205,6 @@ public:
      */
     QString serialNumber() const;
 
-    /**
-     * Returns the RenderLoop for this output. If the platform does not support per screen
-     * rendering, all outputs will share the same render loop.
-     * FIXME: remove this and decouple RenderLoop from Output
-     */
-    RenderLoop *renderLoop() const;
-
     OutputTransform transform() const;
     /**
      * The transform that the user has configured, and which doesn't get changed
@@ -545,7 +538,6 @@ protected:
     State m_state;
     Information m_information;
     int m_refCount = 1;
-    std::unique_ptr<RenderLoop> m_renderLoop;
     DrmDevice *m_scanoutDevice = nullptr;
 };
 
