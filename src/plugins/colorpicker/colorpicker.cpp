@@ -126,7 +126,8 @@ QColor ColorPickerEffect::pick()
                 return;
             }
             ColorPickerSceneView sceneView(kwinApp()->scene(), screen, &layer, device);
-            auto cursorView = std::make_unique<ItemTreeView>(&sceneView, kwinApp()->scene()->cursorItem(), workspace()->outputs().front(), nullptr, nullptr);
+            auto cursorView = std::make_unique<ItemTreeView>(&sceneView, kwinApp()->scene()->cursorItem(), workspace()->outputs().front(),
+                                                             nullptr, nullptr, nullptr);
             cursorView->setExclusive(true);
             sceneView.setViewport(RectF(p, QSizeF(1, 1)));
             sceneView.prePaint();

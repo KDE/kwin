@@ -32,7 +32,9 @@ class KWIN_EXPORT RenderView : public QObject
     Q_OBJECT
 
 public:
-    explicit RenderView(LogicalOutput *logicalOutput, BackendOutput *backendOutput, OutputLayer *layer, RenderDevice *renderDevice);
+    explicit RenderView(LogicalOutput *logicalOutput, BackendOutput *backendOutput,
+                        OutputLayer *layer, RenderDevice *renderDevice,
+                        RenderLoop *loop);
 
     LogicalOutput *logicalOutput() const;
     /**
@@ -105,6 +107,7 @@ protected:
     BackendOutput *m_backendOutput = nullptr;
     OutputLayer *m_layer = nullptr;
     RenderDevice *const m_renderDevice;
+    RenderLoop *const m_renderLoop;
     QPoint m_renderOffset;
 };
 
@@ -113,7 +116,9 @@ class KWIN_EXPORT SceneView : public RenderView
     Q_OBJECT
 
 public:
-    explicit SceneView(Scene *scene, LogicalOutput *logicalOutput, BackendOutput *backendOutput, OutputLayer *layer, RenderDevice *renderDevice);
+    explicit SceneView(Scene *scene, LogicalOutput *logicalOutput, BackendOutput *backendOutput,
+                       OutputLayer *layer, RenderDevice *renderDevice,
+                       RenderLoop *loop);
     ~SceneView() override;
 
     Scene *scene() const;
@@ -172,7 +177,9 @@ protected:
 class KWIN_EXPORT ItemView : public RenderView
 {
 public:
-    explicit ItemView(SceneView *parentView, Item *item, LogicalOutput *logicalOutput, BackendOutput *backendOutput, OutputLayer *layer);
+    explicit ItemView(SceneView *parentView, Item *item,
+                      LogicalOutput *logicalOutput, BackendOutput *backendOutput,
+                      OutputLayer *layer, RenderLoop *loop);
     ~ItemView() override;
 
     qreal scale() const override;
@@ -208,7 +215,9 @@ protected:
 class KWIN_EXPORT ItemTreeView : public ItemView
 {
 public:
-    explicit ItemTreeView(SceneView *parentView, Item *item, LogicalOutput *logicalOutput, BackendOutput *backendOutput, OutputLayer *layer);
+    explicit ItemTreeView(SceneView *parentView, Item *item,
+                          LogicalOutput *logicalOutput, BackendOutput *backendOutput,
+                          OutputLayer *layer, RenderLoop *loop);
     ~ItemTreeView() override;
 
     RectF viewport() const override;

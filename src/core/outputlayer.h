@@ -67,6 +67,8 @@ public:
     OutputLayerType type() const;
 
     void setRenderLoop(RenderLoop *loop);
+    RenderLoop *renderLoop() const;
+
     void setOutput(BackendOutput *output);
 
     QPointF hotspot() const;
@@ -180,7 +182,7 @@ protected:
     QPointer<BackendOutput> m_output;
     uint32_t m_requiredAlphaBits = 0;
     bool m_repaintScheduled = false;
-    RenderLoop *m_renderLoop = nullptr;
+    QPointer<RenderLoop> m_renderLoop;
     int m_zpos = 0;
     int m_minZpos = 0;
     int m_maxZpos = 0;

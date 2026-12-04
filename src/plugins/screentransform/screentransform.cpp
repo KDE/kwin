@@ -130,7 +130,7 @@ void ScreenTransformEffect::addOutput(BackendOutput *output)
         state.m_prev.framebuffer = std::make_unique<GLFramebuffer>(state.m_prev.texture.get());
 
         Scene *scene = effects->scene();
-        SceneView delegate(scene, logicalOutput, output, nullptr, view->renderDevice());
+        SceneView delegate(scene, logicalOutput, output, nullptr, view->renderDevice(), nullptr);
         delegate.setViewport(logicalOutput->geometryF());
         delegate.setScale(output->scale());
         scene->prePaint(&delegate);

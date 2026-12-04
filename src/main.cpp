@@ -536,8 +536,8 @@ static PlatformCursorImage grabCursorOpenGL(WorkspaceScene *scene)
     texture->setContentTransform(OutputTransform::FlipY);
     GLFramebuffer framebuffer(texture.get());
 
-    SceneView sceneView(scene, output, nullptr, nullptr, Compositor::self()->primaryDevice());
-    ItemTreeView cursorView(&sceneView, scene->cursorItem(), output, nullptr, nullptr);
+    SceneView sceneView(scene, output, nullptr, nullptr, Compositor::self()->primaryDevice(), nullptr);
+    ItemTreeView cursorView(&sceneView, scene->cursorItem(), output, nullptr, nullptr, nullptr);
 
     OutputLayerBeginFrameInfo beginInfo{
         .renderTarget = RenderTarget{&framebuffer},

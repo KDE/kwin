@@ -15,7 +15,6 @@ namespace KWin
 OutputLayer::OutputLayer(BackendOutput *output, OutputLayerType type)
     : m_type(type)
     , m_output(output)
-    , m_renderLoop(output ? output->renderLoop() : nullptr)
     , m_zpos(type == OutputLayerType::Primary ? 0 : 1)
     , m_minZpos(m_zpos)
     , m_maxZpos(m_zpos)
@@ -25,7 +24,6 @@ OutputLayer::OutputLayer(BackendOutput *output, OutputLayerType type)
 OutputLayer::OutputLayer(BackendOutput *output, OutputLayerType type, int zpos, int minZpos, int maxZpos)
     : m_type(type)
     , m_output(output)
-    , m_renderLoop(output ? output->renderLoop() : nullptr)
     , m_zpos(zpos)
     , m_minZpos(minZpos)
     , m_maxZpos(maxZpos)
@@ -42,14 +40,16 @@ void OutputLayer::setRenderLoop(RenderLoop *loop)
     m_renderLoop = loop;
 }
 
+RenderLoop *OutputLayer::renderLoop() const
+{
+    return m_renderLoop;
+}
+
 void OutputLayer::setOutput(BackendOutput *output)
 {
     m_output = output;
     if (output) {
-        m_renderLoop = output->renderLoop();
         addDeviceRepaint(Region::infinite());
-    } else {
-        m_renderLoop = nullptr;
     }
 }
 
