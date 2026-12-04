@@ -294,6 +294,12 @@ WaylandOutput::FrameData::~FrameData()
 
 std::expected<void, OutputError> WaylandOutput::present(const QList<OutputLayer *> &layersToUpdate, const std::shared_ptr<OutputFrame> &frame)
 {
+    if (!m_backend->display()->tearingControl() && frame->presentationMode() != PresentationMode::VSync) {
+        return std::unexpected(OutputError{
+            .code = OutputErrorCode::InvalidApiUsage,
+            .message = QStringLiteral("The host compositor doesn't support tearing"),
+        });
+    }
     auto cursorLayers = layersToUpdate | std::views::filter([](OutputLayer *layer) {
         return layer->type() == OutputLayerType::CursorOnly;
     });
@@ -323,9 +329,6 @@ std::expected<void, OutputError> WaylandOutput::present(const QList<OutputLayer 
         if (layer->type() != OutputLayerType::CursorOnly) {
             static_cast<WaylandLayer *>(layer)->commit(frame->presentationMode());
         }
-    }
-    if (m_backend->display()->tearingControl()) {
-        m_renderLoop->setPresentationMode(frame->presentationMode());
     }
     FrameData frameData{
         frame,

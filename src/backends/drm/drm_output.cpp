@@ -284,11 +284,20 @@ void DrmOutput::updateInformation()
 
 std::expected<void, OutputError> DrmOutput::testPresentation(const std::shared_ptr<OutputFrame> &frame)
 {
-    m_desiredPresentationMode = frame->presentationMode();
+    m_desiredPresentationMode = frame->desiredPresentationMode();
     const auto layers = m_pipeline->layers();
     const bool nonPrimaryEnabled = std::ranges::any_of(layers, [](OutputLayer *layer) {
         return layer->isEnabled() && layer->type() != OutputLayerType::Primary;
     });
+    if (nonPrimaryEnabled || m_gpu->needsModeset()) {
+        // the cursor plane needs to be disabled before we enable tearing; see DrmOutput::presentAsync
+        if (frame->presentationMode() == PresentationMode::AdaptiveAsync || frame->presentationMode() == PresentationMode::Async) {
+            return std::unexpected(OutputError{
+                .code = OutputErrorCode::AsyncFlipFailure,
+                .message = QStringLiteral("Async flips can't work with this configuration"),
+            });
+        }
+    }
     if (m_gpu->needsModeset()) {
         // modesets should be done with only the primary plane
         // as additional planes may mean we can't power all outputs
@@ -302,32 +311,11 @@ std::expected<void, OutputError> DrmOutput::testPresentation(const std::shared_p
         // so testing again isn't super useful
         return {};
     }
-    m_pipeline->setPresentationMode(frame->presentationMode());
-    if (nonPrimaryEnabled) {
-        // the cursor plane needs to be disabled before we enable tearing; see DrmOutput::presentAsync
-        if (frame->presentationMode() == PresentationMode::AdaptiveAsync) {
-            m_pipeline->setPresentationMode(PresentationMode::AdaptiveSync);
-        } else if (frame->presentationMode() == PresentationMode::Async) {
-            m_pipeline->setPresentationMode(PresentationMode::VSync);
-        }
-    }
-    auto ret = m_pipeline->testPresent(frame);
-    if (!ret && frame->presentationMode() == PresentationMode::AdaptiveAsync) {
-        // tearing can fail in various circumstances, but vrr shouldn't
-        m_pipeline->setPresentationMode(PresentationMode::AdaptiveSync);
-        ret = m_pipeline->testPresent(frame);
-    }
-    if (!ret && frame->presentationMode() != PresentationMode::VSync) {
-        // retry with the most basic presentation mode
-        m_pipeline->setPresentationMode(PresentationMode::VSync);
-        ret = m_pipeline->testPresent(frame);
-    }
-    return ret;
+    return m_pipeline->testPresent(frame);
 }
 
 std::expected<void, OutputError> DrmOutput::present(const QList<OutputLayer *> &layersToUpdate, const std::shared_ptr<OutputFrame> &frame)
 {
-    m_desiredPresentationMode = frame->presentationMode();
     const bool needsModeset = m_gpu->needsModeset();
     std::expected<void, OutputError> ret;
     if (needsModeset) {
@@ -335,10 +323,8 @@ std::expected<void, OutputError> DrmOutput::present(const QList<OutputLayer *> &
         m_pipeline->setContentType(DrmConnector::DrmContentType::Graphics);
         m_pipeline->maybeModeset(frame);
     } else {
-        // the presentation mode of the pipeline is already set in testPresentation
         ret = m_pipeline->present(layersToUpdate, frame);
     }
-    m_renderLoop->setPresentationMode(m_pipeline->presentationMode());
     if (!ret) {
         return ret;
     }

@@ -91,6 +91,13 @@ public:
     void setContentType(ContentType type);
     std::optional<ContentType> contentType() const;
 
+    /**
+     * The desired presentation mode allows the backend to make configuration
+     * changes to make that desired mode work in a future frame
+     */
+    void setDesiredPresentationMode(PresentationMode mode);
+    PresentationMode desiredPresentationMode() const;
+
     void setPresentationMode(PresentationMode mode);
     PresentationMode presentationMode() const;
 
@@ -127,6 +134,7 @@ private:
     std::vector<Feedback> m_feedbacks;
     std::optional<ContentType> m_contentType;
     PresentationMode m_presentationMode = PresentationMode::VSync;
+    PresentationMode m_desiredPresentationMode = PresentationMode::VSync;
     std::vector<std::unique_ptr<RenderTimeQuery>> m_renderTimeQueries;
     bool m_presented = false;
     std::optional<double> m_brightness;

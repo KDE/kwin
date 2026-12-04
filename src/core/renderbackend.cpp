@@ -145,6 +145,16 @@ PresentationMode OutputFrame::presentationMode() const
     return m_presentationMode;
 }
 
+void OutputFrame::setDesiredPresentationMode(PresentationMode mode)
+{
+    m_desiredPresentationMode = mode;
+}
+
+PresentationMode OutputFrame::desiredPresentationMode() const
+{
+    return m_desiredPresentationMode;
+}
+
 void OutputFrame::addRenderTimeQuery(std::unique_ptr<RenderTimeQuery> &&query)
 {
     m_renderTimeQueries.push_back(std::move(query));
