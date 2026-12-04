@@ -52,6 +52,12 @@ DrmPipeline::~DrmPipeline()
 std::expected<void, OutputError> DrmPipeline::testPresent(const std::shared_ptr<OutputFrame> &frame)
 {
     if (!gpu()->atomicModeSetting()) {
+        if (frame->presentationMode() != PresentationMode::VSync) {
+            return std::unexpected(OutputError{
+                .code = OutputErrorCode::InvalidApiUsage,
+                .message = QStringLiteral("Non-VSync presentation modes aren't supported with legacy modesetting"),
+            });
+        }
         // we can do nothing but hope for the best
         // the compositor will have to do a fallback for when the real present fails
         return {};

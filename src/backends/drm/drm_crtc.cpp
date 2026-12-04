@@ -47,7 +47,9 @@ bool DrmCrtc::updateProperties()
     DrmPropertyList props = queryProperties();
     modeId.update(props);
     active.update(props);
-    vrrEnabled.update(props);
+    if (gpu()->atomicModeSetting()) {
+        vrrEnabled.update(props);
+    }
     gammaLut.update(props);
     gammaLutSize.update(props);
     ctm.update(props);

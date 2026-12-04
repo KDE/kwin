@@ -366,11 +366,7 @@ bool DrmLegacyCommit::doModeset(DrmConnector *connector, DrmConnectorMode *mode)
 bool DrmLegacyCommit::doPageflip(PresentationMode mode)
 {
     m_mode = mode;
-    uint32_t flags = DRM_MODE_PAGE_FLIP_EVENT;
-    if (mode == PresentationMode::Async || mode == PresentationMode::AdaptiveAsync) {
-        flags |= DRM_MODE_PAGE_FLIP_ASYNC;
-    }
-    return drmModePageFlip(gpu()->fd(), m_crtc->id(), m_buffer->framebufferId(), flags, reinterpret_cast<void *>(registerPageflip())) == 0;
+    return drmModePageFlip(gpu()->fd(), m_crtc->id(), m_buffer->framebufferId(), DRM_MODE_PAGE_FLIP_EVENT, reinterpret_cast<void *>(registerPageflip())) == 0;
 }
 
 void DrmLegacyCommit::pageFlipped(std::chrono::nanoseconds timestamp)
