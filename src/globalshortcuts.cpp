@@ -432,9 +432,10 @@ void GlobalShortcutsManager::onKGlobalAccelTriggerRecognitionActive(const KGloba
     const QString shortcutActionKey = makeShortcutActionKey(componentName, actionId);
 
     if (active) {
-        // Ensure that m_perActionGestures[shortcutActionKey] exists while any of the action's
-        // triggers is active. The actual ConfigurableGesture corresponding to this action is only
-        // created on demand, if no other ConfigurableGesture has been registered by KWin code.
+        // The action may have had a KWin-internal ConfigurableGesture registered already,
+        // or it may be an arbitrary one with no special KWin integration. In the latter case,
+        // create a new gesture so that m_perActionGestures[shortcutActionKey] always exists
+        // while any of the action's triggers are active.
         ConfigurableGesture *actionGesture = m_perActionGestures.value(shortcutActionKey, nullptr);
         if (!actionGesture) {
             actionGesture = ensureAutoGesture(shortcutActionKey);
