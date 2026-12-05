@@ -121,11 +121,8 @@ void GlobalShortcutsManager::init()
             return KWin::waylandServer()->xdgActivationIntegration()->requestPrivilegedToken(nullptr, seat->display()->serial(), seat, appId);
         });
 
-        QObject::connect(m_kglobalAccel.get(),
-                         &KGlobalAccelD::triggerActive,
-                         this,
-                         &GlobalShortcutsManager::onKGlobalShortcutTriggerActive,
-                         Qt::QueuedConnection); // allow time for registerGesture() before activating the gesture
+        using namespace std::placeholders;
+        m_kglobalAccel->setTriggerRecognitionActiveHandler(std::bind(&GlobalShortcutsManager::onKGlobalAccelTriggerRecognitionActive, this, _1, _2, _3, _4, _5, _6));
         initDefaultGestures();
     }
 #endif
@@ -425,12 +422,12 @@ ConfigurableGesture *GlobalShortcutsManager::ensureAutoGesture(const QString &sh
     return autoGesture.get();
 }
 
-void GlobalShortcutsManager::onKGlobalShortcutTriggerActive(const KGlobalShortcutTrigger &trigger,
-                                                            bool active,
-                                                            const QString &componentName,
-                                                            const QString &actionId,
-                                                            const QString &componentFriendlyName,
-                                                            const QString &actionFriendlyName)
+void GlobalShortcutsManager::onKGlobalAccelTriggerRecognitionActive(const KGlobalShortcutTrigger &trigger,
+                                                                    bool active,
+                                                                    const QString &componentName,
+                                                                    const QString &actionId,
+                                                                    const QString &componentFriendlyName,
+                                                                    const QString &actionFriendlyName)
 {
     const QString shortcutActionKey = makeShortcutActionKey(componentName, actionId);
 

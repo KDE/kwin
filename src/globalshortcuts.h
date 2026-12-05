@@ -129,12 +129,12 @@ public:
 private:
     void objectDeleted(QObject *object);
 #if KWIN_BUILD_GLOBALSHORTCUTS
-    void onKGlobalShortcutTriggerActive(const KGlobalShortcutTrigger &trigger,
-                                        bool active,
-                                        const QString &componentName,
-                                        const QString &actionId,
-                                        const QString &componentFriendlyName,
-                                        const QString &actionFriendlyName);
+    void onKGlobalAccelTriggerRecognitionActive(const KGlobalShortcutTrigger &trigger,
+                                                bool active,
+                                                const QString &componentName,
+                                                const QString &actionId,
+                                                const QString &componentFriendlyName,
+                                                const QString &actionFriendlyName);
 #endif
 
 private:
