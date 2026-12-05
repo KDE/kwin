@@ -421,7 +421,7 @@
 <listitem
 ><para
 ><guilabel
->Altdizi Eşleşmesi</guilabel
+>Alt Dizge Eşleşmesi</guilabel
 ></para
 ></listitem>
 </itemizedlist>
@@ -431,12 +431,12 @@
 >Hem <guilabel
 >Tam Eşleşme</guilabel
 > ve <guilabel
->Altdizi Eşleşmesi</guilabel
+>Alt Dizge Eşleşmesi</guilabel
 > BÜYÜK/küçük harf duyarlı eşleşmeyi uygulayabilir. Örneğin, <emphasis
 >AB</emphasis
 >, <emphasis
 >AB</emphasis
-> dizisiyle; <emphasis
+> dizgesiyle; <emphasis
 >ab</emphasis
 >, <emphasis
 >Ab</emphasis

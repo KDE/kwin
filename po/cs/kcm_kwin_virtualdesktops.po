@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:03+0000\n"
-"PO-Revision-Date: 2026-08-11 13:19+0200\n"
+"PO-Revision-Date: 2026-12-04 02:03+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Lokalize 26.08.1\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -149,7 +149,7 @@ msgstr "Při přepínání zobrazit animaci:"
 #| msgid "Show on-screen display when switching:"
 msgctxt "@label"
 msgid "Show on-screen display"
-msgstr "Zobrazit On Screen Display při přepínání:"
+msgstr "Zobrazit obrazovkovou nabídku při přepínání:"
 
 #: ui/main.qml:310
 #, kde-format
