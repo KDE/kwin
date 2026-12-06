@@ -31,7 +31,14 @@ FocusScope {
     property bool animationEnabled: false
     property bool organized: false
 
-    property bool verticalDesktopBar: KWinComponents.Workspace.desktopGridHeight >= bar.desktopCount && KWinComponents.Workspace.desktopGridHeight != 1
+    // Don't let the desktop bar change screenside whilst the user is
+    // interacting with it, e.g. by adding desktops
+    property bool verticalDesktopBar
+    Binding on verticalDesktopBar {
+        when: !container.organized
+        value: KWinComponents.Workspace.desktopGridHeight >= bar.desktopCount && KWinComponents.Workspace.desktopGridHeight != 1
+        restoreMode: Binding.RestoreNone
+    }
     property QtObject currentDesktop: KWinComponents.SceneView.currentDesktop
     property point targetScreenDesktopOffset: effect.desktopOffsetForScreen(targetScreen);
 
@@ -262,6 +269,7 @@ FocusScope {
     Keys.forwardTo: [allDesktopHeaps.currentHeap, searchField, searchResults]
 
     WheelHandler {
+        id: wheelHandler
         property int wheelDelta: 0
         acceptedDevices: PointerDevice.Mouse
         enabled: container.state === "overview" || container.state === "grid"
@@ -852,12 +860,25 @@ FocusScope {
     }
 
     Component.onCompleted: {
-        // The following line unbinds the verticalDesktopBar, meaning that it
-        // won't react to changes in number of desktops or rows. This is because we
-        // don't want the desktop bar changing screenside whilst the user is
-        // interacting with it, e.g. by adding desktops
-        container.verticalDesktopBar = container.verticalDesktopBar
         organized = true
+    }
+
+    Connections {
+        target: effect
+        function onActivated() {
+            for (let i = 0; i < allDesktopHeaps.count; i++) {
+                allDesktopHeaps.itemAt(i).nestedHeap.resetSelected();
+            }
+            wheelHandler.wheelDelta = 0;
+            if (allDesktopHeaps.currentHeap) {
+                allDesktopHeaps.currentHeap.forceActiveFocus();
+            }
+            container.organized = true;
+        }
+        function onDeactivated() {
+            container.organized = false;
+            desktopGrid.dndManagerStore = {};
+        }
     }
 
     Connections {

@@ -106,7 +106,7 @@ public:
     void removeCell(ExpoCell *cell);
 
     bool isReady() const;
-    void setReady();
+    void setReady(bool ready);
 
     Q_INVOKABLE void forceLayout();
     Q_INVOKABLE void updateCellsMapping();

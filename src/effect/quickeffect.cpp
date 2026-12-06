@@ -135,6 +135,7 @@ void QuickSceneView::setRootItem(QQuickItem *item)
     updateSize();
     connect(contentItem(), &QQuickItem::widthChanged, m_rootItem.get(), updateSize);
     connect(contentItem(), &QQuickItem::heightChanged, m_rootItem.get(), updateSize);
+    connect(this, &OffscreenQuickView::visibleChanged, m_rootItem.get(), &QQuickItem::setVisible);
 }
 
 QuickSceneEffect *QuickSceneView::effect() const
