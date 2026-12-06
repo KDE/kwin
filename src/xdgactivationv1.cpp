@@ -21,6 +21,10 @@
 
 #include <KDesktopFile>
 
+#include <QByteArray>
+#include <QRandomGenerator>
+#include <QSpan>
+
 namespace KWin
 {
 
@@ -77,8 +81,11 @@ QString XdgActivationV1Integration::requestToken(bool isPrivileged, SurfaceInter
             return QStringLiteral("not-granted-666");
         }
     }
-    static int i = 0;
-    const auto newToken = QStringLiteral("kwin-%1").arg(++i);
+
+    quint32 words[8];
+    QRandomGenerator::system()->fillRange(words);
+    const QByteArrayView bytes = as_bytes(QSpan(words));
+    const QString newToken = QString::fromLatin1(QByteArray::fromRawData(bytes.data(), bytes.size()).toBase64());
 
     bool showNotify = false;
     QIcon icon = QIcon::fromTheme(QStringLiteral("system-run"));
