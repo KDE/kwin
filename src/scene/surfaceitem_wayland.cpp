@@ -282,25 +282,30 @@ void SurfaceItemWayland::handlePrepareFrame(SceneView *view, std::chrono::nanose
 
 void SurfaceItemWayland::handleFramePainted(SceneView *view, LogicalOutput *output, OutputFrame *frame, std::chrono::milliseconds timestamp)
 {
-    if (!m_surface) {
+    QPointer<SurfaceItemWayland> guard(this);
+    const QPointer<SurfaceInterface> surface = m_surface;
+    if (!surface) {
         return;
     }
     // TODO also only send frame callbacks on the primary view.
     // Right now this is needed because offscreen windows of some
     // applications don't react to configure events without this.
-    m_surface->frameRendered(timestamp.count());
+    surface->frameRendered(timestamp.count());
     if (view != primaryView()) {
         return;
     }
     if (frame) {
         // FIXME make frame always valid
-        if (auto feedback = m_surface->presentationFeedback()) {
+        if (auto feedback = surface->presentationFeedback()) {
             frame->addFeedback(std::move(feedback), view && view->presentationIsZeroCopy(this) ? PresentationFeedbackFlag::ZeroCopy : PresentationFeedbackFlags{});
         }
     }
     // TODO only call this once per refresh cycle
-    m_surface->clearFifoBarrier(output ? std::optional(std::chrono::nanoseconds(1'000'000'000'000) / output->refreshRate()) : std::nullopt);
-    if (const auto timing = m_surface->requestedTimingOfNextCommit()) {
+    surface->clearFifoBarrier(output ? std::optional(std::chrono::nanoseconds(1'000'000'000'000) / output->refreshRate()) : std::nullopt);
+    if (!guard || !surface) {
+        return;
+    }
+    if (const auto timing = surface->requestedTimingOfNextCommit()) {
         scheduleFrame(timing);
     }
 }
