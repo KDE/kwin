@@ -10,6 +10,7 @@
 #include "core/output.h"
 #include "core/outputbackend.h"
 #include "core/outputconfiguration.h"
+#include "effect/effecthandler.h"
 #include "outputconfigurationstore.h"
 #include "pointer_input.h"
 #include "tiles/tilemanager.h"
@@ -99,6 +100,9 @@ void FifoTest::initTestCase()
 
     QVERIFY(waylandServer()->init(qAppName()));
     kwinApp()->start();
+
+    // make sure animations don't keep minimized windows composited
+    effects->unloadAllEffects();
 }
 
 void FifoTest::init()
