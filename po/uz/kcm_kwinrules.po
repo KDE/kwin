@@ -2,39 +2,38 @@
 # Copyright (C) 2004, 2005 Free Software Foundation, Inc.
 # Mashrab Kuvatov <kmashrab@uni-bremen.de>, 2004, 2005.
 #
+# SPDX-FileCopyrightText: 2026 Mirzobek Idiyev <idiyevmh@gmail.com>
 msgid ""
 msgstr ""
-"Project-Id-Version: kcmkwinrules\n"
+"Project-Id-Version: kcm_kwinrules\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-10-15 00:47+0000\n"
-"PO-Revision-Date: 2005-10-19 21:33+0200\n"
-"Last-Translator: Mashrab Kuvatov <kmashrab@uni-bremen.de>\n"
-"Language-Team: Uzbek <floss-uz-l10n@googlegroups.com>\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
 "Language: uz\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: KBabel 1.10.2\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: kcmrules.cpp:228
 #, kde-format
 msgid "Copy of %1"
-msgstr ""
+msgstr "%1 nusxasi"
 
 #: kcmrules.cpp:426
 #, kde-format
 msgid "Application settings for %1"
-msgstr "%1 uchun dastur moslamalari"
+msgstr "%1 uçun dastur moslamalari"
 
 #: kcmrules.cpp:448 rulesmodel.cpp:222 rulesmodel.cpp:225
 #, kde-format
 msgid "Window settings for %1"
-msgstr "%1 uchun oyna moslamalari"
+msgstr "%1 uçun oyna moslamalari"
 
 #: optionsmodel.cpp:199 optionsmodel.cpp:204
-#, fuzzy, kde-format
-#| msgid "Unimportant"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Unimportant"
 msgstr "Muhim emas"
@@ -43,17 +42,16 @@ msgstr "Muhim emas"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Exact match"
-msgstr ""
+msgstr "Aniq moslik"
 
 #: optionsmodel.cpp:201
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Substring match"
-msgstr ""
+msgstr "Qism-satr mosligi"
 
 #: optionsmodel.cpp:202
-#, fuzzy, kde-format
-#| msgid "Regular Expression"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Regular expression"
 msgstr "Doimiy ifoda"
@@ -62,12 +60,12 @@ msgstr "Doimiy ifoda"
 #, kde-format
 msgctxt "@item:inlistbox This is a noun"
 msgid "Match"
-msgstr ""
+msgstr "Mos keliş"
 
 #: optionsmodel.cpp:210
 #, kde-format
 msgid "Apply initially"
-msgstr ""
+msgstr "Dastlab qöllaş"
 
 #: optionsmodel.cpp:211
 #, kde-format
@@ -76,12 +74,14 @@ msgid ""
 "created.\n"
 "No further changes will be affected."
 msgstr ""
+"Oyna xususiyati faqat oyna yaratilgandan keyin berilgan qiymatga "
+"örnatiladi.\n"
+"Keyingi özgartirişlarga taʼsir qilmaydi."
 
 #: optionsmodel.cpp:214
-#, fuzzy, kde-format
-#| msgid "Apply Now"
+#, kde-format
 msgid "Apply now"
-msgstr "Darhol qoʻllash"
+msgstr "Darhol qöllaş"
 
 #: optionsmodel.cpp:215
 #, kde-format
@@ -90,11 +90,14 @@ msgid ""
 "be affected later\n"
 "(this action will be deleted afterwards)."
 msgstr ""
+"Oyna xususiyati darhol berilgan qiymatga örnatiladi va keyinçalik taʼsir "
+"qilmaydi\n"
+"(bu amal keyin öçiriladi)."
 
 #: optionsmodel.cpp:218
 #, kde-format
 msgid "Remember"
-msgstr "Eslab qolish"
+msgstr "Eslab qoliş"
 
 #: optionsmodel.cpp:219
 #, kde-format
@@ -102,11 +105,13 @@ msgid ""
 "The value of the window property will be remembered and, every time the "
 "window is created, the last remembered value will be applied."
 msgstr ""
+"Oyna xususiyatining qiymati eslab qolinadi va har safar oyna yaratilganda, "
+"oxirgi eslab qolingan qiymat qöllaniladi."
 
 #: optionsmodel.cpp:222
 #, kde-format
 msgid "Do not affect"
-msgstr ""
+msgstr "Taʼsir qilmaslik"
 
 #: optionsmodel.cpp:223
 #, kde-format
@@ -115,21 +120,24 @@ msgid ""
 "for it will be used.\n"
 "Specifying this will block more generic window settings from taking effect."
 msgstr ""
+"Oyna xususiyatiga taʼsir qilinmaydi va şuninig uçun uning standart işlovi "
+"qöllaniladi.\n"
+"Buni belgilaş umumiyroq oyna sozlamalarining kuçga kirişini töxtatadi."
 
 #: optionsmodel.cpp:226
 #, kde-format
 msgid "Force"
-msgstr ""
+msgstr "Majburiy"
 
 #: optionsmodel.cpp:227
 #, kde-format
 msgid "The window property will be always forced to the given value."
-msgstr ""
+msgstr "Oyna xususiyati har doim berilgan qiymatga majburlanadi."
 
 #: optionsmodel.cpp:229
 #, kde-format
 msgid "Force temporarily"
-msgstr ""
+msgstr "Vaqtinça majburlaş"
 
 #: optionsmodel.cpp:230
 #, kde-format
@@ -137,17 +145,18 @@ msgid ""
 "The window property will be forced to the given value until it is hidden\n"
 "(this action will be deleted after the window is hidden)."
 msgstr ""
+"Oyna xususiyati oyna yaşirilgunça majburan berilgan qiymatga örnatiladi\n"
+"(oyna yaşirilgandan keyin bu amal öçiriladi)."
 
 #: rulesmodel.cpp:228
 #, kde-format
 msgid "Settings for %1"
-msgstr "%1 uchun moslamalar"
+msgstr "%1 uçun moslamalar"
 
 #: rulesmodel.cpp:231
-#, fuzzy, kde-format
-#| msgid "Window settings for %1"
+#, kde-format
 msgid "New window settings"
-msgstr "%1 uchun oyna moslamalari"
+msgstr "Yangi oyna moslamalari"
 
 #: rulesmodel.cpp:247
 #, kde-format
@@ -158,6 +167,10 @@ msgid ""
 "recommended you at least limit the window types to avoid special window "
 "types."
 msgstr ""
+"Siz oyna sinfini ahamiyatsiz deb belgiladingiz.\n"
+"Bu sozlamalar barça ilovalarning oynalariga qöllanilişi mumkinligini "
+"anglatadi. Agar haqiqatan ham umumiy sozlama yaratmoqçi bölsangiz, maxsus "
+"oyna turlaridan qoçiş uçun heç bölmasa oyna turlarini çeklaş tavsiya etiladi."
 
 #: rulesmodel.cpp:254
 #, kde-format
@@ -166,6 +179,9 @@ msgid ""
 "initial settings for size and position. To enforce these settings, also "
 "force the property \"%1\" to \"Yes\"."
 msgstr ""
+"Baʼzi ilovalar işga tuşgandan söng öz ölçam va joylaşuv sozlamalarini "
+"örnatib, dastlabki sozlamalaringizni bekor qiladi. Uşbu sozlamalarni "
+"majburiy qiliş uçun \"%1\" xususiyatini ham \"Ha\" ga majburlang."
 
 #: rulesmodel.cpp:261
 #, kde-format
@@ -173,152 +189,133 @@ msgid ""
 "Readability may be impaired with extremely low opacity values. At 0%, the "
 "window becomes invisible."
 msgstr ""
+"Juda past şaffoflik qiymatlarida öqiliş yomonlaşişi mumkin. 0% da oyna "
+"butunlay körinmas bölib qoladi."
 
 #: rulesmodel.cpp:388
-#, fuzzy, kde-format
-#| msgid "De&scription:"
+#, kde-format
 msgid "Description"
-msgstr "&Taʼrif:"
+msgstr "Tavsif"
 
 #: rulesmodel.cpp:388 rulesmodel.cpp:396 rulesmodel.cpp:404 rulesmodel.cpp:411
 #: rulesmodel.cpp:417 rulesmodel.cpp:425 rulesmodel.cpp:430 rulesmodel.cpp:436
 #: rulesmodel.cpp:441 rulesmodel.cpp:447
-#, fuzzy, kde-format
-#| msgid "&Window"
+#, kde-format
 msgid "Window matching"
-msgstr "&Oyna"
+msgstr "Oyna mosligi"
 
 #: rulesmodel.cpp:396
-#, fuzzy, kde-format
-#| msgid "Window &class (application type):"
+#, kde-format
 msgid "Window class (application)"
-msgstr "Oynaning &sinfi (dasturning turi):"
+msgstr "Oynaning sinfi (dasturning turi)"
 
 #: rulesmodel.cpp:404
 #, kde-format
 msgid "Match whole window class"
-msgstr ""
+msgstr "Butun oyna sinfiga mos keliş"
 
 #: rulesmodel.cpp:411
-#, fuzzy, kde-format
-#| msgid "Window t&itle:"
+#, kde-format
 msgid "Whole window class"
-msgstr "Oynaning s&arlavhasi:"
+msgstr "Butun oyna sinfi"
 
 #: rulesmodel.cpp:417
-#, fuzzy, kde-format
-#| msgid "Window &types:"
+#, kde-format
 msgid "Window types"
-msgstr "Oynaning &turlari:"
+msgstr "Oynaning turlari"
 
 #: rulesmodel.cpp:425
-#, fuzzy, kde-format
-#| msgid "Window t&itle:"
+#, kde-format
 msgid "Window role"
-msgstr "Oynaning s&arlavhasi:"
+msgstr "Oyna roli"
 
 #: rulesmodel.cpp:430
-#, fuzzy, kde-format
-#| msgid "Window t&itle:"
+#, kde-format
 msgid "Window title"
-msgstr "Oynaning s&arlavhasi:"
+msgstr "Oynaning sarlavhasi"
 
 #: rulesmodel.cpp:436
-#, fuzzy, kde-format
-#| msgid "&Machine (hostname):"
+#, kde-format
 msgid "Machine (hostname)"
-msgstr "&Kompyuterning nomi:"
+msgstr "Kompyuterning nomi"
 
 #: rulesmodel.cpp:441
-#, fuzzy, kde-format
-#| msgid "Window &types:"
+#, kde-format
 msgid "Window tag"
-msgstr "Oynaning &turlari:"
+msgstr "Oyna tegi"
 
 #: rulesmodel.cpp:447
-#, fuzzy, kde-format
-#| msgid "On Main Window"
+#, kde-format
 msgid "Has parent window"
-msgstr "Asosiy oyna ustida"
+msgstr "Ota-ona oynasiga ega"
 
 #: rulesmodel.cpp:453
-#, fuzzy, kde-format
-#| msgid "&Position"
+#, kde-format
 msgid "Position"
-msgstr "&Joylashishi"
+msgstr "Örni"
 
 #: rulesmodel.cpp:453 rulesmodel.cpp:459 rulesmodel.cpp:465 rulesmodel.cpp:470
 #: rulesmodel.cpp:478 rulesmodel.cpp:484 rulesmodel.cpp:503 rulesmodel.cpp:519
 #: rulesmodel.cpp:524 rulesmodel.cpp:529 rulesmodel.cpp:534 rulesmodel.cpp:541
 #: rulesmodel.cpp:555 rulesmodel.cpp:560
-#, fuzzy, kde-format
-#| msgid "&Position"
+#, kde-format
 msgid "Size & Position"
-msgstr "&Joylashishi"
+msgstr "Ölçam va joylaşuv"
 
 #: rulesmodel.cpp:459
-#, fuzzy, kde-format
-#| msgid "&Size"
+#, kde-format
 msgid "Size"
-msgstr "Oʻ&lcham"
+msgstr "Ölçami"
 
 #: rulesmodel.cpp:465
-#, fuzzy, kde-format
-#| msgid "Maximized &horizontally"
+#, kde-format
 msgid "Maximized horizontally"
-msgstr "&Eniga yoyilgan"
+msgstr "Eniga yoyilgan"
 
 #: rulesmodel.cpp:470
-#, fuzzy, kde-format
-#| msgid "Maximized &vertically"
+#, kde-format
 msgid "Maximized vertically"
-msgstr "&Boʻyiga yoyilgan"
+msgstr "Böyiga yoyilgan"
 
 #: rulesmodel.cpp:478
-#, fuzzy, kde-format
-#| msgid "All Desktops"
+#, kde-format
 msgid "Virtual desktop"
-msgstr "Hamma ish stollari"
+msgstr "Virtual iş stoli"
 
 #: rulesmodel.cpp:484
-#, fuzzy, kde-format
-#| msgid "All Desktops"
+#, kde-format
 msgid "Virtual desktops"
-msgstr "Hamma ish stollari"
+msgstr "Virtual iş stollari"
 
 #: rulesmodel.cpp:503
 #, kde-format
 msgid "Activities"
-msgstr ""
+msgstr "Faoliyatlar"
 
 #: rulesmodel.cpp:519
-#, fuzzy, kde-format
-#| msgid "Splash Screen"
+#, kde-format
 msgid "Screen"
-msgstr "Splesh oynasi"
+msgstr "Ekran"
 
 #: rulesmodel.cpp:524 rulesmodel.cpp:924
-#, fuzzy, kde-format
-#| msgid "&Fullscreen"
+#, kde-format
 msgid "Fullscreen"
-msgstr "&Butun ekranga"
+msgstr "Butun ekranga"
 
 #: rulesmodel.cpp:529
-#, fuzzy, kde-format
-#| msgid "M&inimized"
+#, kde-format
 msgid "Minimized"
-msgstr "Yigʻi&lgan"
+msgstr "Yiğilgan"
 
 #: rulesmodel.cpp:534
-#, fuzzy, kde-format
-#| msgid "P&lacement"
+#, kde-format
 msgid "Initial placement"
-msgstr "Joyl&ashtirish"
+msgstr "Joylaştiriş"
 
 #: rulesmodel.cpp:541
 #, kde-format
 msgid "Ignore requested geometry"
-msgstr ""
+msgstr "Söralgan geometriyani eʼtiborsiz qoldiriş"
 
 #: rulesmodel.cpp:544
 #, kde-kuit-format
@@ -331,62 +328,67 @@ msgid ""
 "<interface>Fullscreen</interface> states.<nl/><nl/>Note that the position "
 "can also be used to map to a different <interface>Screen</interface>"
 msgstr ""
+"Baʼzi ilovalar oyna boşqaruvçisi parametrlarini bekor qilib, öz "
+"geometriyasini örnatişi mumkin. Bu xususiyatni örnatiş ularning joylaşuv "
+"sörovlarini bekor qiladi.<nl/><nl/>Bu <interface>Ölçam</interface> va "
+"<interface>Joylaşuv</interface> ga taʼsir qiladi, lekin "
+"<interface>Kattalaştirilgan</interface> yoki <interface>Töliq ekran</"
+"interface> holatlariga taʼsir qilmaydi.<nl/><nl/>Eʼtibor bering, joylaşuv "
+"boşqa <interface>Ekran</interface>ga aks ettiriş uçun ham işlatilişi mumkin"
 
 #: rulesmodel.cpp:555
-#, fuzzy, kde-format
-#| msgid "M&inimum size"
+#, kde-format
 msgid "Minimum Size"
-msgstr "Eng &kichik oʻlcham"
+msgstr "Eng kiçik ölçam"
 
 #: rulesmodel.cpp:560
-#, fuzzy, kde-format
-#| msgid "M&aximum size"
+#, kde-format
 msgid "Maximum Size"
-msgstr "Eng ka&tta oʻlcham"
+msgstr "Eng katta ölçam"
 
 #: rulesmodel.cpp:566
 #, kde-format
 msgid "Keep above other windows"
-msgstr ""
+msgstr "Boşqa oynalar ustida uşlab turiş"
 
 #: rulesmodel.cpp:566 rulesmodel.cpp:571 rulesmodel.cpp:576 rulesmodel.cpp:582
 #: rulesmodel.cpp:588 rulesmodel.cpp:594
 #, kde-format
 msgid "Arrangement & Access"
-msgstr ""
+msgstr "Joylaşuv va kiriş"
 
 #: rulesmodel.cpp:571
 #, kde-format
 msgid "Keep below other windows"
-msgstr ""
+msgstr "Boşqa oynalar ostida uşlab turiş"
 
 #: rulesmodel.cpp:576
 #, kde-format
 msgid "Skip taskbar"
-msgstr ""
+msgstr "Vazifalar panelini ötkazib yuboriş"
 
 #: rulesmodel.cpp:578
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Controls whether or not the window appears in the Task Manager."
-msgstr ""
+msgstr "Oyna Vazifalar boşqaruvçisida köriniş-körinmasligini boşqaradi."
 
 #: rulesmodel.cpp:582
 #, kde-format
 msgid "Skip pager"
-msgstr ""
+msgstr "Peyjerni (iş stollari almaştirgiçini) ötkazib yuboriş"
 
 #: rulesmodel.cpp:584
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
 "Controls whether or not the window appears in the Virtual Desktop manager."
-msgstr ""
+msgstr "Oyna Virtual iş stoli boşqaruvçisida köriniş-körinmasligini boşqaradi."
 
 #: rulesmodel.cpp:588
 #, kde-format
 msgid "Skip switcher"
-msgstr ""
+msgstr "Oynalar almaştirgiçini ötkazib yuboriş"
 
 #: rulesmodel.cpp:590
 #, kde-kuit-format
@@ -395,6 +397,8 @@ msgid ""
 "Controls whether or not the window appears in the <shortcut>Alt+Tab</"
 "shortcut> window list."
 msgstr ""
+"Oyna <shortcut>Alt+Tab</shortcut> oynalar röyxatida köriniş-körinmasligini "
+"boşqaradi."
 
 #: rulesmodel.cpp:594
 #, kde-format
@@ -404,7 +408,7 @@ msgstr "Tugmalar birikmasi"
 #: rulesmodel.cpp:600
 #, kde-format
 msgid "Window manager draws titlebar, frame, and shadows"
-msgstr ""
+msgstr "Oyna boşqaruvçisi sarlavha paneli, freym va soyalarni çizadi"
 
 #: rulesmodel.cpp:600 rulesmodel.cpp:606 rulesmodel.cpp:612 rulesmodel.cpp:617
 #: rulesmodel.cpp:623 rulesmodel.cpp:650 rulesmodel.cpp:678 rulesmodel.cpp:684
@@ -412,27 +416,27 @@ msgstr ""
 #: rulesmodel.cpp:717 rulesmodel.cpp:722
 #, kde-format
 msgid "Appearance & Fixes"
-msgstr ""
+msgstr "Köriniş va tuzatişlar"
 
 #: rulesmodel.cpp:606
 #, kde-format
 msgid "Titlebar color scheme"
-msgstr ""
+msgstr "Sarlavha paneli rang sxemasi"
 
 #: rulesmodel.cpp:612
 #, kde-format
 msgid "Active opacity"
-msgstr ""
+msgstr "Faol paytdagi xiralik (şaffoflik)"
 
 #: rulesmodel.cpp:617
 #, kde-format
 msgid "Inactive opacity"
-msgstr ""
+msgstr "Nofaol paytdagi xiralik (şaffoflik)"
 
 #: rulesmodel.cpp:623
 #, kde-format
 msgid "Focus stealing prevention"
-msgstr ""
+msgstr "Fokusni öğirlaşni oldini oliş"
 
 #: rulesmodel.cpp:625
 #, kde-kuit-format
@@ -455,11 +459,29 @@ msgid ""
 "currently-focused window.</item><item><emphasis strong='true'>Extreme:</"
 "emphasis> The window will never be raised and focused.</item></list>"
 msgstr ""
+"KWin siz hozirda boşqa oyna bilan işlayotganingizda, foydalanuvçining "
+"töğridan-töğri harakatisiz oçilgan oynalarning öz-özidan kötarilişi va "
+"fokusni egallaşiga yöl qöymaslikka harakat qiladi. Bu xususiyat alohida "
+"oynalar va ilovalarga qöllaniladigan fokus öğirlanişining oldini oliş "
+"darajasini özgartiriş uçun işlatilişi mumkin.<nl/><nl/>Fokus öğirlanişining "
+"oldini olişning har bir darajasida sizning töğridan-töğri harakatingizsiz "
+"oçilgan oyna bilan nima sodir böladi:<nl/><list><item><emphasis "
+"strong='true'>Heç biri:</emphasis> Oyna kötariladi va fokusga ega böladi.</"
+"item><item><emphasis strong='true'>Past:</emphasis> Fokus öğirlanişining "
+"oldini oliş qöllaniladi, ammo KWin noaniq deb hisoblagan vaziyatda oyna "
+"kötariladi va fokusga ega böladi.</item><item><emphasis strong='true'>Oddiy:"
+"</emphasis> Fokus öğirlanişining oldini oliş qöllaniladi, ammo KWin noaniq "
+"deb hisoblagan vaziyatda oyna kötarilmaydi va fokusga ega "
+"<emphasis>bölmaydi</emphasis>.</item><item><emphasis strong='true'>Yuqori:</"
+"emphasis> Oyna faqat hozirda fokusda bölgan oyna bilan bir xil ilovaga "
+"tegişli bölsagina kötariladi va fokusga ega böladi.</item><item><emphasis "
+"strong='true'>Maksimal:</emphasis> Oyna heç qaçon kötarilmaydi va fokusga "
+"ega bölmaydi.</item></list>"
 
 #: rulesmodel.cpp:650
 #, kde-format
 msgid "Focus protection"
-msgstr ""
+msgstr "Fokus himoyasi"
 
 #: rulesmodel.cpp:652
 #, kde-kuit-format
@@ -484,21 +506,39 @@ msgid ""
 "emphasis> Newly-opened windows never raise themselves and take focus.</"
 "item></list>"
 msgstr ""
+"Uşbu xususiyat joriy faol oynaning fokus himoyasi darajasini boşqaradi. U "
+"sizning töğridan-töğri harakatingizsiz oçiladigan yangi oynalarga "
+"qöllaniladigan fokusni öğirlaşning oldini oliş qoidasini bekor qiliş uçun "
+"işlatiladi.<nl/><nl/>Uşbu xususiyat qöllanilgan oyna fokusda bölganda, fokus "
+"himoyasining har bir darajasida sizning töğridan-töğri harakatingizsiz "
+"oçilgan yangi oynalar bilan nima sodir böladi:<nl/><list><item><emphasis "
+"strong='true'>Heç biri</emphasis>: Yangi oçilgan oynalar doimo kötariladi va "
+"fokusni oladi.</item><item><emphasis strong='true'>Past:</emphasis> Yangi "
+"oçilgan oynaga fokusni öğirlaşning oldini oliş qöllaniladi, ammo KWin noaniq "
+"deb hisoblagan vaziyatda oyna kötariladi va fokusga ega böladi.</"
+"item><item><emphasis strong='true'>Oddiy:</emphasis> Yangi oçilgan oynaga "
+"fokusni öğirlaşning oldini oliş qöllaniladi, ammo KWin noaniq deb hisoblagan "
+"vaziyatda oyna kötarilmaydi va fokusga ega <emphasis>bölmaydi</emphasis>.</"
+"item><item><emphasis strong='true'>Yuqori:</emphasis> Yangi oçilgan oynalar "
+"faqat hozirda fokusda bölgan oyna bilan bir xil ilovaga tegişli bölsagina "
+"kötariladi va fokusga ega böladi.</item><item><emphasis "
+"strong='true'>Maksimal:</emphasis> Yangi oçilgan oynalar heç qaçon "
+"kötarilmaydi va fokusni olmaydi.</item></list>"
 
 #: rulesmodel.cpp:678
 #, kde-format
 msgid "Accept focus"
-msgstr ""
+msgstr "Fokusni qabul qiliş"
 
 #: rulesmodel.cpp:680
 #, kde-format
 msgid "Controls whether or not the window becomes focused when clicked."
-msgstr ""
+msgstr "Çertilganda oynaning fokusga ega böliş-bölmasligini boşqaradi."
 
 #: rulesmodel.cpp:684
 #, kde-format
 msgid "Ignore global shortcuts"
-msgstr ""
+msgstr "Umumiy tezkor tugmalarni eʼtiborsiz qoldiriş"
 
 #: rulesmodel.cpp:686
 #, kde-kuit-format
@@ -511,43 +551,48 @@ msgid ""
 "use any other global shortcuts such as <shortcut>Alt+Space</shortcut> to "
 "activate KRunner."
 msgstr ""
+"Oyna fokusda bölganda umumiy klaviatura yorliqlarining işlaşiga yöl "
+"qöymaslik uçun uşbu xususiyatdan foydalaning. Bu öşa yorliqlarning "
+"baʼzilarini özi boşqaradigan emulyatorlar yoki virtual maşinalar kabi "
+"ilovalar uçun foydali bölişi mumkin.<nl/><nl/>Eʼtibor bering, siz oynadan "
+"çiqiş uçun <shortcut>Alt+Tab</shortcut> dan yoki KRunner-ni faollaştiriş "
+"uçun <shortcut>Alt+Space</shortcut> kabi boşqa umumiy yorliqlardan foydalana "
+"olmaysiz."
 
 #: rulesmodel.cpp:696
-#, fuzzy, kde-format
-#| msgid "&Closeable"
+#, kde-format
 msgid "Closeable"
-msgstr "Yopib &boʻladigan"
+msgstr "Yopib böladigan"
 
 #: rulesmodel.cpp:701
 #, kde-format
 msgid "Desktop file name"
-msgstr ""
+msgstr "Desktop fayli nomi"
 
 #: rulesmodel.cpp:706
 #, kde-format
 msgid "Layer"
-msgstr ""
+msgstr "Qatlam"
 
 #: rulesmodel.cpp:712
 #, kde-format
 msgid "Adaptive sync"
-msgstr ""
+msgstr "Moslaşuvçan sinxronizatsiya"
 
 #: rulesmodel.cpp:717
 #, kde-format
 msgid "Allow tearing"
-msgstr ""
+msgstr "Ekran yirtilişiga ruxsat beriş"
 
 #: rulesmodel.cpp:722
 #, kde-format
 msgid "Hide from screenshots and screen recordings"
-msgstr ""
+msgstr "Skrinşotlar va ekran yozuvlaridan yaşiriş"
 
 #: rulesmodel.cpp:775
-#, fuzzy, kde-format
-#| msgid "Window &class (application type):"
+#, kde-format
 msgid "Window class not available"
-msgstr "Oynaning &sinfi (dasturning turi):"
+msgstr "Oyna sinfi mavjud emas"
 
 #: rulesmodel.cpp:776
 #, kde-kuit-format
@@ -558,34 +603,37 @@ msgid ""
 "it, try to match other properties like the window title instead.<nl/><nl/"
 ">Please consider reporting this bug to the application's developers."
 msgstr ""
+"Uşbu ilova oyna uçun sinf taqdim etmayapti, şuning uçun KWin undan har "
+"qanday qoidalarni moslaştiriş va qöllaş uçun foydalana olmaydi. Agar siz "
+"hali ham unga baʼzi qoidalarni qöllamoqçi bölsangiz, oyna sinfi örniga oyna "
+"sarlavhasi kabi boşqa xususiyatlarni moslaştirişga harakat qiling.<nl/><nl/"
+">Iltimos, uşbu xatolik haqida ilova işlab çiquvçilariga xabar berişni körib "
+"çiqing."
 
 #: rulesmodel.cpp:810
-#, fuzzy, kde-format
-#| msgid "Window &types:"
+#, kde-format
 msgid "All window types"
-msgstr "Oynaning &turlari:"
+msgstr "Barça oyna turlari"
 
 #: rulesmodel.cpp:811
-#, fuzzy, kde-format
-#| msgid "Normal Window"
+#, kde-format
 msgid "Normal window"
 msgstr "Oddiy oyna"
 
 #: rulesmodel.cpp:812
-#, fuzzy, kde-format
-#| msgid "Dialog Window"
+#, kde-format
 msgid "Dialog window"
 msgstr "Muloqat oynasi"
 
 #: rulesmodel.cpp:813
 #, kde-format
 msgid "Utility window"
-msgstr ""
+msgstr "Yordamçi oyna"
 
 #: rulesmodel.cpp:814
 #, kde-format
 msgid "Dock (panel)"
-msgstr ""
+msgstr "Dok (panel)"
 
 #: rulesmodel.cpp:815
 #, kde-format
@@ -595,74 +643,70 @@ msgstr "Asboblar paneli"
 #: rulesmodel.cpp:816
 #, kde-format
 msgid "Torn-off menu"
-msgstr ""
+msgstr "Uzilgan menyu"
 
 #: rulesmodel.cpp:817
-#, fuzzy, kde-format
-#| msgid "Splash Screen"
+#, kde-format
 msgid "Splash screen"
-msgstr "Splesh oynasi"
+msgstr "Spleş oynasi"
 
 #: rulesmodel.cpp:818 rulesmodel.cpp:919
 #, kde-format
 msgid "Desktop"
-msgstr "Ish stoli"
+msgstr "Iş stoli"
 
 #. i18n("Unmanaged Window")},  deprecated
 #: rulesmodel.cpp:820
 #, kde-format
 msgid "Standalone menubar"
-msgstr ""
+msgstr "Alohida menyu paneli"
 
 #: rulesmodel.cpp:821 rulesmodel.cpp:927
 #, kde-format
 msgid "On-screen display"
-msgstr ""
+msgstr "Ekrandagi displey (OSD)"
 
 #: rulesmodel.cpp:831
-#, fuzzy, kde-format
-#| msgid "All Desktops"
+#, kde-format
 msgid "All desktops"
-msgstr "Hamma ish stollari"
+msgstr "Hamma iş stollari"
 
 #: rulesmodel.cpp:833
 #, kde-format
 msgctxt "@info:tooltip in the virtual desktop list"
 msgid "Make the window available on all desktops"
-msgstr ""
+msgstr "Oynani barça iş stollarida körinadigan qiliş"
 
 #: rulesmodel.cpp:852
 #, kde-format
 msgid "All activities"
-msgstr ""
+msgstr "Barça faoliyatlar"
 
 #: rulesmodel.cpp:854
 #, kde-format
 msgctxt "@info:tooltip in the activity list"
 msgid "Make the window available on all activities"
-msgstr ""
+msgstr "Oynani barça faoliyatlarda körinadigan qiliş"
 
 #: rulesmodel.cpp:875
 #, kde-format
 msgid "Default"
-msgstr ""
+msgstr "Standart"
 
 #: rulesmodel.cpp:876
-#, fuzzy, kde-format
-#| msgid "P&lacement"
+#, kde-format
 msgid "No placement"
-msgstr "Joyl&ashtirish"
+msgstr "Joylaştirişsiz"
 
 #: rulesmodel.cpp:877
 #, kde-format
 msgid "Minimal overlapping"
-msgstr ""
+msgstr "Minimal ustma-ust tuşiş"
 
 #: rulesmodel.cpp:878
-#, fuzzy, kde-format
-#| msgid "M&inimized"
+#, kde-format
 msgid "Maximized"
-msgstr "Yigʻi&lgan"
+msgstr "Yoyilgan"
 
 #: rulesmodel.cpp:879
 #, kde-format
@@ -675,28 +719,24 @@ msgid "Random"
 msgstr "Tasodifiy"
 
 #: rulesmodel.cpp:881
-#, fuzzy, kde-format
-#| msgid "Top-Left Corner"
+#, kde-format
 msgid "In top-left corner"
-msgstr "Yuqori-chap burchak"
+msgstr "Yuqori-çap burçak"
 
 #: rulesmodel.cpp:882
-#, fuzzy, kde-format
-#| msgid "Under Mouse"
+#, kde-format
 msgid "Under mouse"
-msgstr "Sichqoncha ostida"
+msgstr "Siçqonça ostida"
 
 #: rulesmodel.cpp:883
-#, fuzzy, kde-format
-#| msgid "On Main Window"
+#, kde-format
 msgid "On main window"
 msgstr "Asosiy oyna ustida"
 
 #: rulesmodel.cpp:890
-#, fuzzy, kde-format
-#| msgid "None"
+#, kde-format
 msgid "None"
-msgstr "Yoʻq"
+msgstr "Heç qanday"
 
 #: rulesmodel.cpp:891
 #, kde-format
@@ -706,7 +746,7 @@ msgstr "Past"
 #: rulesmodel.cpp:892 rulesmodel.cpp:921
 #, kde-format
 msgid "Normal"
-msgstr "Oddiy"
+msgstr "Oddiy (Normal)"
 
 #: rulesmodel.cpp:893
 #, kde-format
@@ -716,184 +756,180 @@ msgstr "Yuqori"
 #: rulesmodel.cpp:894
 #, kde-format
 msgid "Extreme"
-msgstr ""
+msgstr "Maksimal (favqulodda)"
 
 #: rulesmodel.cpp:920
 #, kde-format
 msgid "Below"
-msgstr ""
+msgstr "Pastda"
 
 #: rulesmodel.cpp:922
 #, kde-format
 msgid "Above"
-msgstr ""
+msgstr "Yuqorida"
 
 #: rulesmodel.cpp:923
-#, fuzzy, kde-format
-#| msgid "&Position"
+#, kde-format
 msgid "Notification"
-msgstr "&Joylashishi"
+msgstr "Bildirişnoma"
 
 #: rulesmodel.cpp:925
 #, kde-format
 msgid "Popup"
-msgstr ""
+msgstr "Qalqib çiquvçi oyna"
 
 #: rulesmodel.cpp:926
-#, fuzzy, kde-format
-#| msgid "&Position"
+#, kde-format
 msgid "Critical notification"
-msgstr "&Joylashishi"
+msgstr "Muhim bildirişnoma"
 
 #: rulesmodel.cpp:928
 #, kde-format
 msgid "Overlay"
-msgstr ""
+msgstr "Qoplama (overlay)"
 
 #: rulesmodel.cpp:936
 #, kde-format
 msgctxt "Never draw a server side decoration"
 msgid "Never"
-msgstr ""
+msgstr "Heç qaçon"
 
 #: rulesmodel.cpp:937
 #, kde-format
 msgctxt "Draw a server side decoration if the application asks for it"
 msgid "If the application asks"
-msgstr ""
+msgstr "Agar ilova sörasa"
 
 #: rulesmodel.cpp:938
 #, kde-format
 msgctxt "Always draw a server side decoration"
 msgid "Always"
-msgstr ""
+msgstr "Har doim"
 
 #: rulesmodel.cpp:939
 #, kde-format
 msgctxt "Always draw a server side drop shadow"
 msgid "Only shadow"
-msgstr ""
+msgstr "Faqat soya"
 
 #: rulesmodel.cpp:964
-#, fuzzy, kde-format
-#| msgid "On Main Window"
+#, kde-format
 msgid "Unmanaged window"
-msgstr "Asosiy oyna ustida"
+msgstr "Boşqarilmaydigan oyna"
 
 #: rulesmodel.cpp:965
 #, kde-format
 msgid "Could not detect window properties. The window is not managed by KWin."
 msgstr ""
+"Oyna xususiyatlarini aniqlab bölmadi. Oyna KWin tomonidan boşqarilmaydi."
 
 #: ui/FileDialogLoader.qml:15
 #, kde-format
 msgid "Select File"
-msgstr ""
+msgstr "Faylni tanlang"
 
 #: ui/FileDialogLoader.qml:27
 #, kde-format
 msgid "KWin Rules (*.kwinrule)"
-msgstr ""
+msgstr "KWin qoidalari (*.kwinrule)"
 
 #: ui/main.qml:28
-#, fuzzy, kde-format
-#| msgid "&New..."
+#, kde-format
 msgid "Add New…"
-msgstr "Ya&ngi"
+msgstr "Yangi qöşiş…"
 
 #: ui/main.qml:35
 #, kde-format
 msgid "Import…"
-msgstr ""
+msgstr "Import qiliş…"
 
 #: ui/main.qml:40
 #, kde-format
 msgid "Cancel Export"
-msgstr ""
+msgstr "Eksportni bekor qiliş"
 
 #: ui/main.qml:40
-#, fuzzy, kde-format
-#| msgid "Edit..."
+#, kde-format
 msgid "Export…"
-msgstr "Tahrirlash"
+msgstr "Eksport qiliş…"
 
 #: ui/main.qml:88
 #, kde-format
 msgid "No rules for specific windows are currently set"
-msgstr ""
+msgstr "Hozirça muayyan oynalar uçun qoidalar belgilanmagan"
 
 #: ui/main.qml:89
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Click <interface>Add New…</interface> to add some"
-msgstr ""
+msgstr "Qöşiş uçun <interface>Yangi qöşiş…</interface> tugmasini bosing"
 
 #: ui/main.qml:97
 #, kde-format
 msgid "Select the rules to export"
-msgstr ""
+msgstr "Eksport qiliş uçun qoidalarni tanlang"
 
 #: ui/main.qml:101
 #, kde-format
 msgid "Unselect All"
-msgstr ""
+msgstr "Barçasidan tanlovni olib taşlaş"
 
 #: ui/main.qml:101
 #, kde-format
 msgid "Select All"
-msgstr ""
+msgstr "Yangi jild"
 
 #: ui/main.qml:115
 #, kde-format
 msgid "Save Rules"
-msgstr ""
+msgstr "Qoidalarni saqlaş"
 
 #: ui/main.qml:206
-#, fuzzy, kde-format
+#, kde-format
 msgid "Edit"
-msgstr "Tahrirlash"
+msgstr "Tahrirlaş"
 
 #: ui/main.qml:212
 #, kde-format
 msgid "Duplicate"
-msgstr ""
+msgstr "Nusxasini yaratiş"
 
 #: ui/main.qml:218
-#, fuzzy, kde-format
+#, kde-format
 msgid "Delete"
-msgstr "&Aniqlash"
+msgstr "Öçiriş"
 
 #: ui/main.qml:250
 #, kde-format
 msgid "Import Rules"
-msgstr ""
+msgstr "Qoidalarni import qiliş"
 
 #: ui/main.qml:262
 #, kde-format
 msgid "Export Rules"
-msgstr ""
+msgstr "Qoidalarni eksport qiliş"
 
 #: ui/OptionsComboBox.qml:35
 #, kde-format
 msgid "None selected"
-msgstr ""
+msgstr "Heç biri tanlanmadi"
 
 #: ui/OptionsComboBox.qml:41
 #, kde-format
 msgid "All selected"
-msgstr ""
+msgstr "Barçasi tanlandi"
 
 #: ui/OptionsComboBox.qml:43
 #, kde-format
 msgid "%1 selected"
 msgid_plural "%1 selected"
-msgstr[0] ""
+msgstr[0] "%1 ta tanlandi"
+msgstr[1] "%1 ta tanlandi"
 
 #: ui/RulesEditor.qml:66
-#, fuzzy, kde-format
-#| msgid "Detect Window Properties"
+#, kde-format
 msgid "No window properties changed"
-msgstr "Oynaning xossalarini aniqlash"
+msgstr "Oyna xususiyatlari özgartirilmadi"
 
 #: ui/RulesEditor.qml:67
 #, kde-kuit-format
@@ -902,195 +938,77 @@ msgid ""
 "Click the <interface>Add Property...</interface> button below to add some "
 "window properties that will be affected by the rule"
 msgstr ""
+"Qoida taʼsir qiladigan baʼzi oyna xususiyatlarini qöşiş uçun quyidagi "
+"<interface>Xususiyat qöşiş...</interface> tugmasini bosing"
 
 #: ui/RulesEditor.qml:88
-#, fuzzy, kde-format
-#| msgid "&New..."
+#, kde-format
 msgid "Add Property..."
-msgstr "Ya&ngi"
+msgstr "Xususiyat qöşiş..."
 
 #: ui/RulesEditor.qml:99
-#, fuzzy, kde-format
-#| msgid "Detect Window Properties"
+#, kde-format
 msgid "Detect Window Properties"
-msgstr "Oynaning xossalarini aniqlash"
+msgstr "Oynaning xossalarini aniqlaş"
 
 #: ui/RulesEditor.qml:115 ui/RulesEditor.qml:126
 #, kde-format
 msgid "Instantly"
-msgstr ""
+msgstr "Zudlik bilan"
 
 #: ui/RulesEditor.qml:116 ui/RulesEditor.qml:131
 #, kde-format
 msgid "After %1 second"
 msgid_plural "After %1 seconds"
-msgstr[0] ""
+msgstr[0] "%1 soniyadan söng"
+msgstr[1] "%1 soniyadan söng"
 
 #: ui/RulesEditor.qml:178
 #, kde-format
 msgid "Add property to the rule"
-msgstr ""
+msgstr "Qoidaga xususiyat qöşiş"
 
 #: ui/RulesEditor.qml:269
-#, fuzzy, kde-format
-#| msgid "Detect Window Properties"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "No properties left to add"
-msgstr "Oynaning xossalarini aniqlash"
+msgstr "Qöşiş uçun xususiyatlar qolmadi"
 
 #: ui/RulesEditor.qml:271
-#, fuzzy, kde-format
-#| msgid "Detect Window Properties"
+#, kde-format
 msgctxt "@info:placeholder %1 is a filter text introduced by the user"
 msgid "No properties match \"%1\""
-msgstr "Oynaning xossalarini aniqlash"
+msgstr "\"%1\" ga mos xususiyatlar yöq"
 
 #: ui/RulesEditor.qml:292 ui/ValueEditor.qml:54
 #, kde-format
 msgid "Yes"
-msgstr ""
+msgstr "Ha"
 
 #: ui/RulesEditor.qml:292 ui/ValueEditor.qml:60
-#, fuzzy, kde-format
-#| msgid "None"
+#, kde-format
 msgid "No"
-msgstr "Yoʻq"
+msgstr "Yöq"
 
 #: ui/RulesEditor.qml:294 ui/ValueEditor.qml:168 ui/ValueEditor.qml:175
 #, kde-format
 msgid "%1 %"
-msgstr ""
+msgstr "%1 %"
 
 #: ui/RulesEditor.qml:296
 #, kde-format
 msgctxt "Coordinates (x, y)"
 msgid "(%1, %2)"
-msgstr ""
+msgstr "(%1, %2)"
 
 #: ui/RulesEditor.qml:298
 #, kde-format
 msgctxt "Size (width, height)"
 msgid "(%1, %2)"
-msgstr ""
+msgstr "(%1, %2)"
 
 #: ui/ValueEditor.qml:203
 #, kde-format
 msgctxt "(x, y) coordinates separator in size/position"
 msgid "x"
-msgstr ""
-
-#, fuzzy
-#~| msgid "Sh&aded"
-#~ msgid "Shaded"
-#~ msgstr "S&oyalangan"
-
-#, fuzzy
-#~| msgid "&Closeable"
-#~ msgid "Close"
-#~ msgstr "Yopib &boʻladigan"
-
-#, fuzzy
-#~| msgid "Window &type"
-#~ msgid "Set window type"
-#~ msgstr "Oynaning &turi"
-
-#, fuzzy
-#~| msgid "Application settings for %1"
-#~ msgctxt "Window caption for the application wide rules dialog"
-#~ msgid "Edit Application-Specific Settings"
-#~ msgstr "%1 uchun dastur moslamalari"
-
-#~ msgctxt "NAME OF TRANSLATORS"
-#~ msgid "Your names"
-#~ msgstr "Mashrab Quvatov"
-
-#~ msgctxt "EMAIL OF TRANSLATORS"
-#~ msgid "Your emails"
-#~ msgstr "kmashrab@uni-bremen.de"
-
-#, fuzzy
-#~| msgid "Window t&itle:"
-#~ msgid "Window Rules"
-#~ msgstr "Oynaning s&arlavhasi:"
-
-#~ msgid "KWin"
-#~ msgstr "KWin"
-
-#, fuzzy
-#~| msgid "Detect Window Properties"
-#~ msgid "Select properties"
-#~ msgstr "Oynaning xossalarini aniqlash"
-
-#~ msgid "Override Type"
-#~ msgstr "Almashtirish turi"
-
-#~ msgid "Unknown - will be treated as Normal Window"
-#~ msgstr "Nomaʼlum - oddiy oyna sifatida koʻrinadi"
-
-#~ msgid "Information About Selected Window"
-#~ msgstr "Tanlangan oyna haqida maʼlumot"
-
-#~ msgid "Class:"
-#~ msgstr "Sinf:"
-
-#~ msgid "Type:"
-#~ msgstr "Tur:"
-
-#~ msgid "Title:"
-#~ msgstr "Sarlavha:"
-
-#~ msgid "Machine:"
-#~ msgstr "Kompyuter:"
-
-#~ msgid "C&lear"
-#~ msgstr "&Tozalash"
-
-#~ msgid "Window-Specific Settings Configuration Module"
-#~ msgstr "Maxsus oynalar uchun boshqaruv moduli"
-
-#~ msgid "(c) 2004 KWin and KControl Authors"
-#~ msgstr "(C) 2004, KWin va KControl mualliflari"
-
-#~ msgid "&Modify..."
-#~ msgstr "Oʻzgar&tirish"
-
-#~ msgid "Move &Up"
-#~ msgstr "&Yuqoriga"
-
-#~ msgid "Move &Down"
-#~ msgstr "&Pastga"
-
-#~ msgid "Edit Shortcut"
-#~ msgstr "Tugmalar birikmasini tahrirlash"
-
-#~ msgid "&Desktop"
-#~ msgstr "&Ish stoli"
-
-#~ msgid "Smart"
-#~ msgstr "Ixcham"
-
-#~ msgid "kcmkwinrules"
-#~ msgstr "kcmkwinrules"
-
-#~ msgid "Transparent"
-#~ msgstr "Shaffof"
-
-#~ msgid "&Moving/resizing"
-#~ msgstr "&Koʻchirish/oʻlchamini oʻzgartirish"
-
-#, fuzzy
-#~| msgid "Title:"
-#~ msgid "Tiled"
-#~ msgstr "Sarlavha:"
-
-#~ msgid "&Geometry"
-#~ msgstr "&Geometriya"
-
-#~ msgid "&Preferences"
-#~ msgstr "&Moslash"
-
-#~ msgid "&No border"
-#~ msgstr "&Chegarasiz"
-
-#~ msgid "&Detect"
-#~ msgstr "&Aniqlash"
+msgstr "x"

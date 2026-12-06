@@ -1,0 +1,48 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_kwin_effects\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-16 14:48+0000\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ui/Effect.qml:102
+#, kde-format
+msgid ""
+"Author: %1\n"
+"License: %2"
+msgstr ""
+"Muallif: %1\n"
+"Litsenziya: %2"
+
+#: ui/Effect.qml:114
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Configure…"
+msgstr "Moslaş…"
+
+#: ui/main.qml:25
+#, kde-format
+msgctxt "@action:button get new KWin effects"
+msgid "Get New…"
+msgstr "Yangilarini oliş…"
+
+#: ui/main.qml:47
+#, kde-format
+msgid "Configure Filter"
+msgstr "Filtrni sozlaş"
+
+#: ui/main.qml:68
+#, kde-format
+msgid "Exclude unsupported effects"
+msgstr "Qöllab-quvvatlanmaydigan effektlarni çiqarib taşlaş"

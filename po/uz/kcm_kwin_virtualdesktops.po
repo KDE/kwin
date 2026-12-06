@@ -1,0 +1,159 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+# SPDX-FileCopyrightText: 2026 Mirzobek İdiyev <idiyevmh@gmail.com>
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_kwin_virtualdesktops\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
+"PO-Revision-Date: 2026-11-21 20:08+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 26.08.3\n"
+
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Mirzobek Idiyev"
+
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "idiyevmh@gmail.com"
+
+#: desktopsmodel.cpp:188
+#, kde-format
+msgctxt "A numbered name for virtual desktops"
+msgid "Desktop %1"
+msgid_plural "Desktop %1"
+msgstr[0] "Iş stoli %1"
+msgstr[1] "Iş stoli %1"
+
+#: desktopsmodel.cpp:476
+#, kde-format
+msgid "There was an error connecting to the compositor."
+msgstr "Kompozitorga ulanişda xatolik yuz berdi."
+
+#: desktopsmodel.cpp:672
+#, kde-format
+msgid "There was an error saving the settings to the compositor."
+msgstr "Sozlamalarni kompozitorga saqlaşda xatolik yuz berdi."
+
+#: desktopsmodel.cpp:675
+#, kde-format
+msgid "There was an error requesting information from the compositor."
+msgstr "Kompozitordan maʼlumot söraşda xatolik yuz berdi."
+
+#: ui/main.qml:26
+#, kde-format
+msgctxt "@text:label Number of rows, label associated to a number input field"
+msgid "Rows:"
+msgstr "Qatorlar:"
+
+#: ui/main.qml:54
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Desktop"
+msgstr "Iş stolini qöşiş"
+
+#: ui/main.qml:91
+#, kde-format
+msgctxt "@action:button"
+msgid "Rename"
+msgstr "Qayta nomlaş"
+
+#: ui/main.qml:101
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Remove"
+msgstr "Olib taşlaş"
+
+#: ui/main.qml:120
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Apply new name"
+msgstr "Yangi nomni qöllaş"
+
+#: ui/main.qml:133
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Cancel rename"
+msgstr "Nom özgartirişni bekor qiliş"
+
+#: ui/main.qml:180
+#, kde-format
+msgid ""
+"Virtual desktops have been changed outside this settings application. Saving "
+"now will overwrite the changes."
+msgstr ""
+"Virtual iş stollari uşbu sozlamalar ilovasidan taşqarida özgartirilgan. "
+"Hozir saqlaş özgarişlarni qayta yozib yuboradi."
+
+#: ui/main.qml:196
+#, kde-format
+msgid "Row %1"
+msgstr "%1-qator"
+
+#: ui/main.qml:207
+#, kde-format
+msgctxt "@title:group"
+msgid "Behavior:"
+msgstr "Xatti-harakat:"
+
+#: ui/main.qml:211
+#, kde-format
+msgctxt "@label"
+msgid "Navigation wraps around"
+msgstr "Ötiş aylanib davom etadi"
+
+#: ui/main.qml:224
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"Switching past the last desktop in a row or column wraps around to the first "
+"one in that row or column."
+msgstr ""
+"Qator yoki ustundagi oxirgi iş stolidan keyin ötişda öşa qator yoki "
+"ustundagi birinçi iş stoliga qaytiladi."
+
+#: ui/main.qml:232
+#, kde-format
+msgctxt "@label"
+msgid "Switch desktops independently for each screen"
+msgstr "Har bir ekran uçun iş stollarini mustaqil almaştiriş"
+
+#: ui/main.qml:246
+#, kde-format
+msgctxt "@title:group"
+msgid "When switching:"
+msgstr "Almaştirişda:"
+
+#: ui/main.qml:250
+#, kde-format
+msgctxt "@label"
+msgid "Show animation"
+msgstr "Animatsiyani körsatiş"
+
+#: ui/main.qml:292
+#, kde-format
+msgctxt "@label"
+msgid "Show on-screen display"
+msgstr "Ekran indikatsiyasini körsatiş"
+
+#: ui/main.qml:310
+#, kde-format
+msgid "%1 ms"
+msgstr "%1 ms"
+
+#: ui/main.qml:330
+#, kde-format
+msgctxt "@label"
+msgid "Show desktop layout indicators"
+msgstr "Iş stoli joylaşuvi indikatorlarini körsatiş"

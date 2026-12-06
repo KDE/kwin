@@ -1,0 +1,48 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_virtualkeyboard\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-06-07 00:46+0000\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: kcmvirtualkeyboard.cpp:84
+#, kde-format
+msgid "None"
+msgstr "Heç qanday"
+
+#: kcmvirtualkeyboard.cpp:88
+#, kde-format
+msgid "Do not use any virtual keyboard"
+msgstr "Heç qanday virtual klaviaturadan foydalanmaslik"
+
+#: ui/main.qml:24
+#, kde-format
+msgctxt "Selector label"
+msgid "Show Virtual Keyboard:"
+msgstr "Virtual klaviaturani körsatiş:"
+
+#: ui/main.qml:32
+#, kde-format
+msgid "Never"
+msgstr "Heç qaçon"
+
+#: ui/main.qml:33
+#, kde-format
+msgid "With Touch and Tablet"
+msgstr "Sensorli ekran va planşet bilan"
+
+#: ui/main.qml:34
+#, kde-format
+msgid "With Touch, Tablet, and Mouse"
+msgstr "Sensorli ekran, planşet va siçqonça bilan"

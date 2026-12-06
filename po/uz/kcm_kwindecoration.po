@@ -2,83 +2,81 @@
 # Copyright (C) 2003, 2004, 2005 Free Software Foundation, Inc.
 # Mashrab Kuvatov <kmashrab@uni-bremen.de>, 2003, 2004, 2005.
 #
+# SPDX-FileCopyrightText: 2026 Mirzobek Idiyev <idiyevmh@gmail.com>
 msgid ""
 msgstr ""
-"Project-Id-Version: kcmkwindecoration\n"
+"Project-Id-Version: kcm_kwindecoration\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-06 19:34+0000\n"
-"PO-Revision-Date: 2005-10-20 21:45+0200\n"
-"Last-Translator: Mashrab Kuvatov <kmashrab@uni-bremen.de>\n"
-"Language-Team: Uzbek <floss-uz-l10n@googlegroups.com>\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
 "Language: uz\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: KBabel 1.10.2\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: declarative-plugin/buttonsmodel.cpp:56
-#, fuzzy, kde-format
-#| msgid "&Window Decoration"
+#, kde-format
 msgid "Window menu"
-msgstr "&Oynaning bezaki"
+msgstr "Oyna menyusi"
 
 #: declarative-plugin/buttonsmodel.cpp:58
 #, kde-format
 msgid "Application menu"
-msgstr ""
+msgstr "Ilova menyusi"
 
 #: declarative-plugin/buttonsmodel.cpp:60
-#, fuzzy, kde-format
-#| msgid "On All Desktops"
+#, kde-format
 msgid "On all desktops"
-msgstr "Hamma ish stollariga"
+msgstr "Barça iş stollarida"
 
 #: declarative-plugin/buttonsmodel.cpp:62
 #, kde-format
 msgid "Minimize"
-msgstr "Yigʻish"
+msgstr "Qayiriş"
 
 #: declarative-plugin/buttonsmodel.cpp:64
 #, kde-format
 msgid "Maximize"
-msgstr "Yoyish"
+msgstr "Yoyiş"
 
 #: declarative-plugin/buttonsmodel.cpp:66
 #, kde-format
 msgid "Close"
-msgstr ""
+msgstr "Yopiş"
 
 #: declarative-plugin/buttonsmodel.cpp:68
 #, kde-format
 msgid "Context help"
-msgstr ""
+msgstr "Matnli yordam"
 
 #: declarative-plugin/buttonsmodel.cpp:70
 #, kde-format
 msgid "Keep below other windows"
-msgstr ""
+msgstr "Boşqa oynalar ostida uşlab turiş"
 
 #: declarative-plugin/buttonsmodel.cpp:72
 #, kde-format
 msgid "Keep above other windows"
-msgstr ""
+msgstr "Boşqa oynalar ustida uşlab turiş"
 
 #: declarative-plugin/buttonsmodel.cpp:74
 #, kde-format
 msgid "Hide from screenshots and screen recordings"
-msgstr ""
+msgstr "Skrinşotlar va ekran yozuvlaridan yaşiriş"
 
 #: declarative-plugin/buttonsmodel.cpp:76
 #, kde-format
 msgid "Spacer"
-msgstr ""
+msgstr "Böşliq"
 
 #: kcm.cpp:188
 #, kde-format
 msgctxt "%1 is the name of a border size"
 msgid "Theme default (%1)"
-msgstr ""
+msgstr "Birlamçi mavzu (%1)"
 
 #: kwin-applywindowdecoration.cpp:34
 #, kde-format
@@ -87,6 +85,9 @@ msgid ""
 "active session, without accidentally setting it to one that is either not "
 "available, or which is already set."
 msgstr ""
+"Uşbu vosita mavjud bölmagan yoki allaqaçon örnatilgan mavzuni adaşib örnatib "
+"qöymasdan, joriy faol seans uçun oyna bezaklari mavzusini sozlaş imkonini "
+"beradi."
 
 #: kwin-applywindowdecoration.cpp:35
 #, kde-format
@@ -95,12 +96,16 @@ msgid ""
 "full path will attempt to find a theme in that directory, and then apply "
 "that if one can be deduced."
 msgstr ""
+"KWin uçun örnatmoqçi bölgan oyna bezaklari mavzusi nomi. Töliq yölni "
+"körsatiş öşa jilddan mavzuni topişga va uni qöllaşga harakat qiladi."
 
 #: kwin-applywindowdecoration.cpp:36
 #, kde-format
 msgid ""
 "Show all the themes available on the system (and which is the current theme)"
 msgstr ""
+"Tizimda mavjud bölgan barça mavzularni körsatiş (va ulardan qaysi biri joriy "
+"mavzu ekanligini)"
 
 #: kwin-applywindowdecoration.cpp:67
 #, kde-format
@@ -108,6 +113,8 @@ msgid ""
 "Resolved %1 to the KWin Aurorae theme \"%2\", and will attempt to set that "
 "as your current theme."
 msgstr ""
+"%1 KWin Aurorae \"%2\" mavzusiga aniqlandi va uni joriy mavzu sifatida "
+"örnatişga harakat qilinadi."
 
 #: kwin-applywindowdecoration.cpp:73
 #, kde-format
@@ -115,18 +122,21 @@ msgid ""
 "You attempted to pass a file path, but this could not be resolved to a "
 "theme, and we will have to abort, due to having no theme to set"
 msgstr ""
+"Siz fayl yölini körsatişga urindingiz, lekin uni mavzuga aniqlab bölmadi va "
+"örnatiş uçun mavzu bölmaganligi sababli jarayon töxtatiladi"
 
 #: kwin-applywindowdecoration.cpp:79
 #, kde-format
 msgid ""
 "The requested theme \"%1\" is already set as the window decoration theme."
 msgstr ""
+"Söralgan \"%1\" mavzusi allaqaçon oyna bezaklari mavzusi sifatida örnatilgan."
 
 #: kwin-applywindowdecoration.cpp:101
 #, kde-format
 msgid ""
 "Successfully applied the pointer theme %1 to your current Plasma session"
-msgstr ""
+msgstr "Joriy Plasma seansingizga %1 kursor mavzusi muvaffaqiyatli qöllandi"
 
 #: kwin-applywindowdecoration.cpp:105
 #, kde-format
@@ -134,6 +144,8 @@ msgid ""
 "Failed to save your theme settings - the reason is unknown, but this is an "
 "unrecoverable error. You may find that simply trying again will work."
 msgstr ""
+"Mavzu sozlamalari saqlanmadi - sababi nomaʼlum, lekin bu tiklab bölmaydigan "
+"xatolik. Şunçaki qayta urinib köriş yordam berişi mumkin."
 
 #: kwin-applywindowdecoration.cpp:109
 #, kde-format
@@ -141,57 +153,56 @@ msgid ""
 "Could not find theme \"%1\". The theme should be one of the following "
 "options: %2"
 msgstr ""
+"\"%1\" mavzusi topilmadi. Mavzu quyidagi variantlardan biri bölişi kerak: %2"
 
 #: kwin-applywindowdecoration.cpp:114
 #, kde-format
 msgid "You have the following KWin window decoration themes on your system:"
-msgstr ""
+msgstr "Tizimingizda quyidagi KWin oyna bezaklari mavzulari mavjud:"
 
 #: ui/Buttons.qml:91
 #, kde-format
 msgid "Titlebar"
-msgstr ""
+msgstr "Sarlavha paneli"
 
 #: ui/Buttons.qml:269
 #, kde-format
 msgid "Drop button here to remove it"
-msgstr ""
+msgstr "Tugmani olib taşlaş uçun bu yerga taşlang"
 
 #: ui/Buttons.qml:285
 #, kde-format
 msgid "Drag buttons between here and the titlebar"
-msgstr ""
+msgstr "Tugmalarni bu yer va sarlavha paneli orasida sudrab ötkazing"
 
 #: ui/ConfigureTitlebar.qml:16
-#, fuzzy, kde-format
-#| msgid "Buttons"
+#, kde-format
 msgid "Titlebar Buttons"
-msgstr "Tugmalar"
+msgstr "Sarlavha paneli tugmalari"
 
 #: ui/ConfigureTitlebar.qml:26
 #, kde-format
 msgctxt "checkbox label"
 msgid "Close windows by double clicking the window menu button"
-msgstr ""
+msgstr "Oyna menyusi tugmasini ikki marta bosiş orqali oynalarni yopiş"
 
 #: ui/ConfigureTitlebar.qml:43
 #, kde-format
 msgctxt "popup tip"
 msgid "Click and hold on the window menu button to show the menu."
-msgstr ""
+msgstr "Menyuni körsatiş uçun oyna menyusi tugmasini bosib turing."
 
 #: ui/ConfigureTitlebar.qml:50
-#, fuzzy, kde-format
-#| msgid "&Show window button tooltips"
+#, kde-format
 msgctxt "checkbox label"
 msgid "Show titlebar button tooltips"
-msgstr "Oyna &tugmasining eslatmalarini koʻrsatish"
+msgstr "Sarlavha paneli tugmasi maslahatlarini körsatiş"
 
 #: ui/ConfigureTitlebar.qml:64
 #, kde-format
 msgctxt "@option:check"
 msgid "Always show \"Hide from Screenshots and Screen Recordings\" button"
-msgstr ""
+msgstr "\"Skrinşotlar va ekran yozuvlaridan yaşiriş\" tugmasini doimo körsatiş"
 
 #: ui/ConfigureTitlebar.qml:76
 #, kde-format
@@ -200,6 +211,8 @@ msgid ""
 "When unchecked the button only appears if the window is hidden from "
 "screenshots and screen recordings"
 msgstr ""
+"Belgilanmaganda tugma faqat oyna skrinşotlar va ekran yozuvlaridan "
+"yaşirilgan bölsagina körinadi"
 
 #: ui/ConfigureTitlebar.qml:77
 #, kde-format
@@ -208,275 +221,73 @@ msgid ""
 "To enable this option, add the \"Hide from Screenshots and Screen Recordings"
 "\" button to the titlebar first"
 msgstr ""
+"Uşbu parametrni yoqiş uçun avval sarlavha paneliga \"Skrinşotlar va ekran "
+"yozuvlaridan yaşiriş\" tugmasini qöşing"
 
 #: ui/main.qml:29
-#, fuzzy, kde-format
-#| msgid "B&order size:"
+#, kde-format
 msgctxt "Selector label"
 msgid "Window border size:"
-msgstr "Che&garaning oʻlchami:"
+msgstr "Oyna çegarasi hajmi:"
 
 #: ui/main.qml:48
-#, fuzzy, kde-format
-#| msgid "Buttons"
+#, kde-format
 msgctxt "button text"
 msgid "Configure Titlebar Buttons…"
-msgstr "Tugmalar"
+msgstr "Sarlavha paneli tugmalarini sozlaş…"
 
 #: ui/main.qml:54
 #, kde-format
 msgctxt "@action:button as in, \"Get New Window Decorations\""
 msgid "Get New…"
-msgstr ""
+msgstr "Yangilarini oliş…"
 
 #: ui/Themes.qml:93
 #, kde-format
 msgid "Edit %1 Theme…"
-msgstr ""
+msgstr "%1 mavzusini tahrirlaş…"
 
 #: utils.cpp:26
-#, fuzzy, kde-format
-#| msgid "B&order size:"
+#, kde-format
 msgid "No window borders"
-msgstr "Che&garaning oʻlchami:"
+msgstr "Oyna çegaralarisiz"
 
 #: utils.cpp:27
-#, fuzzy, kde-format
-#| msgid "B&order size:"
+#, kde-format
 msgid "No side window borders"
-msgstr "Che&garaning oʻlchami:"
+msgstr "Yon oyna çegaralarisiz"
 
 #: utils.cpp:28
-#, fuzzy, kde-format
-#| msgid "B&order size:"
+#, kde-format
 msgid "Tiny window borders"
-msgstr "Che&garaning oʻlchami:"
+msgstr "Juda kiçik oyna çegaralari"
 
 #: utils.cpp:29
-#, fuzzy, kde-format
-#| msgid "B&order size:"
+#, kde-format
 msgid "Normal window borders"
-msgstr "Che&garaning oʻlchami:"
+msgstr "Oddiy oyna çegaralari"
 
 #: utils.cpp:30
-#, fuzzy, kde-format
-#| msgid "B&order size:"
+#, kde-format
 msgid "Large window borders"
-msgstr "Che&garaning oʻlchami:"
+msgstr "Katta oyna çegaralari"
 
 #: utils.cpp:31
-#, fuzzy, kde-format
-#| msgid "B&order size:"
+#, kde-format
 msgid "Very large window borders"
-msgstr "Che&garaning oʻlchami:"
+msgstr "Juda katta oyna çegaralari"
 
 #: utils.cpp:32
-#, fuzzy, kde-format
-#| msgid "B&order size:"
+#, kde-format
 msgid "Huge window borders"
-msgstr "Che&garaning oʻlchami:"
+msgstr "Ulkan oyna çegaralari"
 
 #: utils.cpp:33
-#, fuzzy, kde-format
-#| msgid "B&order size:"
+#, kde-format
 msgid "Very huge window borders"
-msgstr "Che&garaning oʻlchami:"
+msgstr "Juda ulkan oyna çegaralari"
 
 #: utils.cpp:34
-#, fuzzy, kde-format
-#| msgid "B&order size:"
+#, kde-format
 msgid "Oversized window borders"
-msgstr "Che&garaning oʻlchami:"
-
-#~ msgid "Shade"
-#~ msgstr "Soyalash"
-
-#, fuzzy
-#~| msgid "&Window Decoration"
-#~ msgctxt "button text"
-#~ msgid "Get New Window Decorations…"
-#~ msgstr "&Oynaning bezaki"
-
-#, fuzzy
-#~| msgid "B&order size:"
-#~ msgid "No Borders"
-#~ msgstr "Che&garaning oʻlchami:"
-
-#, fuzzy
-#~| msgid "Tiny"
-#~ msgid "Tiny"
-#~ msgstr "Juda kichik"
-
-#, fuzzy
-#~| msgid "Normal"
-#~ msgid "Normal"
-#~ msgstr "Oddiy"
-
-#, fuzzy
-#~| msgid "Large"
-#~ msgid "Large"
-#~ msgstr "Katta"
-
-#, fuzzy
-#~| msgid "Very Large"
-#~ msgid "Very Large"
-#~ msgstr "Juda katta"
-
-#, fuzzy
-#~| msgid "Huge"
-#~ msgid "Huge"
-#~ msgstr "Juda-juda katta"
-
-#, fuzzy
-#~| msgid "Very Huge"
-#~ msgid "Very Huge"
-#~ msgstr "Bahaybat"
-
-#, fuzzy
-#~| msgid "Oversized"
-#~ msgid "Oversized"
-#~ msgstr "Juda bahaybat"
-
-#~ msgctxt "NAME OF TRANSLATORS"
-#~ msgid "Your names"
-#~ msgstr "Mashrab Quvatov"
-
-#~ msgctxt "EMAIL OF TRANSLATORS"
-#~ msgid "Your emails"
-#~ msgstr "kmashrab@uni-bremen.de"
-
-#~ msgid "Menu"
-#~ msgstr "Menyu"
-
-#, fuzzy
-#~| msgid "Keep Below Others"
-#~ msgid "Keep below"
-#~ msgstr "Eng pastda"
-
-#, fuzzy
-#~| msgid "Keep Above Others"
-#~ msgid "Keep above"
-#~ msgstr "Eng yuqorida"
-
-#, fuzzy
-#~| msgid "&Window Decoration"
-#~ msgid "Download New Window Decorations"
-#~ msgstr "&Oynaning bezaki"
-
-#, fuzzy
-#~| msgid "B&order size:"
-#~ msgid "Border si&ze:"
-#~ msgstr "Che&garaning oʻlchami:"
-
-#, fuzzy
-#~| msgid "&Window Decoration"
-#~ msgid "Configure %1..."
-#~ msgstr "&Oynaning bezaki"
-
-#, fuzzy
-#~| msgid "Normal"
-#~ msgid "Form"
-#~ msgstr "Oddiy"
-
-#, fuzzy
-#~| msgid "Buttons"
-#~ msgid "Button size:"
-#~ msgstr "Tugmalar"
-
-#, fuzzy
-#~| msgid "Tiny"
-#~ msgctxt "@item:inlistbox Button size:"
-#~ msgid "Tiny"
-#~ msgstr "Juda kichik"
-
-#, fuzzy
-#~| msgid "Normal"
-#~ msgctxt "@item:inlistbox Button size:"
-#~ msgid "Normal"
-#~ msgstr "Oddiy"
-
-#, fuzzy
-#~| msgid "Large"
-#~ msgctxt "@item:inlistbox Button size:"
-#~ msgid "Large"
-#~ msgstr "Katta"
-
-#, fuzzy
-#~| msgid "Very Large"
-#~ msgctxt "@item:inlistbox Button size:"
-#~ msgid "Very Large"
-#~ msgstr "Juda katta"
-
-#, fuzzy
-#~| msgid "Huge"
-#~ msgctxt "@item:inlistbox Button size:"
-#~ msgid "Huge"
-#~ msgstr "Juda-juda katta"
-
-#, fuzzy
-#~| msgid "Very Huge"
-#~ msgctxt "@item:inlistbox Button size:"
-#~ msgid "Very Huge"
-#~ msgstr "Bahaybat"
-
-#, fuzzy
-#~| msgid "Oversized"
-#~ msgctxt "@item:inlistbox Button size:"
-#~ msgid "Oversized"
-#~ msgstr "Juda bahaybat"
-
-#~ msgid "KDE"
-#~ msgstr "KDE"
-
-#~ msgid "%1 (unavailable)"
-#~ msgstr "%1 (yoʻq)"
-
-#~ msgid "Resize"
-#~ msgstr "Oʻlchamini oʻzgartirish"
-
-#~ msgid "--- spacer ---"
-#~ msgstr "-- boʻsh joy --"
-
-#~ msgid "Use custom titlebar button &positions"
-#~ msgstr "Sarlavha tugmalarining &joyini koʻrsatish"
-
-#~ msgid "B&order size:"
-#~ msgstr "Che&garaning oʻlchami:"
-
-#~ msgid "Decoration Options"
-#~ msgstr "Bezakning parametrlari"
-
-#~ msgid "Window Decoration Control Module"
-#~ msgstr "Oynaning bezaki uchun boshqaruv moduli"
-
-#~ msgid "(c) 2001 Karol Szwed"
-#~ msgstr "(c) 2001 Karol Ssved (Karol Szwed)"
-
-#, fuzzy
-#~| msgid "(c) 2001 Karol Szwed"
-#~ msgid "Karol Szwed"
-#~ msgstr "(c) 2001 Karol Ssved (Karol Szwed)"
-
-#~ msgid "Active Window"
-#~ msgstr "Aktiv oyna"
-
-#~ msgid "Inactive Window"
-#~ msgstr "Aktiv boʻlmagan oyna"
-
-#~ msgid "kcmkwindecoration"
-#~ msgstr "kcmkwindecoration"
-
-#~ msgid ""
-#~ "No preview available.\n"
-#~ "Most probably there\n"
-#~ "was a problem loading the plugin."
-#~ msgstr ""
-#~ "Koʻrib chiqib boʻlmaydi.\n"
-#~ "Ehtimol, plaginni\n"
-#~ "yuklashda xato roʻy berdi."
-
-#~ msgid "&Buttons"
-#~ msgstr "Tu&gmalar"
-
-#~ msgid "KDE 2"
-#~ msgstr "KDE 2"
+msgstr "Haddan taşqari katta oyna çegaralari"

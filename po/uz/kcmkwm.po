@@ -2,46 +2,44 @@
 # Copyright (C) 2003, 2004, 2005, 2008 Free Software Foundation, Inc.
 #
 # Mashrab Kuvatov <kmashrab@uni-bremen.de>, 2003, 2004, 2005, 2008.
+# SPDX-FileCopyrightText: 2026 Mirzobek Idiyev <idiyevmh@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kcmkwm\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-03 00:56+0000\n"
-"PO-Revision-Date: 2008-05-30 17:40+0200\n"
-"Last-Translator: Mashrab Kuvatov <kmashrab@uni-bremen.de>\n"
-"Language-Team: Uzbek <floss-uz-l10n@googlegroups.com>\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
 "Language: uz\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: KBabel 1.11.4\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: ui/Focus.qml:22
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Window focus policy:"
-msgstr ""
+msgstr "Oyna fokusi siyosati:"
 
 #: ui/Focus.qml:46
-#, fuzzy, kde-format
-#| msgid "Click to Focus"
+#, kde-format
 msgctxt "@item:inlistbox Window focus policy"
 msgid "Click to focus"
-msgstr "Fokuslash uchun bosish"
+msgstr "Fokuslaş uçun bosiş"
 
 #: ui/Focus.qml:47
 #, kde-format
 msgctxt "@info:tooltip Window focus policy"
 msgid "Window becomes focused when clicked."
-msgstr ""
+msgstr "Oyna bosilganda fokusga ega böladi."
 
 #: ui/Focus.qml:51
-#, fuzzy, kde-format
-#| msgid "Focus Follows Mouse"
+#, kde-format
 msgctxt "@item:inlistbox Window focus policy"
 msgid "Focus follows pointer"
-msgstr "Fokus sichqoncha orqasida"
+msgstr "Fokus körsatkiç ortidan ergaşadi"
 
 #: ui/Focus.qml:52
 #, kde-format
@@ -50,19 +48,22 @@ msgid ""
 "As the pointer moves, windows under it become focused after a configurable "
 "delay."
 msgstr ""
+"Körsatkiç harakatlanganda, uning ostidagi oynalar sozlanadigan keçikişdan "
+"keyin fokusga ega böladi."
 
 #: ui/Focus.qml:56
-#, fuzzy, kde-format
-#| msgid "Focus Under Mouse"
+#, kde-format
 msgctxt "@item:inlistbox Window focus policy"
 msgid "Focus under pointer"
-msgstr "Fokus sichqoncha tagida"
+msgstr "Fokus körsatkiç ostida"
 
 #: ui/Focus.qml:57
 #, kde-format
 msgctxt "@info:tooltip Window focus policy"
 msgid "Window under pointer receives focus, even if the pointer has not moved."
 msgstr ""
+"Körsatkiç harakatlanmagan bölsa ham, uning ostidagi oyna fokusni qabul "
+"qiladi."
 
 #: ui/Focus.qml:75
 #, kde-kuit-format
@@ -72,40 +73,41 @@ msgid ""
 "some windows appearing on screen. This can lead to assigning focus to "
 "unwanted windows. Use with caution."
 msgstr ""
+"<interface>Fokus körsatkiç ostida</interface> tanlanganda ekranda paydo "
+"böladigan baʼzi oynalarga fokus berilişi töxtatiladi. Bu keraksiz oynalarga "
+"fokus berilişiga olib kelişi mumkin. Ehtiyotkorlik bilan foydalaning."
 
 #: ui/Focus.qml:81
 #, kde-format
 msgctxt "@option:radio After closing a window, move focus to:"
 msgid "Last focused window"
-msgstr ""
+msgstr "Oxirgi fokuslangan oyna"
 
 #: ui/Focus.qml:83
 #, kde-format
 msgctxt "@title:group"
 msgid "After closing a window, move focus to:"
-msgstr ""
+msgstr "Oyna yopilgandan söng fokusni quyidagiga köçiriş:"
 
 #: ui/Focus.qml:86
-#, fuzzy, kde-format
-#| msgid "Window Actio&ns"
+#, kde-format
 msgctxt "@option:radio After closing a window, move focus to:"
 msgid "Window under pointer"
-msgstr "Oynaning &amallari"
+msgstr "Körsatkiç ostidagi oyna"
 
 #: ui/Focus.qml:115
 #, kde-format
 msgid "&Delay focus by:"
-msgstr ""
+msgstr "Fokusni quyidagiça &keçiktiriş:"
 
 #: ui/Focus.qml:124 ui/Focus.qml:250
 #, kde-format
 msgctxt "short for millisecond(s)"
 msgid "%1 ms"
-msgstr ""
+msgstr "%1 ms"
 
 #: ui/Focus.qml:128 ui/Focus.qml:254
-#, fuzzy, kde-format
-#| msgid " ms"
+#, kde-format
 msgctxt "short for millisecond(s)"
 msgid "ms"
 msgstr " ms"
@@ -113,189 +115,168 @@ msgstr " ms"
 #: ui/Focus.qml:146
 #, kde-format
 msgid "Focus &stealing prevention:"
-msgstr ""
+msgstr "Fokus &öğirlanişining oldini oliş:"
 
 #: ui/Focus.qml:150 ui/MovementAndPlacement.qml:30
 #: ui/MovementAndPlacement.qml:58 ui/MovementAndPlacement.qml:87
-#, fuzzy, kde-format
-#| msgctxt "Focus Stealing Prevention Level"
-#| msgid "None"
+#, kde-format
 msgid "None"
-msgstr "Yoʻq"
+msgstr "Heç qanday"
 
 #: ui/Focus.qml:151
-#, fuzzy, kde-format
-#| msgctxt "Focus Stealing Prevention Level"
-#| msgid "Low"
+#, kde-format
 msgid "Low"
 msgstr "Past"
 
 #: ui/Focus.qml:152
 #, kde-format
 msgid "Medium"
-msgstr ""
+msgstr "Örtaça (Medium)"
 
 #: ui/Focus.qml:153
-#, fuzzy, kde-format
-#| msgctxt "Focus Stealing Prevention Level"
-#| msgid "High"
+#, kde-format
 msgid "High"
 msgstr "Yuqori"
 
 #: ui/Focus.qml:154
-#, fuzzy, kde-format
-#| msgctxt "Focus Stealing Prevention Level"
-#| msgid "Extreme"
+#, kde-format
 msgid "Extreme"
-msgstr "Juda yuqori"
+msgstr "Maksimal (favqulodda)"
 
 #: ui/Focus.qml:171
 #, kde-format
 msgctxt "@option:radio When focusing a window on a different Virtual Desktop:"
 msgid "Switch to window’s Virtual Desktop"
-msgstr ""
+msgstr "Oynaning virtual iş stoliga ötiş"
 
 #: ui/Focus.qml:173
 #, kde-format
 msgctxt "@title:group"
 msgid "When focusing a window on a different Virtual Desktop:"
-msgstr ""
+msgstr "Boşqa virtual iş stolidagi oynaga fokuslanganda:"
 
 #: ui/Focus.qml:176
 #, kde-format
 msgid "Bring window to current Virtual Desktop"
-msgstr ""
+msgstr "Oynani joriy virtual iş stoliga olib keliş"
 
 #: ui/Focus.qml:180 ui/TitlebarActions.qml:26 ui/TitlebarActions.qml:39
 #: ui/TitlebarActions.qml:64 ui/TitlebarActions.qml:87 ui/WindowActions.qml:38
 #: ui/WindowActions.qml:211
-#, fuzzy, kde-format
-#| msgid "Nothing"
+#, kde-format
 msgid "Do nothing"
-msgstr "Hech narsa"
+msgstr "Heç narsa qilmaslik"
 
 #: ui/Focus.qml:207
-#, fuzzy, kde-format
-#| msgid "Moving windows:"
+#, kde-format
 msgid "Raising windows:"
-msgstr "Oynalarni koʻchirish:"
+msgstr "Oynalarni kötariş:"
 
 #: ui/Focus.qml:208
-#, fuzzy, kde-format
-#| msgid "C&lick raise active window"
+#, kde-format
 msgid "&Click raises focused window"
-msgstr "&Bosish oynani aktivlashtiradi"
+msgstr "&Bosiş fokuslangan oynani kötaradi"
 
 #: ui/Focus.qml:228
 #, kde-format
 msgid "&Raise on hover, delayed by:"
-msgstr ""
+msgstr "Siçqonça borganda &kötariş, keçikişi:"
 
 #: ui/Focus.qml:272
 #, kde-format
 msgid "Multiscreen behavior:"
-msgstr ""
+msgstr "Köp ekranli xatti-harakat:"
 
 #: ui/Focus.qml:273
 #, kde-format
 msgid "&Separate screen focus"
-msgstr ""
+msgstr "&Alohida ekran fokusi"
 
 #: ui/main.qml:31
 #, kde-format
 msgid "&Focus"
-msgstr "&Fokuslash"
+msgstr "&Fokuslaş"
 
 #: ui/main.qml:37
-#, fuzzy, kde-format
-#| msgid "&Titlebar Actions"
+#, kde-format
 msgid "Titlebar A&ctions"
-msgstr "&Sarlavhaning amallari"
+msgstr "Sarlavha paneli &amallari"
 
 #: ui/main.qml:43
-#, fuzzy, kde-format
-#| msgid "Window Actio&ns"
+#, kde-format
 msgid "W&indow Actions"
-msgstr "Oynaning &amallari"
+msgstr "&Oyna amallari"
 
 #: ui/main.qml:49
-#, fuzzy, kde-format
-#| msgid "&Placement:"
+#, kde-format
 msgid "Mo&vement & Placement"
-msgstr "&Joylashtirish:"
+msgstr "&Harakatlaniş va joylaşuv"
 
 #: ui/MovementAndPlacement.qml:17
-#, fuzzy, kde-format
-#| msgid "&Placement:"
+#, kde-format
 msgctxt "@title:group"
 msgid "Movement"
-msgstr "&Joylashtirish:"
+msgstr "Harakatlaniş"
 
 #: ui/MovementAndPlacement.qml:22
-#, fuzzy, kde-format
-#| msgid "Inactive window size:"
+#, kde-format
 msgid "Screen &edge snap zone:"
-msgstr "Aktiv boʻlmagan oynaning oʻlchami:"
+msgstr "Ekran &çeti yopişiş zonasi:"
 
 #: ui/MovementAndPlacement.qml:30 ui/MovementAndPlacement.qml:58
 #: ui/MovementAndPlacement.qml:87 ui/MovementAndPlacement.qml:199
 #, kde-format
 msgctxt "short for pixel(s)"
 msgid "%1 px"
-msgstr ""
+msgstr "%1 px"
 
 #: ui/MovementAndPlacement.qml:34 ui/MovementAndPlacement.qml:62
 #: ui/MovementAndPlacement.qml:91 ui/MovementAndPlacement.qml:203
 #, kde-format
 msgctxt "short for pixel(s)"
 msgid "px"
-msgstr ""
+msgstr "px"
 
 #: ui/MovementAndPlacement.qml:50
 #, kde-format
 msgid "&Window snap zone:"
-msgstr ""
+msgstr "&Oyna yopişiş zonasi:"
 
 #: ui/MovementAndPlacement.qml:79
 #, kde-format
 msgid "&Center snap zone:"
-msgstr ""
+msgstr "&Markaziy yopişiş zonasi:"
 
 #: ui/MovementAndPlacement.qml:106
-#, fuzzy, kde-format
-#| msgid "Inactive windows:"
+#, kde-format
 msgid "&Snap windows:"
-msgstr "Aktiv boʻlmagan oynalar:"
+msgstr "Oynalarni &yopiştiriş:"
 
 #: ui/MovementAndPlacement.qml:107
-#, fuzzy, kde-format
-#| msgid "Only &when moving windows"
+#, kde-format
 msgid "Only when overlapping"
-msgstr "&Faqat oynalarni koʻchirishda"
+msgstr "Faqat ustma-ust tuşganda"
 
 #: ui/MovementAndPlacement.qml:122
 #, kde-format
 msgctxt "@title:group"
 msgid "Placement"
-msgstr ""
+msgstr "Joylaştiriş"
 
 #: ui/MovementAndPlacement.qml:125
-#, fuzzy, kde-format
-#| msgid "&Placement:"
+#, kde-format
 msgid "Window &placement:"
-msgstr "&Joylashtirish:"
+msgstr "Oynani &joylaştiriş:"
 
 #: ui/MovementAndPlacement.qml:129
-#, fuzzy, kde-format
-#| msgid "Only &when moving windows"
+#, kde-format
 msgid "Minimal Overlapping"
-msgstr "&Faqat oynalarni koʻchirishda"
+msgstr "Minimal ustma-ustlik"
 
 #: ui/MovementAndPlacement.qml:130
-#, fuzzy, kde-format
-#| msgid "Maximize"
+#, kde-format
 msgid "Maximized"
-msgstr "Yoyish"
+msgstr "Yoyilgan"
 
 #: ui/MovementAndPlacement.qml:131
 #, kde-format
@@ -310,119 +291,115 @@ msgstr "Markazda"
 #: ui/MovementAndPlacement.qml:133
 #, kde-format
 msgid "In Top-Left Corner"
-msgstr ""
+msgstr "Yuqori çap burçakda"
 
 #: ui/MovementAndPlacement.qml:134
-#, fuzzy, kde-format
-#| msgid "Focus Under Mouse"
+#, kde-format
 msgid "Under mouse"
-msgstr "Fokus sichqoncha tagida"
+msgstr "Siçqonça ostida"
 
 #: ui/MovementAndPlacement.qml:149
 #, kde-format
 msgctxt "@title:group"
 msgid "Overlay Positioning"
-msgstr ""
+msgstr "Qoplama joylaşuvi"
 
 #: ui/MovementAndPlacement.qml:152
 #, kde-format
 msgctxt "@label:chooser"
 msgid "OSD popups:"
-msgstr ""
+msgstr "OSD qalqib çiquvçi oynalari:"
 
 #: ui/MovementAndPlacement.qml:167
 #, kde-format
 msgctxt "@label:chooser"
 msgid "Picture-in-picture:"
-msgstr ""
+msgstr "Rasm içida rasm (PiP):"
 
 #: ui/MovementAndPlacement.qml:172
 #, kde-format
 msgid "Top-left"
-msgstr ""
+msgstr "Yuqori-çap"
 
 #: ui/MovementAndPlacement.qml:173
 #, kde-format
 msgid "Top-right"
-msgstr ""
+msgstr "Yuqori-öng"
 
 #: ui/MovementAndPlacement.qml:174
 #, kde-format
 msgid "Bottom-left"
-msgstr ""
+msgstr "Pastki-çap"
 
 #: ui/MovementAndPlacement.qml:175
 #, kde-format
 msgid "Bottom-right"
-msgstr ""
+msgstr "Pastki-öng"
 
 #: ui/MovementAndPlacement.qml:189
 #, kde-format
 msgid "Margin:"
-msgstr ""
+msgstr "Hoşiya:"
 
 #: ui/OnScreenDisplayPositionSelector.qml:80
 #, kde-format
 msgctxt "@option:radio Position of on-screen displays"
 msgid "Top-left"
-msgstr ""
+msgstr "Yuqori-çap"
 
 #: ui/OnScreenDisplayPositionSelector.qml:85
 #, kde-format
 msgctxt "@option:radio Position of on-screen displays"
 msgid "Top-center"
-msgstr ""
+msgstr "Yuqori markaz"
 
 #: ui/OnScreenDisplayPositionSelector.qml:90
 #, kde-format
 msgctxt "@option:radio Position of on-screen displays"
 msgid "Top-right"
-msgstr ""
+msgstr "Yuqori-öng"
 
 #: ui/OnScreenDisplayPositionSelector.qml:95
-#, fuzzy, kde-format
-#| msgid "Centered"
+#, kde-format
 msgctxt "@option:radio Position of on-screen displays"
 msgid "Center-left"
-msgstr "Markazda"
+msgstr "Markaz çap"
 
 #: ui/OnScreenDisplayPositionSelector.qml:100
-#, fuzzy, kde-format
-#| msgid "Centered"
+#, kde-format
 msgctxt "@option:radio Position of on-screen displays"
 msgid "Center"
 msgstr "Markazda"
 
 #: ui/OnScreenDisplayPositionSelector.qml:105
-#, fuzzy, kde-format
-#| msgid "Centered"
+#, kde-format
 msgctxt "@option:radio Position of on-screen displays"
 msgid "Center-right"
-msgstr "Markazda"
+msgstr "Markaz öng"
 
 #: ui/OnScreenDisplayPositionSelector.qml:110
 #, kde-format
 msgctxt "@option:radio Position of on-screen displays"
 msgid "Bottom-left"
-msgstr ""
+msgstr "Pastki-çap"
 
 #: ui/OnScreenDisplayPositionSelector.qml:115
 #, kde-format
 msgctxt "@option:radio Position of on-screen displays"
 msgid "Bottom-center"
-msgstr ""
+msgstr "Quyi markaz"
 
 #: ui/OnScreenDisplayPositionSelector.qml:120
 #, kde-format
 msgctxt "@option:radio Position of on-screen displays"
 msgid "Bottom-right"
-msgstr ""
+msgstr "Pastki-öng"
 
 #: ui/OnScreenDisplayPositionSelector.qml:141
 #, kde-format
 msgctxt "@option:radio Position of on-screen displays"
 msgid "Lower center"
-msgstr ""
+msgstr "Quyi markaz"
 
 #: ui/TitlebarActions.qml:20 ui/TitlebarActions.qml:33 ui/WindowActions.qml:31
 #, kde-format
@@ -437,123 +414,108 @@ msgstr "Orqaga"
 
 #: ui/TitlebarActions.qml:22 ui/TitlebarActions.qml:35
 #: ui/TitlebarActions.qml:82 ui/WindowActions.qml:33 ui/WindowActions.qml:206
-#, fuzzy, kde-format
-#| msgid "Raise/Lower"
+#, kde-format
 msgid "Raise/lower"
-msgstr "Yuqoriga/Pastga"
+msgstr "Kötariş/tuşiriş"
 
 #: ui/TitlebarActions.qml:23 ui/TitlebarActions.qml:36
 #: ui/TitlebarActions.qml:60 ui/WindowActions.qml:34
 #, kde-format
 msgid "Minimize"
-msgstr "Yigʻish"
+msgstr "Qayiriş"
 
 #: ui/TitlebarActions.qml:24 ui/TitlebarActions.qml:37
 #: ui/TitlebarActions.qml:62
 #, kde-format
 msgid "Close"
-msgstr ""
+msgstr "Yopiş"
 
 #: ui/TitlebarActions.qml:25 ui/TitlebarActions.qml:38 ui/WindowActions.qml:37
-#, fuzzy, kde-format
-#| msgid "&Placement:"
+#, kde-format
 msgid "Window menu"
-msgstr "&Joylashtirish:"
+msgstr "Oyna menyusi"
 
 #: ui/TitlebarActions.qml:30 ui/WindowActions.qml:23 ui/WindowActions.qml:54
-#, fuzzy, kde-format
-#| msgid "Focus Under Mouse"
+#, kde-format
 msgid "Focus and raise"
-msgstr "Fokus sichqoncha tagida"
+msgstr "Fokuslaş va kötariş"
 
 #: ui/TitlebarActions.qml:31
-#, fuzzy, kde-format
-#| msgid "Focus Under Mouse"
+#, kde-format
 msgid "Focus and lower"
-msgstr "Fokus sichqoncha tagida"
+msgstr "Fokuslaş va tuşiriş"
 
 #: ui/TitlebarActions.qml:32 ui/WindowActions.qml:22 ui/WindowActions.qml:53
 #, kde-format
 msgid "Focus"
-msgstr "Fokuslash"
+msgstr "Fokuslaş"
 
 #: ui/TitlebarActions.qml:43 ui/TitlebarActions.qml:57
-#, fuzzy, kde-format
-#| msgid "Maximize"
+#, kde-format
 msgid "Maximize"
-msgstr "Yoyish"
+msgstr "Yoyiş"
 
 #: ui/TitlebarActions.qml:44 ui/TitlebarActions.qml:58
 #, kde-format
 msgid "Vertically maximize"
-msgstr ""
+msgstr "Vertikal kattalaştiriş"
 
 #: ui/TitlebarActions.qml:45 ui/TitlebarActions.qml:59
 #, kde-format
 msgid "Horizontally maximize"
-msgstr ""
+msgstr "Gorizontal kattalaştiriş"
 
 #: ui/TitlebarActions.qml:49
-#, fuzzy, kde-format
-#| msgid "&Titlebar Actions"
+#, kde-format
 msgid "Titlebar Actions"
-msgstr "&Sarlavhaning amallari"
+msgstr "Sarlavha paneli amallari"
 
 #: ui/TitlebarActions.qml:52
-#, fuzzy, kde-format
-#| msgid "&Titlebar double-click:"
+#, kde-format
 msgid "&Double-click:"
-msgstr "&Sarlavhani ikki marta bosish:"
+msgstr "&Ikki marta bosiş:"
 
 #: ui/TitlebarActions.qml:63
-#, fuzzy, kde-format
-#| msgid "On All Desktops"
+#, kde-format
 msgid "Show on all desktops"
-msgstr "Hamma ish stollariga"
+msgstr "Barça iş stollarida körsatiş"
 
 #: ui/TitlebarActions.qml:77 ui/WindowActions.qml:99
-#, fuzzy, kde-format
-#| msgid "Modifier key + mouse wheel:"
+#, kde-format
 msgid "Mouse &wheel:"
-msgstr "Tugma va sichqonchaning gʻildiragi:"
+msgstr "Siçqonça &ğildirakçasi:"
 
 #: ui/TitlebarActions.qml:83 ui/WindowActions.qml:207
-#, fuzzy, kde-format
-#| msgid "Maximize/Restore"
+#, kde-format
 msgid "Maximize/restore"
-msgstr "Yoyish/Qayta tiklash"
+msgstr "Kattalaştiriş/tiklaş"
 
 #: ui/TitlebarActions.qml:84 ui/WindowActions.qml:208
-#, fuzzy, kde-format
-#| msgid "Keep Above/Below"
+#, kde-format
 msgid "Keep above/below"
-msgstr "Yuqoriga/pastga"
+msgstr "Ustida/ostida uşlab turiş"
 
 #: ui/TitlebarActions.qml:85 ui/WindowActions.qml:209
-#, fuzzy, kde-format
-#| msgid "Move to Previous/Next Desktop"
+#, kde-format
 msgid "Move to previous/next desktop"
-msgstr "Keyingi/oldingi ish stoliga"
+msgstr "Oldingi/keyingi iş stoliga ötkaziş"
 
 #: ui/TitlebarActions.qml:86 ui/WindowActions.qml:210
-#, fuzzy, kde-format
-#| msgid "Change Opacity"
+#, kde-format
 msgid "Change opacity"
-msgstr "Shaffoflikni oʻzgartirish"
+msgstr "Şaffoflikni özgartiriş"
 
 #: ui/TitlebarActions.qml:102
-#, fuzzy, kde-format
-#| msgid "&Titlebar Actions"
+#, kde-format
 msgid "Titlebar and Frame Actions"
-msgstr "&Sarlavhaning amallari"
+msgstr "Sarlavha paneli va ramka amallari"
 
 #: ui/TitlebarActions.qml:111
-#, fuzzy, kde-format
-#| msgid "Focus"
+#, kde-format
 msgctxt ""
 "@label for a group of comboboxes Left/Middle/Right-Click for focused windows"
 msgid "Focused"
-msgstr "Fokuslash"
+msgstr "Fokuslangan"
 
 #: ui/TitlebarActions.qml:116
 #, kde-format
@@ -561,174 +523,159 @@ msgctxt ""
 "@label for a group of comboboxes Left/Middle/Right-Click for unfocused "
 "windows"
 msgid "Unfocused"
-msgstr ""
+msgstr "Fokuslanmagan"
 
 #: ui/TitlebarActions.qml:122 ui/WindowActions.qml:46
-#, fuzzy, kde-format
-#| msgid "&Titlebar double-click:"
+#, kde-format
 msgid "&Left click:"
-msgstr "&Sarlavhani ikki marta bosish:"
+msgstr "&Çap tugmani bosiş:"
 
 #: ui/TitlebarActions.qml:128
 #, kde-format
 msgctxt "@label:listbox accessible name"
 msgid "Left click on a focused titlebar or frame"
-msgstr ""
+msgstr "Fokuslangan sarlavha paneli yoki ramkada çap tugmani bosiş"
 
 #: ui/TitlebarActions.qml:143
 #, kde-format
 msgctxt "@label:listbox accessible name"
 msgid "Left click on an unfocused titlebar or frame"
-msgstr ""
+msgstr "Fokuslanmagan sarlavha paneli yoki ramkada çap tugmani bosiş"
 
 #: ui/TitlebarActions.qml:160 ui/WindowActions.qml:68
-#, fuzzy, kde-format
-#| msgid "&Titlebar double-click:"
+#, kde-format
 msgid "&Middle click:"
-msgstr "&Sarlavhani ikki marta bosish:"
+msgstr "&Örta tugmani bosiş:"
 
 #: ui/TitlebarActions.qml:165
 #, kde-format
 msgctxt "@label:listbox accessible name"
 msgid "Middle click on a focused titlebar or frame"
-msgstr ""
+msgstr "Fokuslangan sarlavha paneli yoki ramkada örta tugmani bosiş"
 
 #: ui/TitlebarActions.qml:179
 #, kde-format
 msgctxt "@label:listbox accessible name"
 msgid "Middle click on an unfocused titlebar or frame"
-msgstr ""
+msgstr "Fokuslanmagan sarlavha paneli yoki ramkada örta tugmani bosiş"
 
 #: ui/TitlebarActions.qml:196 ui/WindowActions.qml:83
 #, kde-format
 msgid "&Right click:"
-msgstr ""
+msgstr "&Öng tugmani bosiş:"
 
 #: ui/TitlebarActions.qml:201
 #, kde-format
 msgctxt "@label:listbox accessible name"
 msgid "Right click on a focused titlebar or frame"
-msgstr ""
+msgstr "Fokuslangan sarlavha paneli yoki ramkada öng tugmani bosiş"
 
 #: ui/TitlebarActions.qml:215
 #, kde-format
 msgctxt "@label:listbox accessible name"
 msgid "Right click on an unfocused titlebar or frame"
-msgstr ""
+msgstr "Fokuslanmagan sarlavha paneli yoki ramkada öng tugmani bosiş"
 
 #: ui/TitlebarActions.qml:233
 #, kde-format
 msgid "Maximize window by double clicking its frame"
-msgstr ""
+msgstr "Ramkasini ikki marta bosiş orqali oynani kattalaştiriş"
 
 #: ui/TitlebarActions.qml:248
-#, fuzzy, kde-format
-#| msgid "Maximize Button"
+#, kde-format
 msgid "Maximize Button Actions"
-msgstr "Yoyish tugmasi"
+msgstr "Kattalaştiriş tugmasi amallari"
 
 #: ui/TitlebarActions.qml:251 ui/WindowActions.qml:154
-#, fuzzy, kde-format
-#| msgid "&Titlebar double-click:"
+#, kde-format
 msgid "L&eft click:"
-msgstr "&Sarlavhani ikki marta bosish:"
+msgstr "&Çap tugmani bosiş:"
 
 #: ui/TitlebarActions.qml:268
-#, fuzzy, kde-format
-#| msgid "Middle button:"
+#, kde-format
 msgid "Middle c&lick:"
-msgstr "Oʻrta tugma:"
+msgstr "Örta tugmani b&osiş:"
 
 #: ui/TitlebarActions.qml:285 ui/WindowActions.qml:186
 #, kde-format
 msgid "Right clic&k:"
-msgstr ""
+msgstr "Öng tugmani bo&siş:"
 
 #: ui/WindowActions.qml:20 ui/WindowActions.qml:51
 #, kde-format
 msgid "Focus, raise, and click through"
-msgstr ""
+msgstr "Fokuslaş, kötariş va bosişni ötkaziş"
 
 #: ui/WindowActions.qml:21 ui/WindowActions.qml:52
 #, kde-format
 msgid "Focus and click through"
-msgstr ""
+msgstr "Fokuslaş va bosişni ötkaziş"
 
 #: ui/WindowActions.qml:27
 #, kde-format
 msgid "Move"
-msgstr "Koʻchirish"
+msgstr "Köçiriş"
 
 #: ui/WindowActions.qml:28
-#, fuzzy, kde-format
-#| msgid "Activate, Raise and Move"
+#, kde-format
 msgid "Focus, raise, and move"
-msgstr "Aktivlashtirish, oldinga va koʻchirish"
+msgstr "Fokuslaş, kötariş va köçiriş"
 
 #: ui/WindowActions.qml:29
-#, fuzzy, kde-format
-#| msgid "Activate, Raise and Move"
+#, kde-format
 msgid "Focus, raise, and resize"
-msgstr "Aktivlashtirish, oldinga va koʻchirish"
+msgstr "Fokuslaş, kötariş va ölçamni özgartiriş"
 
 #: ui/WindowActions.qml:30
 #, kde-format
 msgid "Resize"
-msgstr "Oʻlchamini oʻzgartirish"
+msgstr "Ölçamini özgartiriş"
 
 #: ui/WindowActions.qml:35
-#, fuzzy, kde-format
-#| msgid "Change Opacity"
+#, kde-format
 msgid "Decrease opacity"
-msgstr "Shaffoflikni oʻzgartirish"
+msgstr "Şaffoflikni kamaytiriş"
 
 #: ui/WindowActions.qml:36
-#, fuzzy, kde-format
-#| msgid "Change Opacity"
+#, kde-format
 msgid "Increase opacity"
-msgstr "Shaffoflikni oʻzgartirish"
+msgstr "Şaffoflikni oşiriş"
 
 #: ui/WindowActions.qml:42
-#, fuzzy, kde-format
-#| msgid "Inactive Inner Window"
+#, kde-format
 msgctxt "@title:group"
 msgid "Unfocused Inner Window Actions"
-msgstr "Aktiv boʻlmagan ichki oyna"
+msgstr "Fokuslanmagan içki oyna amallari"
 
 #: ui/WindowActions.qml:50
-#, fuzzy, kde-format
-#| msgid "Activate & Raise"
+#, kde-format
 msgid "Focus, click through, and raise on release"
-msgstr "Aktivlashtirish va oldinga"
+msgstr "Fokuslaş, bosişni ötkaziş va qöyib yuborganda kötariş"
 
 #: ui/WindowActions.qml:103
 #, kde-format
 msgid "Scroll"
-msgstr ""
+msgstr "Aylantiriş"
 
 #: ui/WindowActions.qml:104
-#, fuzzy, kde-format
-#| msgid "Activate & Lower"
+#, kde-format
 msgid "Focus and scroll"
-msgstr "Aktivlashtirish va orqaga"
+msgstr "Fokuslaş va aylantiriş"
 
 #: ui/WindowActions.qml:105
-#, fuzzy, kde-format
-#| msgid "Activate, Raise and Move"
+#, kde-format
 msgid "Focus, raise, and scroll"
-msgstr "Aktivlashtirish, oldinga va koʻchirish"
+msgstr "Fokuslaş, kötariş va aylantiriş"
 
 #: ui/WindowActions.qml:120
-#, fuzzy, kde-format
-#| msgid "Inner Window, Titlebar && Frame"
+#, kde-format
 msgid "Inner Window, Titlebar, and Frame Actions"
-msgstr "Ichki oyna, sarlavha va freym"
+msgstr "Içki oyna, sarlavha paneli va ramka amallari"
 
 #: ui/WindowActions.qml:123
-#, fuzzy, kde-format
-#| msgid "Modifier key:"
+#, kde-format
 msgid "Mo&difier key:"
-msgstr "Tugma:"
+msgstr "Mo&difikator tugmasi:"
 
 #: ui/WindowActions.qml:131
 #, kde-format
@@ -741,521 +688,11 @@ msgid "Alt"
 msgstr "Alt"
 
 #: ui/WindowActions.qml:170
-#, fuzzy, kde-format
-#| msgid "Middle button:"
+#, kde-format
 msgid "Middle &click:"
-msgstr "Oʻrta tugma:"
+msgstr "Örta &bosiş:"
 
 #: ui/WindowActions.qml:202
-#, fuzzy, kde-format
-#| msgid "Modifier key + mouse wheel:"
+#, kde-format
 msgid "Mo&use wheel:"
-msgstr "Tugma va sichqonchaning gʻildiragi:"
-
-#, fuzzy
-#~| msgid ""
-#~| "In this row you can customize left click behavior when clicking into the "
-#~| "titlebar or the frame."
-#~ msgid ""
-#~ "In this row you can customize left click behavior when clicking into an "
-#~ "inactive inner window ('inner' means: not titlebar, not frame)."
-#~ msgstr ""
-#~ "Bu yerda oynaning sarlavhasini yoki chegarasini sichqonchaning chap "
-#~ "tugmasi bilan bosish natijasida bajariladigan amalni moslash mumkin."
-
-#, fuzzy
-#~| msgid "Activate, Raise and Move"
-#~ msgid "Activate, raise and pass click"
-#~ msgstr "Aktivlashtirish, oldinga va koʻchirish"
-
-#, fuzzy
-#~| msgid "Activate & Raise"
-#~ msgid "Activate and pass click"
-#~ msgstr "Aktivlashtirish va oldinga"
-
-#~ msgid "Activate"
-#~ msgstr "Aktivlashtirish"
-
-#, fuzzy
-#~| msgid "Activate & Raise"
-#~ msgid "Activate and raise"
-#~ msgstr "Aktivlashtirish va oldinga"
-
-#, fuzzy
-#~| msgid ""
-#~| "In this row you can customize left click behavior when clicking into the "
-#~| "titlebar or the frame."
-#~ msgid ""
-#~ "In this row you can customize middle click behavior when clicking into an "
-#~ "inactive inner window ('inner' means: not titlebar, not frame)."
-#~ msgstr ""
-#~ "Bu yerda oynaning sarlavhasini yoki chegarasini sichqonchaning chap "
-#~ "tugmasi bilan bosish natijasida bajariladigan amalni moslash mumkin."
-
-#, fuzzy
-#~| msgid ""
-#~| "In this row you can customize left click behavior when clicking into the "
-#~| "titlebar or the frame."
-#~ msgid ""
-#~ "In this row you can customize right click behavior when clicking into an "
-#~ "inactive inner window ('inner' means: not titlebar, not frame)."
-#~ msgstr ""
-#~ "Bu yerda oynaning sarlavhasini yoki chegarasini sichqonchaning chap "
-#~ "tugmasi bilan bosish natijasida bajariladigan amalni moslash mumkin."
-
-#, fuzzy
-#~| msgid ""
-#~| "In this row you can customize left click behavior when clicking into the "
-#~| "titlebar or the frame."
-#~ msgid ""
-#~ "In this row you can customize behavior when scrolling into an inactive "
-#~ "inner window ('inner' means: not titlebar, not frame)."
-#~ msgstr ""
-#~ "Bu yerda oynaning sarlavhasini yoki chegarasini sichqonchaning chap "
-#~ "tugmasi bilan bosish natijasida bajariladigan amalni moslash mumkin."
-
-#~ msgid ""
-#~ "In this row you can customize left click behavior when clicking into the "
-#~ "titlebar or the frame."
-#~ msgstr ""
-#~ "Bu yerda oynaning sarlavhasini yoki chegarasini sichqonchaning chap "
-#~ "tugmasi bilan bosish natijasida bajariladigan amalni moslash mumkin."
-
-#, fuzzy
-#~| msgid "Toggle Raise & Lower"
-#~ msgid "Toggle raise and lower"
-#~ msgstr "Oldinga/orqaga"
-
-#~ msgid ""
-#~ "In this row you can customize middle click behavior when clicking into "
-#~ "the titlebar or the frame."
-#~ msgstr ""
-#~ "Bu yerda oynaning sarlavhasini yoki chegarasini sichqonchaning oʻrta "
-#~ "tugmasi bilan bosish natijasida bajariladigan amalni moslash mumkin."
-
-#~ msgid ""
-#~ "In this row you can customize right click behavior when clicking into the "
-#~ "titlebar or the frame."
-#~ msgstr ""
-#~ "Bu yerda oynaning sarlavhasini yoki chegarasini sichqonchaning oʻng "
-#~ "tugmasi bilan bosish natijasida bajariladigan amalni moslash mumkin."
-
-#, fuzzy
-#~| msgid ""
-#~| "Here you can customize KDE's behavior when clicking somewhere into a "
-#~| "window while pressing a modifier key."
-#~ msgid ""
-#~ "Here you can customize KDE's behavior when scrolling with the mouse wheel "
-#~ "in a window while pressing the modifier key."
-#~ msgstr ""
-#~ "Bu yerda maʼlum bir tugmani bosib turib sichqoncha bilan oynani bosish "
-#~ "natijasida bajariladigan amalni moslash mumkin."
-
-#, fuzzy
-#~| msgid "Focus Under Mouse"
-#~ msgid "Focus strictly under mouse"
-#~ msgstr "Fokus sichqoncha tagida"
-
-#, fuzzy
-#~| msgid "Ad&vanced"
-#~ msgid "Adva&nced"
-#~ msgstr "&Qoʻshimcha"
-
-#~ msgid "&Titlebar Actions"
-#~ msgstr "&Sarlavhaning amallari"
-
-#~ msgid "Window Actio&ns"
-#~ msgstr "Oynaning &amallari"
-
-#~ msgid "Behavior on <em>double</em> click into the titlebar."
-#~ msgstr "Sarlavhani <em>ikki marta</em> bosish amallari."
-
-#, fuzzy
-#~| msgid "Behavior on <em>double</em> click into the titlebar."
-#~ msgid "Behavior on <em>mouse wheel</em> scroll over the titlebar."
-#~ msgstr "Sarlavhani <em>ikki marta</em> bosish amallari."
-
-#~ msgid "Active"
-#~ msgstr "Aktiv"
-
-#~ msgid "Inactive"
-#~ msgstr "Aktiv emas"
-
-#, fuzzy
-#~| msgid ""
-#~| "In this column you can customize mouse clicks into the titlebar or the "
-#~| "frame of an active window."
-#~ msgid ""
-#~ "Behavior on <em>left</em> click into the titlebar or frame of an "
-#~ "<em>active</em> window."
-#~ msgstr ""
-#~ "Bu yerda aktiv oynaning sarlavhasini yoki chegarasini sichqoncha bilan "
-#~ "bosish natijasida bajariladigan amalni moslash mumkin."
-
-#, fuzzy
-#~| msgid ""
-#~| "In this column you can customize mouse clicks into the titlebar or the "
-#~| "frame of an inactive window."
-#~ msgid ""
-#~ "Behavior on <em>left</em> click into the titlebar or frame of an "
-#~ "<em>inactive</em> window."
-#~ msgstr ""
-#~ "Bu yerda aktiv boʻlmagan oynaning sarlavhasini yoki chegarasini "
-#~ "sichqoncha bilan bosish natijasida bajariladigan amalni moslash mumkin."
-
-#, fuzzy
-#~| msgid "Activate & Lower"
-#~ msgid "Activate and lower"
-#~ msgstr "Aktivlashtirish va orqaga"
-
-#, fuzzy
-#~| msgid "Behavior on <em>double</em> click into the titlebar."
-#~ msgid "Behavior on <em>left</em> click onto the maximize button."
-#~ msgstr "Sarlavhani <em>ikki marta</em> bosish amallari."
-
-#, fuzzy
-#~| msgid "Behavior on <em>double</em> click into the titlebar."
-#~ msgid "Behavior on <em>middle</em> click onto the maximize button."
-#~ msgstr "Sarlavhani <em>ikki marta</em> bosish amallari."
-
-#, fuzzy
-#~| msgid "Behavior on <em>double</em> click into the titlebar."
-#~ msgid "Behavior on <em>right</em> click onto the maximize button."
-#~ msgstr "Sarlavhani <em>ikki marta</em> bosish amallari."
-
-#, fuzzy
-#~| msgid "Operations Menu"
-#~ msgid "Show actions menu"
-#~ msgstr "Amallar menyusi"
-
-#~ msgid "Shade"
-#~ msgstr "Soyalash"
-
-#, fuzzy
-#~| msgid "Windows"
-#~ msgid "&Special windows:"
-#~ msgstr "Oynalar"
-
-#~ msgctxt "NAME OF TRANSLATORS"
-#~ msgid "Your names"
-#~ msgstr "Mashrab Quvatov"
-
-#~ msgctxt "EMAIL OF TRANSLATORS"
-#~ msgid "Your emails"
-#~ msgstr "kmashrab@uni-bremen.de"
-
-#~ msgid "(c) 1997 - 2002 KWin and KControl Authors"
-#~ msgstr "(C) 1997 - 2002 KWin va KControl mualliflari"
-
-#, fuzzy
-#~| msgid "Display window &geometry when moving or resizing"
-#~ msgid "Display when moving or resizing"
-#~ msgstr ""
-#~ "Koʻchirishda yoki oʻlchamini oʻzgartirishda oynaning &geometriyasini "
-#~ "koʻrsatish"
-
-#~ msgid "Maximize (vertical only)"
-#~ msgstr "Yoyish (faqat boʻyiga)"
-
-#~ msgid "Maximize (horizontal only)"
-#~ msgstr "Yoyish (faqat eniga)"
-
-#~ msgid "Maximizing"
-#~ msgstr "Yoyish"
-
-#, fuzzy
-#~| msgid "Window Actio&ns"
-#~ msgid "Window tabbing:"
-#~ msgstr "Oynaning &amallari"
-
-#, fuzzy
-#~| msgid "Window Actio&ns"
-#~ msgid "Start window tab drag"
-#~ msgstr "Oynaning &amallari"
-
-#, fuzzy
-#~| msgid "Right button:"
-#~ msgid "Ri&ght button:"
-#~ msgstr "Oʻng tugma:"
-
-#, fuzzy
-#~| msgid "Left button:"
-#~ msgid "&Left button:"
-#~ msgstr "Chap tugma:"
-
-#, fuzzy
-#~| msgid "Right button:"
-#~ msgid "&Right button:"
-#~ msgstr "Oʻng tugma:"
-
-#, fuzzy
-#~| msgid "Middle button:"
-#~ msgid "M&iddle button:"
-#~ msgstr "Oʻrta tugma:"
-
-#, fuzzy
-#~| msgid "Left button:"
-#~ msgid "Left &button"
-#~ msgstr "Chap tugma:"
-
-#~ msgid "Shading"
-#~ msgstr "Soyalash"
-
-#~ msgid "Dela&y:"
-#~ msgstr "K&echikish:"
-
-#, fuzzy
-#~| msgid "Active windows:"
-#~ msgid "Activating windows"
-#~ msgstr "Aktiv oynalar:"
-
-#, fuzzy
-#~| msgid "&Policy:"
-#~ msgid "Policy"
-#~ msgstr "Q&oida:"
-
-#~ msgid "&Moving"
-#~ msgstr "&Koʻchirish"
-
-#, fuzzy
-#~| msgid "Titlebar wheel event:"
-#~ msgid "Wheel event:"
-#~ msgstr "Sarlavhada sichqonchaning gʻildirak amali:"
-
-#, fuzzy
-#~| msgid "Titlebar wheel event:"
-#~ msgid "Handle mouse wheel events"
-#~ msgstr "Sarlavhada sichqonchaning gʻildirak amali:"
-
-#~ msgid ""
-#~ "In this column you can customize mouse clicks into the titlebar or the "
-#~ "frame of an active window."
-#~ msgstr ""
-#~ "Bu yerda aktiv oynaning sarlavhasini yoki chegarasini sichqoncha bilan "
-#~ "bosish natijasida bajariladigan amalni moslash mumkin."
-
-#~ msgid ""
-#~ "In this column you can customize mouse clicks into the titlebar or the "
-#~ "frame of an inactive window."
-#~ msgstr ""
-#~ "Bu yerda aktiv boʻlmagan oynaning sarlavhasini yoki chegarasini "
-#~ "sichqoncha bilan bosish natijasida bajariladigan amalni moslash mumkin."
-
-#~ msgid "Left button:"
-#~ msgstr "Chap tugma:"
-
-#~ msgid "Middle button:"
-#~ msgstr "Oʻrta tugma:"
-
-#, fuzzy
-#~| msgid ""
-#~| "In this column you can customize mouse clicks into the titlebar or the "
-#~| "frame of an active window."
-#~ msgid ""
-#~ "Behavior on <em>middle</em> click into the titlebar or frame of an "
-#~ "<em>active</em> window."
-#~ msgstr ""
-#~ "Bu yerda aktiv oynaning sarlavhasini yoki chegarasini sichqoncha bilan "
-#~ "bosish natijasida bajariladigan amalni moslash mumkin."
-
-#~ msgid "Right button:"
-#~ msgstr "Oʻng tugma:"
-
-#, fuzzy
-#~| msgid ""
-#~| "In this column you can customize mouse clicks into the titlebar or the "
-#~| "frame of an active window."
-#~ msgid ""
-#~ "Behavior on <em>right</em> click into the titlebar or frame of an "
-#~ "<em>active</em> window."
-#~ msgstr ""
-#~ "Bu yerda aktiv oynaning sarlavhasini yoki chegarasini sichqoncha bilan "
-#~ "bosish natijasida bajariladigan amalni moslash mumkin."
-
-#, fuzzy
-#~| msgid "Titlebar && Frame"
-#~ msgid "Titlebar & Frame"
-#~ msgstr "Sarlavha va freym"
-
-#, fuzzy
-#~| msgid "&Titlebar Actions"
-#~ msgid "Titlebar"
-#~ msgstr "&Sarlavhaning amallari"
-
-#~ msgid "Windows"
-#~ msgstr "Oynalar"
-
-#~ msgid "kcmkwinoptions"
-#~ msgstr "kcmkwinoptions"
-
-#, fuzzy
-#~| msgid "Display content in &resizing windows"
-#~ msgid "Display borders on &maximized windows"
-#~ msgstr "Oʻlchamini oʻzgartirishda oynaning &tarkibini koʻrsatish"
-
-#, fuzzy
-#~| msgid "Minimize"
-#~ msgctxt "@item:inlistbox behavior on double click"
-#~ msgid "Minimize"
-#~ msgstr "Yigʻish"
-
-#~ msgid ""
-#~ "Here you can customize mouse click behavior when clicking on the titlebar "
-#~ "or the frame of a window."
-#~ msgstr ""
-#~ "Bu yerda oynaning sarlavhasini yoki chegarasini sichqoncha bilan bosish "
-#~ "natijasida bajariladigan amalni moslash mumkin."
-
-#~ msgid ""
-#~ "Here you can customize behavior when clicking on the maximize button."
-#~ msgstr ""
-#~ "Bu yerda yoyish tugmasini sichqoncha bilan bosish natijasida "
-#~ "bajariladigan amalni moslash mumkin."
-
-#~ msgid ""
-#~ "Here you can customize KDE's behavior when clicking somewhere into a "
-#~ "window while pressing a modifier key."
-#~ msgstr ""
-#~ "Bu yerda maʼlum bir tugmani bosib turib sichqoncha bilan oynani bosish "
-#~ "natijasida bajariladigan amalni moslash mumkin."
-
-#, fuzzy
-#~| msgid "none"
-#~ msgctxt "no border snap zone"
-#~ msgid "none"
-#~ msgstr "yoʻq"
-
-#, fuzzy
-#~| msgid "none"
-#~ msgctxt "no window snap zone"
-#~ msgid "none"
-#~ msgstr "yoʻq"
-
-#, fuzzy
-#~| msgid "none"
-#~ msgctxt "no center snap zone"
-#~ msgid "none"
-#~ msgstr "yoʻq"
-
-#, fuzzy
-#~| msgid "Nothing"
-#~ msgctxt "Floating layout, windows aren't tiled at all"
-#~ msgid "Floating"
-#~ msgstr "Hech narsa"
-
-#~ msgid "Di&splay content in moving windows"
-#~ msgstr "Koʻchirishda &oynaning tarkibini koʻrsatish"
-
-#~ msgid "Display content in &resizing windows"
-#~ msgstr "Oʻlchamini oʻzgartirishda oynaning &tarkibini koʻrsatish"
-
-#~ msgid "Show window list while switching windows"
-#~ msgstr "Oynadan-oynaga oʻtishda oynalar roʻyxatini koʻrsatish"
-
-#~ msgid "&Traverse windows on all desktops"
-#~ msgstr "Hamma ish stollaridagi &oynalarni hisobga olish"
-
-#~ msgid ""
-#~ "Leave this option disabled if you want to limit walking through windows "
-#~ "to the current desktop."
-#~ msgstr ""
-#~ "Agar belgilansa, oynadan-oynaga oʻtishda hamma ish stollaridagi oynalar "
-#~ "hisobga olinadi."
-
-#~ msgid "Popup desktop name on desktop &switch"
-#~ msgstr "Ish stolini oʻzgartirganda &uning nomini koʻrsatish"
-
-#~ msgid ""
-#~ "Enable this option if you wish to see the current desktop name popup "
-#~ "whenever the current desktop is changed."
-#~ msgstr ""
-#~ "Agar belgilansa, ish stolining ulisidan-bulisiga oʻtishda ish stolining "
-#~ "nomi koʻrinadi."
-
-#~ msgctxt "Focus Stealing Prevention Level"
-#~ msgid "Normal"
-#~ msgstr "Oddiy"
-
-#~ msgid "Active Desktop Borders"
-#~ msgstr "Aktiv ish stolining chegaralari"
-
-#~ msgid "D&isabled"
-#~ msgstr "Oʻchiri&lgan"
-
-#~ msgid "A&lways enabled"
-#~ msgstr "&Hamisha yoqilgan"
-
-#~ msgid "Desktop &switch delay:"
-#~ msgstr "Ish stolini oʻzgartirishda &kechikish:"
-
-#~ msgid ""
-#~ "Here you can customize KDE's behavior when middle clicking into a window "
-#~ "while pressing the modifier key."
-#~ msgstr ""
-#~ "Bu yerda maʼlum bir tugmani bosib turib sichqonchaning oʻrta tugmasi "
-#~ "bilan oynani bosish natijasida bajariladigan amalni moslash mumkin."
-
-#~ msgid ""
-#~ "Here you can customize mouse click behavior when double clicking on the "
-#~ "titlebar of a window."
-#~ msgstr ""
-#~ "Bu yerda oynaning sarlavhasini ikki marta bosish natijasida bajariladigan "
-#~ "amalni moslash mumkin."
-
-#~ msgid "Modifier key + left button:"
-#~ msgstr "Tugma va chap sichqon:"
-
-#~ msgid "Modifier key + right button:"
-#~ msgstr "Tugma va oʻng sichqon:"
-
-#~ msgid "Modifier key + middle button:"
-#~ msgstr "Tugma va oʻrta sichqon:"
-
-#~ msgid "Auto &raise"
-#~ msgstr "A&vto-oldinga"
-
-#~ msgid "Navigation"
-#~ msgstr "Oʻtish"
-
-#, fuzzy
-#~ msgid "Active &mouse screen"
-#~ msgstr "Aktivlashtirish va oldinga"
-
-#~ msgid "Anima&te"
-#~ msgstr "&Animatsiya"
-
-#~ msgid "Slow"
-#~ msgstr "Sekin"
-
-#~ msgid "Fast"
-#~ msgstr "Tez"
-
-#~ msgid "&Translucency"
-#~ msgstr "&Shaffoflik"
-
-#~ msgid "Opacity"
-#~ msgstr "Shaffoflik"
-
-#~ msgid "Use shadows"
-#~ msgstr "Soyani yoqish"
-
-#~ msgid "Active window size:"
-#~ msgstr "Aktiv oynaning oʻlchami:"
-
-#~ msgid "Shadow color:"
-#~ msgstr "Soyaning rangi:"
-
-#~ msgid "Remove shadows on move"
-#~ msgstr "Soyasiz koʻchirish"
-
-#~ msgid "Remove shadows on resize"
-#~ msgstr "Soyasiz oʻlchamni oʻzgartirish"
-
-#~ msgid "Shadows"
-#~ msgstr "Soya"
-
-#~ msgid "Effects"
-#~ msgstr "Effektlar"
-
-#~ msgid "Use translucency/shadows"
-#~ msgstr "Sshaffoflik va soyani yoqish"
+msgstr "Siçqonça &ğildirakçasi:"
