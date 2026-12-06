@@ -53,6 +53,7 @@
                 "Name[tr]": "Thomas Lübking",
                 "Name[ug]": "Thomas Lübking",
                 "Name[uk]": "Thomas Lübking",
+                "Name[uz]": "Thomas Lübking",
                 "Name[vi]": "Thomas Lübking",
                 "Name[zh_CN]": "Thomas Lübking",
                 "Name[zh_TW]": "Thomas Lübking"
@@ -106,6 +107,7 @@
         "Description[tr]": "Tüm pencereleri simge durumuna küçültmek veya eski hallerine dönmeleri için bir kısayol ekler",
         "Description[ug]": "ھەممە كۆزنەكنى كىچىكلەت ۋە ئەسلىگە قايتۇرغا تېزلەتمە قوشىدۇ",
         "Description[uk]": "Додає скорочення мінімізації усіх вікон або скасування такої мінімізації для усіх вікон",
+        "Description[uz]": "Barça oynalarni qayiriş va tiklaş uçun tezkor tugma qöşadi",
         "Description[vi]": "Thêm một phím tắt để thu nhỏ và khôi phục tất cả các cửa sổ",
         "Description[zh_CN]": "添加最小化/恢复全部窗口的快捷键",
         "Description[zh_TW]": "新增捷徑來最小化或回復所有視窗",
@@ -160,6 +162,7 @@
         "Name[tr]": "Tümünü Simge Durumuna Küçült",
         "Name[ug]": "ھەممىنى كىچىكلەت",
         "Name[uk]": "Мінімізувати усі",
+        "Name[uz]": "MinimizeAll",
         "Name[vi]": "Thu nhỏ tất cả",
         "Name[zh_CN]": "最小化全部",
         "Name[zh_TW]": "全部最小化"

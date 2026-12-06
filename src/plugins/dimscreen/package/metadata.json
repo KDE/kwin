@@ -53,6 +53,7 @@
                 "Name[tr]": "Martin Flöser, Vlad Zahorodnii",
                 "Name[ug]": "Martin Flöser, Vlad Zahorodnii",
                 "Name[uk]": "Martin Flöser, Влад Завгородній",
+                "Name[uz]": "Martin Flöser, Vlad Zahorodnii",
                 "Name[vi]": "Martin Flöser, Vlad Zahorodnii",
                 "Name[zh_CN]": "Martin Flöser, Vlad Zahorodnii",
                 "Name[zh_TW]": "Martin Flöser, Vlad Zahorodnii"
@@ -107,6 +108,7 @@
         "Description[tr]": "Yönetici ayrıcalıkları isterken tüm ekranı karartır",
         "Description[ug]": "root ئىجازىتىنى ئىلتىماس قىلغاندا پۈتكۈل ئېكراننى خىرەلەشتۈرىدۇ",
         "Description[uk]": "Притлумлює кольори усього екрана, коли працюємо з доступом root",
+        "Description[uz]": "Root huquqlari söralganda butun ekranni qoraytiradi",
         "Description[vi]": "Làm tối toàn bộ màn hình khi yêu cầu đặc quyền gốc",
         "Description[zh_CN]": "系统请求 root 权限时降低屏幕亮度",
         "Description[zh_TW]": "請求 root 權限時將整個螢幕變暗",
@@ -162,6 +164,7 @@
         "Name[tr]": "Yönetici Kipi için Ekranı Karart",
         "Name[ug]": "باشقۇرغۇچى ھالىتىنىڭ تۇتۇق ئېكرانى",
         "Name[uk]": "Притлумлення кольорів у режимі адміністратора",
+        "Name[uz]": "Administrator rejimi uçun ekranni xiralaştiriş",
         "Name[vi]": "Làm tối màn hình cho chế độ quản trị viên",
         "Name[zh_CN]": "请求管理员模式时降低屏幕亮度",
         "Name[zh_TW]": "為管理員模式暗化螢幕"

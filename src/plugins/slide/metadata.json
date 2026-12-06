@@ -39,6 +39,7 @@
         "Description[tr]": "Sanal masaüstleri arasında kayarak geçiş yap",
         "Description[ug]": "مەۋھۇم ئۈستەلئۈستى ئارىسىدا ئالماشتۇرغاندا سىيرىلدۇرىدۇ",
         "Description[uk]": "Ковзання під час перемикання між віртуальними стільницями",
+        "Description[uz]": "Almaştirişda virtual iş stollari örtasida suriş",
         "Description[zh_CN]": "在虚拟桌面间切换时呈现滑动动效",
         "Description[zh_TW]": "用滑動方式切換虛擬桌面",
         "EnabledByDefault": true,
@@ -91,6 +92,7 @@
         "Name[tr]": "Kaydır",
         "Name[ug]": "تام تەسۋىر",
         "Name[uk]": "Ковзання",
+        "Name[uz]": "Suriş",
         "Name[vi]": "Trượt",
         "Name[zh_CN]": "滑动",
         "Name[zh_TW]": "滑動"

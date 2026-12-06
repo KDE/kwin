@@ -36,6 +36,7 @@
         "Description[tr]": "Plasma bildirimlerini içeri ve dışarı kaydır",
         "Description[ug]": "Plasma ئۇقتۇرۇشىنى سىيرىلدۇرۇپ ئەكىرىدۇ ۋە چىقىرىدۇ",
         "Description[uk]": "Виковзування за заковзування сповіщень Плазми",
+        "Description[uz]": "Plasma bildirişnomalarini surib çiqariş va kiritiş",
         "Description[zh_CN]": "滑动显示/隐藏 Plasma 通知",
         "Description[zh_TW]": "讓 Plasma 通知滑進滑出",
         "EnabledByDefault": true,
@@ -75,6 +76,7 @@
         "Name[tr]": "Kayan Bildirimler",
         "Name[ug]": "سىيرىلما ئۇقتۇرۇش",
         "Name[uk]": "Ковзні сповіщення",
+        "Name[uz]": "Suriluvçi bildirişnomalar",
         "Name[zh_CN]": "滑动通知",
         "Name[zh_TW]": "滑入通知"
     }

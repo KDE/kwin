@@ -54,6 +54,7 @@
                 "Name[tr]": "Vlad Zahorodnii",
                 "Name[ug]": "Vlad Zahorodnii",
                 "Name[uk]": "Влад Загородній",
+                "Name[uz]": "Vlad Zahorodnii",
                 "Name[vi]": "Vlad Zahorodnii",
                 "Name[zh_CN]": "Vlad Zahorodnii",
                 "Name[zh_TW]": "Vlad Zahorodnii"
@@ -98,6 +99,7 @@
         "Description[tr]": "Açılır pencereleri soldur ve belirginleştir",
         "Description[ug]": "قاڭقىش كۆزنىكىنى سۇسلاشتۇرۇپ ئەكىرىدۇ ۋە چىقىرىدۇ",
         "Description[uk]": "Розчинення та поява контекстних вікон",
+        "Description[uz]": "Qalqib çiquvçi oynalarni asta-sekin paydo böladigan va sönadigan qiliş",
         "Description[zh_CN]": "气泡显隐渐变动效",
         "Description[zh_TW]": "讓彈出視窗淡入淡出",
         "EnabledByDefault": true,
@@ -142,6 +144,7 @@
         "Name[tr]": "Solan açılır pencereler",
         "Name[ug]": "قاڭقىش كۆزنىكىنى سۇسلاشتۇرۇش",
         "Name[uk]": "Згасання контекстних панелей",
+        "Name[uz]": "Sönib boruvçi qalqib çiquvçi oynalar",
         "Name[zh_CN]": "气泡显隐渐变动效",
         "Name[zh_TW]": "淡化彈出視窗"
     },

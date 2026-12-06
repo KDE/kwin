@@ -49,6 +49,7 @@
         "Description[tr]": "Pencereleri görünürken veya kaybolurken süzülmelerini sağla",
         "Description[ug]": "كۆزنەك كۆرۈنگەن ياكى كۆرۈنمىگەندە تېيىلىش ئۈنۈمىنى كۆرسىتىدۇ",
         "Description[uk]": "Ковзання вікон при появі або зникненні",
+        "Description[uz]": "Paydo bölganda yoki yöqolganda oynalarni sirpantiriş",
         "Description[vi]": "Lướt các cửa sổ khi chúng xuất hiện hoặc biến mất",
         "Description[zh_CN]": "窗口显示/隐藏时呈现滑翔过渡动效",
         "Description[zh_TW]": "讓視窗出現與消失時使用滑行效果",
@@ -102,6 +103,7 @@
         "Name[tr]": "Süzül",
         "Name[ug]": "سىيرىل",
         "Name[uk]": "Плин",
+        "Name[uz]": "Sirpaniş",
         "Name[vi]": "Lướt",
         "Name[zh_CN]": "滑翔动效",
         "Name[zh_TW]": "滑行"

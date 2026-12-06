@@ -45,6 +45,7 @@
         "Description[tr]": "Sanal masaüstlerini ve pencerelerin genel bir görünümünü sağlar; klavye kısayoluyla etkinleştirilir",
         "Description[ug]": "مەۋھۇم ئۈستەلئۈستى ۋە كۆزنەكنىڭ ئىخچام كۆرۈنۈشىنى كۆرسىتىشىڭىزگە يول قويىدۇ؛ ھەرپتاختا تېزلەتمىسىدە ئاكتىپلىنىدۇ",
         "Description[uk]": "Надає вам змогу оглядати віртуальні стільниці і вікна; активується клавіатурним скороченням",
+        "Description[uz]": "Virtual iş stollari va oynalarni közdan keçiriş imkonini beradi; klaviatura tezkor tugmasi bilan faollaştiriladi",
         "Description[zh_CN]": "用于显示虚拟桌面和窗口的概览；使用键盘快捷键激活",
         "Description[zh_TW]": "讓您一覽虛擬桌面與視窗的總覽——需要用鍵盤快捷鍵觸發",
         "EnabledByDefault": true,
@@ -99,6 +100,7 @@
         "Name[tr]": "Genel Görünüm",
         "Name[ug]": "ئىخچام كۆرۈنۈش",
         "Name[uk]": "Огляд",
+        "Name[uz]": "Umumiy köriniş",
         "Name[vi]": "Tổng quan",
         "Name[zh_CN]": "桌面概览",
         "Name[zh_TW]": "總覽"

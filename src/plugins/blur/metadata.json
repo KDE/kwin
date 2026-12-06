@@ -50,6 +50,7 @@
         "Description[tr]": "Yarısaydam pencerelerin ardını bulanıklaştırır",
         "Description[ug]": "يېرىم سۈزۈك كۆزنەك تەگلىكىنى غۇۋالاشتۇرىدۇ",
         "Description[uk]": "Розмивання тла напівпрозорих вікон",
+        "Description[uz]": "Yarim şaffof oynalar ortidagi fonni xiralaştiradi",
         "Description[vi]": "Làm mờ phần nền phía sau các cửa sổ bán trong suốt",
         "Description[zh_CN]": "对半透明窗口的背景进行虚化处理",
         "Description[zh_TW]": "模糊半透明視窗的背景",
@@ -104,6 +105,7 @@
         "Name[tr]": "Bulanıklaştır",
         "Name[ug]": "غۇۋا",
         "Name[uk]": "Розмиття",
+        "Name[uz]": "Xiralaştiriş (Blur)",
         "Name[vi]": "Mờ",
         "Name[zh_CN]": "窗口背景虚化",
         "Name[zh_TW]": "模糊"

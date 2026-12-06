@@ -50,6 +50,7 @@
         "Description[tr]": "Kapanan pencereler parçalara ayrılırlar",
         "Description[ug]": "كۆزنەكنى ياپقاندا پارچىلارغا بۆلىدۇ",
         "Description[uk]": "Розпадання вікон на шматочки під час закриття вікон",
+        "Description[uz]": "Yopilgan oynalar bölaklarga bölinib ketadi",
         "Description[vi]": "Cửa sổ bị đóng sẽ vỡ thành nhiều mảnh",
         "Description[zh_CN]": "窗口关闭时绘制粉碎飞散动画",
         "Description[zh_TW]": "關閉的視窗會呈現粉碎效果",
@@ -104,6 +105,7 @@
         "Name[tr]": "Parçalara Ayır",
         "Name[ug]": "كۆزنەك سۇنۇش",
         "Name[uk]": "Розпадання",
+        "Name[uz]": "Parçalaniş",
         "Name[vi]": "Tan vỡ",
         "Name[zh_CN]": "窗口粉碎动画",
         "Name[zh_TW]": "粉碎"

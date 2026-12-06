@@ -53,6 +53,7 @@
                 "Name[tr]": "Lucas Murray, Martin Gräßlin",
                 "Name[ug]": "Lucas Murray, Martin Gräßlin",
                 "Name[uk]": "Lucas Murray, Martin Gräßlin",
+                "Name[uz]": "Lucas Murray, Martin Gräßlin",
                 "Name[vi]": "Lucas Murray, Martin Gräßlin",
                 "Name[zh_CN]": "Lucas Murray, Martin Gräßlin",
                 "Name[zh_TW]": "Lucas Murray, Martin Gräßlin"
@@ -97,6 +98,7 @@
         "Description[tr]": "Geçiş yaparken sanal masaüstlerini soldur",
         "Description[ug]": "مەۋھۇم ئۈستەلئۈستى ئارىسىدا ئالماشتۇرغاندا سۇسلاشتۇرىدۇ",
         "Description[uk]": "Затемнення під час перемикання між віртуальними стільницями",
+        "Description[uz]": "Almaştirişda virtual iş stollari örtasida söniş",
         "Description[zh_CN]": "在虚拟桌面间切换时呈现渐入渐出动效",
         "Description[zh_TW]": "切換虛擬桌面時在它們之間進行淡化",
         "EnabledByDefault": false,
@@ -151,6 +153,7 @@
         "Name[tr]": "Soldur",
         "Name[ug]": "سۇسلاشتۇر",
         "Name[uk]": "Згасання",
+        "Name[uz]": "Söndiriş",
         "Name[vi]": "Làm mờ dần",
         "Name[zh_CN]": "淡出淡入动画",
         "Name[zh_TW]": "淡化"

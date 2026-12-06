@@ -39,6 +39,7 @@
         "Description[tr]": "Plasma açılır pencerelerini içeri ve dışarı kaydır",
         "Description[ug]": "Plasma قاڭقىش كۆزنىكىنى سىيرىلدۇرۇپ ئەكىرىدۇ ۋە چىقىرىدۇ",
         "Description[uk]": "Виковзування за заковзування контекстних вікон Плазми",
+        "Description[uz]": "Plasma qalqib çiquvçi oynalarini surib çiqariş va kiritiş",
         "Description[zh_CN]": "滑动显示/隐藏 Plasma 弹窗",
         "Description[zh_TW]": "讓 Plasma 彈出視窗滑進滑出",
         "EnabledByDefault": true,
@@ -82,6 +83,7 @@
         "Name[tr]": "Kayan açılır pencereler",
         "Name[ug]": "سېرىلما قاڭقىش كۆزنىكى",
         "Name[uk]": "Ковзні контекстні вікна",
+        "Name[uz]": "Suriluvçi qalqib çiquvçi oynalar",
         "Name[zh_CN]": "气泡滑动动效",
         "Name[zh_TW]": "滑動的彈出視窗"
     }

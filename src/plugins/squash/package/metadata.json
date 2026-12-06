@@ -53,6 +53,7 @@
                 "Name[tr]": "Rivo Laks, Vlad Zahorodnii",
                 "Name[ug]": "Rivo Laks, Vlad Zahorodnii",
                 "Name[uk]": "Rivo Laks, Влад Завгородній",
+                "Name[uz]": "Rivo Laks, Vlad Zahorodnii",
                 "Name[vi]": "Rivo Laks, Vlad Zahorodnii",
                 "Name[zh_CN]": "Rivo Laks, Vlad Zahorodnii",
                 "Name[zh_TW]": "Rivo Laks, Vlad Zahorodnii"
@@ -107,6 +108,7 @@
         "Description[tr]": "Pencereler simge durumuna küçültüldüğünde onları tıkıştır",
         "Description[ug]": "كۆزنەكنى كىچىكلەتكەندە كۆزنەكنى قىسىدۇ",
         "Description[uk]": "Складує вікна, якщо їх мінімізовано",
+        "Description[uz]": "Oynalar qayirilganda ularni siqiş",
         "Description[vi]": "Ép nhỏ cửa sổ khi thu nhỏ",
         "Description[zh_CN]": "窗口最小化时绘制收缩过渡动画",
         "Description[zh_TW]": "最小化視窗時擠壓它們",
@@ -162,6 +164,7 @@
         "Name[tr]": "Tıkıştır",
         "Name[ug]": "قىسىش",
         "Name[uk]": "Складування",
+        "Name[uz]": "Siqiş",
         "Name[vi]": "Ép nhỏ",
         "Name[zh_CN]": "最小化过渡动画 (收缩)",
         "Name[zh_TW]": "壓縮"

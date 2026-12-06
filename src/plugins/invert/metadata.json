@@ -44,6 +44,7 @@
         "Description[tr]": "Masaüstünün ve pencerelerin rengini tersine çevir; klavye kısayoluyla etkinleştirilir",
         "Description[ug]": "ئۈستەلئۈستى ۋە كۆزنەكنىڭ رەڭگىنى ئەكسى رەڭگە ئالماشتۇرىدۇ؛ ھەرپتاختا تېزلەتمىسىدە ئاكتىپلىنىدۇ",
         "Description[uk]": "Обернення кольорів стільниці і вікон; активується клавіатурним скороченням",
+        "Description[uz]": "Iş stoli va oynalar rangini teskari qiladi; klaviatura tezkor tugmasi bilan faollaştiriladi",
         "Description[zh_CN]": "反相显示桌面和窗口的颜色；使用键盘快捷键激活",
         "Description[zh_TW]": "反轉桌面和視窗的顏色——需要用鍵盤快捷鍵觸發",
         "EnabledByDefault": false,
@@ -97,6 +98,7 @@
         "Name[tr]": "Ters Çevir",
         "Name[ug]": "ئەكسى رەڭگە ئالماشتۇر",
         "Name[uk]": "Інверсія",
+        "Name[uz]": "Teskari aylantiriş",
         "Name[vi]": "Đảo",
         "Name[zh_CN]": "颜色反相",
         "Name[zh_TW]": "反轉"

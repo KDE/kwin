@@ -51,6 +51,7 @@
                 "Name[tr]": "Chris Holland",
                 "Name[ug]": "Chris Holland",
                 "Name[uk]": "Chris Holland",
+                "Name[uz]": "Chris Holland",
                 "Name[zh_CN]": "Chris Holland",
                 "Name[zh_TW]": "Chris Holland"
             }
@@ -101,6 +102,7 @@
         "Description[tr]": "Küçük bir küçük görsel ızgarası kullanan pencere değiştirici yerleşimi",
         "Description[ug]": "كۆزنەك كىچىك سۈرىتىنى كىچىك شادا ئارقىلىق كۆزنەك ئالماشتۇرغۇچقا جايلاشتۇرۇلىدۇ",
         "Description[uk]": "Компонування засобу перемикання вікон з малою таблицею мініатюр поточного стану вікон",
+        "Description[uz]": "Eskizlarning kiçik katagidan foydalanadigan oyna almaştirgiç tartibi",
         "Description[zh_CN]": "将窗口缩略图以小型网格排列的窗口切换器布局",
         "Description[zh_TW]": "使用小型縮圖格線的視窗切換器佈局",
         "Icon": "preferences-system-windows-switcher-thumbnail-grid",
@@ -152,6 +154,7 @@
         "Name[tr]": "Küçük Görsel Izgarası",
         "Name[ug]": "كىچىك سۈرەت شادا",
         "Name[uk]": "Таблиця мініатюр",
+        "Name[uz]": "Eskizlar katagi",
         "Name[zh_CN]": "缩略图网格",
         "Name[zh_TW]": "縮圖格線"
     },

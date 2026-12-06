@@ -53,6 +53,7 @@
                 "Name[tr]": "Martin Gräßlin",
                 "Name[ug]": "Martin Gräßlin",
                 "Name[uk]": "Martin Gräßlin",
+                "Name[uz]": "Martin Gräßlin",
                 "Name[vi]": "Martin Gräßlin",
                 "Name[zh_CN]": "Martin Gräßlin",
                 "Name[zh_TW]": "Martin Gräßlin"
@@ -97,6 +98,7 @@
         "Description[tr]": "Pencereler ekranı kapladığında veya eski hallerine döndüğünde onları ger",
         "Description[ug]": "ئېكراننى چوڭايتقان ياكى ئەسلىگە كەلتۈرگەندە كۆزنەكنى سوزۇش ئۈنۈمىنى كۆرسىتىدۇ",
         "Description[uk]": "Розтягування вікон при максимізації або відновленні",
+        "Description[uz]": "Oynalar kattalaştirilganda yoki tiklanganda ularni çöziş",
         "Description[zh_CN]": "最大化或恢复窗口时显示窗口拉伸动效",
         "Description[zh_TW]": "最大化或復原視窗時拉伸它們",
         "EnabledByDefault": true,
@@ -141,6 +143,7 @@
         "Name[tr]": "Ger",
         "Name[ug]": "سوز",
         "Name[uk]": "Розтягнути",
+        "Name[uz]": "Çöziş",
         "Name[zh_CN]": "拉伸动效",
         "Name[zh_TW]": "拉伸"
     },

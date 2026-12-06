@@ -51,6 +51,7 @@
         "Description[tr]": "Hangi sanal klavyenin kullanılacağını seçin",
         "Description[ug]": "ئىشلىتىدىغان مەۋھۇم ھەرپتاختا تاللىنىدۇ",
         "Description[uk]": "Вибір віртуальної клавіатури",
+        "Description[uz]": "Qaysi virtual klaviaturadan foydalanişni tanlang",
         "Description[vi]": "Chọn bàn phím ảo để dùng",
         "Description[zh_CN]": "选择要使用的虚拟键盘",
         "Description[zh_TW]": "選取要使用的虛擬鍵盤",
@@ -111,6 +112,7 @@
         "Name[tr]": "Sanal Klavye",
         "Name[ug]": "مەۋھۇم ھەرپتاختا",
         "Name[uk]": "Віртуальна клавіатура",
+        "Name[uz]": "Virtual klaviatura",
         "Name[vi]": "Bàn phím ảo",
         "Name[zh_CN]": "虚拟键盘",
         "Name[zh_TW]": "虛擬鍵盤"
@@ -158,6 +160,7 @@
     "X-KDE-Keywords[tr]": "yazılım klavyesi,sanal klavye,dokunmatik klavye,ekran klavyesi,giriş yöntemi,giriş yöntemleri",
     "X-KDE-Keywords[ug]": "software keyboard,virtual keyboard,touch keyboard,on screen keyboard,input methods,يۇمشاق دېتال,ھەرپتاختا,كۇنۇپكا تاختا,مەۋھۇم ھەرپتاختا,سەزگۈر ھەرپتاختا,ئېكران ھەرپتاختا,كىرگۈزگۈچ",
     "X-KDE-Keywords[uk]": "software keyboard,virtual keyboard,touch keyboard,on screen keyboard,input methods,програмна клавіатура,віртуальна клавіатура,сенсорна клавіатура,екранна клавіатура,способи введення",
+    "X-KDE-Keywords[uz]": "dasturiy klaviatura,virtual klaviatura,sensor klaviatura,ekran klaviaturasi,kiritiş usullari,virtual keyboard",
     "X-KDE-Keywords[zh_CN]": "software keyboard,virtual keyboard,touch keyboard,on screen keyboard,input methods,ruanjianjianpan,xunijianpan,pingmujianpan,pingshangjianpan,shurufangshi,shurufa,软件键盘,虚拟键盘,屏幕键盘,屏上键盘,输入方式,输入法",
     "X-KDE-Keywords[zh_TW]": "軟體鍵盤,虛擬鍵盤,觸控鍵盤,螢幕鍵盤,輸入法",
     "X-KDE-OnlyShowOnQtPlatforms": [

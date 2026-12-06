@@ -53,6 +53,7 @@
                 "Name[tr]": "Luboš Luňák, Martin Gräßlin",
                 "Name[ug]": "Luboš Luňák, Martin Gräßlin",
                 "Name[uk]": "Luboš Luňák, Martin Gräßlin",
+                "Name[uz]": "Luboš Luňák, Martin Gräßlin",
                 "Name[vi]": "Luboš Luňák, Martin Gräßlin",
                 "Name[zh_CN]": "Luboš Luňák, Martin Gräßlin",
                 "Name[zh_TW]": "Luboš Luňák, Martin Gräßlin"
@@ -106,6 +107,7 @@
         "Description[tr]": "Değişik koşullar altında pencereleri yarısaydam yap",
         "Description[ug]": "كۆزنەك مەلۇم شارائىتتا يېرىم سۈزۈك ئۈنۈمدە كۆرۈنىدۇ",
         "Description[uk]": "Додавання прозорості до вікон за різних умов",
+        "Description[uz]": "Turli şaroitlarda oynalarni yarim şaffof qiliş",
         "Description[vi]": "Làm cửa sổ trong mờ trong các điều kiện khác nhau",
         "Description[zh_CN]": "窗口在某些条件下呈现透明效果",
         "Description[zh_TW]": "在不同的情況下讓視窗變半透明",
@@ -159,6 +161,7 @@
         "Name[tr]": "Yarısaydamlık",
         "Name[ug]": "يېرىم سۈزۈكلۈك",
         "Name[uk]": "Прозорість",
+        "Name[uz]": "Yarim şaffoflik",
         "Name[vi]": "Độ trong mờ",
         "Name[zh_CN]": "窗口透明度",
         "Name[zh_TW]": "半透明"

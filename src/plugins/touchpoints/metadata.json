@@ -50,6 +50,7 @@
         "Description[tr]": "Dokunma noktalarını görselleştir",
         "Description[ug]": "تېگىش نۇقتىسىنى كۆرۈنۈشچان قىلىدۇ",
         "Description[uk]": "Візуалізувати точки дотику",
+        "Description[uz]": "Tegiş nuqtalarini vizuallaştiriş",
         "Description[vi]": "Trực quan hoá các điểm chạm",
         "Description[zh_CN]": "高亮显示在触控屏幕上的触摸点",
         "Description[zh_TW]": "視覺化觸控點",
@@ -104,6 +105,7 @@
         "Name[tr]": "Dokunma Noktaları",
         "Name[ug]": "تېگىش نۇقتىسى",
         "Name[uk]": "Точки дотику",
+        "Name[uz]": "Tegiş nuqtalari",
         "Name[vi]": "Điểm chạm",
         "Name[zh_CN]": "触摸点高亮",
         "Name[zh_TW]": "觸控點"

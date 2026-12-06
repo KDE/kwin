@@ -48,6 +48,7 @@
         "Description[tr]": "Renk körlüğü aralığında renk algısını iyileştirir",
         "Description[ug]": "رەڭ قارىغۇسىنىڭ رەڭ سەزگۈسىنى كۈچەيتىدۇ",
         "Description[uk]": "Удосконалює сприйняття кольорів для випадків дальтонізму",
+        "Description[uz]": "Daltonizm uçun rang idrokini yaxşilaydi",
         "Description[zh_CN]": "增强色盲视觉的颜色感知",
         "Description[zh_TW]": "為色盲現象改善顏色辨識",
         "EnabledByDefault": false,
@@ -99,6 +100,7 @@
         "Name[tr]": "Renk Körlüğü Düzeltmesi",
         "Name[ug]": "رەڭ قارىغۇسىنى تۈزىتىش",
         "Name[uk]": "Виправлення для дальтонізму",
+        "Name[uz]": "Daltonizmni tuzatiş",
         "Name[zh_CN]": "色盲校正",
         "Name[zh_TW]": "色盲修正"
     },

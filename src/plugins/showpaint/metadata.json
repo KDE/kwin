@@ -44,6 +44,7 @@
         "Description[tr]": "Masaüstünün yeni güncellenen alanlarını vurgula; klavye kısayoluyla etkinleştirilir",
         "Description[ug]": "ئۈستەلئۈستىدىكى يېقىندا يېڭىلىغان دائىرىنى يورۇتىدۇ؛ ھەرپتاختا تېزلەتمىسىدە ئاكتىپلىنىدۇ",
         "Description[uk]": "Підсвічує області екрана, у яких спостерігалося оновлення; активується клавіатурним скороченням",
+        "Description[uz]": "Yaqinda yangilangan iş stoli sohalarini ajratib körsatiş; klaviatura tezkor tugmasi bilan faollaştiriladi",
         "Description[zh_CN]": "高亮显示最近更新的桌面区域；使用键盘快捷键激活",
         "Description[zh_TW]": "突顯桌面上剛被更新的區域——需要用鍵盤快捷鍵觸發",
         "EnabledByDefault": false,
@@ -97,6 +98,7 @@
         "Name[tr]": "Boyamayı Göster",
         "Name[ug]": "سىزىش دائىرىسىنى كۆرسەت",
         "Name[uk]": "Показ малювання",
+        "Name[uz]": "Çizişni körsatiş",
         "Name[vi]": "Hiện sơn",
         "Name[zh_CN]": "突出显示画面更新区域",
         "Name[zh_TW]": "顯示塗繪"

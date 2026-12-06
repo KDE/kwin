@@ -48,6 +48,7 @@
         "Description[tr]": "İşaretçi tez ileri geri hareket ettirildiğinde imleci büyütür",
         "Description[ug]": "نىشانلىغۇچ تېز سۈرئەتتە ئالدى كەينىگە يۆتكەلسە نىشانلىغۇچنى چوڭايتىدۇ",
         "Description[uk]": "Робити курсор більшим, коли вказівник швидко рухається туди-сюди",
+        "Description[uz]": "Körsatkiç tezda oldinga va orqaga harakatlantirilganda kursorni kattalaştiradi",
         "Description[zh_CN]": "快速往返移动指针后加大显示光标",
         "Description[zh_TW]": "快速來回移動游標時讓游標變大",
         "EnabledByDefault": true,
@@ -99,6 +100,7 @@
         "Name[tr]": "İmleci Salla",
         "Name[ug]": "نۇر بەلگىسىنى تىترەت",
         "Name[uk]": "Бовтанка курсора",
+        "Name[uz]": "Kursorni silkitiş",
         "Name[zh_CN]": "抖动后放大光标",
         "Name[zh_TW]": "甩動游標"
     },

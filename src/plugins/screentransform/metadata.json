@@ -50,6 +50,7 @@
         "Description[tr]": "Görüntü dönüşümlerini canlandırır",
         "Description[ug]": "كۆرسىتىش ئالمىشىشىنى جانلاندۇرىدۇ",
         "Description[uk]": "Анімація перетворень показу",
+        "Description[uz]": "Displey özgarişlarini animatsiya qiladi",
         "Description[vi]": "Tạo hiệu ứng động cho các biến đổi hiển thị",
         "Description[zh_CN]": "动态显示变形",
         "Description[zh_TW]": "為顯示設定變更使用動畫效果",
@@ -104,6 +105,7 @@
         "Name[tr]": "Dönüştür",
         "Name[ug]": "ئالماشتۇر",
         "Name[uk]": "Перетворення",
+        "Name[uz]": "Şaklini özgartiriş",
         "Name[vi]": "Biến đổi",
         "Name[zh_CN]": "变形",
         "Name[zh_TW]": "顯示設定變更"

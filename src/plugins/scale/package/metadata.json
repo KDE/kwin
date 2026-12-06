@@ -54,6 +54,7 @@
                 "Name[tr]": "Vlad Zahorodnii",
                 "Name[ug]": "Vlad Zahorodnii",
                 "Name[uk]": "Влад Загородній",
+                "Name[uz]": "Vlad Zahorodnii",
                 "Name[vi]": "Vlad Zahorodnii",
                 "Name[zh_CN]": "Vlad Zahorodnii",
                 "Name[zh_TW]": "Vlad Zahorodnii"
@@ -98,6 +99,7 @@
         "Description[tr]": "Pencereler gösterilirken veya gizlenirken onları ölçekle",
         "Description[ug]": "كۆزنەكنى كۆرسەتكەن ياكى يوشۇرغاندا كۆزنەكنى نىسبەتلەشتۈرۈپ ئەكىرىدۇ ۋە چىقىرىدۇ",
         "Description[uk]": "Масштабування вікон при появі або приховуванні",
+        "Description[uz]": "Oynalar körsatilganda yoki yaşirilganda ularni masştablaştiriş",
         "Description[zh_CN]": "窗口显示/隐藏时呈现等比例缩放过渡动效",
         "Description[zh_TW]": "讓視窗在顯示或隱藏的時候以比例縮放方式出現或消失",
         "EnabledByDefault": true,
@@ -152,6 +154,7 @@
         "Name[tr]": "Ölçeklendir",
         "Name[ug]": "نىسبەت",
         "Name[uk]": "Масштабування",
+        "Name[uz]": "Masştablaş",
         "Name[vi]": "Đổi cỡ",
         "Name[zh_CN]": "按比例缩放",
         "Name[zh_TW]": "縮放"

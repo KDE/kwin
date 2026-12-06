@@ -49,6 +49,7 @@
         "Description[tr]": "Eski X11 uygulamalarına hangi düğmelerin global olarak kullanılabilir olacağını seç",
         "Description[ug]": "كونا X11 ئەپتە قايسى كۇنۇپكىنىڭ ئومۇمىيەت دائىرىسىدە ئىشلەتكىلى بولىدىغانلىقى تاللىنىدۇ",
         "Description[uk]": "Вибір клавіш, які будуть доступні на загальному рівні програмам X11",
+        "Description[uz]": "Eski X11 ilovalari uçun qaysi tugmalar global mavjud bölişini tanlang",
         "Description[vi]": "Chọn các phím khả dụng toàn cục cho các ứng dụng X11 đời cũ",
         "Description[zh_CN]": "选择对旧式 X11 应用程序全局可用的按键",
         "Description[zh_TW]": "選擇舊式 X11 應用程式可以全域使用的按鍵",
@@ -100,6 +101,7 @@
         "Name[tr]": "Eski X11 Uygulamaları Desteği",
         "Name[ug]": "كونا X11 ئەپنى قوللاش",
         "Name[uk]": "Підтримка застарілих програм X11",
+        "Name[uz]": "Eski X11 ilovalarini qöllab-quvvatlaş",
         "Name[vi]": "Hỗ trợ ứng dụng X11 đời cũ",
         "Name[zh_CN]": "旧式 X11 应用程序支持",
         "Name[zh_TW]": "舊式 X11 應用程式支援"
@@ -119,6 +121,7 @@
     "X-KDE-Keywords[sl]": "xwayland,globalno,tipke,naprej,merilo,prilagajanje merila",
     "X-KDE-Keywords[tr]": "xwayland,global,düğmeler,tuşlar,ileri;ölçek;ölçekleme;scale;scaling",
     "X-KDE-Keywords[uk]": "xwayland,global,keys,forward,scale,scaling,іксвейленд,загальне,клавіші,переспрямування,вперед,масштаб,масштабування",
+    "X-KDE-Keywords[uz]": "xwayland,global,tugmalar,yönaltiriş,masştab,masştablaş",
     "X-KDE-Keywords[zh_CN]": "xwayland,global,keys,forward,scale,scaling,quanju,anjian,jianwei,zhuanfa,suofang,全局,按键,键位,转发,缩放",
     "X-KDE-Keywords[zh_TW]": "xwayland,全域,案件,轉送,縮放",
     "X-KDE-OnlyShowOnQtPlatforms": [

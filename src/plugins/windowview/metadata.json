@@ -50,6 +50,7 @@
         "Description[tr]": "Tüm açık pencereler yan yana görüntülenebilene dek uzaklaştır",
         "Description[ug]": "ئېچىلغان ھەممە كۆزنەكنى كىچىكلىتىپ يانمۇ-يان كۆرسىتىدۇ",
         "Description[uk]": "Зменшення масштабу вікон так, щоб всі відкриті вікна можна було розташувати поряд",
+        "Description[uz]": "Barça oçiq oynalar yonma-yon körsatilgunça kiçraytiriş",
         "Description[vi]": "Thu nhỏ cho đến khi tất cả các cửa sổ đang mở hiển thị được cạnh nhau",
         "Description[zh_CN]": "所有窗口缩小后平铺显示在一个画面上",
         "Description[zh_TW]": "縮小顯示讓所有開啟的視窗都同時顯示",
@@ -105,6 +106,7 @@
         "Name[tr]": "Pencereleri Sun",
         "Name[ug]": "كۆزنەكنى كۆرسەت",
         "Name[uk]": "Показ вікон",
+        "Name[uz]": "Oynalarni namoyiş qiliş",
         "Name[vi]": "Các cửa sổ hiện thời",
         "Name[zh_CN]": "窗口平铺展示",
         "Name[zh_TW]": "展示視窗"

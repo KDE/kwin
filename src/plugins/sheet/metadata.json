@@ -50,6 +50,7 @@
         "Description[tr]": "Kipsel iletişim kutuları gösterilirken veya gizlenirken pürüzsüzce uçmalarını sağlar",
         "Description[ug]": "سۆزلەشكۈنى كۆرسەتكەن ياكى يوشۇرغاندا سىلىق ئۇچۇپ كىرىپ ۋە ئۇچۇپ چىققان ھالەتتە كۆرسىتىدۇ",
         "Description[uk]": "Плавне влітання або відлітання вікон під час їх появи або приховування",
+        "Description[uz]": "Modal muloqot oynalari körsatilganda yoki yaşirilganda silliq uçib kirişi va çiqişini taʼminlaş",
         "Description[vi]": "Làm các hộp thoại chế độ bay vào và ra một cách êm dịu khi chúng hiện ra và biến mất",
         "Description[zh_CN]": "对话框显示/隐藏时绘制过渡动画",
         "Description[zh_TW]": "讓情境對話框在顯示或隱藏的時候平滑地飛入或飛出",
@@ -103,6 +104,7 @@
         "Name[tr]": "Sayfa",
         "Name[ug]": "ۋاراق",
         "Name[uk]": "Аркуш",
+        "Name[uz]": "Varaq",
         "Name[vi]": "Tấm mỏng",
         "Name[zh_CN]": "对话框显隐过渡",
         "Name[zh_TW]": "薄紙"

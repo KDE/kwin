@@ -50,6 +50,7 @@
         "Description[tr]": "Sistem stili değişikliklerini canlandırır",
         "Description[ug]": "سىستېما ئۇسلۇبى ئۆزگەرسە جانلاندۇرۇم كۆرسىتىدۇ",
         "Description[uk]": "Анімація змін у стилі системи",
+        "Description[uz]": "Tizim uslubi özgarişlarini animatsiya qiladi",
         "Description[vi]": "Tạo hiệu ứng động cho các thay đổi kiểu cách hệ thống",
         "Description[zh_CN]": "动画过渡系统风格更改",
         "Description[zh_TW]": "為系統風格變化使用動畫效果",
@@ -104,6 +105,7 @@
         "Name[tr]": "Değişiklikleri Harmanla",
         "Name[ug]": "ئارىلاش ئۆزگىرىش",
         "Name[uk]": "Злиття змін",
+        "Name[uz]": "Özgarişlarni uyğunlaştiriş",
         "Name[vi]": "Pha trộn các thay đổi",
         "Name[zh_CN]": "平滑过渡更改",
         "Name[zh_TW]": "混合變化"

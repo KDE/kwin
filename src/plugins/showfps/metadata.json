@@ -50,6 +50,7 @@
         "Description[tr]": "KWin başarımını pencerenin bir köşesinde görüntüle",
         "Description[ug]": "ئېكران بۇلۇڭىدا KWin نىڭ ئۈنۈم سانلىق مەلۇماتىنى كۆرسىتىدۇ",
         "Description[uk]": "Показ параметра швидкодії KWin (частоти кадрів) у куті екрана",
+        "Description[uz]": "Ekran burçagida KWin unumdorligini körsatiş",
         "Description[vi]": "Hiện hiệu suất hoạt động của KWin ở góc màn hình",
         "Description[zh_CN]": "在屏幕一角显示 KWin 的每秒帧数图表",
         "Description[zh_TW]": "在螢幕角落顯示 KWin 的效能資訊",
@@ -104,6 +105,7 @@
         "Name[tr]": "FPS’yi Göster",
         "Name[ug]": "FPS نى كۆرسەت",
         "Name[uk]": "Показ частоти кадрів",
+        "Name[uz]": "FPS ni körsatiş",
         "Name[vi]": "Hiện FPS",
         "Name[zh_CN]": "显示每秒帧数",
         "Name[zh_TW]": "顯示 FPS"

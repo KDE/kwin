@@ -45,6 +45,7 @@
         "Description[tr]": "Pencere küçük görsellerini ekranın kenarında görüntüle; klavye kısayoluyla etkinleştirilir",
         "Description[ug]": "ئېكران گىرۋىكىدە كۆزنەكنىڭ كىچىك سۈرىتىنى كۆرسىتىدۇ؛ ھەرپتاختا تېزلەتمىسىدە ئاكتىپلىنىدۇ",
         "Description[uk]": "Показ мініатюр вікон при наведенні на край екрана; активується клавіатурним скороченням",
+        "Description[uz]": "Ekran çetida oyna eskizlarini körsatiş; klaviatura tezkor tugmasi bilan faollaştiriladi",
         "Description[zh_CN]": "在屏幕边缘显示窗口缩略图；使用键盘快捷键激活",
         "Description[zh_TW]": "在螢幕邊緣顯示視窗縮圖——需要用鍵盤快捷鍵觸發",
         "EnabledByDefault": false,
@@ -98,6 +99,7 @@
         "Name[tr]": "Küçük Görsel Kenarda",
         "Name[ug]": "كىچىك سۈرەت يانى",
         "Name[uk]": "Мініатюри збоку",
+        "Name[uz]": "Eskiz çetda",
         "Name[vi]": "Hình nhỏ ở cạnh",
         "Name[zh_CN]": "缩略图置边",
         "Name[zh_TW]": "在一旁的縮圖"

@@ -53,6 +53,7 @@
                 "Name[tr]": "Luboš Luňák, Kai Uwe Broulik, Martin Gräßlin",
                 "Name[ug]": "Lubos Lunak, Kai Uwe Broulik, Martin Gräßlin",
                 "Name[uk]": "Lubos Lunak, Kai Uwe Broulik, Martin Gräßlin",
+                "Name[uz]": "Lubos Lunak, Kai Uwe Broulik, Martin Gräßlin",
                 "Name[vi]": "Lubos Lunak, Kai Uwe Broulik, Martin Gräßlin",
                 "Name[zh_CN]": "Lubos Lunak, Kai Uwe Broulik, Martin Gräßlin",
                 "Name[zh_TW]": "Lubos Lunak, Kai Uwe Broulik, Martin Gräßlin"
@@ -97,6 +98,7 @@
         "Description[tr]": "Oturum açarken masaüstüne solarak geçiş yap",
         "Description[ug]": "تىزىمغا كىرگەندە سۇسلىشىپ ئۈستەلئۈستىگە كىرىدۇ",
         "Description[uk]": "Висвітлення стільниці під час входу",
+        "Description[uz]": "Tizimga kirişda iş stoliga asta-sekin ötiş",
         "Description[zh_CN]": "登录时平滑过渡到桌面",
         "Description[zh_TW]": "登入時淡入桌面",
         "EnabledByDefault": true,
@@ -151,6 +153,7 @@
         "Name[tr]": "Oturumu Aç",
         "Name[ug]": "تىزىمغا كىر",
         "Name[uk]": "Вхід",
+        "Name[uz]": "Kiriş",
         "Name[vi]": "Đăng nhập",
         "Name[zh_CN]": "登录渐变动画",
         "Name[zh_TW]": "登入"

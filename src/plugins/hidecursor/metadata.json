@@ -48,6 +48,7 @@
         "Description[tr]": "Hareketsizlikte veya klavye girişinde fare imlecini gizle",
         "Description[ug]": "مەشغۇلات يوق ياكى ھەرپتاختىدا كىرگۈزگەندە نىشانلىغۇچنى يوشۇرىدۇ",
         "Description[uk]": "Приховати вказівник миші при бездіяльності або введенні з клавіатури",
+        "Description[uz]": "Harakatsizlikda yoki klaviatura orqali kiritilganda siçqonça kursorini yaşiriş",
         "Description[zh_CN]": "闲置或者键盘输入时隐藏鼠标光标",
         "Description[zh_TW]": "在沒有動作或是有鍵盤輸入時隱藏滑鼠游標",
         "EnabledByDefault": false,
@@ -100,6 +101,7 @@
         "Name[tr]": "İmleci Gizle",
         "Name[ug]": "نۇربەلگىسىنى يوشۇر",
         "Name[uk]": "Приховувати вказівник",
+        "Name[uz]": "Kursorni yaşiriş",
         "Name[zh_CN]": "隐藏光标",
         "Name[zh_TW]": "隱藏游標"
     },

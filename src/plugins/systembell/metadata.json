@@ -47,6 +47,7 @@
         "Description[tr]": "Zili çalar",
         "Description[ug]": "سىستېما قوڭغۇرىقىنى تەمىنلەيدۇ",
         "Description[uk]": "Надає сигнал",
+        "Description[uz]": "Qönğiroqni taʼminlaydi",
         "Description[zh_CN]": "提供系统提示",
         "Description[zh_TW]": "提供系統響鈴",
         "EnabledByDefault": true,
@@ -97,6 +98,7 @@
         "Name[tr]": "Sistem Zili",
         "Name[ug]": "سىستېما قوڭغۇراق",
         "Name[uk]": "Системний дзвінок",
+        "Name[uz]": "Tizim qönğiroği",
         "Name[zh_CN]": "系统提示",
         "Name[zh_TW]": "系統響鈴"
     },

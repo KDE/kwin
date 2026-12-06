@@ -50,6 +50,7 @@
         "Description[tr]": "Pencereler taşınırken onları deforme et",
         "Description[ug]": "كۆزنەك يۆتكەلگەندە ئۆزگىرىش ئۈنۈمىنى كۆرسىتىدۇ",
         "Description[uk]": "Деформація вікон під час їхнього пересування",
+        "Description[uz]": "Oynalar harakatlanayotganda ularni deformatsiya qiliş",
         "Description[vi]": "Làm méo các cửa sổ khi chúng di chuyển",
         "Description[zh_CN]": "窗口被移动时会呈现惯性晃动特效",
         "Description[zh_TW]": "移動視窗時讓它們變形",
@@ -105,6 +106,7 @@
         "Name[tr]": "Oynak Pencereler",
         "Name[ug]": "تەۋرەنگەن كۆزنەك",
         "Name[uk]": "Желейні вікна",
+        "Name[uz]": "Tebranuvçi oynalar",
         "Name[vi]": "Cửa sổ lắc lư",
         "Name[zh_CN]": "窗口惯性晃动",
         "Name[zh_TW]": "擺動視窗"
