@@ -176,10 +176,14 @@ FocusScope {
             return false;
         }
         let newIndex = y * container.columns + x;
+        const heap = allDesktopHeaps.itemAt(newIndex);
+        if (!heap) {
+            return false;
+        }
 
-        KWinComponents.SceneView.currentDesktop = allDesktopHeaps.itemAt(newIndex).desktop;
-        allDesktopHeaps.itemAt(newIndex).nestedHeap.focus = true
-        allDesktopHeaps.itemAt(newIndex).selectLastItem(invertedDirection);
+        KWinComponents.SceneView.currentDesktop = heap.desktop;
+        heap.nestedHeap.focus = true;
+        heap.selectLastItem(invertedDirection);
         return true;
     }
 
