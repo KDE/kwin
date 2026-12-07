@@ -251,7 +251,7 @@ SceneView *SurfaceItemWayland::primaryView() const
     uint64_t currentPixels = 0;
     SceneView *current = nullptr;
     const auto views = scene()->sceneViews();
-    for (SceneView *view : views) {
+    for (SceneView *view : views | std::views::filter(&SceneView::backendOutput)) {
         const Rect local = view->mapToDeviceCoordinates(mapToView(rect(), view)).rounded() & view->deviceRect();
         if (local.isEmpty()) {
             continue;
