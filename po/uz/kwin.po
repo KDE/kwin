@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:03+0000\n"
+"POT-Creation-Date: 2026-12-07 01:08+0000\n"
 "PO-Revision-Date: 2026-11-21 20:08+0500\n"
 "Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
 "Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
@@ -2561,25 +2561,25 @@ msgstr "Virtual iş stolini qöşiş"
 msgid "Virtual Desktop limit reached"
 msgstr "Virtual iş stollari çegarasiga yetdi"
 
-#: plugins/overview/Main.qml:429
+#: plugins/overview/Main.qml:433
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "Körsatiş uçun boşqa virtual iş stollari yöq"
 
-#: plugins/overview/Main.qml:435
+#: plugins/overview/Main.qml:439
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "Virtual iş stolini qöşiş"
 
-#: plugins/overview/Main.qml:442
+#: plugins/overview/Main.qml:446
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "Virtual iş stollarini sozlaş…"
 
-#: plugins/overview/Main.qml:793
+#: plugins/overview/Main.qml:797
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching windows"

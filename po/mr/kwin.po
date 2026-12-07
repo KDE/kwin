@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:03+0000\n"
+"POT-Creation-Date: 2026-12-07 01:08+0000\n"
 "PO-Revision-Date: 2013-02-24 11:33+0530\n"
 "Last-Translator: Chetan Khona <chetan@kompkin.com>\n"
 "Language-Team: Marathi <kde-i18n-doc@kde.org>\n"
@@ -2562,14 +2562,14 @@ msgstr "नवीन डेस्कटॉप (&N)"
 msgid "Virtual Desktop limit reached"
 msgstr "नवीन डेस्कटॉप (&N)"
 
-#: plugins/overview/Main.qml:429
+#: plugins/overview/Main.qml:433
 #, fuzzy, kde-format
 #| msgid "Move To &Desktop"
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "डेस्कटॉप वर जा (&D)"
 
-#: plugins/overview/Main.qml:435
+#: plugins/overview/Main.qml:439
 #, fuzzy, kde-format
 #| msgctxt "Create a new desktop and move there the window"
 #| msgid "&New Desktop"
@@ -2577,14 +2577,14 @@ msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "नवीन डेस्कटॉप (&N)"
 
-#: plugins/overview/Main.qml:442
+#: plugins/overview/Main.qml:446
 #, fuzzy, kde-format
 #| msgid "Move To &Desktop"
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "डेस्कटॉप वर जा (&D)"
 
-#: plugins/overview/Main.qml:793
+#: plugins/overview/Main.qml:797
 #, fuzzy, kde-format
 #| msgid "Moving windows:"
 msgctxt "@info:placeholder"

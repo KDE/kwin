@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:03+0000\n"
+"POT-Creation-Date: 2026-12-07 01:08+0000\n"
 "PO-Revision-Date: 2009-01-06 03:15+0200\n"
 "Last-Translator: Omer Ensari <oensari@gmail.com>\n"
 "Language-Team: Kurdish <gnu-ku-wergerandin at lists dot sourceforge dot "
@@ -2552,28 +2552,28 @@ msgstr "Izxere ya Sermasê Nîşan Bide"
 msgid "Virtual Desktop limit reached"
 msgstr "Izxere ya Sermasê Nîşan Bide"
 
-#: plugins/overview/Main.qml:429
+#: plugins/overview/Main.qml:433
 #, fuzzy, kde-format
 #| msgid "To &Desktop"
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "Jê &Sermasê re"
 
-#: plugins/overview/Main.qml:435
+#: plugins/overview/Main.qml:439
 #, fuzzy, kde-format
 #| msgid "Show Desktop Grid"
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "Izxere ya Sermasê Nîşan Bide"
 
-#: plugins/overview/Main.qml:442
+#: plugins/overview/Main.qml:446
 #, fuzzy, kde-format
 #| msgid "Configur&e Window Behavior..."
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "Tevgera Paceyê Veavabek&e..."
 
-#: plugins/overview/Main.qml:793
+#: plugins/overview/Main.qml:797
 #, fuzzy, kde-format
 #| msgid "Number of windows:"
 msgctxt "@info:placeholder"

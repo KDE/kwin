@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:03+0000\n"
+"POT-Creation-Date: 2026-12-07 01:08+0000\n"
 "PO-Revision-Date: 2009-01-09 21:22-0800\n"
 "Last-Translator: Deepayan Sarkar <deepayan.sarkar@gmail.com>\n"
 "Language-Team: en_US <kde-translation@bengalinux.org>\n"
@@ -2611,28 +2611,28 @@ msgstr "ডেস্কটপ গ্রিড দেখাও"
 msgid "Virtual Desktop limit reached"
 msgstr "ডেস্কটপ গ্রিড দেখাও"
 
-#: plugins/overview/Main.qml:429
+#: plugins/overview/Main.qml:433
 #, fuzzy, kde-format
 #| msgid "To &Desktop"
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "ডেস্ক&টপে পাঠাও"
 
-#: plugins/overview/Main.qml:435
+#: plugins/overview/Main.qml:439
 #, fuzzy, kde-format
 #| msgid "Show Desktop Grid"
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "ডেস্কটপ গ্রিড দেখাও"
 
-#: plugins/overview/Main.qml:442
+#: plugins/overview/Main.qml:446
 #, fuzzy, kde-format
 #| msgid "Configur&e Window Behavior..."
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "উইণ্ডোর ব্যবহার কনফিগা&র কর..."
 
-#: plugins/overview/Main.qml:793
+#: plugins/overview/Main.qml:797
 #, fuzzy, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching windows"

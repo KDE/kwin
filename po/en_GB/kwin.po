@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:03+0000\n"
+"POT-Creation-Date: 2026-12-07 01:08+0000\n"
 "PO-Revision-Date: 2024-10-18 17:18+0100\n"
 "Last-Translator: Steve Allewell <steve.allewell@gmail.com>\n"
 "Language-Team: British English\n"
@@ -2621,25 +2621,25 @@ msgstr "Add Virtual Desktop"
 msgid "Virtual Desktop limit reached"
 msgstr "Add Virtual Desktop"
 
-#: plugins/overview/Main.qml:429
+#: plugins/overview/Main.qml:433
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "No other Virtual Desktops to show"
 
-#: plugins/overview/Main.qml:435
+#: plugins/overview/Main.qml:439
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "Add Virtual Desktop"
 
-#: plugins/overview/Main.qml:442
+#: plugins/overview/Main.qml:446
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "Configure Virtual Desktops…"
 
-#: plugins/overview/Main.qml:793
+#: plugins/overview/Main.qml:797
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching windows"

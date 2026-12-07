@@ -1,5 +1,5 @@
 # translation of kwin.po to
-# Version: $Revision: 1755070 $
+# Version: $Revision: 1755288 $
 # translation of kwin.po to Polish
 # translation of kwin.po to
 # SPDX-FileCopyrightText: 2011-2026 Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>
@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:03+0000\n"
+"POT-Creation-Date: 2026-12-07 01:08+0000\n"
 "PO-Revision-Date: 2026-11-28 11:26+0100\n"
 "Last-Translator: Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>\n"
 "Language-Team: pl\n"
@@ -2580,25 +2580,25 @@ msgstr "Dodaj wirtualny pulpit"
 msgid "Virtual Desktop limit reached"
 msgstr "Osiągnięto granicę pulpitu wirtualnego"
 
-#: plugins/overview/Main.qml:429
+#: plugins/overview/Main.qml:433
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "Nie ma już żadnego pulpitu wirtualnego do pokazania"
 
-#: plugins/overview/Main.qml:435
+#: plugins/overview/Main.qml:439
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "Dodaj wirtualny pulpit"
 
-#: plugins/overview/Main.qml:442
+#: plugins/overview/Main.qml:446
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "Ustawienia pulpitów wirtualnych..."
 
-#: plugins/overview/Main.qml:793
+#: plugins/overview/Main.qml:797
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching windows"

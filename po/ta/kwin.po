@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:03+0000\n"
+"POT-Creation-Date: 2026-12-07 01:08+0000\n"
 "PO-Revision-Date: 2026-05-10 16:23+0530\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-l10n-ta@kde.org>\n"
@@ -2573,25 +2573,25 @@ msgstr "மெய்நிகர் பணிமேடையைச் சேர�
 msgid "Virtual Desktop limit reached"
 msgstr "மெய்நிகர் பணிமேடை வரம்பு அடையப்பட்டுள்ளது"
 
-#: plugins/overview/Main.qml:429
+#: plugins/overview/Main.qml:433
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "காட்டுவதற்கு வேறு மெய்நிகர் பணிமேடை இல்லை"
 
-#: plugins/overview/Main.qml:435
+#: plugins/overview/Main.qml:439
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "மெய்நிகர் பணிமேடையைச் சேர்"
 
-#: plugins/overview/Main.qml:442
+#: plugins/overview/Main.qml:446
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "மெய்நிகர் பணிமேடைகளை அமை…"
 
-#: plugins/overview/Main.qml:793
+#: plugins/overview/Main.qml:797
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching windows"

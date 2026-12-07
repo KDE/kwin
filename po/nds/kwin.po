@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:03+0000\n"
+"POT-Creation-Date: 2026-12-07 01:08+0000\n"
 "PO-Revision-Date: 2014-08-21 16:21+0200\n"
 "Last-Translator: Sönke Dibbern <s_dibbern@web.de>\n"
 "Language-Team: Low Saxon <kde-i18n-nds@kde.org>\n"
@@ -2651,14 +2651,14 @@ msgstr "&Nieg Schriefdisch"
 msgid "Virtual Desktop limit reached"
 msgstr "&Nieg Schriefdisch"
 
-#: plugins/overview/Main.qml:429
+#: plugins/overview/Main.qml:433
 #, fuzzy, kde-format
 #| msgid "Move To &Desktop"
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "Na Schrie&fdisch verschuven"
 
-#: plugins/overview/Main.qml:435
+#: plugins/overview/Main.qml:439
 #, fuzzy, kde-format
 #| msgctxt "Create a new desktop and move there the window"
 #| msgid "&New Desktop"
@@ -2666,14 +2666,14 @@ msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "&Nieg Schriefdisch"
 
-#: plugins/overview/Main.qml:442
+#: plugins/overview/Main.qml:446
 #, fuzzy, kde-format
 #| msgid "Configur&e Window Behavior..."
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "Finsterbedr&egen instellen..."
 
-#: plugins/overview/Main.qml:793
+#: plugins/overview/Main.qml:797
 #, fuzzy, kde-format
 #| msgid "Moving windows:"
 msgctxt "@info:placeholder"

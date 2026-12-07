@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:03+0000\n"
+"POT-Creation-Date: 2026-12-07 01:08+0000\n"
 "PO-Revision-Date: 2010-01-30 17:37+0100\n"
 "Last-Translator: Bozidar Proevski <bobibobi@freemail.com.mk>\n"
 "Language-Team: Macedonian <mkde-l10n@lists.sourceforge.net>\n"
@@ -2630,28 +2630,28 @@ msgstr "Прикажи раб. површина"
 msgid "Virtual Desktop limit reached"
 msgstr "Прикажи раб. површина"
 
-#: plugins/overview/Main.qml:429
+#: plugins/overview/Main.qml:433
 #, fuzzy, kde-format
 #| msgid "To &Desktop"
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "К&он површина"
 
-#: plugins/overview/Main.qml:435
+#: plugins/overview/Main.qml:439
 #, fuzzy, kde-format
 #| msgid "Show Desktop"
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "Прикажи раб. површина"
 
-#: plugins/overview/Main.qml:442
+#: plugins/overview/Main.qml:446
 #, fuzzy, kde-format
 #| msgid "Configur&e Window Behavior..."
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "&Конфигурирај однесување..."
 
-#: plugins/overview/Main.qml:793
+#: plugins/overview/Main.qml:797
 #, fuzzy, kde-format
 #| msgid "Moving windows:"
 msgctxt "@info:placeholder"

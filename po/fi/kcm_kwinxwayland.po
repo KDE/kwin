@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 09:52+0000\n"
-"PO-Revision-Date: 2026-08-25 15:06+0300\n"
+"PO-Revision-Date: 2026-11-06 19:36+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -167,24 +167,19 @@ msgid "Applications allowed to control the pointer and keyboard"
 msgstr "Sovellukset, joiden sallitaan hallita osoitinta ja näppäimistöä"
 
 #: ui/main.qml:165
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "See Allowed Applications…"
+#, kde-format
 msgctxt "@action:button"
 msgid "See Denied Applications…"
-msgstr "Näytä sallitut sovellukset…"
+msgstr "Näytä estetyt sovellukset…"
 
 #: ui/main.qml:169
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "@title:window title of the page opened by the 'See allowed applications' "
-#| "button"
-#| msgid "Applications allowed to control the pointer and keyboard"
+#, kde-format
 msgctxt ""
 "@title:window title of the page opened by the 'See denied applications' "
 "button"
 msgid "Applications never allowed to control the pointer and keyboard"
-msgstr "Sovellukset, joiden sallitaan hallita osoitinta ja näppäimistöä"
+msgstr ""
+"Sovellukset, joiden ei koskaan sallita hallita osoitinta ja näppäimistöä"
 
 #: ui/main.qml:178
 #, kde-format

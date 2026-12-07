@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:03+0000\n"
+"POT-Creation-Date: 2026-12-07 01:08+0000\n"
 "PO-Revision-Date: 2026-10-05 21:52+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -2535,25 +2535,25 @@ msgstr "가상 바탕 화면 추가"
 msgid "Virtual Desktop limit reached"
 msgstr "가상 바탕 화면 한계에 도달함"
 
-#: plugins/overview/Main.qml:429
+#: plugins/overview/Main.qml:433
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "표시할 다른 가상 바탕 화면이 없음"
 
-#: plugins/overview/Main.qml:435
+#: plugins/overview/Main.qml:439
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "가상 바탕 화면 추가"
 
-#: plugins/overview/Main.qml:442
+#: plugins/overview/Main.qml:446
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "가상 바탕 화면 설정..."
 
-#: plugins/overview/Main.qml:793
+#: plugins/overview/Main.qml:797
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching windows"

@@ -15,8 +15,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:03+0000\n"
-"PO-Revision-Date: 2026-10-05 15:29+0300\n"
+"POT-Creation-Date: 2026-12-07 01:08+0000\n"
+"PO-Revision-Date: 2026-11-06 19:40+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -1880,25 +1880,15 @@ msgid "<application>%1</application> is asking to control input devices"
 msgstr "<application>%1</application> pyytää hallita syötelaitteita"
 
 #: plugins/eis/eisprompter.cpp:64
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "@option:check, %1 is the application name. This option always allow apps "
-#| "claiming to be a given application name to control input devices"
-#| msgid "Always allow apps claiming to be %1"
+#, kde-format
 msgctxt ""
 "@option:check, %1 is the application name. This option remembers the "
 "selection for apps claiming to be a given application name"
 msgid "Remember for apps claiming to be %1"
-msgstr "Salli aina sovellukset, jotka esittävät olevansa %1"
+msgstr "Muista sovelluksille, jotka väittävät olevansa %1"
 
 #: plugins/eis/eisprompter.cpp:66
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info:tooltip"
-#| msgid ""
-#| "Identities of legacy X11 apps cannot be verified. Any app claiming to be "
-#| "<application>%1</application> will be able to control input devices. You "
-#| "can revoke this permission later on <application>System Settings</"
-#| "application>’ “Legacy X11 App Support” page."
+#, kde-kuit-format
 msgctxt "@info:tooltip"
 msgid ""
 "Identities of legacy X11 apps cannot be verified. If permitted any app "
@@ -2517,6 +2507,10 @@ msgid ""
 "temporarily active.\n"
 "            "
 msgstr ""
+"\n"
+"                Määrittää päivän ja kellonajan, jolloin yövalon on oltava "
+"tilapäisesti aktiivinen.\n"
+"            "
 
 #. i18n: ectx: label, entry (ActivatedManual), group (NightLight)
 #: plugins/nightlight/nightlightstate.kcfg:28
@@ -2526,6 +2520,9 @@ msgid ""
 "                Night Light is activated until manually disabled.\n"
 "            "
 msgstr ""
+"\n"
+"                Yövalo on aktiivinen, kunnes käyttäjä poistaa sen käytöstä.\n"
+"            "
 
 #. i18n: ectx: label, entry (DeactivatedUntil), group (NightLight)
 #: plugins/nightlight/nightlightstate.kcfg:35
@@ -2536,6 +2533,10 @@ msgid ""
 "temporarily inactive.\n"
 "            "
 msgstr ""
+"\n"
+"                Määrittää päivän ja kellonajan, johon asti yövalon on oltava "
+"tilapäisesti passiivinen.\n"
+"            "
 
 #. i18n: ectx: label, entry (DeactivatedManual), group (NightLight)
 #: plugins/nightlight/nightlightstate.kcfg:42
@@ -2545,6 +2546,9 @@ msgid ""
 "                Night Light is suspended until manually turned back on.\n"
 "            "
 msgstr ""
+"\n"
+"                Yövalo on keskeytetty, kunnes käyttäjä ottaa sen käyttöön.\n"
+"            "
 
 #: plugins/outputlocator/outputlocator.cpp:26
 #, kde-format
@@ -2567,25 +2571,25 @@ msgstr "Lisää virtuaalityöpöytä"
 msgid "Virtual Desktop limit reached"
 msgstr "Virtuaalityöpöytien määrän rajoitus saavutettu"
 
-#: plugins/overview/Main.qml:429
+#: plugins/overview/Main.qml:433
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "Ei muita virtuaalityöpöytiä"
 
-#: plugins/overview/Main.qml:435
+#: plugins/overview/Main.qml:439
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "Lisää virtuaalityöpöytä"
 
-#: plugins/overview/Main.qml:442
+#: plugins/overview/Main.qml:446
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "Virtuaalityöpöytäasetukset…"
 
-#: plugins/overview/Main.qml:793
+#: plugins/overview/Main.qml:797
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching windows"
@@ -3133,7 +3137,8 @@ msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_WobblynessLevel)
 #: plugins/wobblywindows/wobblywindows_config.ui:225
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Custom"
 msgid "Custom"
 msgstr "Mukautettu"
 
@@ -4412,10 +4417,9 @@ msgid "More displays are enabled than are supported by the graphics card."
 msgstr "Käytössä on enemmän värejä kuin näytönohjain tukee."
 
 #: wayland/outputmanagement_v2.cpp:750
-#, fuzzy, kde-format
-#| msgid "The driver rejected the output configuration"
+#, kde-format
 msgid "The driver rejected the output configuration: %1"
-msgstr "Ajuri hylkäsi ulostulomäärityksen"
+msgstr "Ajuri hylkäsi ulostulomäärityksen: %1"
 
 #: window.cpp:3185
 #, kde-format
