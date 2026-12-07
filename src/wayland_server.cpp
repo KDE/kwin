@@ -18,6 +18,7 @@
 #include "core/outputbackend.h"
 #include "core/renderdevice.h"
 #include "core/session.h"
+#include "effect/effect.h"
 #include "idle_inhibition.h"
 #include "inputpanelv1integration.h"
 #include "layershellv1integration.h"
@@ -640,7 +641,50 @@ void WaylandServer::initScreenLocker()
         ScreenLocker::KSldApp::self()->setWaylandFd(-1);
     });
 
-    connect(screenLockerApp, &ScreenLocker::KSldApp::lockStateChanged, this, &WaylandServer::lockStateChanged);
+    m_screenLockFadeTimer.setSingleShot(true);
+    connect(&m_screenLockFadeTimer, &QTimer::timeout, this, [this]() {
+        if (m_screenLockFading) {
+            m_screenLockFading = false;
+            m_screenLockFadeInhibitor.reset();
+            Q_EMIT screenLockFadingChanged();
+        }
+    });
+    connect(screenLockerApp, &ScreenLocker::KSldApp::lockStateChanged, this, [this]() {
+        const bool locked = isScreenLocked();
+
+        // Only animate when the user would actually see it.
+        // TODO WaylandCompositor::isActive?
+        const bool dpmsOff = workspace() && workspace()->dpmsState() == Workspace::DpmsState::Off;
+        const auto fadeDuration = Effect::animationTime(std::chrono::milliseconds(150));
+        if (locked && !dpmsOff && fadeDuration.count() > 0) {
+            m_screenLockFading = true;
+            // Wait for the lock screen window(s) to appear before starting the fade timer.
+            // TODO Could the window come up before the lockState changes, i.e. could we miss this signal?
+            m_screenLockFadeWindowAddedConnection = connect(this, &WaylandServer::windowAdded, this, [this, fadeDuration](KWin::Window *window) {
+                if (window->isLockScreen()) {
+                    Q_ASSERT(m_screenLockFading);
+                    // Restarting timer as in multi-screen environment, there will be more than one window.
+                    // TODO Does this need a fallback in case the lock screen brings no window up (would be pretty broken then either way).
+                    m_screenLockFadeTimer.start(fadeDuration);
+                }
+            });
+
+            m_screenLockFadeInhibitor = kwinApp()->session()->delaySleep(QStringLiteral("locking screen"));
+            Q_EMIT screenLockFadingChanged();
+        } else {
+            if (m_screenLockFadeWindowAddedConnection) {
+                QObject::disconnect(m_screenLockFadeWindowAddedConnection);
+                m_screenLockFadeWindowAddedConnection = {};
+            }
+            m_screenLockFadeTimer.stop();
+            m_screenLockFadeInhibitor.reset();
+            if (m_screenLockFading) {
+                m_screenLockFading = false;
+                Q_EMIT screenLockFadingChanged();
+            }
+        }
+        Q_EMIT lockStateChanged();
+    });
 
     ScreenLocker::KSldApp::self()->initialize();
 
@@ -772,6 +816,15 @@ bool WaylandServer::isScreenLocked() const
         return false;
     }
     return ScreenLocker::KSldApp::self()->lockState() == ScreenLocker::KSldApp::Locked;
+#else
+    return false;
+#endif
+}
+
+bool WaylandServer::isScreenLockFading() const
+{
+#if KWIN_BUILD_SCREENLOCKER
+    return m_screenLockFading;
 #else
     return false;
 #endif
