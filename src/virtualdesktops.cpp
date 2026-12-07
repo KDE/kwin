@@ -767,16 +767,16 @@ void VirtualDesktopManager::initShortcuts()
 {
     initSwitchToShortcuts();
 
-    QAction *nextDesktopAction = addAction(QStringLiteral("Switch to Next Desktop"), i18n("Switch to Next Desktop"), QKeySequence(), &VirtualDesktopManager::slotNext);
-    QAction *previousDesktopAction = addAction(QStringLiteral("Switch to Previous Desktop"), i18n("Switch to Previous Desktop"), QKeySequence(), &VirtualDesktopManager::slotPrevious);
+    QAction *nextDesktopAction = addAction(QStringLiteral("Switch to Next Desktop"), i18n("Switch to Next Desktop"), QList<QKeySequence>{}, &VirtualDesktopManager::slotNext);
+    QAction *previousDesktopAction = addAction(QStringLiteral("Switch to Previous Desktop"), i18n("Switch to Previous Desktop"), QList<QKeySequence>{}, &VirtualDesktopManager::slotPrevious);
 
     KGlobalAccel::setInverseShortcutActions(nextDesktopAction, previousDesktopAction);
 
     // shortcuts / gestures
-    QAction *rightAction = addAction(QStringLiteral("Switch One Desktop to the Right"), i18n("Switch One Desktop to the Right"), QKeySequence(Qt::CTRL | Qt::META | Qt::Key_Right), &VirtualDesktopManager::slotRight, &m_switchRightGesture);
-    QAction *leftAction = addAction(QStringLiteral("Switch One Desktop to the Left"), i18n("Switch One Desktop to the Left"), QKeySequence(Qt::CTRL | Qt::META | Qt::Key_Left), &VirtualDesktopManager::slotLeft, m_switchLeftGesture);
-    QAction *upAction = addAction(QStringLiteral("Switch One Desktop Up"), i18n("Switch One Desktop Up"), QKeySequence(Qt::CTRL | Qt::META | Qt::Key_Up), &VirtualDesktopManager::slotUp, m_switchUpGesture);
-    QAction *downAction = addAction(QStringLiteral("Switch One Desktop Down"), i18n("Switch One Desktop Down"), QKeySequence(Qt::CTRL | Qt::META | Qt::Key_Down), &VirtualDesktopManager::slotDown, &m_switchDownGesture);
+    QAction *rightAction = addAction(QStringLiteral("Switch One Desktop to the Right"), i18n("Switch One Desktop to the Right"), {{Qt::CTRL | Qt::META | Qt::Key_Right}}, &VirtualDesktopManager::slotRight, &m_switchRightGesture);
+    QAction *leftAction = addAction(QStringLiteral("Switch One Desktop to the Left"), i18n("Switch One Desktop to the Left"), {{Qt::CTRL | Qt::META | Qt::Key_Left}}, &VirtualDesktopManager::slotLeft, &m_switchLeftGesture);
+    QAction *upAction = addAction(QStringLiteral("Switch One Desktop Up"), i18n("Switch One Desktop Up"), {{Qt::CTRL | Qt::META | Qt::Key_Up}}, &VirtualDesktopManager::slotUp, &m_switchUpGesture);
+    QAction *downAction = addAction(QStringLiteral("Switch One Desktop Down"), i18n("Switch One Desktop Down"), {{Qt::CTRL | Qt::META | Qt::Key_Down}}, &VirtualDesktopManager::slotDown, &m_switchDownGesture);
 
     KGlobalAccel::setInverseShortcutActions(rightAction, leftAction);
     KGlobalAccel::setInverseShortcutActions(upAction, downAction);
@@ -878,13 +878,13 @@ void VirtualDesktopManager::initSwitchToShortcuts()
     const QString toDesktop = QStringLiteral("Switch to Desktop %1");
     const KLocalizedString toDesktopLabel = ki18n("Switch to Desktop %1");
     // TODO Plasma 7: Remove Ctrl keybindings
-    addAction(toDesktop, toDesktopLabel, 1, QList<QKeySequence>{QKeySequence(Qt::META | Qt::Key_F1), QKeySequence(Qt::CTRL | Qt::Key_F1)}, &VirtualDesktopManager::slotSwitchTo);
-    addAction(toDesktop, toDesktopLabel, 2, QList<QKeySequence>{QKeySequence(Qt::META | Qt::Key_F2), QKeySequence(Qt::CTRL | Qt::Key_F2)}, &VirtualDesktopManager::slotSwitchTo);
-    addAction(toDesktop, toDesktopLabel, 3, QList<QKeySequence>{QKeySequence(Qt::META | Qt::Key_F3), QKeySequence(Qt::CTRL | Qt::Key_F3)}, &VirtualDesktopManager::slotSwitchTo);
-    addAction(toDesktop, toDesktopLabel, 4, QList<QKeySequence>{QKeySequence(Qt::META | Qt::Key_F4), QKeySequence(Qt::CTRL | Qt::Key_F4)}, &VirtualDesktopManager::slotSwitchTo);
+    addActionWithValue(toDesktop, toDesktopLabel, 1, {{Qt::META | Qt::Key_F1}, {Qt::CTRL | Qt::Key_F1}}, &VirtualDesktopManager::slotSwitchTo);
+    addActionWithValue(toDesktop, toDesktopLabel, 2, {{Qt::META | Qt::Key_F2}, {Qt::CTRL | Qt::Key_F2}}, &VirtualDesktopManager::slotSwitchTo);
+    addActionWithValue(toDesktop, toDesktopLabel, 3, {{Qt::META | Qt::Key_F3}, {Qt::CTRL | Qt::Key_F3}}, &VirtualDesktopManager::slotSwitchTo);
+    addActionWithValue(toDesktop, toDesktopLabel, 4, {{Qt::META | Qt::Key_F4}, {Qt::CTRL | Qt::Key_F4}}, &VirtualDesktopManager::slotSwitchTo);
 
     for (uint i = 5; i <= maximum(); ++i) {
-        addAction(toDesktop, toDesktopLabel, i, QKeySequence(), &VirtualDesktopManager::slotSwitchTo);
+        addActionWithValue(toDesktop, toDesktopLabel, i, QList<QKeySequence>{}, &VirtualDesktopManager::slotSwitchTo);
     }
 }
 
@@ -900,7 +900,7 @@ void VirtualDesktopManager::updateLegacyPlasmaVirtualDesktops(VirtualDesktop *ac
     }
 }
 
-QAction *VirtualDesktopManager::addAction(const QString &name, const KLocalizedString &label, uint value, const QList<QKeySequence> &key, void (VirtualDesktopManager::*slot)(), std::unique_ptr<ConfigurableGesture> *gestureToRegister)
+QAction *VirtualDesktopManager::addActionWithValue(const QString &name, const KLocalizedString &label, uint value, const QList<QKeySequence> &keys, void (VirtualDesktopManager::*slot)(), std::unique_ptr<ConfigurableGesture> *gestureToRegister)
 {
     QAction *a = new QAction(this);
     a->setProperty("componentName", QStringLiteral("kwin"));
@@ -910,17 +910,12 @@ QAction *VirtualDesktopManager::addAction(const QString &name, const KLocalizedS
     if (gestureToRegister) {
         *gestureToRegister = input()->registerGesture(a);
     }
-    KGlobalAccel::setGlobalShortcut(a, key);
+    KGlobalAccel::setGlobalShortcut(a, keys);
     connect(a, &QAction::triggered, this, slot);
     return a;
 }
 
-QAction *VirtualDesktopManager::addAction(const QString &name, const KLocalizedString &label, uint value, const QKeySequence &key, void (VirtualDesktopManager::*slot)(), std::unique_ptr<ConfigurableGesture> *gestureToRegister)
-{
-    return addAction(name, label, value, QList<QKeySequence>{key}, slot, gestureToRegister);
-}
-
-QAction *VirtualDesktopManager::addAction(const QString &name, const QString &label, const QKeySequence &key, void (VirtualDesktopManager::*slot)(), std::unique_ptr<ConfigurableGesture> *gestureToRegister)
+QAction *VirtualDesktopManager::addAction(const QString &name, const QString &label, const QList<QKeySequence> &keys, void (VirtualDesktopManager::*slot)(), std::unique_ptr<ConfigurableGesture> *gestureToRegister)
 {
     QAction *a = new QAction(this);
     a->setProperty("componentName", QStringLiteral("kwin"));
@@ -929,7 +924,7 @@ QAction *VirtualDesktopManager::addAction(const QString &name, const QString &la
     if (gestureToRegister) {
         *gestureToRegister = input()->registerGesture(a);
     }
-    KGlobalAccel::setGlobalShortcut(a, key);
+    KGlobalAccel::setGlobalShortcut(a, keys);
     connect(a, &QAction::triggered, this, slot);
     return a;
 }
