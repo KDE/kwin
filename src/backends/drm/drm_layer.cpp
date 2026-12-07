@@ -407,7 +407,7 @@ std::unique_ptr<DrmPipelineLayer::Surface> DrmPipelineLayer::createSurface(const
             return nullptr;
         }
         ret->importSwapchain = std::move(copy->swapchain);
-        renderModifiers = copy->importModifiers;
+        renderModifiers.intersect(copy->importModifiers);
     } else {
         renderModifiers.intersect(modifiers);
     }
