@@ -698,6 +698,8 @@ Q_SIGNALS:
     void focusedKeyboardSurfaceAboutToChange(KWin::SurfaceInterface *nextSurface);
 
 private:
+    void dropTargetDestroyed();
+
     std::unique_ptr<SeatInterfacePrivate> d;
     friend class SeatInterfacePrivate;
     friend class TouchPoint;
