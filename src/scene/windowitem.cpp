@@ -51,6 +51,7 @@ WindowItem::WindowItem(Window *window, Item *parent)
     connect(window, &Window::interactiveMoveResizeFinished, this, &WindowItem::updateVisibility);
     connect(window, &Window::outputChanged, this, &WindowItem::updateVisibility);
     connect(waylandServer(), &WaylandServer::lockStateChanged, this, &WindowItem::updateVisibility);
+    connect(waylandServer(), &WaylandServer::screenLockFadingChanged, this, &WindowItem::updateVisibility);
     connect(workspace(), &Workspace::currentActivityChanged, this, &WindowItem::updateVisibility);
     connect(workspace(), &Workspace::currentDesktopChanged, this, &WindowItem::updateVisibility);
     connect(workspace(), &Workspace::dpmsStateChanged, this, &WindowItem::updateVisibility);
@@ -163,7 +164,13 @@ bool WindowItem::computeVisibility() const
         return false;
     }
     if (waylandServer()->isScreenLocked()) {
-        return m_window->isLockScreen() || m_window->isInputMethod() || m_window->isLockScreenOverlay();
+        if (m_window->isLockScreen() || m_window->isInputMethod() || m_window->isLockScreenOverlay()) {
+            return true;
+        }
+        if (!waylandServer()->isScreenLockFading()) {
+            return false;
+        }
+        // During the lock fade-in, keep normal windows visible so the lock screen can animate over them.
     }
     // The window must remain visible during interactive/move resize, even if it's dragged to a desktop where it can't be due to window rules etc.
     if (m_window->isInteractiveResize() || m_window->isInteractiveMove()) {

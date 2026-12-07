@@ -14,6 +14,11 @@
 #include <QPointer>
 #include <QSet>
 
+#if KWIN_BUILD_SCREENLOCKER
+#include <QTimer>
+#include <memory>
+#endif
+
 namespace KWin
 {
 
@@ -185,6 +190,11 @@ public:
      */
     bool isScreenLocked() const;
 
+    /**
+     * @returns true while the lock screen is being faded in after locking.
+     */
+    bool isScreenLockFading() const;
+
     void initWorkspace();
 
     ClientConnection *xWaylandConnection() const;
@@ -234,6 +244,7 @@ Q_SIGNALS:
     void initialized();
     void foreignTransientChanged(KWin::SurfaceInterface *child);
     void lockStateChanged();
+    void screenLockFadingChanged();
 
 private:
     int createScreenLockerConnection();
@@ -270,6 +281,12 @@ private:
     InputMethodV1Interface *m_inputMethod = nullptr;
     QPointer<ClientConnection> m_inputMethodServerConnection;
     QPointer<ClientConnection> m_screenLockerClientConnection;
+#if KWIN_BUILD_SCREENLOCKER
+    QTimer m_screenLockFadeTimer;
+    std::shared_ptr<FileDescriptor> m_screenLockFadeInhibitor;
+    bool m_screenLockFading = false;
+    QMetaObject::Connection m_screenLockFadeWindowAddedConnection;
+#endif
     XdgForeignV2Interface *m_XdgForeign = nullptr;
     XdgActivationV1Integration *m_xdgActivationIntegration = nullptr;
 #if KWIN_BUILD_X11

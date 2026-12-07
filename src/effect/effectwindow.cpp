@@ -507,7 +507,7 @@ Tile *EffectWindow::tile() const
 
 bool EffectWindow::canBeAnimatedByPopupOpenCloseEffect() const
 {
-    if (isPopupWindow() || isAppletPopup() || isSplash() || isToolbar() || isOnScreenDisplay() || isAppletPopup() || isOutline()) {
+    if (isPopupWindow() || isAppletPopup() || isSplash() || isToolbar() || isOnScreenDisplay() || isAppletPopup() || isOutline() || isLockScreen()) {
         return true;
     }
 
