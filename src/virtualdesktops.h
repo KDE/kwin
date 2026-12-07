@@ -567,27 +567,22 @@ private:
      * @param name The name of the action to be created
      * @param label The localized name for the action to be created
      * @param value An additional value added to the label and to the created action
-     * @param key The global shortcut for the action
+     * @param keys The global shortcut(s) for the action
      * @param slot The slot to invoke when the action is triggered
      * @param gestureToRegister An optional ConfigurableGesture that triggers the action
      */
-    QAction *addAction(const QString &name, const KLocalizedString &label, uint value, const QKeySequence &key, void (VirtualDesktopManager::*slot)(), std::unique_ptr<ConfigurableGesture> *gestureToRegister = nullptr);
-
-    /**
-     * Same as above, but takes in multiple key sequences
-     */
-    QAction *addAction(const QString &name, const KLocalizedString &label, uint value, const QList<QKeySequence> &key, void (VirtualDesktopManager::*slot)(), std::unique_ptr<ConfigurableGesture> *gestureToRegister = nullptr);
+    QAction *addActionWithValue(const QString &name, const KLocalizedString &label, uint value, const QList<QKeySequence> &keys, void (VirtualDesktopManager::*slot)(), std::unique_ptr<ConfigurableGesture> *gestureToRegister = nullptr);
 
     /**
      * Creates an action and connects it to the @p slot in this Manager.
      * Overloaded method for the case that no additional value needs to be passed to the action.
      * @param name The name of the action to be created
      * @param label The localized name for the action to be created
-     * @param key The global shortcut for the action. If an empty QKeySequence is passed, no global shortcut is defined by default.
+     * @param key The global shortcut(s) for the action. If an empty list is passed, no global shortcut is defined by default.
      * @param slot The slot to invoke when the action is triggered
      * @param gestureToRegister An optional ConfigurableGesture that triggers the action
      */
-    QAction *addAction(const QString &name, const QString &label, const QKeySequence &key, void (VirtualDesktopManager::*slot)(), std::unique_ptr<ConfigurableGesture> *gestureToRegister = nullptr);
+    QAction *addAction(const QString &name, const QString &label, const QList<QKeySequence> &keys, void (VirtualDesktopManager::*slot)(), std::unique_ptr<ConfigurableGesture> *gestureToRegister = nullptr);
 
     VirtualDesktop *initCurrentDesktopForOutput(LogicalOutput *output);
     VirtualDesktop *initialDesktopForNewOutput(LogicalOutput *output) const;
