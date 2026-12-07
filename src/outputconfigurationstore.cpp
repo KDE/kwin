@@ -527,7 +527,7 @@ OutputConfiguration OutputConfigurationStore::setupToConfig(Setup *setup, const 
             .edrPolicy = state.edrPolicy,
             .sharpness = state.sharpness,
             .priority = setupState.priority,
-            .automaticBrightness = state.automaticBrightness,
+            .automaticBrightness = state.automaticBrightness.value_or(output->isInternal()),
             .autoBrightnessCurve = state.autoBrightnessCurve,
             .abmLevel = state.abmLevel,
         };
@@ -775,7 +775,7 @@ OutputConfiguration OutputConfigurationStore::generateConfig(const QList<Backend
             .edrPolicy = existingData.edrPolicy.value_or(BackendOutput::EdrPolicy::Always),
             .sharpness = existingData.sharpness.value_or(0),
             .priority = setupState ? setupState->priority : priority,
-            .automaticBrightness = existingData.automaticBrightness.value_or(false),
+            .automaticBrightness = existingData.automaticBrightness.value_or(output->isInternal()),
             // TODO generate a more fitting brightness map per screen?
             .autoBrightnessCurve = existingData.autoBrightnessCurve,
             .abmLevel = existingData.abmLevel.value_or(0),
