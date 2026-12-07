@@ -401,7 +401,7 @@ MaximizeMode XdgToplevelWindow::requestedMaximizeMode() const
 QSizeF XdgToplevelWindow::minSize() const
 {
     const int enforcedMinimum = m_nextDecoration ? 150 : 20;
-    return rules()->checkMinSize(m_minimumSize).expandedTo(QSizeF(enforcedMinimum, enforcedMinimum));
+    return rules()->checkMinSize(m_minimumSize).expandedTo(QSizeF(enforcedMinimum, 20));
 }
 
 QSizeF XdgToplevelWindow::maxSize() const

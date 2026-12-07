@@ -1051,8 +1051,10 @@ void TestXdgShellWindow::testXdgDecoration()
     QVERIFY(decorationConfigureRequestedSpy.count() > 0);
 
     shellSurface->xdgSurface()->ack_configure(surfaceConfigureRequestedSpy.last()[0].toInt());
-    auto window = Test::renderAndWaitForShown(surface.get(), QSize(100, 50), Qt::blue);
+    shellSurface->set_min_size(100, 50);
+    auto window = Test::renderAndWaitForShown(surface.get(), QSize(200, 200), Qt::blue);
     QCOMPARE(window->isDecorated(), expectedMode == Test::XdgToplevelDecorationV1::mode_server_side);
+    QCOMPARE(window->minSize(), QSizeF(window->isDecorated() ? 150 : 100, 50));
 }
 
 void TestXdgShellWindow::testXdgNeverCommitted()
