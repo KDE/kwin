@@ -348,7 +348,7 @@ msgstr "Kiritiş qurilmasi"
 #, kde-format
 msgctxt "The input device of the event is not known"
 msgid "Unknown"
-msgstr "Nomalum"
+msgstr "Nomaʼlum"
 
 #: debug_console.cpp:194
 #, kde-format

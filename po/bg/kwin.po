@@ -4455,6 +4455,3 @@ msgstr ""
 #, kde-format
 msgid "Xwayland has crashed"
 msgstr "Xwayland се срина"
-
-#~ msgid "Add Floating Tile"
-#~ msgstr "Добавяне на плаващи плочки"
