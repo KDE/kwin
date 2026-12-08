@@ -666,6 +666,11 @@ public:
     bool isInputMethod() const;
 
     /**
+     * @since 6.9
+     */
+    bool isLayerShell() const;
+
+    /**
      * Can be used to by effects to store arbitrary data in the EffectWindow.
      *
      * Invoking this method will emit the signal EffectsHandler::windowDataChanged.

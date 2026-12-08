@@ -11,6 +11,7 @@
 #include "core/output.h"
 #include "effect/effecthandler.h"
 #include "internalwindow.h"
+#include "layershellv1window.h"
 #include "scene/windowitem.h"
 #include "virtualdesktops.h"
 #include "waylandwindow.h"
@@ -454,6 +455,11 @@ bool EffectWindow::isX11Client() const
     return d->m_x11Window;
 }
 
+bool EffectWindow::isLayerShell() const
+{
+    return qobject_cast<LayerShellV1Window *>(d->m_window);
+}
+
 // The key is the executable name, the value is excluded toplevel tags (an empty list means exclude all windows).
 static const QHash<QString, QStringList> s_toplevelAnimationDenyList{
     {QStringLiteral("ksmserver-logout-greeter"), {}},
@@ -469,8 +475,8 @@ bool EffectWindow::canBeAnimatedByToplevelOpenCloseEffect() const
         }
     }
 
-    // Don't animate combobox popups, tooltips, popup menus, etc.
-    if (isPopupWindow() || isAppletPopup()) {
+    // Don't animate combobox popups, tooltips, popup menus, layershell windows, etc.
+    if (isPopupWindow() || isAppletPopup() || isLayerShell()) {
         return false;
     }
 
