@@ -3844,6 +3844,8 @@ void Window::requestTile(Tile *tile)
         return;
     }
 
+    Q_EMIT tileAboutToChange();
+
     if (tile && requestedMaximizeMode() != MaximizeRestore) {
         setMaximize(false, false);
         if (requestedMaximizeMode() != MaximizeRestore) {

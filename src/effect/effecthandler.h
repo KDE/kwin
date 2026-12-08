@@ -127,6 +127,7 @@ class KWIN_EXPORT EffectsHandler : public QObject
     Q_PROPERTY(KWin::VirtualDesktop *currentDesktop READ currentDesktop WRITE setCurrentDesktop NOTIFY desktopChanged)
     Q_PROPERTY(QString currentActivity READ currentActivity NOTIFY currentActivityChanged)
     Q_PROPERTY(KWin::EffectWindow *activeWindow READ activeWindow WRITE activateWindow NOTIFY windowActivated)
+    Q_PROPERTY(KWin::EffectWindow *moveResizeWindow READ moveResizeWindow)
     Q_PROPERTY(QSize desktopGridSize READ desktopGridSize NOTIFY desktopGridSizeChanged)
     Q_PROPERTY(int desktopGridWidth READ desktopGridWidth NOTIFY desktopGridWidthChanged)
     Q_PROPERTY(int desktopGridHeight READ desktopGridHeight NOTIFY desktopGridHeightChanged)
@@ -300,6 +301,7 @@ public:
     // functions that allow controlling windows/desktop
     void activateWindow(KWin::EffectWindow *c);
     KWin::EffectWindow *activeWindow() const;
+    KWin::EffectWindow *moveResizeWindow() const;
     Q_SCRIPTABLE void moveWindow(KWin::EffectWindow *w, const QPoint &pos, bool snap = false, double snapAdjust = 1.0);
 
     /**

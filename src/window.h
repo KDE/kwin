@@ -1663,6 +1663,7 @@ Q_SIGNALS:
      * This signal is emitted when associated tile has changed, including from and to none
      */
     void tileChanged(KWin::Tile *tile);
+    void tileAboutToChange();
     void requestedTileChanged();
 
     void fullScreenChanged();

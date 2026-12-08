@@ -34,6 +34,7 @@ class EffectWindowVisibleRef;
 class Group;
 class LogicalOutput;
 class SurfaceInterface;
+class Tile;
 class VirtualDesktop;
 class Window;
 class WindowItem;
@@ -345,6 +346,8 @@ class KWIN_EXPORT EffectWindow : public QObject
      * The name of the executable this window belongs to.
      */
     Q_PROPERTY(QString executableName READ executableName)
+
+    Q_PROPERTY(KWin::Tile *tile READ tile NOTIFY windowTileChanged)
 
 public:
     /**  Flags explaining why painting should be disabled  */
@@ -683,6 +686,8 @@ public:
     WindowItem *windowItem() const;
     void elevate(bool elevate);
 
+    Tile *tile() const;
+
     bool canBeAnimatedByToplevelOpenCloseEffect() const;
     bool canBeAnimatedByPopupOpenCloseEffect() const;
 
@@ -843,6 +848,9 @@ Q_SIGNALS:
      * This signal is emitted when a window is hidden or shown.
      */
     void windowHiddenChanged(KWin::EffectWindow *window);
+
+    void windowTileAboutToChange(KWin::EffectWindow *window);
+    void windowTileChanged(KWin::EffectWindow *window);
 
 protected:
     friend EffectWindowVisibleRef;

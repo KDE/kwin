@@ -13,6 +13,7 @@
 #include "internalwindow.h"
 #include "layershellv1window.h"
 #include "scene/windowitem.h"
+#include "tiles/tile.h"
 #include "virtualdesktops.h"
 #include "waylandwindow.h"
 
@@ -122,6 +123,12 @@ EffectWindow::EffectWindow(WindowItem *windowItem)
     });
     connect(d->m_window, &Window::desktopsChanged, this, [this]() {
         Q_EMIT windowDesktopsChanged(this);
+    });
+    connect(d->m_window, &Window::tileAboutToChange, this, [this]() {
+        Q_EMIT windowTileAboutToChange(this);
+    });
+    connect(d->m_window, &Window::tileChanged, this, [this]() {
+        Q_EMIT windowTileChanged(this);
     });
 
     const auto emitWindowExpandedGeometryChanged = [this]() {
@@ -491,6 +498,11 @@ bool EffectWindow::canBeAnimatedByToplevelOpenCloseEffect() const
     }
 
     return isNormalWindow() || isDialog();
+}
+
+Tile *EffectWindow::tile() const
+{
+    return window()->tile();
 }
 
 bool EffectWindow::canBeAnimatedByPopupOpenCloseEffect() const

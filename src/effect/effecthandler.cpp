@@ -783,6 +783,11 @@ EffectWindow *EffectsHandler::activeWindow() const
     return Workspace::self()->activeWindow() ? Workspace::self()->activeWindow()->effectWindow() : nullptr;
 }
 
+EffectWindow *EffectsHandler::moveResizeWindow() const
+{
+    return Workspace::self()->moveResizeWindow() ? Workspace::self()->moveResizeWindow()->effectWindow() : nullptr;
+}
+
 void EffectsHandler::moveWindow(EffectWindow *w, const QPoint &pos, bool snap, double snapAdjust)
 {
     auto window = w->window();

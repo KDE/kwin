@@ -8,10 +8,40 @@
 
 "use strict";
 
+class Transition {
+    constructor() {
+        this.crossFadeId = undefined;
+        this.sizeId = undefined;
+        this.positionId = undefined;
+        this.translationId = undefined;
+    }
+
+    canBeDeleted() {
+        return this.crossFadeId === undefined
+            && this.sizeId === undefined
+            && this.positionId === undefined
+            && this.translationId === undefined;
+    }
+
+    reset(animationId) {
+        if (this.crossFadeId == animationId) {
+            this.crossFadeId = undefined;
+        } else if (this.sizeId == animationId) {
+            this.sizeId = undefined;
+        } else if (this.positionId == animationId) {
+            this.positionId = undefined;
+        } else if (this.translationId == animationId) {
+            this.translationId = undefined;
+        }
+    }
+}
+
 class MaximizeEffect {
     constructor() {
+        this.transitions = new Map();
+
         effect.configChanged.connect(this.loadConfig.bind(this));
-        effect.animationEnded.connect(this.restoreForceBlurState.bind(this));
+        effect.animationEnded.connect(this.onAnimationEnded.bind(this));
 
         effects.windowAdded.connect(this.manage.bind(this));
         for (const window of effects.stackingOrder) {
@@ -26,101 +56,148 @@ class MaximizeEffect {
     }
 
     manage(window) {
+        window.windowFrameGeometryAboutToChange.connect(this.onWindowFrameGeometryAboutToChange.bind(this));
         window.windowFrameGeometryChanged.connect(this.onWindowFrameGeometryChanged.bind(this));
-        window.windowMaximizedStateChanged.connect(this.onWindowMaximizedStateChanged.bind(this));
         window.windowMaximizedStateAboutToChange.connect(this.onWindowMaximizedStateAboutToChange.bind(this));
+        window.windowTileAboutToChange.connect(this.onWindowTileAboutToChange.bind(this));
     }
 
-    onWindowMaximizedStateAboutToChange(window) {
+    startCrossFading(window) {
         if (!window.visible) {
             return;
         }
 
-        window.oldGeometry = Object.assign({}, window.geometry);
-
-        if (window.maximizeAnimation1) {
-            cancel(window.maximizeAnimation1);
-            delete window.maximizeAnimation1;
-        }
-        let couldRetarget = false;
-        if (window.maximizeAnimation2) {
-            couldRetarget = retarget(window.maximizeAnimation2, 1.0, this.duration);
-        }
-        if (!couldRetarget) {
-            window.maximizeAnimation2 = animate({
-                window: window,
-                duration: this.duration,
-                animations: [{
-                    type: Effect.CrossFadePrevious,
-                    to: 1.0,
-                    from: 0.0,
-                    curve: QEasingCurve.OutCubic
-                }]
-            });
-        }
-    }
-
-    onWindowMaximizedStateChanged(window) {
-        if (!window.visible || !window.oldGeometry) {
-            return;
-        }
         window.setData(Effect.WindowForceBlurRole, true);
-        const oldGeometry = window.oldGeometry;
-        const newGeometry = window.geometry;
-        window.maximizeAnimation1 = animate({
+
+        let transition = this.transitions.get(window);
+        if (!transition) {
+            transition = new Transition();
+            this.transitions.set(window, transition);
+        }
+
+        transition.crossFadeId = animate({
             window: window,
             duration: this.duration,
-            animations: [{
-                type: Effect.Size,
-                to: {
-                    value1: newGeometry.width,
-                    value2: newGeometry.height
-                },
-                from: {
-                    value1: oldGeometry.width,
-                    value2: oldGeometry.height
-                },
-                curve: QEasingCurve.OutCubic
-            }, {
-                type: Effect.Translation,
-                to: {
-                    value1: 0,
-                    value2: 0
-                },
-                from: {
-                    value1: oldGeometry.x - newGeometry.x - (newGeometry.width / 2 - oldGeometry.width / 2),
-                    value2: oldGeometry.y - newGeometry.y - (newGeometry.height / 2 - oldGeometry.height / 2)
-                },
-                curve: QEasingCurve.OutCubic
-            }]
-        });
-
-        // Make sure all animations end on the same frame to prevent WindowForceBlurRole from being removed too early.
-        retarget(window.maximizeAnimation2, 1.0, this.duration);
+            type: Effect.CrossFadePrevious,
+            to: 1.0,
+            from: 0.0,
+            curve: QEasingCurve.OutCubic
+        })[0];
     }
 
-    restoreForceBlurState(window) {
-        window.setData(Effect.WindowForceBlurRole, null);
+    onWindowMaximizedStateAboutToChange(window) {
+        this.startCrossFading(window);
+    }
+
+    onWindowFrameGeometryAboutToChange(window) {
+        if (effects.moveResizeWindow && effects.moveResizeWindow.resize) {
+            return;
+        }
+
+        if (window.tile) {
+            this.startCrossFading(window);
+        }
     }
 
     onWindowFrameGeometryChanged(window, oldGeometry) {
-        if (!window.maximizeAnimation1 ||
-            // Check only dimension changes.
-            (window.geometry.width == oldGeometry.width && window.geometry.height == oldGeometry.height) ||
-            // Check only if last dimension isn't equal to dimension from which effect was started (window.oldGeometry).
-            (window.oldGeometry.width == oldGeometry.width && window.oldGeometry.height == oldGeometry.height)
-        ) {
+        const transition = this.transitions.get(window);
+        if (!transition) {
             return;
         }
 
-        // Cancel animation if window got resized halfway through it.
-        cancel(window.maximizeAnimation1);
-        delete window.maximizeAnimation1;
-
-        if (window.maximizeAnimation2) {
-            cancel(window.maximizeAnimation2);
-            delete window.maximizeAnimation2;
+        if (Math.abs(window.geometry.x - oldGeometry.x) >= 1 ||
+            Math.abs(window.geometry.y - oldGeometry.y) >= 1) {
+            if (window.move) {
+                if (transition.translationId === undefined) {
+                    transition.translationId = animate({
+                        window: window,
+                        duration: this.duration,
+                        type: Effect.Translation,
+                        sourceAnchor: Effect.Top | Effect.Left,
+                        targetAnchor: Effect.Top | Effect.Left,
+                        to: {
+                            value1: 0,
+                            value2: 0,
+                        },
+                        from: {
+                            value1: oldGeometry.x - window.geometry.x,
+                            value2: oldGeometry.y - window.geometry.y,
+                        },
+                        curve: QEasingCurve.OutCubic
+                    })[0];
+                }
+            } else {
+                if (transition.positionId === undefined) {
+                    transition.positionId = animate({
+                        window: window,
+                        duration: this.duration,
+                        type: Effect.Position,
+                        sourceAnchor: Effect.Top | Effect.Left,
+                        targetAnchor: Effect.Top | Effect.Left,
+                        to: {
+                            value1: window.geometry.x,
+                            value2: window.geometry.y,
+                        },
+                        from: {
+                            value1: oldGeometry.x,
+                            value2: oldGeometry.y,
+                        },
+                        curve: QEasingCurve.OutCubic
+                    })[0];
+                } else {
+                    retarget(transition.positionId, {
+                        value1: window.geometry.x,
+                        value2: window.geometry.y,
+                    });
+                }
+            }
         }
+
+        if (Math.abs(window.geometry.width - oldGeometry.width) >= 1 ||
+            Math.abs(window.geometry.height - oldGeometry.height) >= 1) {
+            if (transition.sizeId === undefined) {
+                transition.sizeId = animate({
+                    window: window,
+                    duration: this.duration,
+                    type: Effect.Size,
+                    sourceAnchor: Effect.Top | Effect.Left,
+                    targetAnchor: Effect.Top | Effect.Left,
+                    to: {
+                        value1: window.geometry.width,
+                        value2: window.geometry.height,
+                    },
+                    from: {
+                        value1: oldGeometry.width,
+                        value2: oldGeometry.height,
+                    },
+                    curve: QEasingCurve.OutCubic
+                })[0];
+            } else {
+                retarget(transition.sizeId, {
+                    value1: window.geometry.width,
+                    value2: window.geometry.height,
+                });
+            }
+        }
+    }
+
+    onWindowTileAboutToChange(window, tile) {
+        this.startCrossFading(window);
+    }
+
+    onAnimationEnded(window, animationId) {
+        let transition = this.transitions.get(window);
+        if (!transition) {
+            return;
+        }
+
+        transition.reset(animationId);
+        if (!transition.canBeDeleted()) {
+            return;
+        }
+
+        this.transitions.delete(window);
+        window.setData(Effect.WindowForceBlurRole, null);
     }
 }
 
