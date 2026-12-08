@@ -24,6 +24,9 @@
 namespace KWin
 {
 
+static const qreal siblingThresholdInPixels = 50;
+static const qreal splitThresholdFraction = 0.25;
+
 QDebug operator<<(QDebug debug, const Tile *tile)
 {
     QDebugStateSaver saver(debug);
@@ -877,7 +880,7 @@ void Tile::remove()
     deleteLater(); // not using "delete this" because QQmlEngine will crash
 }
 
-QList<Tile *> Tile::split(KWin::Tile::LayoutDirection newDirection)
+QList<Tile *> Tile::split(LayoutDirection newDirection, SplitOption option)
 {
     if (!m_children.isEmpty()) {
         return {};
@@ -888,8 +891,13 @@ QList<Tile *> Tile::split(KWin::Tile::LayoutDirection newDirection)
     if (m_parentTile && m_parentTile->layoutDirection() == newDirection) {
         const int referenceIndex = m_parentTile->childTiles().indexOf(this);
 
-        splitTiles << this;
-        splitTiles << m_parentTile->createChildAt(referenceIndex + 1);
+        if (option == SplitOption::MoveWindowsToFirstChild) {
+            splitTiles << this;
+            splitTiles << m_parentTile->createChildAt(referenceIndex + 1);
+        } else {
+            splitTiles << m_parentTile->createChildAt(referenceIndex);
+            splitTiles << this;
+        }
 
         if (newDirection == LayoutDirection::Horizontal) {
             const qreal coverage = splitTiles[0]->m_coverage.width() / 2;
@@ -911,7 +919,8 @@ QList<Tile *> Tile::split(KWin::Tile::LayoutDirection newDirection)
 
         const auto windows = m_windows;
         for (Window *window : windows) {
-            splitTiles[0]->manage(window);
+            Tile *tile = option == SplitOption::MoveWindowsToFirstChild ? splitTiles[0] : splitTiles[1];
+            tile->manage(window);
         }
     }
 
@@ -1176,6 +1185,260 @@ qreal Tile::minHeightInPixels() const
         minHeight = std::max(minHeight, window->minSize().height() + 2 * m_padding);
     }
     return minHeight;
+}
+
+RectF TileOperation::outline() const
+{
+    return tile->windowGeometry();
+}
+
+void TileOperation::apply(Window *window)
+{
+    tile->manage(window);
+}
+
+RectF InsertTileOperation::outline() const
+{
+    const Tile *anchorTile = reference->layoutReference(direction);
+    if (!anchorTile) {
+        anchorTile = reference->rootTile();
+    }
+
+    bool first = true;
+    bool last = true;
+    if (anchorTile && !anchorTile->isRoot()) {
+        const auto siblingTiles = anchorTile->parentTile()->childTiles();
+        const int anchorIndex = siblingTiles.indexOf(anchorTile);
+
+        first = anchorIndex == 0;
+        last = anchorIndex == siblingTiles.size() - 1;
+    }
+
+    const RectF anchorRect = anchorTile->windowGeometry();
+    const qreal padding = anchorTile->padding();
+    const qreal threshold = siblingThresholdInPixels - padding / 2;
+
+    if (direction == Tile::LayoutDirection::Horizontal) {
+        if (insertionPoint == TileInsertionPoint::Before) {
+            if (!first) {
+                return RectF(QPointF(anchorRect.left() - threshold - padding, anchorRect.top()),
+                             QPointF(anchorRect.left() + threshold, anchorRect.bottom()));
+            } else {
+                return RectF(QPointF(anchorRect.left(), anchorRect.top()),
+                             QPointF(anchorRect.left() + threshold, anchorRect.bottom()));
+            }
+        } else {
+            if (!last) {
+                return RectF(QPointF(anchorRect.right() - threshold, anchorRect.top()),
+                             QPointF(anchorRect.right() + threshold + padding, anchorRect.bottom()));
+            } else {
+                return RectF(QPointF(anchorRect.right() - threshold, anchorRect.top()),
+                             QPointF(anchorRect.right(), anchorRect.bottom()));
+            }
+        }
+    } else {
+        if (insertionPoint == TileInsertionPoint::Before) {
+            if (!first) {
+                return RectF(QPointF(anchorRect.left(), anchorRect.top() - threshold - padding),
+                             QPointF(anchorRect.right(), anchorRect.top() + threshold));
+            } else {
+                return RectF(QPointF(anchorRect.left(), anchorRect.top()),
+                             QPointF(anchorRect.right(), anchorRect.top() + threshold));
+            }
+        } else {
+            if (!last) {
+                return RectF(QPointF(anchorRect.left(), anchorRect.bottom() - threshold),
+                             QPointF(anchorRect.right(), anchorRect.bottom() + threshold + padding));
+            } else {
+                return RectF(QPointF(anchorRect.left(), anchorRect.bottom() - threshold),
+                             QPointF(anchorRect.right(), anchorRect.bottom()));
+            }
+        }
+    }
+
+    Q_UNREACHABLE_RETURN(RectF());
+}
+
+void InsertTileOperation::apply(Window *window)
+{
+    Tile *anchorTile = reference->layoutReference(direction);
+    Tile *insertedTile = nullptr;
+
+    if (!anchorTile) {
+        Tile *rootTile = reference->rootTile();
+        rootTile->setLayoutDirection(direction);
+
+        int position;
+        if (insertionPoint == TileInsertionPoint::Before) {
+            position = 0;
+        } else {
+            position = rootTile->childCount();
+        }
+
+        insertedTile = rootTile->createChildAt(position);
+        rootTile->arrange();
+    } else {
+        Tile *layoutTile = anchorTile->parentTile();
+
+        int position = layoutTile->childTiles().indexOf(anchorTile);
+        if (insertionPoint == TileInsertionPoint::After) {
+            position++;
+        }
+
+        insertedTile = layoutTile->createChildAt(position);
+        layoutTile->arrange();
+    }
+
+    insertedTile->manage(window);
+}
+
+RectF SplitTileOperation::outline() const
+{
+    const RectF referenceRect = reference->windowGeometry();
+    const qreal padding = reference->padding();
+
+    RectF outlineRect;
+    if (direction == Tile::LayoutDirection::Horizontal) {
+        outlineRect = RectF(0, referenceRect.top(), referenceRect.width() * splitThresholdFraction - (1 - splitThresholdFraction) * padding, referenceRect.height());
+        if (insertionPoint == TileInsertionPoint::Before) {
+            outlineRect.moveLeft(referenceRect.left());
+        } else {
+            outlineRect.moveRight(referenceRect.right());
+        }
+    } else {
+        outlineRect = RectF(referenceRect.left(), 0, referenceRect.width(), referenceRect.height() * splitThresholdFraction - (1 - splitThresholdFraction) * padding);
+        if (insertionPoint == TileInsertionPoint::Before) {
+            outlineRect.moveTop(referenceRect.top());
+        } else {
+            outlineRect.moveBottom(referenceRect.bottom());
+        }
+    }
+
+    return outlineRect;
+}
+
+void SplitTileOperation::apply(Window *window)
+{
+    if (insertionPoint == TileInsertionPoint::Before) {
+        const auto splitTiles = reference->split(direction, Tile::SplitOption::MoveWindowsToSecondChild);
+        splitTiles[0]->manage(window);
+    } else {
+        const auto splitTiles = reference->split(direction, Tile::SplitOption::MoveWindowsToFirstChild);
+        splitTiles[1]->manage(window);
+    }
+}
+
+RectF InteractiveTileOperation::outline() const
+{
+    if (const auto tileOperation = std::get_if<TileOperation>(this)) {
+        return tileOperation->outline();
+    } else if (const auto insertOperation = std::get_if<InsertTileOperation>(this)) {
+        return insertOperation->outline();
+    } else if (const auto splitOperation = std::get_if<SplitTileOperation>(this)) {
+        return splitOperation->outline();
+    }
+
+    Q_UNREACHABLE_RETURN(RectF());
+}
+
+void InteractiveTileOperation::apply(Window *window)
+{
+    if (const auto tileOperation = std::get_if<TileOperation>(this)) {
+        tileOperation->apply(window);
+    } else if (const auto insertOperation = std::get_if<InsertTileOperation>(this)) {
+        insertOperation->apply(window);
+    } else if (const auto splitOperation = std::get_if<SplitTileOperation>(this)) {
+        splitOperation->apply(window);
+    }
+}
+
+std::optional<InteractiveTileOperation> RootTile::interactiveTile(const Window *window, const QPointF &point) const
+{
+    Tile *tile = pick(point);
+    if (!tile) {
+        return std::nullopt;
+    }
+
+    if (tile->windows().isEmpty()) {
+        return TileOperation {
+            .tile = tile,
+        };
+    }
+
+    const RectF tileRect = tile->absoluteGeometry();
+
+    const qreal fractionX = (point.x() - tileRect.left()) / tileRect.width();
+    const qreal fractionY = (point.y() - tileRect.top()) / tileRect.height();
+
+    const qreal siblingThresholdFractionX = siblingThresholdInPixels / tileRect.width();
+    const qreal siblingThresholdFractionY = siblingThresholdInPixels / tileRect.height();
+
+    if (fractionX >= splitThresholdFraction && fractionX < (1 - splitThresholdFraction) &&
+        fractionY >= splitThresholdFraction && fractionY < (1 - splitThresholdFraction)) {
+        return TileOperation {
+            .tile = tile,
+        };
+    }
+
+    if (fractionX < siblingThresholdFractionX) {
+        return InsertTileOperation {
+            .reference = tile,
+            .direction = LayoutDirection::Horizontal,
+            .insertionPoint = TileInsertionPoint::Before,
+        };
+    } else if (fractionX < splitThresholdFraction) {
+        return SplitTileOperation {
+            .reference = tile,
+            .direction = LayoutDirection::Horizontal,
+            .insertionPoint = TileInsertionPoint::Before,
+        };
+    }
+
+    if (fractionX >= 1 - siblingThresholdFractionX) {
+        return InsertTileOperation {
+            .reference = tile,
+            .direction = LayoutDirection::Horizontal,
+            .insertionPoint = TileInsertionPoint::After,
+        };
+    } else if (fractionX >= 1 - splitThresholdFraction) {
+        return SplitTileOperation {
+            .reference = tile,
+            .direction = LayoutDirection::Horizontal,
+            .insertionPoint = TileInsertionPoint::After,
+        };
+    }
+
+    if (fractionY < siblingThresholdFractionY) {
+        return InsertTileOperation {
+            .reference = tile,
+            .direction = LayoutDirection::Vertical,
+            .insertionPoint = TileInsertionPoint::Before,
+        };
+    } else if (fractionY < splitThresholdFraction) {
+        return SplitTileOperation {
+            .reference = tile,
+            .direction = LayoutDirection::Vertical,
+            .insertionPoint = TileInsertionPoint::Before,
+        };
+    }
+
+    if (fractionY >= 1 - siblingThresholdFractionY) {
+        return InsertTileOperation {
+            .reference = tile,
+            .direction = LayoutDirection::Vertical,
+            .insertionPoint = TileInsertionPoint::After,
+        };
+    } else if (fractionY >= 1 - splitThresholdFraction) {
+        return SplitTileOperation {
+            .reference = tile,
+            .direction = LayoutDirection::Vertical,
+            .insertionPoint = TileInsertionPoint::After,
+        };
+    }
+
+    return TileOperation {
+        .tile = tile,
+    };
 }
 
 } // namespace KWin

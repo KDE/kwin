@@ -120,6 +120,12 @@ public:
     };
     Q_ENUM(LayoutDirection)
 
+    enum class SplitOption {
+        MoveWindowsToFirstChild,
+        MoveWindowsToSecondChild,
+    };
+    Q_ENUM(SplitOption)
+
     explicit Tile(TileManager *tiling, Tile *parentItem = nullptr);
     ~Tile();
 
@@ -237,7 +243,7 @@ public:
      * Splits the current tile along the specified \a newDirection, either creating two children
      * or a new sibling. Returns the two new tiles created by splitting this one.
      */
-    Q_INVOKABLE QList<KWin::Tile *> split(KWin::Tile::LayoutDirection newDirection);
+    Q_INVOKABLE QList<KWin::Tile *> split(KWin::Tile::LayoutDirection newDirection, KWin::Tile::SplitOption option = KWin::Tile::SplitOption::MoveWindowsToFirstChild);
 
     void forget(Window *window);
     QList<KWin::Window *> windows() const;
@@ -356,12 +362,56 @@ protected:
     qreal m_padding = 4.0;
 };
 
+enum class TileInsertionPoint {
+    Before,
+    After,
+};
+
+struct TileOperation
+{
+    RectF outline() const;
+    void apply(Window *window);
+
+    Tile *tile;
+};
+
+struct InsertTileOperation
+{
+    RectF outline() const;
+    void apply(Window *window);
+
+    Tile *reference;
+    Tile::LayoutDirection direction;
+    TileInsertionPoint insertionPoint;
+};
+
+struct SplitTileOperation
+{
+    RectF outline() const;
+    void apply(Window *window);
+
+    Tile *reference;
+    Tile::LayoutDirection direction;
+    TileInsertionPoint insertionPoint;
+};
+
+class InteractiveTileOperation : public std::variant<TileOperation, InsertTileOperation, SplitTileOperation>
+{
+public:
+    using variant::variant;
+
+    RectF outline() const;
+    void apply(Window *window);
+};
+
 class KWIN_EXPORT RootTile : public Tile
 {
     Q_OBJECT
 
 public:
     RootTile(TileManager *tiling, VirtualDesktop *desktop);
+
+    std::optional<InteractiveTileOperation> interactiveTile(const Window *window, const QPointF &point) const;
 };
 
 KWIN_EXPORT QDebug operator<<(QDebug debug, const Tile *tile);
