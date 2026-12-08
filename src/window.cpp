@@ -1094,7 +1094,10 @@ void Window::finishInteractiveMoveResize(bool cancel)
         }
         setElectricBorderMaximizing(false);
     } else if (wasMove && (m_interactiveMoveResize.modifiers & Qt::ShiftModifier)) {
-        setQuickTileMode(QuickTileFlag::Custom, m_interactiveMoveResize.anchor);
+        RootTile *rootTile = workspace()->rootTile(workspace()->outputAt(m_interactiveMoveResize.anchor));
+        if (auto operation = rootTile->interactiveTile(this, m_interactiveMoveResize.anchor)) {
+            operation->apply(this);
+        }
     }
     setElectricBorderMode(std::nullopt);
     workspace()->outline()->hide();
@@ -1238,24 +1241,20 @@ void Window::updateInteractiveMoveResize(const QPointF &global, Qt::KeyboardModi
             Q_EMIT interactiveMoveResizeStepped(nextMoveResizeGeom);
         }
 
-        if (!isRequestedFullScreen()) {
-            if (modifiers & Qt::ShiftModifier) {
-                resetQuickTilingMaximizationZones();
-                const auto &r = quickTileGeometry(QuickTileFlag::Custom, global);
-                if (r.isEmpty()) {
-                    workspace()->outline()->hide();
-                } else {
-                    if (!workspace()->outline()->isActive() || workspace()->outline()->geometry() != r.toRect()) {
-                        workspace()->outline()->show(r.toRect(), moveResizeGeometry().toRect());
+        if (!isRequestedFullScreen() && isResizable()) {
+            checkQuickTilingMaximizationZones(global.x(), global.y(), m_interactiveMoveResize.modifiers);
+
+            if (!m_electricMaximizing) {
+                if (m_interactiveMoveResize.modifiers & Qt::ShiftModifier) {
+                    resetQuickTilingMaximizationZones();
+
+                    RootTile *rootTile = workspace()->rootTile(workspace()->outputAt(global));
+                    if (const auto operation = rootTile->interactiveTile(this, global)) {
+                        workspace()->outline()->show(operation->outline().rounded());
+                    } else {
+                        workspace()->outline()->hide();
                     }
-                }
-            } else {
-                if (quickTileMode() == QuickTileMode(QuickTileFlag::None) && isResizable()) {
-                    checkQuickTilingMaximizationZones(global.x(), global.y());
-                }
-                if (!m_electricMaximizing) {
-                    // Only if we are in an electric maximizing gesture we should keep the outline,
-                    // otherwise we must make sure it's hidden
+                } else {
                     workspace()->outline()->hide();
                 }
             }
@@ -2494,7 +2493,7 @@ void Window::doInteractiveResizeSync(const RectF &rect)
     moveResize(rect);
 }
 
-void Window::checkQuickTilingMaximizationZones(int xroot, int yroot)
+void Window::checkQuickTilingMaximizationZones(int xroot, int yroot, Qt::KeyboardModifiers modifiers)
 {
     std::optional<ElectricBorderMode> mode = std::nullopt;
     bool innerBorder = false;
@@ -2517,9 +2516,14 @@ void Window::checkQuickTilingMaximizationZones(int xroot, int yroot)
             return false;
         };
 
+        bool electricBorderTiling = false;
+        if (options->electricBorderTiling()) {
+            electricBorderTiling = !modifiers.testFlag(Qt::ShiftModifier);
+        }
+
         RectF area = workspace()->clientArea(MaximizeArea, this, QPointF(xroot, yroot));
         QuickTileMode tile = QuickTileFlag::None;
-        if (options->electricBorderTiling()) {
+        if (electricBorderTiling) {
             if (xroot <= area.x() + 20) {
                 tile |= QuickTileFlag::Left;
                 innerBorder = isInScreen(QPoint(area.x() - 1, yroot));

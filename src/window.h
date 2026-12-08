@@ -1930,7 +1930,7 @@ protected:
      * Checks if the mouse cursor is near the edge of the screen and if so
      * activates quick tiling or maximization
      */
-    void checkQuickTilingMaximizationZones(int xroot, int yroot);
+    void checkQuickTilingMaximizationZones(int xroot, int yroot, Qt::KeyboardModifiers modifiers);
     void resetQuickTilingMaximizationZones();
     /*!
      * Whether a sync request is still pending.
