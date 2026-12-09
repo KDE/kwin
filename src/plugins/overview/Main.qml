@@ -310,6 +310,7 @@ FocusScope {
             desktop: currentDesktop
             outputName: targetScreen.name
             visible: false
+            active: container.visible
         }
         FastBlur {
             anchors.fill: parent
@@ -579,6 +580,7 @@ FocusScope {
                         desktop: currentDesktop
                         outputName: targetScreen.name
                         visible: false
+                        active: container.visible
                     }
 
                     Kirigami.ShadowedTexture {
@@ -842,6 +844,7 @@ FocusScope {
             id: windowThumbnail
             visible: !model.window.hidden && opacity > 0
             wId: model.window.internalId
+            active: container.visible
             x: model.window.x - targetScreen.geometry.x
             y: model.window.y - targetScreen.geometry.y
             z: model.window.stackingOrder

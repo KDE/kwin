@@ -82,6 +82,11 @@ class WindowThumbnailItem : public QQuickItem
      */
     Q_PROPERTY(KWin::Window *client READ client WRITE setClient NOTIFY clientChanged)
 
+    /*!
+     * \qmlproperty bool WindowThumbnail::active
+     */
+    Q_PROPERTY(bool active READ isActive WRITE setActive NOTIFY activeChanged)
+
 public:
     explicit WindowThumbnailItem(QQuickItem *parent = nullptr);
     ~WindowThumbnailItem() override;
@@ -91,6 +96,9 @@ public:
 
     Window *client() const;
     void setClient(Window *client);
+
+    bool isActive() const;
+    void setActive(bool active);
 
     QSGTextureProvider *textureProvider() const override;
     bool isTextureProvider() const override;
@@ -103,6 +111,7 @@ protected:
 Q_SIGNALS:
     void wIdChanged();
     void clientChanged();
+    void activeChanged();
 
 private Q_SLOTS:
     /**
@@ -125,6 +134,7 @@ private:
 
     QUuid m_wId;
     QPointer<Window> m_client;
+    bool m_active = true;
 
     mutable ThumbnailTextureProvider *m_provider = nullptr;
     std::shared_ptr<WindowThumbnailSource> m_source;

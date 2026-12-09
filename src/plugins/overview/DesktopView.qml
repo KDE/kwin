@@ -33,6 +33,7 @@ Item {
             KWinComponents.WindowThumbnail {
                 anchors.fill: parent
                 wId: model.window.internalId
+                active: desktopView.visible
                 visible: !placeholder.active
             }
 
