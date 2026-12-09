@@ -686,6 +686,7 @@ void EglContext::renderRegion(const Region &framebufferRegion, const std::functi
 
 GLTexture *EglContext::importDmaBufAsTexture(GraphicsBuffer *buffer)
 {
+    Q_ASSERT(s_currentContext == this);
     const DmaBufAttributes *attributes = buffer->dmabufAttributes();
     if (!attributes) {
         return nullptr;

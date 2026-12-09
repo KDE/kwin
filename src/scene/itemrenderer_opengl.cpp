@@ -768,7 +768,8 @@ EglContext *ItemRendererOpenGL::context() const
 
 bool ItemRendererOpenGL::testRenderTargetImport(GraphicsBuffer *buffer)
 {
-    return m_context->importDmaBufAsFbo(buffer) != nullptr;
+    return m_context->makeCurrent()
+        && m_context->importDmaBufAsFbo(buffer) != nullptr;
 }
 
 void ItemRendererOpenGL::removeView(RenderView *view)
