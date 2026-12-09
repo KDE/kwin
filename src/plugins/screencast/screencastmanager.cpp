@@ -29,13 +29,24 @@
 namespace KWin
 {
 
+static std::optional<pid_t> getPid(ScreencastStreamV1Interface *waylandStream)
+{
+    const QString executablePath = waylandStream->connection()->executablePath();
+    if (executablePath.endsWith("/xdg-desktop-portal-kde") || executablePath.endsWith(("/plasmashell"))
+        || waylandStream->connection()->processId() == getpid()) {
+        // HACK to avoid the portal, plasmashell windows and autotest windows being hidden
+        return std::nullopt;
+    }
+    return waylandStream->connection()->processId();
+}
+
 ScreencastManager::ScreencastManager()
     : m_screencast(new ScreencastV1Interface(waylandServer()->display(), this))
 {
     getPipewireConnection();
 
     connect(m_screencast, &ScreencastV1Interface::windowScreencastRequested, this, &ScreencastManager::streamWindow);
-    connect(m_screencast, &ScreencastV1Interface::outputScreencastRequested, this, &ScreencastManager::streamWaylandOutput);
+    connect(m_screencast, &ScreencastV1Interface::outputScreencastRequested, this, &ScreencastManager::streamOutput);
     connect(m_screencast, &ScreencastV1Interface::virtualOutputScreencastRequested, this, &ScreencastManager::streamVirtualOutput);
     connect(m_screencast, &ScreencastV1Interface::regionScreencastRequested, this, &ScreencastManager::streamRegion);
 }
@@ -57,57 +68,44 @@ void ScreencastManager::streamWindow(ScreencastStreamV1Interface *waylandStream,
     integrateStreams(waylandStream, stream);
 }
 
-void ScreencastManager::streamVirtualOutput(ScreencastStreamV1Interface *stream,
+void ScreencastManager::streamVirtualOutput(ScreencastStreamV1Interface *waylandStream,
                                             const QString &name,
                                             const QString &description,
                                             const QSize &size,
                                             double scale,
                                             ScreencastV1Interface::CursorMode mode)
 {
-    auto output = kwinApp()->outputBackend()->createVirtualOutput(name, description, size, scale);
-    // Only the stream that created the virtual output can resize it. Other streams of the
-    // same output, e.g. a screen share started through the portal, must not change it.
-    streamOutput(stream, workspace()->findOutput(output), mode, true);
-    connect(stream, &ScreencastStreamV1Interface::finished, output, [output] {
-        kwinApp()->outputBackend()->removeVirtualOutput(output);
+    auto backendOutput = kwinApp()->outputBackend()->createVirtualOutput(name, description, size, scale);
+    auto logicalOutput = workspace()->findOutput(backendOutput);
+
+    auto source = new OutputScreenCastSource(logicalOutput, getPid(waylandStream));
+    source->setFollowSteamSize(true);
+
+    auto stream = new ScreenCastStream(source, getPipewireConnection(), this);
+    stream->setObjectName(logicalOutput->name());
+    stream->setCursorMode(mode);
+
+    integrateStreams(waylandStream, stream);
+
+    connect(waylandStream, &ScreencastStreamV1Interface::finished, backendOutput, [backendOutput] {
+        kwinApp()->outputBackend()->removeVirtualOutput(backendOutput);
     });
 }
 
-void ScreencastManager::streamWaylandOutput(ScreencastStreamV1Interface *waylandStream,
-                                            OutputInterface *output,
-                                            ScreencastV1Interface::CursorMode mode)
+void ScreencastManager::streamOutput(ScreencastStreamV1Interface *waylandStream,
+                                     OutputInterface *output,
+                                     ScreencastV1Interface::CursorMode mode)
 {
     if (!output || output->isRemoved()) {
         waylandStream->sendFailed(i18n("Could not find output"));
         return;
     }
 
-    streamOutput(waylandStream, output->handle(), mode, false);
-}
+    auto source = new OutputScreenCastSource(output->handle(), getPid(waylandStream));
+    source->setFollowSteamSize(false);
 
-static std::optional<pid_t> getPid(ScreencastStreamV1Interface *waylandStream)
-{
-    const QString executablePath = waylandStream->connection()->executablePath();
-    if (executablePath.endsWith("/xdg-desktop-portal-kde") || executablePath.endsWith(("/plasmashell"))
-        || waylandStream->connection()->processId() == getpid()) {
-        // HACK to avoid the portal, plasmashell windows and autotest windows being hidden
-        return std::nullopt;
-    }
-    return waylandStream->connection()->processId();
-}
-
-void ScreencastManager::streamOutput(ScreencastStreamV1Interface *waylandStream,
-                                     LogicalOutput *streamOutput,
-                                     ScreencastV1Interface::CursorMode mode,
-                                     bool followStreamSize)
-{
-    if (!streamOutput) {
-        waylandStream->sendFailed(i18n("Could not find output"));
-        return;
-    }
-
-    auto stream = new ScreenCastStream(new OutputScreenCastSource(streamOutput, getPid(waylandStream), followStreamSize), getPipewireConnection(), this);
-    stream->setObjectName(streamOutput->name());
+    auto stream = new ScreenCastStream(source, getPipewireConnection(), this);
+    stream->setObjectName(output->handle()->name());
     stream->setCursorMode(mode);
 
     integrateStreams(waylandStream, stream);

@@ -30,13 +30,9 @@ private:
     void streamWindow(ScreencastStreamV1Interface *stream,
                       const QString &winid,
                       ScreencastV1Interface::CursorMode mode);
-    void streamWaylandOutput(ScreencastStreamV1Interface *stream,
-                             OutputInterface *output,
-                             ScreencastV1Interface::CursorMode mode);
     void streamOutput(ScreencastStreamV1Interface *stream,
-                      LogicalOutput *output,
-                      ScreencastV1Interface::CursorMode mode,
-                      bool followStreamSize);
+                      OutputInterface *output,
+                      ScreencastV1Interface::CursorMode mode);
     void streamVirtualOutput(ScreencastStreamV1Interface *stream,
                              const QString &name,
                              const QString &description,

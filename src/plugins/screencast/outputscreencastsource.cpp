@@ -22,11 +22,10 @@
 namespace KWin
 {
 
-OutputScreenCastSource::OutputScreenCastSource(LogicalOutput *output, std::optional<pid_t> pidToHide, bool followStreamSize)
+OutputScreenCastSource::OutputScreenCastSource(LogicalOutput *output, std::optional<pid_t> pidToHide)
     : ScreenCastSource()
     , m_output(output)
     , m_pidToHide(pidToHide)
-    , m_followStreamSize(followStreamSize)
 {
     connect(workspace(), &Workspace::outputRemoved, this, [this](LogicalOutput *output) {
         if (m_output == output) {
@@ -53,6 +52,11 @@ QSize OutputScreenCastSource::textureSize() const
 qreal OutputScreenCastSource::devicePixelRatio() const
 {
     return m_output->scale();
+}
+
+void OutputScreenCastSource::setFollowSteamSize(bool follow)
+{
+    m_followStreamSize = follow;
 }
 
 void OutputScreenCastSource::setRenderCursor(bool enable)

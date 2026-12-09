@@ -23,7 +23,7 @@ class OutputScreenCastSource : public ScreenCastSource
     Q_OBJECT
 
 public:
-    explicit OutputScreenCastSource(LogicalOutput *output, std::optional<pid_t> pidToHide, bool followStreamSize);
+    explicit OutputScreenCastSource(LogicalOutput *output, std::optional<pid_t> pidToHide);
     ~OutputScreenCastSource() override;
 
     uint refreshRate() const override;
@@ -31,6 +31,7 @@ public:
     qreal devicePixelRatio() const override;
     quint32 drmFormat() const override;
 
+    void setFollowSteamSize(bool follow);
     void setRenderCursor(bool enable) override;
     void setNextPresentationTimestamp(std::chrono::nanoseconds timestamp, uint32_t refreshRate) override;
     std::optional<RenderResult> render(GraphicsBuffer *buffer, const Region &bufferRepair) override;
@@ -48,7 +49,7 @@ public:
 private:
     QPointer<LogicalOutput> m_output;
     std::optional<pid_t> m_pidToHide;
-    const bool m_followStreamSize;
+    bool m_followStreamSize = false;
     std::unique_ptr<ScreencastLayer> m_layer;
     std::unique_ptr<FilteredSceneView> m_sceneView;
     std::unique_ptr<ItemTreeView> m_cursorView;
