@@ -1381,6 +1381,7 @@ bool ScreenEdges::createEdgeForClient(Window *client, ElectricBorder border)
 
     const auto &edge = m_edges.emplace_back(createEdge(border, x, y, width, height, output, false));
     edge->setClient(client);
+    edge->checkBlocking();
     edge->reserve();
     connect(client, &Window::closed, edge.get(), [this, client]() {
         deleteEdgeForClient(client);
