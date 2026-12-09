@@ -1274,11 +1274,7 @@ LogicalOutput *Workspace::outputAt(const QPointF &pos) const
     qreal minDistance;
 
     for (LogicalOutput *output : std::as_const(m_outputs)) {
-        const RectF geo = output->geometry();
-
-        const QPointF closestPoint(std::clamp(pos.x(), geo.x(), geo.x() + geo.width() - 1),
-                                   std::clamp(pos.y(), geo.y(), geo.y() + geo.height() - 1));
-
+        const QPointF closestPoint = RectF(output->geometry()).confine(pos);
         const QPointF ray = closestPoint - pos;
         const qreal distance = ray.x() * ray.x() + ray.y() * ray.y();
         if (!bestOutput || distance < minDistance) {

@@ -86,10 +86,11 @@ private:
 
 bool EisInputCaptureBarrier::hitTest(const QPointF &point) const
 {
+    const QPointF floorPoint = flooredPoint(point);
     if (orientation == Qt::Vertical) {
-        return point.x() == position && start <= point.y() && point.y() <= end;
+        return floorPoint.x() == position && start <= floorPoint.y() && floorPoint.y() <= end;
     }
-    return point.y() == position && start <= point.x() && point.x() <= end;
+    return floorPoint.y() == position && start <= floorPoint.x() && floorPoint.x() <= end;
 }
 
 EisInputCaptureManager::EisInputCaptureManager()

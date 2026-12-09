@@ -1535,8 +1535,12 @@ void PointerInputTest::testConfineToScreenGeometry()
     QFETCH(QPoint, targetPos);
     Test::pointerMotion(targetPos, 1);
 
+    const QPointF pos = Cursors::self()->mouse()->pos();
     QFETCH(QPoint, expectedPos);
-    QCOMPARE(Cursors::self()->mouse()->pos(), expectedPos);
+    QCOMPARE_GE(pos.x(), expectedPos.x());
+    QCOMPARE_GE(pos.y(), expectedPos.y());
+    QCOMPARE_LT(pos.x(), expectedPos.x() + 1);
+    QCOMPARE_LT(pos.y(), expectedPos.y() + 1);
 }
 
 void PointerInputTest::testEdgeBarrier_data()

@@ -63,13 +63,6 @@ static bool screenContainsPos(const QPointF &pos)
     return false;
 }
 
-static QPointF confineToBoundingBox(const QPointF &pos, const RectF &boundingBox)
-{
-    return QPointF(
-        std::clamp(pos.x(), boundingBox.left(), boundingBox.right() - 1.0),
-        std::clamp(pos.y(), boundingBox.top(), boundingBox.bottom() - 1.0));
-}
-
 PointerInputRedirection::PointerInputRedirection(InputRedirection *parent)
     : InputDeviceHandler(parent)
     , m_cursor(nullptr)
@@ -804,7 +797,7 @@ PointerInputRedirection::EdgeBarrierType PointerInputRedirection::edgeBarrierTyp
         return EdgeBarrierType::WindowResizeBarrier;
     } else if (options->cornerBarrier() && onCorner) {
         return EdgeBarrierType::CornerBarrier;
-    } else if (workspace()->screenEdges()->inApproachGeometry(pos.toPoint())) {
+    } else if (workspace()->screenEdges()->inApproachGeometry(flooredPoint(pos))) {
         return EdgeBarrierType::EdgeElementBarrier;
     } else {
         return EdgeBarrierType::NormalBarrier;
@@ -843,7 +836,7 @@ QPointF PointerInputRedirection::applyEdgeBarrier(const QPointF &pos, const QPoi
         return pos;
     }
     const LogicalOutput *lastOutput = workspace()->outputAt(m_pos);
-    QPointF newPos = confineToBoundingBox(pos, lastOutput->geometry());
+    QPointF newPos = RectF(lastOutput->geometry()).confine(pos);
     const auto type = edgeBarrierType(newPos, lastOutput->geometry());
     if (m_lastEdgeBarrierType != type) {
         m_movementInEdgeBarrier = QPointF();
@@ -884,7 +877,7 @@ void PointerInputRedirection::updatePosition(const QPointF &pos, const QPointF &
     }
     // verify that at least one screen contains the pointer position
     const LogicalOutput *currentOutput = workspace()->outputAt(pos);
-    QPointF p = confineToBoundingBox(pos, currentOutput->geometry());
+    QPointF p = RectF(currentOutput->geometry()).confine(pos);
     p = applyEdgeBarrier(p, relativeMotion, currentOutput, time);
     p = applyPointerConfinement(p);
     if (p == m_pos) {
