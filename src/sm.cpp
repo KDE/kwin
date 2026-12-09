@@ -16,10 +16,15 @@
 #include <unistd.h>
 
 #include "virtualdesktops.h"
+#include "wayland/clientconnection.h"
+#include "wayland/surface.h"
 #include "wayland_server.h"
 #include "workspace.h"
 #include "xdgshellwindow.h"
+#include <KSharedConfig>
 #include <QDebug>
+#include <QRegularExpression>
+#include <QSet>
 #if KWIN_BUILD_X11
 #include "x11window.h"
 #endif
@@ -359,6 +364,55 @@ void SessionManager::finishSaveSession(const QString &name)
 {
     Q_EMIT finishSessionSaveRequested(name);
     storeSession(name, SMSavePhase2);
+}
+
+void SessionManager::saveRestoreInformation()
+{
+    const KSharedConfig::Ptr config = KSharedConfig::openStateConfig(u"plasmasessionrestorestaterc"_s);
+    const QStringList groupList = config->groupList();
+    for (const QString &group : groupList) {
+        config->deleteGroup(group);
+    }
+
+    static const QStringList excludeApps = [] {
+        const KSharedConfig::Ptr config = KSharedConfig::openConfig(u"ksmserverrc"_s);
+        const KConfigGroup generalGroup(config, u"General"_s);
+        return generalGroup.readEntry("excludeApps").split(QRegularExpression(u"[,:]"_s), Qt::SkipEmptyParts);
+    }();
+
+    QSet<QString> seenWindows;
+    int groupIndex = 0;
+    for (Window *window : workspace()->windows()) {
+        auto toplevel = qobject_cast<XdgToplevelWindow *>(window);
+        if (!toplevel) {
+            continue;
+        }
+
+        QString appId = toplevel->desktopFileName();
+        const QString securityContextAppId = toplevel->shellSurface()->surface()->client()->securityContextAppId();
+        if (!securityContextAppId.isEmpty()) {
+            appId = securityContextAppId;
+        }
+        if (appId.isEmpty()) {
+            qCDebug(KWIN_CORE) << "Skipping restore information due to no appId";
+            continue;
+        }
+        if (excludeApps.contains(appId)) {
+            continue;
+        }
+
+        if (seenWindows.contains(appId)) {
+            qCDebug(KWIN_CORE) << "Skipping duplicate restore information" << appId;
+            continue;
+        }
+
+        KConfigGroup group = config->group(QString::number(groupIndex++));
+        qCDebug(KWIN_CORE) << "Saving restore information" << group.name() << appId;
+        group.writeEntry("appId", appId);
+        seenWindows.insert(appId);
+    }
+
+    config->syncNow();
 }
 
 bool SessionManager::closeWaylandWindows()

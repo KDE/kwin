@@ -63,6 +63,7 @@ public Q_SLOTS: // DBus API
     void loadSession(const QString &name);
     void aboutToSaveSession(const QString &name);
     void finishSaveSession(const QString &name);
+    void saveRestoreInformation();
     bool closeWaylandWindows();
     void quit();
 
