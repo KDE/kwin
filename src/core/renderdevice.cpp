@@ -121,6 +121,11 @@ RenderDevice::RenderDevice(std::unique_ptr<UDmabufAllocator> &&allocator, std::u
 
 RenderDevice::~RenderDevice()
 {
+    if (m_vulkanDevice) {
+        // VulkanDevice emits deviceLost on teardown,
+        // but we don't need that for RenderDevice
+        disconnect(m_vulkanDevice.get(), &VulkanDevice::deviceLost, this, &RenderDevice::resetDetected);
+    }
 }
 
 DrmDevice *RenderDevice::drmDevice() const
