@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-18 14:19+0000\n"
-"PO-Revision-Date: 2026-11-18 14:19+0000\n"
+"PO-Revision-Date: 2026-12-08 22:29+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: lt\n"
@@ -17,108 +17,109 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n%10>=2 && (n%100<10 || n"
 "%100>=20) ? 1 : n%10==0 || (n%100>10 && n%100<20) ? 2 : 3);\n"
+"X-Generator: Poedit 3.10\n"
 
 #: kcm.cpp:139 kcm.cpp:214
 #, kde-format
 msgctxt "@title"
 msgid "KWin"
-msgstr ""
+msgstr "KWin"
 
 #: kcm.cpp:144
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows"
-msgstr ""
+msgstr "Eiti per langus"
 
 #: kcm.cpp:151
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows (Reverse)"
-msgstr ""
+msgstr "Eiti per langus (atvirkščiai)"
 
 #: kcm.cpp:158
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows of Current Application"
-msgstr ""
+msgstr "Eiti per esamos programos langus"
 
 #: kcm.cpp:165
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows of Current Application (Reverse)"
-msgstr ""
+msgstr "Eiti per esamos programos langus (atvirkščiai)"
 
 #: kcm.cpp:172
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows Alternative"
-msgstr ""
+msgstr "Eiti per langus alternatyviai"
 
 #: kcm.cpp:179
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows Alternative (Reverse)"
-msgstr ""
+msgstr "Eiti per langus alternatyviai (atvirkščiai)"
 
 #: kcm.cpp:186
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows of Current Application Alternative"
-msgstr ""
+msgstr "Eiti per esamos programos langus alternatyviai"
 
 #: kcm.cpp:193
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows of Current Application Alternative (Reverse)"
-msgstr ""
+msgstr "Eiti per esamos programos langus alternatyviai (atvirkščiai)"
 
 #: kcm.cpp:219
 #, kde-format
 msgctxt "@action Overview and Grid View are the name of KWin effects"
 msgid "Cycle through Overview and Grid View"
-msgstr ""
+msgstr "Perjunginėti tarp apžvalgos ir tinklelio rodinio"
 
 #: kcm.cpp:225
 #, kde-format
 msgctxt "@action Grid View and Overview are the name of KWin effects"
 msgid "Cycle through Grid View and Overview"
-msgstr ""
+msgstr "Perjunginėti tarp tinklelio rodinio ir apžvalgos"
 
 #: kcm.cpp:231
 #, kde-format
 msgctxt "@action Overview is the name of a KWin effect"
 msgid "Toggle Overview"
-msgstr ""
+msgstr "Perjungti apžvalgą"
 
 #: kcm.cpp:237
 #, kde-format
 msgctxt "@action Grid View is the name of a KWin effect"
 msgid "Toggle Grid View"
-msgstr ""
+msgstr "Perjungti tinklelio rodinį"
 
 #: tabboxlayoutsmodel.cpp:135
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "None"
-msgstr ""
+msgstr "Nėra"
 
 #: ui/main.qml:36
 #, kde-format
 msgctxt "@title:tab"
 msgid "Task Switcher"
-msgstr ""
+msgstr "Užduočių perjungiklis"
 
 #: ui/main.qml:42
 #, kde-format
 msgctxt "@title:tab"
 msgid "Task Switcher (Alternative)"
-msgstr ""
+msgstr "Užduočių perjungiklis (Alternatyvus)"
 
 #: ui/main.qml:48
 #, kde-format
 msgctxt "@title:tab"
 msgid "Overview"
-msgstr ""
+msgstr "Apžvalga"
 
 #: ui/main.qml:62
 #, kde-format
@@ -126,6 +127,7 @@ msgctxt "@info"
 msgid ""
 "Focus policy settings limit the functionality of navigating through windows."
 msgstr ""
+"Fokusavimo politikos nuostatos apriboja naršymo per langus funkcionalumą."
 
 #: ui/main.qml:102
 #, kde-format
@@ -134,12 +136,14 @@ msgid ""
 "The alternative task switcher is a second switcher with its own separate "
 "shortcut, appearance, and behavior settings."
 msgstr ""
+"Alternatyvus užduočių perjungiklis yra antras perjungiklis su savo atskiru "
+"sparčiuoju klavišu, išvaizda ir elgsenos nuostatomis."
 
 #: ui/OverviewSettings.qml:20
 #, kde-format
 msgctxt "@label"
 msgid "Overview:"
-msgstr ""
+msgstr "Apžvalga:"
 
 #: ui/OverviewSettings.qml:23
 #, kde-format
@@ -148,6 +152,9 @@ msgid ""
 "Swipe up with four fingers on a touchpad or three on a touchscreen, or use "
 "screen edge gestures to toggle the overview"
 msgstr ""
+"Norėdami perjungti apžvalgą, perbraukite jutikliniame kilimėlyje keturiais "
+"pirštais aukštyn arba trimis pirštais jutikliniame ekrane aukštyn arba "
+"naudokite ekrano kraštų gestus"
 
 #: ui/OverviewSettings.qml:25
 #, kde-format
@@ -157,6 +164,9 @@ msgid ""
 "Press %1, swipe up with four fingers on a touchpad or three on a "
 "touchscreen, or use screen edge gestures to toggle the overview"
 msgstr ""
+"Norėdami perjungti apžvalgą, paspauskite %1, perbraukite jutikliniame "
+"kilimėlyje keturiais pirštais aukštyn arba trimis pirštais jutikliniame "
+"ekrane aukštyn arba naudokite ekrano kraštų gestus"
 
 #: ui/OverviewSettings.qml:27
 #, kde-format
@@ -167,109 +177,112 @@ msgid ""
 "Press %1 or %2, swipe up with four fingers on a touchpad or three on a "
 "touchscreen, or use screen edge gestures to toggle the overview"
 msgstr ""
+"Norėdami perjungti apžvalgą, paspauskite %1 arba %2, perbraukite "
+"jutikliniame kilimėlyje keturiais pirštais aukštyn arba trimis pirštais "
+"jutikliniame ekrane aukštyn arba naudokite ekrano kraštų gestus"
 
 #: ui/OverviewSettings.qml:31
 #, kde-format
 msgctxt "@option:check, Enable overview effect"
 msgid "Enable"
-msgstr ""
+msgstr "Įjungti"
 
 #: ui/OverviewSettings.qml:47
 #, kde-format
 msgctxt "@option:check"
 msgid "Show minimized windows"
-msgstr ""
+msgstr "Rodyti suskleistus langus"
 
 #: ui/OverviewSettings.qml:63
 #, kde-format
 msgctxt "@option:check"
 msgid "Search results include windows"
-msgstr ""
+msgstr "Įtraukti langus į paieškos rezultatus"
 
 #: ui/OverviewSettings.qml:77
 #, kde-format
 msgctxt "@option:check"
 msgid "Organize windows in the Grid view"
-msgstr ""
+msgstr "Susisteminti langus į tinklelio rodinį"
 
 #: ui/OverviewSettings.qml:94 ui/TabBoxSettings.qml:314
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Shortcuts…"
-msgstr ""
+msgstr "Konfigūruoti sparčiuosius klavišus…"
 
 #: ui/OverviewSettings.qml:106
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Screen Edges…"
-msgstr ""
+msgstr "Konfigūruoti ekrano kraštus…"
 
 #: ui/OverviewSettings.qml:118
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Touchscreen Gestures…"
-msgstr ""
+msgstr "Konfigūruoti jutiklinio ekrano gestus…"
 
 #: ui/TabBoxSettings.qml:26
 #, kde-format
 msgctxt "@title:group"
 msgid "Appearance"
-msgstr ""
+msgstr "Išvaizda"
 
 #: ui/TabBoxSettings.qml:29
 #, kde-format
 msgctxt "Task switcher style"
 msgid "Switcher style:"
-msgstr ""
+msgstr "Perjungiklio stilius:"
 
 #: ui/TabBoxSettings.qml:58
 #, kde-format
 msgctxt "@action:button"
 msgid "Get New…"
-msgstr ""
+msgstr "Gauti naujų…"
 
 #: ui/TabBoxSettings.qml:67
 #, kde-format
 msgctxt "@action:button"
 msgid "Show Preview"
-msgstr ""
+msgstr "Rodyti peržiūrą"
 
 #: ui/TabBoxSettings.qml:82
 #, kde-format
 msgctxt "@label, Part of the sentence 'Selecting a window hides other windows'"
 msgid "Selecting a window:"
-msgstr ""
+msgstr "Pasirinkus langą:"
 
 #: ui/TabBoxSettings.qml:84
 #, kde-format
 msgctxt ""
 "@option:check, Part of the sentence 'Selecting a window hides other windows'"
 msgid "Hides other windows"
-msgstr ""
+msgstr "Bus paslėpti kiti langai"
 
 #: ui/TabBoxSettings.qml:99
 #, kde-format
 msgctxt "@label Followed by 'Active screen' or 'Primary screen'"
 msgid "Show on screen:"
-msgstr ""
+msgstr "Rodyti šiame ekrane:"
 
 #: ui/TabBoxSettings.qml:106
 #, kde-format
 msgctxt "@item:inlistbox 'Show on screen:'"
 msgid "Active screen"
-msgstr ""
+msgstr "Aktyvus ekranas"
 
 #: ui/TabBoxSettings.qml:106
 #, kde-format
 msgctxt "@item:inlistbox 'Show on screen:'"
 msgid "Primary screen"
-msgstr ""
+msgstr "Pirminis ekranas"
 
 #: ui/TabBoxSettings.qml:121
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Show delay:"
-msgstr ""
+msgstr "Rodymo delsa:"
 
 #: ui/TabBoxSettings.qml:122
 #, kde-format
@@ -278,147 +291,150 @@ msgid ""
 "Time to wait before showing the task switcher. Also applies to the "
 "alternative task switcher."
 msgstr ""
+"Kiek laiko laukti, prieš parodant užduočių perjungiklį. Taip pat taikoma "
+"alternatyviam užduočių perjungikliui."
 
 #: ui/TabBoxSettings.qml:141
 #, kde-format
 msgctxt "@spinbox:value Task switcher show delay"
 msgid "%1 ms"
-msgstr ""
+msgstr "%1 ms"
 
 #: ui/TabBoxSettings.qml:145
 #, kde-format
 msgctxt "@spinbox:value Task switcher show delay"
 msgid "ms"
-msgstr ""
+msgstr "ms"
 
 #: ui/TabBoxSettings.qml:157
 #, kde-format
 msgctxt "@title:group"
 msgid "Behavior"
-msgstr ""
+msgstr "Elgsena"
 
 #: ui/TabBoxSettings.qml:160
 #, kde-format
 msgctxt "As in, 'Include: “Show Desktop” entry'"
 msgid "Include:"
-msgstr ""
+msgstr "Įtraukti:"
 
 #: ui/TabBoxSettings.qml:164
 #, kde-format
 msgctxt "@option:check, 'Include:'"
 msgid "“Show Desktop” entry"
-msgstr ""
+msgstr "„Rodyti darbalaukį“ įrašą"
 
 #: ui/TabBoxSettings.qml:179
 #, kde-format
 msgctxt "@label"
 msgid "Sort windows by:"
-msgstr ""
+msgstr "Rikiuoti langus pagal:"
 
 #: ui/TabBoxSettings.qml:186
 #, kde-format
 msgctxt "@item:inlistbox 'Sort windows by:'"
 msgid "Recently used"
-msgstr ""
+msgstr "Paskiausiai naudoti"
 
 #: ui/TabBoxSettings.qml:186
 #, kde-format
 msgctxt "@item:inlistbox 'Sort windows by:'"
 msgid "Stacking order"
-msgstr ""
+msgstr "Sudėliojimo tvarka"
 
 #: ui/TabBoxSettings.qml:200
 #, kde-format
 msgctxt "@option:check"
 msgid "Sort minimized windows after unminimized"
-msgstr ""
+msgstr "Rikiuoti suskleistus langus po tų, kurie grąžinti iš suskleidimo"
 
 #: ui/TabBoxSettings.qml:215
 #, kde-format
 msgctxt "As in, 'Show windows: From all desktops'"
 msgid "Show windows:"
-msgstr ""
+msgstr "Rodyti langus:"
 
 #: ui/TabBoxSettings.qml:222
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From all desktops"
-msgstr ""
+msgstr "Iš visų darbalaukių"
 
 #: ui/TabBoxSettings.qml:222
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From the current desktop"
-msgstr ""
+msgstr "Iš dabartinio darbalaukio"
 
 #: ui/TabBoxSettings.qml:222
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From all other desktops"
-msgstr ""
+msgstr "Iš visų kitų darbalaukių"
 
 #: ui/TabBoxSettings.qml:241
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From all activities"
-msgstr ""
+msgstr "Iš visų veiklų"
 
 #: ui/TabBoxSettings.qml:241
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From the current activity"
-msgstr ""
+msgstr "Iš dabartinės veiklos"
 
 #: ui/TabBoxSettings.qml:241
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From all other activities"
-msgstr ""
+msgstr "Iš visų kitų veiklų"
 
 #: ui/TabBoxSettings.qml:260
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From all screens"
-msgstr ""
+msgstr "Iš visų ekranų"
 
 #: ui/TabBoxSettings.qml:260
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From the current screen"
-msgstr ""
+msgstr "Iš dabartinio ekrano"
 
 #: ui/TabBoxSettings.qml:260
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "From all other screens"
-msgstr ""
+msgstr "Iš visų kitų ekranų"
 
 #: ui/TabBoxSettings.qml:279
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "Regardless of minimization state"
-msgstr ""
+msgstr "Nepaisant suskleidimo būsenos"
 
 #: ui/TabBoxSettings.qml:279
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "That are unminimized"
-msgstr ""
+msgstr "Kurie yra grąžinti iš suskleidimo"
 
 #: ui/TabBoxSettings.qml:279
 #, kde-format
 msgctxt "@item:inlistbox 'Show windows:'"
 msgid "That are minimized"
-msgstr ""
+msgstr "Kurie yra suskleisti"
 
 #: ui/TabBoxSettings.qml:293
 #, kde-format
 msgctxt "@option:check"
 msgid "Only one window per application"
-msgstr ""
+msgstr "Kiekvienai programai po vieną langą"
 
 #: ui/TabBoxSettings.qml:312
 #, kde-format
 msgctxt "@label Hint for task switcher usage"
 msgid "Use shortcuts to activate the task switcher"
 msgstr ""
+"Norėdami aktyvuoti užduočių perjungiklį naudokite sparčiuosius klavišus"

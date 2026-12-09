@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-07 01:08+0000\n"
+"POT-Creation-Date: 2026-12-09 01:08+0000\n"
 "PO-Revision-Date: 2026-11-14 16:15+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -2770,13 +2770,13 @@ msgstr "Не могу да повежем PipeWire контекст"
 msgid "Could not find window id %1"
 msgstr "Не могу да нађем ИД прозора %1"
 
-#: plugins/screencast/screencastmanager.cpp:79
-#: plugins/screencast/screencastmanager.cpp:102
+#: plugins/screencast/screencastmanager.cpp:81
+#: plugins/screencast/screencastmanager.cpp:105
 #, kde-format
 msgid "Could not find output"
 msgstr "Не могу да нађем излаз"
 
-#: plugins/screencast/screencastmanager.cpp:135
+#: plugins/screencast/screencastmanager.cpp:138
 #, kde-format
 msgid "Invalid region"
 msgstr "Лош регион"

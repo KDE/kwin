@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: kcm_kwindesktop\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:03+0000\n"
-"PO-Revision-Date: 2026-04-17 19:45+0900\n"
+"PO-Revision-Date: 2026-12-09 00:13+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: zh_TW\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "dot tw>\n"
-"X-Generator: Lokalize 26.07.70\n"
+"X-Generator: Lokalize 27.03.70\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #, kde-format
@@ -101,17 +101,16 @@ msgstr "虛擬桌面已在設定程式之外的地方變更過。現在儲存會
 #: ui/main.qml:196
 #, kde-format
 msgid "Row %1"
-msgstr "第 %1 行"
+msgstr "第 %1 列"
 
 #: ui/main.qml:207
 #, kde-format
 msgctxt "@title:group"
 msgid "Behavior:"
-msgstr ""
+msgstr "行為："
 
 #: ui/main.qml:211
-#, fuzzy, kde-format
-#| msgid "Navigation wraps around"
+#, kde-format
 msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "環繞式瀏覽"
@@ -122,35 +121,31 @@ msgctxt "@info:whatsthis"
 msgid ""
 "Switching past the last desktop in a row or column wraps around to the first "
 "one in that row or column."
-msgstr ""
+msgstr "從一欄或一列的最後一個桌面繼續往前時跳回到第一個，反之亦然。"
 
 #: ui/main.qml:232
-#, fuzzy, kde-format
-#| msgid "Switch desktops independently for each screen"
+#, kde-format
 msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr "為各個螢幕分別切換桌面"
 
 #: ui/main.qml:246
-#, fuzzy, kde-format
-#| msgid "Show animation when switching:"
+#, kde-format
 msgctxt "@title:group"
 msgid "When switching:"
-msgstr "切換時顯示動畫："
+msgstr "切換時："
 
 #: ui/main.qml:250
-#, fuzzy, kde-format
-#| msgid "Show animation when switching:"
+#, kde-format
 msgctxt "@label"
 msgid "Show animation"
-msgstr "切換時顯示動畫："
+msgstr "顯示動畫"
 
 #: ui/main.qml:292
-#, fuzzy, kde-format
-#| msgid "Show on-screen display when switching:"
+#, kde-format
 msgctxt "@label"
 msgid "Show on-screen display"
-msgstr "切換時使用螢幕顯示 (OSD)："
+msgstr "顯示彈出通知"
 
 #: ui/main.qml:310
 #, kde-format
@@ -158,8 +153,7 @@ msgid "%1 ms"
 msgstr "%1 毫秒"
 
 #: ui/main.qml:330
-#, fuzzy, kde-format
-#| msgid "Show desktop layout indicators"
+#, kde-format
 msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "顯示桌面佈局指示器"
