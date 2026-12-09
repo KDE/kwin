@@ -132,6 +132,8 @@ private Q_SLOTS:
     void roundedIn();
     void roundedOut_data();
     void roundedOut();
+    void confine_data();
+    void confine();
     void implicitConversions();
     void gadgetProperties();
 };
@@ -1492,6 +1494,31 @@ void TestRectF::roundedOut()
     QVERIFY(std::abs(rect.bottom() - rounded.bottom()) < 1.0);
 
     QCOMPARE(rect.toAlignedRect(), expected);
+}
+
+void TestRectF::confine_data()
+{
+    QTest::addColumn<QPointF>("point");
+    QTest::addColumn<RectF>("rect");
+    QTest::addColumn<qreal>("deadzone");
+    QTest::addColumn<QPointF>("expected");
+
+    QTest::addRow("Point(0,0) Rect(0,0,10,10) Deadzone(0)") << QPointF(0, 0) << RectF(0, 0, 10, 10) << qreal(0) << QPointF(0, 0);
+    QTest::addRow("Point(5,5) Rect(0,0,10,10) Deadzone(.5)") << QPointF(5, 5) << RectF(0, 0, 10, 10) << qreal(0.5) << QPointF(5, 5);
+    QTest::addRow("Point(-1,-1) Rect(0,0,10,10) Deadzone(0)") << QPointF(-1, -1) << RectF(0, 0, 10, 10) << qreal(0) << QPointF(0, 0);
+    QTest::addRow("Point(10,10) Rect(0,0,10,10) Deadzone(0)") << QPointF(10, 10) << RectF(0, 0, 10, 10) << qreal(0) << QPointF(10, 10);
+    QTest::addRow("Point(10,10) Rect(0,0,10,10) Deadzone(.5)") << QPointF(10, 10) << RectF(0, 0, 10, 10) << qreal(0.5) << QPointF(9.5, 9.5);
+    QTest::addRow("Point(11,11) Rect(0,0,10,10) Deadzone(0)") << QPointF(11, 11) << RectF(0, 0, 10, 10) << qreal(0) << QPointF(10, 10);
+    QTest::addRow("Point(11,11) Rect(0,0,10,10) Deadzone(.5)") << QPointF(11, 11) << RectF(0, 0, 10, 10) << qreal(0.5) << QPointF(9.5, 9.5);
+}
+
+void TestRectF::confine()
+{
+    QFETCH(QPointF, point);
+    QFETCH(RectF, rect);
+    QFETCH(qreal, deadzone);
+
+    QTEST(rect.confine(point, deadzone), "expected");
 }
 
 void TestRectF::implicitConversions()

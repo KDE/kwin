@@ -1412,6 +1412,15 @@ public:
     constexpr inline Rect toAlignedRect() const noexcept;
 
     /*!
+     * Returns a point containing the coordinates of \a point clamped within the bounds of the rectangle.
+     * If a coordinate lies on or beyond the right and/or bottom edge of the rectangle, it will be clamped
+     * to the respective edge minus the \a deadzone.
+     *
+     * The default deadzone is \c{1.0 / 256.0} to match the wl_fixed_t granularity.
+     */
+    constexpr inline QPointF confine(const QPointF &point, qreal deadzone = 1.0 / 256.0) const noexcept;
+
+    /*!
      * Returns \c true if this rectangle and the \a other rectangle are equal; otherwise returns \c false.
      */
     constexpr inline bool operator==(const RectF &other) const noexcept;
@@ -2518,6 +2527,12 @@ constexpr inline Rect RectF::toRect() const noexcept
 constexpr inline Rect RectF::toAlignedRect() const noexcept
 {
     return roundedOut();
+}
+
+constexpr inline QPointF RectF::confine(const QPointF &point, qreal deadzone) const noexcept
+{
+    return QPointF(std::clamp(point.x(), left(), right() - deadzone),
+                   std::clamp(point.y(), top(), bottom() - deadzone));
 }
 
 constexpr inline bool RectF::operator==(const RectF &other) const noexcept
