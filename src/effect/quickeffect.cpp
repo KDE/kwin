@@ -773,6 +773,9 @@ bool QuickSceneEffect::tabletToolTip(TabletToolTipEvent *event)
 
 bool QuickSceneEffect::touchDown(qint32 id, const QPointF &pos, std::chrono::microseconds time)
 {
+    if (!d->running) {
+        return false;
+    }
     for (const auto &[screen, screenView] : d->views) {
         if (screenView->geometry().contains(pos.toPoint())) {
             activateView(screenView.get());
