@@ -150,6 +150,7 @@ void ShakeCursorEffect::magnify(qreal magnification)
             }
 
             m_cursorItem = std::make_unique<ShakeCursorItem>(m_cursorTheme, effects->scene()->overlayItem());
+            m_cursorItem->setZ(effects->scene()->cursorItem()->z());
             m_cursorItem->setPosition(m_cursor->pos());
             connect(m_cursor, &Cursor::posChanged, m_cursorItem.get(), [this]() {
                 m_cursorItem->setPosition(m_cursor->pos());
