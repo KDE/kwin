@@ -351,6 +351,11 @@ XdgToplevelInterface *XdgToplevelSessionV1Interface::toplevel() const
     return d->toplevel;
 }
 
+QString XdgToplevelSessionV1Interface::applicationSessionId() const
+{
+    return d->session ? d->session->sessionId() : QString();
+}
+
 QString XdgToplevelSessionV1Interface::toplevelId() const
 {
     return d->toplevelId;

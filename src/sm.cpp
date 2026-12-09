@@ -18,6 +18,7 @@
 #include "virtualdesktops.h"
 #include "wayland/clientconnection.h"
 #include "wayland/surface.h"
+#include "wayland/xdgsession_v1.h"
 #include "wayland_server.h"
 #include "workspace.h"
 #include "xdgshellwindow.h"
@@ -401,15 +402,22 @@ void SessionManager::saveRestoreInformation()
             continue;
         }
 
-        if (seenWindows.contains(appId)) {
-            qCDebug(KWIN_CORE) << "Skipping duplicate restore information" << appId;
+        QString sessionId;
+        if (const auto toplevelSession = toplevel->shellSurface()->session()) {
+            sessionId = toplevelSession->applicationSessionId();
+        }
+
+        const QString deduplicationKey = appId + QChar(u'\0') + sessionId;
+        if (seenWindows.contains(deduplicationKey)) {
+            qCDebug(KWIN_CORE) << "Skipping duplicate restore information" << appId << sessionId;
             continue;
         }
 
         KConfigGroup group = config->group(QString::number(groupIndex++));
-        qCDebug(KWIN_CORE) << "Saving restore information" << group.name() << appId;
+        qCDebug(KWIN_CORE) << "Saving restore information" << group.name() << appId << sessionId;
         group.writeEntry("appId", appId);
-        seenWindows.insert(appId);
+        group.writeEntry("sessionId", sessionId);
+        seenWindows.insert(deduplicationKey);
     }
 
     config->syncNow();

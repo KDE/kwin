@@ -157,6 +157,11 @@ public:
     XdgToplevelInterface *toplevel() const;
 
     /**
+     * Returns the ID of the application session associated with this toplevel session.
+     */
+    QString applicationSessionId() const;
+
+    /**
      * Returns the handle that uniquely identifies this toplevel session object.
      */
     QString toplevelId() const;
