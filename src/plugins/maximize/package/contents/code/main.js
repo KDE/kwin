@@ -10,23 +10,19 @@
 
 class Transition {
     constructor() {
-        this.crossFadeId = undefined;
         this.sizeId = undefined;
         this.positionId = undefined;
         this.translationId = undefined;
     }
 
     canBeDeleted() {
-        return this.crossFadeId === undefined
-            && this.sizeId === undefined
+        return this.sizeId === undefined
             && this.positionId === undefined
             && this.translationId === undefined;
     }
 
     reset(animationId) {
-        if (this.crossFadeId == animationId) {
-            this.crossFadeId = undefined;
-        } else if (this.sizeId == animationId) {
+        if (this.sizeId == animationId) {
             this.sizeId = undefined;
         } else if (this.positionId == animationId) {
             this.positionId = undefined;
@@ -62,31 +58,20 @@ class MaximizeEffect {
         window.windowTileAboutToChange.connect(this.onWindowTileAboutToChange.bind(this));
     }
 
-    startCrossFading(window) {
+    scheduleTransition(window) {
         if (!window.visible) {
             return;
         }
 
         window.setData(Effect.WindowForceBlurRole, true);
 
-        let transition = this.transitions.get(window);
-        if (!transition) {
-            transition = new Transition();
-            this.transitions.set(window, transition);
+        if (!this.transitions.has(window)) {
+            this.transitions.set(window, new Transition());
         }
-
-        transition.crossFadeId = animate({
-            window: window,
-            duration: this.duration,
-            type: Effect.CrossFadePrevious,
-            to: 1.0,
-            from: 0.0,
-            curve: QEasingCurve.OutCubic
-        })[0];
     }
 
     onWindowMaximizedStateAboutToChange(window) {
-        this.startCrossFading(window);
+        this.scheduleTransition(window);
     }
 
     onWindowFrameGeometryAboutToChange(window) {
@@ -95,7 +80,7 @@ class MaximizeEffect {
         }
 
         if (window.tile) {
-            this.startCrossFading(window);
+            this.scheduleTransition(window);
         }
     }
 
@@ -182,7 +167,7 @@ class MaximizeEffect {
     }
 
     onWindowTileAboutToChange(window, tile) {
-        this.startCrossFading(window);
+        this.scheduleTransition(window);
     }
 
     onAnimationEnded(window, animationId) {
