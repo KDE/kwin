@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:03+0000\n"
-"PO-Revision-Date: 2026-04-29 08:13+0200\n"
+"PO-Revision-Date: 2026-12-08 20:01+0100\n"
 "Last-Translator: Paolo Zamponi <feus73@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.08.1\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -105,11 +105,10 @@ msgstr "Riga %1"
 #, kde-format
 msgctxt "@title:group"
 msgid "Behavior:"
-msgstr ""
+msgstr "Comportamento:"
 
 #: ui/main.qml:211
-#, fuzzy, kde-format
-#| msgid "Navigation wraps around"
+#, kde-format
 msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "Scorrimento ad anello"
@@ -121,34 +120,32 @@ msgid ""
 "Switching past the last desktop in a row or column wraps around to the first "
 "one in that row or column."
 msgstr ""
+"Passando oltre l'ultimo desktop di una riga o di una colonna, si ritorna al "
+"primo di quella riga o colonna."
 
 #: ui/main.qml:232
-#, fuzzy, kde-format
-#| msgid "Switch desktops independently for each screen"
+#, kde-format
 msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr "Cambia desktop in modo indipendente per ogni schermo"
 
 #: ui/main.qml:246
-#, fuzzy, kde-format
-#| msgid "Switching"
+#, kde-format
 msgctxt "@title:group"
 msgid "When switching:"
-msgstr "Scambio"
+msgstr "Al cambio:"
 
 #: ui/main.qml:250
-#, fuzzy, kde-format
-#| msgid "No Animation"
+#, kde-format
 msgctxt "@label"
 msgid "Show animation"
-msgstr "Nessuna animazione"
+msgstr "Mostra animazione"
 
 #: ui/main.qml:292
-#, fuzzy, kde-format
-#| msgid "Show on-screen display when switching:"
+#, kde-format
 msgctxt "@label"
 msgid "Show on-screen display"
-msgstr "Mostra visualizzazione su schermo durante il cambio:"
+msgstr "Mostra visualizzazione su schermo"
 
 #: ui/main.qml:310
 #, kde-format
@@ -156,8 +153,7 @@ msgid "%1 ms"
 msgstr "%1 ms"
 
 #: ui/main.qml:330
-#, fuzzy, kde-format
-#| msgid "Show desktop layout indicators"
+#, kde-format
 msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "Mostra indicatori per la disposizione del desktop"
