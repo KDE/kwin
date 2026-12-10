@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Kai Uwe Broulik"
+            }
+        ],
+        "Category": "Appearance",
+        "Description": "Fades the wallpaper and animates the appearance of the desktop",
+        "EnabledByDefault": true,
+        "Icon": "preferences-desktop-wallpaper",
+        "Id": "wallpaperfade",
+        "License": "GPL",
+        "Name": "Wallpaper Fade"
+    },
+    "X-KDE-Ordering": 10,
+    "X-Plasma-API": "javascript"
+}
