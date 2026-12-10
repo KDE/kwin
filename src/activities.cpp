@@ -92,7 +92,7 @@ void Activities::slotServiceStatusChanged()
         if (!window->isClient()) {
             continue;
         }
-        if (window->isDesktop()) {
+        if (window->isDesktop() || window->isWallpaper()) {
             continue;
         }
         window->checkActivities();
@@ -148,7 +148,7 @@ void Activities::slotRemoved(const QString &activity)
         if (!window->isClient()) {
             continue;
         }
-        if (window->isDesktop()) {
+        if (window->isDesktop() || window->isWallpaper()) {
             continue;
         }
         window->setOnActivity(activity, false);

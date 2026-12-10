@@ -23,12 +23,12 @@
  in Workspace::constrainedStackingOrder(). Only Workspace::stackingOrder() should
  be used to get the stacking order, because it also checks the stacking order
  is up to date.
- All clients are also stored in Workspace::clients (except for isDesktop() clients,
+ All clients are also stored in Workspace::clients (except for isDesktop() and isWallpaper() clients,
  as those are very special, and are stored in Workspace::desktops), in the order
  the clients were created.
 
- Every window has one layer assigned in which it is. There are 7 layers,
- from bottom : DesktopLayer, BelowLayer, NormalLayer, DockLayer, AboveLayer, NotificationLayer,
+ Every window has one layer assigned in which it is.
+ from bottom : WallpaperLayer, DesktopLayer, BelowLayer, NormalLayer, DockLayer, AboveLayer, NotificationLayer,
  ActiveLayer, CriticalNotificationLayer, and OnScreenDisplayLayer (see also NETWM sect.7.10.).
  The layer a window is in depends on the window type, and on other things like whether the window
  is active. We extend the layers provided in NETWM by the NotificationLayer, OnScreenDisplayLayer,
@@ -254,6 +254,7 @@ static Layer layerForWindow(const X11Window *window)
     Layer layer = window->layer();
 
     // Desktop windows cannot be promoted to upper layers.
+    // TODO wallpaper
     if (layer == DesktopLayer) {
         return layer;
     }

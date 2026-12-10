@@ -322,6 +322,8 @@ WindowFilterModel::WindowTypes WindowFilterModel::windowTypeMask(Window *window)
         mask |= WindowType::Notification;
     } else if (window->isCriticalNotification()) {
         mask |= WindowType::CriticalNotification;
+    } else if (window->isWallpaper()) {
+        mask |= WindowType::Wallpaper;
     }
     return mask;
 }

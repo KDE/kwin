@@ -86,6 +86,13 @@ public Q_SLOTS: // METHODS
      */
     QVariantMap getWindowInfo(const QString &uuid);
 
+    /**
+     * Returns a map with information about the wallpaper window on the given output.
+     *
+     * @param outputName is the name of the output (LogicalOutput::name()).
+     */
+    QVariantMap getWallpaperWindowInfo(const QString &outputName) const;
+
     Q_NOREPLY void showDesktop(bool show);
 
 Q_SIGNALS:

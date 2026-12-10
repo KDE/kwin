@@ -505,7 +505,7 @@ bool BlurEffect::shouldBlur(const EffectWindow *w, int mask, const WindowPaintDa
         return false;
     }
 
-    if (w->isDesktop()) {
+    if (w->isWallpaper()) {
         return false;
     }
 

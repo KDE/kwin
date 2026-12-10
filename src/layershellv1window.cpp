@@ -22,6 +22,7 @@ namespace KWin
 static WindowType scopeToType(const QString &scope)
 {
     static const QHash<QString, WindowType> scopeToType{
+        {QStringLiteral("wallpaper"), WindowType::Wallpaper},
         {QStringLiteral("desktop"), WindowType::Desktop},
         {QStringLiteral("dock"), WindowType::Dock},
         {QStringLiteral("critical-notification"), WindowType::CriticalNotification},
@@ -46,7 +47,7 @@ LayerShellV1Window::LayerShellV1Window(LayerSurfaceV1Interface *shellSurface,
 {
     setOutput(output);
     setMoveResizeOutput(output);
-    setSkipSwitcher(!isDesktop());
+    setSkipSwitcher(!isDesktop() && !isWallpaper());
     setSkipPager(true);
     setSkipTaskbar(true);
 
@@ -217,6 +218,9 @@ Layer LayerShellV1Window::belongsToLayer() const
 {
     switch (m_shellSurface->layer()) {
     case LayerSurfaceV1Interface::BackgroundLayer:
+        if (isWallpaper()) {
+            return WallpaperLayer;
+        }
         return DesktopLayer;
     case LayerSurfaceV1Interface::BottomLayer:
         return BelowLayer;

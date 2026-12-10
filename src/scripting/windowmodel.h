@@ -121,6 +121,7 @@ public:
      * \value Desktop
      * \value Notification
      * \value CriticalNotification
+     * \value [since 6.9] Wallpaper
      */
     enum WindowType {
         Normal = 0x1,
@@ -129,6 +130,7 @@ public:
         Desktop = 0x8,
         Notification = 0x10,
         CriticalNotification = 0x20,
+        Wallpaper = 0x40,
     };
     Q_DECLARE_FLAGS(WindowTypes, WindowType)
     Q_FLAG(WindowTypes)

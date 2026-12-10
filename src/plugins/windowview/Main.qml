@@ -196,6 +196,7 @@ Item {
                 minimizedWindows: !effect.ignoreMinimized
                 windowType: ~KWinComponents.WindowFilterModel.Dock &
                             ~KWinComponents.WindowFilterModel.Desktop &
+                            ~KWinComponents.WindowFilterModel.Wallpaper &
                             ~KWinComponents.WindowFilterModel.Notification &
                             ~KWinComponents.WindowFilterModel.CriticalNotification
             }

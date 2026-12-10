@@ -415,6 +415,7 @@
     <entry name="layer" type="Enum">
       <label>Layer</label>
       <choices name="KWin::Layer">
+        <choice name="WallpaperLayer" value="wallpaper" />
         <choice name="DesktopLayer" value="desktop" />
         <choice name="BelowLayer" value="below" />
         <choice name="NormalLayer" value="normal" />
