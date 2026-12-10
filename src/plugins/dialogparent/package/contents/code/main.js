@@ -10,7 +10,9 @@
 /*global effect, effects, animate, cancel, set, animationTime, Effect, QEasingCurve */
 /*jslint continue: true */
 var dialogParentEffect = {
-    duration: animationTime(300),
+    loadConfig: function () {
+        dialogParentEffect.duration = animationTime(300);
+    },
     windowAdded: function (window) {
         "use strict";
         window.minimizedChanged.connect(() => {
@@ -143,6 +145,8 @@ var dialogParentEffect = {
     },
     init: function () {
         "use strict";
+        dialogParentEffect.loadConfig();
+        effect.configChanged.connect(dialogParentEffect.loadConfig);
         var i, windows;
         effects.windowAdded.connect(dialogParentEffect.windowAdded);
         effects.windowClosed.connect(dialogParentEffect.windowClosed);
