@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "kde@broulik.de",
+                "Name": "Kai Uwe Broulik"
+            }
+        ],
+        "Category": "Appearance",
+        "Description": "Fade in and out the desktop as it appears or disappears",
+        "EnabledByDefault": true,
+        "Icon": "preferences-system-windows-effect-fadeplasmadesktop",
+        "Id": "fadeplasmadesktop",
+        "License": "GPL",
+        "Name": "Fade Plasma Desktop"
+    },
+    "X-KDE-Ordering": 40,
+    "X-KWin-Internal": "true",
+    "X-Plasma-API": "javascript"
+}
