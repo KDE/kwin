@@ -8,6 +8,7 @@
 */
 #include "kwin_wayland_test.h"
 
+#include "idledetector.h"
 #include "input.h"
 #include "virtualdesktops.h"
 #include "wayland_server.h"
@@ -35,6 +36,7 @@ private Q_SLOTS:
     void testDontInhibitWhenLeftCurrentDesktop();
     void testSubsurface();
     void testSubsurfaceInitial();
+    void testResumeWhenInhibitedWhileIdle();
 };
 
 void TestIdleInhibition::initTestCase()
@@ -415,6 +417,33 @@ void TestIdleInhibition::testSubsurfaceInitial()
     surface.reset();
     QVERIFY(window.presentWait());
     QCOMPARE(input()->idleInhibitors(), QList<Window *>{});
+}
+
+void TestIdleInhibition::testResumeWhenInhibitedWhileIdle()
+{
+    // This test verifies that user activity resumes an idle detector even if an
+    // idle inhibitor was created after the detector had already gone idle.
+
+    IdleDetector detector(std::chrono::milliseconds(100), IdleDetector::OperatingMode::FollowsInhibitors);
+    QSignalSpy idleSpy(&detector, &IdleDetector::idle);
+    QSignalSpy resumedSpy(&detector, &IdleDetector::resumed);
+    QVERIFY(idleSpy.wait());
+
+    // create an inhibited window while idle
+    std::unique_ptr<KWayland::Client::Surface> surface(Test::createSurface());
+    std::unique_ptr<Test::XdgToplevel> shellSurface(Test::createXdgToplevelSurface(surface.get()));
+    std::unique_ptr<Test::IdleInhibitorV1> inhibitor(Test::createIdleInhibitorV1(surface.get()));
+    QVERIFY(inhibitor);
+    auto window = Test::renderAndWaitForShown(surface.get(), QSize(100, 50), Qt::blue);
+    QVERIFY(window);
+    QCOMPARE(input()->idleInhibitors(), QList<Window *>{window});
+    QVERIFY(detector.isInhibited());
+    QCOMPARE(resumedSpy.count(), 0);
+
+    // user activity should resume the detector
+    quint32 timestamp = 0;
+    Test::pointerMotion(QPointF(500, 500), timestamp++);
+    QCOMPARE(resumedSpy.count(), 1);
 }
 
 WAYLANDTEST_MAIN(TestIdleInhibition)

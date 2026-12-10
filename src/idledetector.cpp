@@ -69,8 +69,8 @@ void IdleDetector::activity()
 {
     if (!m_isInhibited) {
         m_timer.start(m_timeout, this);
-        markAsResumed();
     }
+    markAsResumed();
 }
 
 void IdleDetector::markAsIdle()
