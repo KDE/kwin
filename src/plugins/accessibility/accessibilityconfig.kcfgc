@@ -1,0 +1,5 @@
+File=accessibility.kcfg
+ClassName=AccessibilityConfig
+NameSpace=KWin
+Singleton=true
+Mutators=true

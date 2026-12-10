@@ -1,0 +1,9 @@
+{
+  "KPlugin": {
+    "Category": "Accessibility",
+    "Description": "Announce various KWin events to screen readers",
+    "EnabledByDefault": true,
+    "License": "GPL",
+    "Name": "Screen reader support"
+  }
+}
