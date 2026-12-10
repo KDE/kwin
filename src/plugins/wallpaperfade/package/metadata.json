@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Kai Uwe Broulik"
+            }
+        ],
+        "Category": "Appearance",
+        "Description": "Cross-fades between wallpaper windows when a new wallpaper is created",
+        "EnabledByDefault": true,
+        "Icon": "preferences-desktop-wallpaper",
+        "Id": "wallpaperfade",
+        "License": "GPL",
+        "Name": "Wallpaper Cross-Fade"
+    },
+    "X-KDE-Ordering": 10,
+    "X-Plasma-API": "javascript"
+}
