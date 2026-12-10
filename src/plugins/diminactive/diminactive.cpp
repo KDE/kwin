@@ -175,7 +175,7 @@ bool DimInactiveEffect::canDimWindow(const EffectWindow *w) const
         return false;
     }
 
-    if (w->isDesktop() && !m_dimDesktop) {
+    if ((w->isWallpaper() || w->isDesktop()) && !m_dimDesktop) {
         return false;
     }
 
@@ -199,7 +199,8 @@ bool DimInactiveEffect::canDimWindow(const EffectWindow *w) const
         || w->isDialog()
         || w->isUtility()
         || w->isDock()
-        || w->isDesktop();
+        || w->isDesktop()
+        || w->isWallpaper();
 }
 
 void DimInactiveEffect::scheduleInTransition(EffectWindow *w)

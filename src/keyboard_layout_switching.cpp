@@ -187,7 +187,7 @@ WindowPolicy::WindowPolicy(KWin::Xkb *xkb, KWin::KeyboardLayout *layout)
             return;
         }
         // ignore some special types
-        if (window->isDesktop() || window->isDock()) {
+        if (window->isWallpaper() || window->isDesktop() || window->isDock()) {
             return;
         }
         setLayout(getLayout(m_layouts, window));
@@ -210,7 +210,7 @@ void WindowPolicy::layoutChanged(uint index)
         return;
     }
     // ignore some special types
-    if (window->isDesktop() || window->isDock()) {
+    if (window->isWallpaper() || window->isDesktop() || window->isDock()) {
         return;
     }
 
@@ -276,7 +276,7 @@ void ApplicationPolicy::windowActivated(Window *window)
         return;
     }
     // ignore some special types
-    if (window->isDesktop() || window->isDock()) {
+    if (window->isWallpaper() || window->isDesktop() || window->isDock()) {
         return;
     }
     auto it = m_layouts.constFind(window);
@@ -331,7 +331,7 @@ void ApplicationPolicy::layoutChanged(uint index)
         return;
     }
     // ignore some special types
-    if (window->isDesktop() || window->isDock()) {
+    if (window->isWallpaper() || window->isDesktop() || window->isDock()) {
         return;
     }
 

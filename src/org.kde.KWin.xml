@@ -35,6 +35,11 @@
         <arg type="s" direction="in"/>
         <arg type="a{sv}" direction="out"/>
     </method>
+    <method name="getWallpaperWindowInfo">
+        <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QVariantMap"/>
+        <arg type="s" direction="in"/>
+        <arg type="a{sv}" direction="out"/>
+    </method>
 
     <property name="showingDesktop" type="b" access="read"/>
     <method name="showDesktop">

@@ -148,7 +148,8 @@ Q_FLAG_NS(LEDs)
 enum Layer {
     UnknownLayer = -1,
     FirstLayer = 0,
-    DesktopLayer = FirstLayer,
+    WallpaperLayer = FirstLayer,
+    DesktopLayer,
     BelowLayer,
     NormalLayer,
     AboveLayer,
@@ -358,6 +359,7 @@ enum class WindowType {
      * indicates that this window is an applet.
      */
     AppletPopup = 18, // NON STANDARD
+    Wallpaper = 19, // NON STANDARD TODO kwindowsystem/net whatever keep in sync
 };
 Q_ENUM_NS(WindowType);
 

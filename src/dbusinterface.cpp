@@ -187,6 +187,16 @@ QVariantMap DBusInterface::getWindowInfo(const QString &uuid)
     }
 }
 
+QVariantMap DBusInterface::getWallpaperWindowInfo(const QString &outputName) const
+{
+    if (const auto window = workspace()->findWindow([&outputName](auto *window) {
+        return window->isWallpaper() && window->output() && window->output()->name() == outputName;
+    })) {
+        return clientToVariantMap(window);
+    }
+    return {};
+}
+
 void DBusInterface::showDesktop(bool show)
 {
     workspace()->setShowingDesktop(show, true);

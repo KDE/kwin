@@ -139,7 +139,7 @@ bool WaylandWindow::belongsToDesktop() const
 
     return std::any_of(clients.constBegin(), clients.constEnd(), [this](const Window *client) {
         if (belongsToSameApplication(client, SameApplicationChecks())) {
-            return client->isDesktop();
+            return client->isDesktop() || client->isWallpaper();
         }
         return false;
     });

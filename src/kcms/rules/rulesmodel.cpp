@@ -916,6 +916,7 @@ QList<OptionsModel::Data> RulesModel::colorSchemesModelData() const
 QList<OptionsModel::Data> RulesModel::layerModelData() const
 {
     static const auto modelData = QList<OptionsModel::Data>{
+        {WallpaperLayer, i18n("Wallpaper")},
         {DesktopLayer, i18n("Desktop")},
         {BelowLayer, i18n("Below")},
         {NormalLayer, i18n("Normal")},

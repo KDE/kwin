@@ -214,7 +214,7 @@ bool SlideEffectScreen::isTranslated(const EffectWindow *w) const
         return false;
     }
     if (w->isOnAllDesktops()) {
-        if (w->isDesktop()) {
+        if (w->isDesktop() || w->isWallpaper()) {
             return m_parent->slideBackground();
         }
         return false;

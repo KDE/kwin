@@ -142,7 +142,8 @@ static inline bool isIrrelevant(const Window *window, const Window *regarding, V
         || !window->isShown()
         || !window->isOnDesktop(desktop)
         || !window->isOnCurrentActivity()
-        || window->isDesktop();
+        || window->isDesktop()
+        || window->isWallpaper();
 }
 
 /**
@@ -529,7 +530,7 @@ std::optional<PlacementCommand> Placement::placeOnMainWindow(const Window *c, co
         }
         place_on = place_on2; // use the only window filtered together with 'mains_count'
     }
-    if (place_on->isDesktop()) {
+    if (place_on->isDesktop() || place_on->isWallpaper()) {
         return place(c, area, PlacementCentered);
     }
 
