@@ -209,7 +209,7 @@ Window *TabBoxHandlerImpl::desktopClient() const
         if (window->isDeleted()) {
             continue;
         }
-        if (window->isClient() && window->isDesktop() && window->isOnCurrentDesktop() && window->output() == workspace()->activeOutput()) {
+        if (window->isClient() && window->isWallpaper() && window->isOnCurrentDesktop() && window->output() == workspace()->activeOutput()) {
             return window;
         }
     }
@@ -1082,7 +1082,7 @@ void TabBox::accept(bool closeTabBox)
     }
     if (c) {
         Workspace::self()->activateWindow(c);
-        if (c->isDesktop()) {
+        if (c->isWallpaper()) {
             Workspace::self()->setShowingDesktop(!Workspace::self()->showingDesktop(), !m_defaultConfig.isHighlightWindows());
         }
     }

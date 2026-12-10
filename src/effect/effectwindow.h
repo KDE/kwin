@@ -70,6 +70,10 @@ class KWIN_EXPORT EffectWindow : public QObject
      */
     Q_PROPERTY(bool desktopWindow READ isDesktop)
     /**
+     * Returns whether the window is a wallpaper window.
+     */
+    Q_PROPERTY(bool wallpaper READ isWallpaper)
+    /**
      * Returns whether the window is a dock (i.e. a panel).
      * See _NET_WM_WINDOW_TYPE_DOCK at https://specifications.freedesktop.org/wm-spec .
      */
@@ -453,6 +457,7 @@ public:
     QString tag() const;
     const EffectWindowGroup *group() const;
 
+    bool isWallpaper() const;
     /**
      * Returns whether the window is a desktop background window (the one with wallpaper).
      * See _NET_WM_WINDOW_TYPE_DESKTOP at https://specifications.freedesktop.org/wm-spec .

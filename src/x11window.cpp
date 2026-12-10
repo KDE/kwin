@@ -382,7 +382,7 @@ bool X11Window::manage(xcb_window_t w, bool isMapped)
     info = new WinInfo(this, m_client, kwinApp()->x11RootWindow(), properties, properties2);
 
     if (isDesktop() && bit_depth == 32) {
-        // force desktop windows to be opaque. It's a desktop after all, there is no window below
+        // force desktop windows to be opaque. It's a desktop after all, there is no window below (FIXME NOT ANYMORE)
         bit_depth = 24;
     }
 

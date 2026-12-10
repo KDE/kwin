@@ -481,7 +481,7 @@ bool XdgToplevelWindow::isResizable() const
 
 bool XdgToplevelWindow::isCloseable() const
 {
-    return rules()->checkCloseable(!isDesktop() && !isDock());
+    return rules()->checkCloseable(!isDesktop() && !isWallpaper() && !isDock());
 }
 
 bool XdgToplevelWindow::isFullScreenable() const

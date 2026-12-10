@@ -974,6 +974,7 @@ public:
     // prefer isXXX() instead
     virtual WindowType windowType() const = 0;
     bool hasNETSupport() const;
+    bool isWallpaper() const;
     bool isDesktop() const;
     bool isDock() const;
     bool isToolbar() const;
@@ -2180,6 +2181,11 @@ inline RectF Window::rect() const
 inline bool Window::readyForPainting() const
 {
     return ready_for_painting;
+}
+
+inline bool Window::isWallpaper() const
+{
+    return windowType() == WindowType::Wallpaper;
 }
 
 inline bool Window::isDesktop() const

@@ -11,7 +11,7 @@
 
 var quitEffect = {
     closed: function (window) {
-        if (!window.desktopWindow || effects.sessionState != Globals.Quitting) {
+        if (!window.wallpaper || effects.sessionState !== Globals.Quitting) {
             return;
         }
         if (!effect.grab(window, Effect.WindowClosedGrabRole)) {

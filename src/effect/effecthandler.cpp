@@ -805,7 +805,7 @@ void EffectsHandler::moveWindow(EffectWindow *w, const QPoint &pos, bool snap, d
 void EffectsHandler::windowToDesktops(EffectWindow *w, const QList<VirtualDesktop *> &desktops)
 {
     auto window = w->window();
-    if (!window->isClient() || window->isDesktop() || window->isDock()) {
+    if (!window->isClient() || window->isDesktop() || window->isWallpaper() || window->isDock()) {
         return;
     }
     window->setDesktops(desktops);
@@ -814,7 +814,7 @@ void EffectsHandler::windowToDesktops(EffectWindow *w, const QList<VirtualDeskto
 void EffectsHandler::windowToScreen(EffectWindow *w, LogicalOutput *screen)
 {
     auto window = w->window();
-    if (window->isClient() && !window->isDesktop() && !window->isDock()) {
+    if (window->isClient() && !window->isDesktop() && !window->isWallpaper() && !window->isDock()) {
         window->sendToOutput(screen);
     }
 }

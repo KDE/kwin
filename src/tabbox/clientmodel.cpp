@@ -53,7 +53,7 @@ QVariant ClientModel::data(const QModelIndex &index, int role) const
     switch (role) {
     case Qt::DisplayRole:
     case CaptionRole: {
-        if (client->isDesktop()) {
+        if (client->isWallpaper()) {
             return i18nc("Special entry in alt+tab list for temporarily hiding all windows",
                          "Peek at Desktop");
         }
@@ -71,7 +71,7 @@ QVariant ClientModel::data(const QModelIndex &index, int role) const
     case CloseableRole:
         return client->isCloseable();
     case IconRole:
-        if (client->isDesktop()) {
+        if (client->isWallpaper()) {
             return QIcon::fromTheme(QStringLiteral("user-desktop"));
         }
         return client->icon();

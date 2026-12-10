@@ -109,7 +109,7 @@ void DesktopBackgroundItem::updateWindow()
 
     const auto clients = workspace()->windows();
     for (Window *client : clients) {
-        if (client->isDesktop() && client->isOnOutput(m_output) && client->isOnDesktop(desktop) && client->isOnActivity(activity)) {
+        if (client->isWallpaper() && client->isOnOutput(m_output) && client->isOnDesktop(desktop) && client->isOnActivity(activity)) {
             // In the unlikely event there are multiple desktop windows (e.g. conky's floating panel is of type "desktop")
             // choose the one which matches the output size, if possible.
             if (!clientCandidate || client->size() == m_output->geometry().size()) {

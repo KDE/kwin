@@ -551,6 +551,9 @@ Layer Window::belongsToLayer() const
     if (isLockScreenOverlay() && waylandServer()->isScreenLocked()) {
         return OverlayLayer;
     }
+    if (isWallpaper()) {
+        return WallpaperLayer;
+    }
     if (isDesktop()) {
         return DesktopLayer;
     }
@@ -671,7 +674,7 @@ void Window::takeFocus()
 bool Window::isSpecialWindow() const
 {
     // TODO
-    return isDesktop() || isDock() || isSplash() || isToolbar() || isNotification() || isOnScreenDisplay() || isCriticalNotification() || isAppletPopup() || isTooltip();
+    return isDesktop() || isWallpaper() || isDock() || isSplash() || isToolbar() || isNotification() || isOnScreenDisplay() || isCriticalNotification() || isAppletPopup() || isTooltip();
 }
 
 void Window::demandAttention(bool set)
@@ -2137,12 +2140,12 @@ bool Window::performMousePressCommand(Options::MouseCommand cmd, const QPointF &
         workspace()->windowToNextDesktop(this);
         break;
     case Options::MouseOpacityMore:
-        if (!isDesktop()) { // No point in changing the opacity of the desktop
+        if (!isDesktop() && !isWallpaper()) { // No point in changing the opacity of the desktop/wallpaper
             setOpacity(std::min(opacity() + 0.1, 1.0));
         }
         break;
     case Options::MouseOpacityLess:
-        if (!isDesktop()) { // No point in changing the opacity of the desktop
+        if (!isDesktop() && !isWallpaper()) { // No point in changing the opacity of the desktop/wallpaper
             setOpacity(std::max(opacity() - 0.1, 0.1));
         }
         break;
@@ -2928,11 +2931,11 @@ void Window::pointerEnterEvent(const QPointF &globalPos)
         return;
     }
 
-    if (options->isAutoRaise() && !isDesktop() && !isDock() && workspace()->focusChangeEnabled() && globalPos != workspace()->focusMousePosition() && workspace()->topWindowOnDesktop(VirtualDesktopManager::self()->currentDesktop(output()), options->isSeparateScreenFocus() ? output() : nullptr) != this) {
+    if (options->isAutoRaise() && !isDesktop() && !isWallpaper() && !isDock() && workspace()->focusChangeEnabled() && globalPos != workspace()->focusMousePosition() && workspace()->topWindowOnDesktop(VirtualDesktopManager::self()->currentDesktop(output()), options->isSeparateScreenFocus() ? output() : nullptr) != this) {
         startAutoRaise();
     }
 
-    if (isDesktop() || isDock()) {
+    if (isDesktop() || isWallpaper() || isDock()) {
         return;
     }
     // for FocusFollowsMouse, change focus only if the mouse has actually been moved, not if the focus
@@ -4013,7 +4016,7 @@ void Window::checkWorkspacePosition(RectF oldGeometry, LogicalOutput *oldOutput)
         qCWarning(KWIN_CORE) << "Window::checkWorkspacePosition: called for a closed window. Consider this a bug";
         return;
     }
-    if (isDock() || isDesktop() || !isPlaceable()) {
+    if (isDock() || isDesktop() || isWallpaper() || !isPlaceable()) {
         return;
     }
 

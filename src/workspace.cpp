@@ -1236,7 +1236,7 @@ Window *Workspace::findWindowToActivateOnDesktop(VirtualDesktop *desktop)
             }
 
             if (window->frameGeometry().contains(Cursors::self()->mouse()->pos())) {
-                if (!window->isDesktop()) {
+                if (!window->isDesktop() && !window->isWallpaper()) {
                     return window;
                 }
                 break; // unconditional break  - we do not pass the focus to some window below an unusable one
@@ -1838,7 +1838,7 @@ xcb_window_t Workspace::nullFocusWindow() const
 
 bool Workspace::breaksShowingDesktop(Window *window) const
 {
-    return !(window->isUnmanaged() || window->isDock() || window->isDesktop() || window->belongsToDesktop() || window->isInputMethod());
+    return !(window->isUnmanaged() || window->isDock() || window->isDesktop() || window->isWallpaper() || window->belongsToDesktop() || window->isInputMethod());
 }
 
 void Workspace::setShowingDesktop(bool showing, bool animated)
@@ -2755,7 +2755,7 @@ static bool canSnap(const Window *window, const Window *other)
     if (!other->isOnCurrentActivity()) {
         return false;
     }
-    return !(other->isUnmanaged() || other->isDesktop() || other->isSplash() || other->isNotification() || other->isCriticalNotification() || other->isOnScreenDisplay() || other->isAppletPopup() || other->isDock());
+    return !(other->isUnmanaged() || other->isDesktop() || other->isWallpaper() || other->isSplash() || other->isNotification() || other->isCriticalNotification() || other->isOnScreenDisplay() || other->isAppletPopup() || other->isDock());
 }
 
 /**

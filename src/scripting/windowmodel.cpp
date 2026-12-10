@@ -319,6 +319,8 @@ WindowFilterModel::WindowTypes WindowFilterModel::windowTypeMask(Window *window)
         mask |= WindowType::Dock;
     } else if (window->isDesktop()) {
         mask |= WindowType::Desktop;
+        //} else if (window->isWallpaper()) { // TODO
+        //   mask |= WindowType::Wallpaper;
     } else if (window->isNotification()) {
         mask |= WindowType::Notification;
     } else if (window->isCriticalNotification()) {
