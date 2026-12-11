@@ -31,7 +31,7 @@ msgstr "Loga izvēlne"
 #: declarative-plugin/buttonsmodel.cpp:58
 #, kde-format
 msgid "Application menu"
-msgstr "Programmu izvēlne"
+msgstr "Programmas izvēlne"
 
 #: declarative-plugin/buttonsmodel.cpp:60
 #, kde-format
@@ -76,7 +76,7 @@ msgstr "Slēpt no ekrānattēliem un ekrāna ierakstiem"
 #: declarative-plugin/buttonsmodel.cpp:76
 #, kde-format
 msgid "Spacer"
-msgstr "Atdalītājs"
+msgstr "Atstarpe"
 
 #: kcm.cpp:188
 #, kde-format
@@ -92,7 +92,7 @@ msgid ""
 "available, or which is already set."
 msgstr ""
 "Šis rīks ļauj iestatīt logu noformējuma motīvu pašreizējai aktīvajai "
-"sesijai, to nejauši neiestatot uz motīvu, kas nav pieejams vai nav jau "
+"sesijai, to nejauši neiestatot uz motīvu, kas nav pieejams vai jau ir "
 "uzlikts."
 
 #: kwin-applywindowdecoration.cpp:35
@@ -194,7 +194,7 @@ msgstr "Aizvērt logus ar dubultklikšķi uz loga izvēlnes pogas"
 #, kde-format
 msgctxt "popup tip"
 msgid "Click and hold on the window menu button to show the menu."
-msgstr "Lai parādītu izvēlni, klikšķināt un paturēt uz loga izvēlnes pogas."
+msgstr "Lai parādītu izvēlni, noklikšķiniet un turiet loga izvēlnes pogu."
 
 #: ui/ConfigureTitlebar.qml:50
 #, kde-format
@@ -206,7 +206,7 @@ msgstr "Rādīt virsrakstjoslas pogu paskaidres"
 #, kde-format
 msgctxt "@option:check"
 msgid "Always show \"Hide from Screenshots and Screen Recordings\" button"
-msgstr "Vienmēr rādīt „Slēpt no ekrānattēliem un ekrāna ierakstīšanas“ pogu"
+msgstr "Vienmēr rādīt „Slēpt no ekrānattēliem un ekrāna ierakstiem“ pogu"
 
 #: ui/ConfigureTitlebar.qml:76
 #, kde-format
@@ -216,7 +216,7 @@ msgid ""
 "screenshots and screen recordings"
 msgstr ""
 "Ja nav atzīmēts, šī poga būs redzama tikai tad, kad logs ir paslēpts no "
-"ekrānattēliem un ekrāna ierakstīšanas"
+"ekrānattēliem un ekrāna ierakstiem"
 
 #: ui/ConfigureTitlebar.qml:77
 #, kde-format
@@ -225,8 +225,8 @@ msgid ""
 "To enable this option, add the \"Hide from Screenshots and Screen Recordings"
 "\" button to the titlebar first"
 msgstr ""
-"Lai šo opciju ieslēgt, vispirms virsraksta joslai pievienojiet „Slēpt no "
-"ekrānattēliem un ekrāna uzņemšanas“ pogu"
+"Lai šo opciju ieslēgtu, vispirms virsrakstjoslai pievienojiet pogu „Slēpt no "
+"ekrānattēliem un ekrāna ierakstiem“"
 
 #: ui/main.qml:29
 #, kde-format

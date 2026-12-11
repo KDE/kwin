@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin 0\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 01:04+0000\n"
+"POT-Creation-Date: 2026-12-11 01:07+0000\n"
 "PO-Revision-Date: 2026-10-27 09:23+0100\n"
 "Last-Translator: Igor Dobrača <igor.dobraca@gmail.com>\n"
 "Language-Team: Croatian < kde-l10n-hr@kde.org>\n"
@@ -1577,12 +1577,12 @@ msgstr "Vlad Zahorodnii"
 msgid "Xaver Hugl"
 msgstr "Xaver Hugl"
 
-#: main_wayland.cpp:349
+#: main_wayland.cpp:359
 #, kde-format
 msgid "Start a rootless Xwayland server."
 msgstr "Pokreni bezkorijenski Xwayland poslužitelj."
 
-#: main_wayland.cpp:352
+#: main_wayland.cpp:362
 #, kde-format
 msgid ""
 "Name of the Wayland socket to listen on. If not set \"wayland-0\" is used."
@@ -1590,43 +1590,43 @@ msgstr ""
 "Ime priključka kojeg će Wayland slušati. Ako nije postavljen koristit će se "
 "\"wayland-0\"."
 
-#: main_wayland.cpp:356
+#: main_wayland.cpp:366
 #, kde-format
 msgid "The X11 Display to use in windowed mode on platform X11."
 msgstr "X11 zaslon za koristiti u prozorskom načinu prikaza na platformi X11."
 
-#: main_wayland.cpp:360
+#: main_wayland.cpp:370
 #, kde-format
 msgid "The Wayland Display to use in windowed mode on platform Wayland."
 msgstr ""
 "Wayland zaslon za koristiti u prozorskom načinu prikaza na platformi Wayland."
 
-#: main_wayland.cpp:362
+#: main_wayland.cpp:372
 #, kde-format
 msgid "Render to a virtual framebuffer."
 msgstr ""
 
-#: main_wayland.cpp:364
+#: main_wayland.cpp:374
 #, kde-format
 msgid "The width for windowed mode. Default width is 1024."
 msgstr "Širina prozorskog načina prikaza. Zadana širina je 1024."
 
-#: main_wayland.cpp:368
+#: main_wayland.cpp:378
 #, kde-format
 msgid "The height for windowed mode. Default height is 768."
 msgstr "Visina prozorskog načina prikaza. Zadana visina je 1024."
 
-#: main_wayland.cpp:373
+#: main_wayland.cpp:383
 #, kde-format
 msgid "Whether or not to make windowed mode fullscreen"
 msgstr ""
 
-#: main_wayland.cpp:377
+#: main_wayland.cpp:387
 #, kde-format
 msgid "The scale for windowed mode. Default value is 1."
 msgstr "Mjerilo prozorskog načina prikaza. Zadana vrijednost je 1."
 
-#: main_wayland.cpp:382
+#: main_wayland.cpp:392
 #, kde-format
 msgid ""
 "The number of windows to open as outputs in windowed mode. Default value is 1"
@@ -1634,7 +1634,7 @@ msgstr ""
 "Broj prozora koje treba otvoriti kao izlaze u prozorskom načinu prikaza. "
 "Zadana vrijednost je 1"
 
-#: main_wayland.cpp:387
+#: main_wayland.cpp:397
 #, kde-format
 msgid ""
 "Wayland socket to use for incoming connections. This can be combined with --"
@@ -1643,7 +1643,7 @@ msgstr ""
 "Wayland priključak koji će se koristiti za dolazne veze. Može se spojiti s "
 "-- socket da biste imenovali priključak"
 
-#: main_wayland.cpp:391
+#: main_wayland.cpp:401
 #, kde-format
 msgid ""
 "XWayland socket to use for Xwayland's incoming connections. This can be set "
@@ -1652,76 +1652,76 @@ msgstr ""
 "XWayland priključak koji će se koristiti za dolazne veze XWaylanda. Može se "
 "postaviti više puta"
 
-#: main_wayland.cpp:395
+#: main_wayland.cpp:405
 #, kde-format
 msgid "Name of the xwayland display that has been pre-set up"
 msgstr "Ime već postavljenog xwayland zaslona"
 
-#: main_wayland.cpp:399
+#: main_wayland.cpp:409
 #, kde-format
 msgid "XWayland socket to use for Xwayland's init connections"
 msgstr ""
 "Priključak XWaylanda koji će se koristiti za inicijalizaciju XWayland veza"
 
-#: main_wayland.cpp:403
+#: main_wayland.cpp:413
 #, kde-format
 msgid "Name of the xwayland init display that has been pre-set up"
 msgstr "Ime već postavljenog inicijalnog xwayland zaslona"
 
-#: main_wayland.cpp:407
+#: main_wayland.cpp:417
 #, kde-format
 msgid "Name of the xauthority file "
 msgstr "Ime xauthority datoteke "
 
-#: main_wayland.cpp:411
+#: main_wayland.cpp:421
 #, kde-format
 msgid "Exits this instance so it can be restarted by kwin_wayland_wrapper."
 msgstr ""
 "Izlazi iz ovog primjerka tako da ga kwin_wayland_wrapper može ponovno "
 "pokrenuti."
 
-#: main_wayland.cpp:413
+#: main_wayland.cpp:423
 #, kde-format
 msgid "Render through drm node."
 msgstr "Iscrtaj kroz drm čvor."
 
-#: main_wayland.cpp:414
+#: main_wayland.cpp:424
 #, kde-format
 msgid ""
 "Extract locale information from locale1 rather than the user's configuration"
 msgstr "Koristi infromacije jezika iz locale1 umjesto postavka korisnika"
 
-#: main_wayland.cpp:443
+#: main_wayland.cpp:453
 #, kde-format
 msgid "Input method that KWin starts."
 msgstr "Način unosa koji KWin pokreće."
 
-#: main_wayland.cpp:449
+#: main_wayland.cpp:459
 #, kde-format
 msgid "Starts the session in locked mode."
 msgstr "Pokreće sesiju u zaključanom načinu."
 
-#: main_wayland.cpp:454
+#: main_wayland.cpp:464
 #, kde-format
 msgid "Starts the session without lock screen support."
 msgstr "Pokreće sesiju bez podrške za zaključni zaslon."
 
-#: main_wayland.cpp:458
+#: main_wayland.cpp:468
 #, kde-format
 msgid "Starts the session without global shortcuts support."
 msgstr "Pokreće sesiju bez podrške za globalne prečace."
 
-#: main_wayland.cpp:462
+#: main_wayland.cpp:472
 #, kde-format
 msgid "Disable KActivities integration."
 msgstr "Onemogući KActivities integracije."
 
-#: main_wayland.cpp:466
+#: main_wayland.cpp:476
 #, kde-format
 msgid "Exit after the session application, which is started by KWin, closed."
 msgstr "Izađi nakon što se aplikacija sesije, koju je pokrenuo KWin, zatvori."
 
-#: main_wayland.cpp:471
+#: main_wayland.cpp:481
 #, kde-format
 msgid "Applications to start once Wayland and Xwayland server are started"
 msgstr "Aplikacije za pokrenuti s početkom Wayland i Xwaylanda"
@@ -2638,18 +2638,17 @@ msgstr "Stvaranje PipeWire konteksta nije uspjelo"
 msgid "Failed to connect PipeWire context"
 msgstr "Spajanje PipeWire konteksta nije uspjelo"
 
-#: plugins/screencast/screencastmanager.cpp:49
+#: plugins/screencast/screencastmanager.cpp:60
 #, kde-format
 msgid "Could not find window id %1"
 msgstr "Nije moguće pronaći id prozora %1"
 
-#: plugins/screencast/screencastmanager.cpp:81
-#: plugins/screencast/screencastmanager.cpp:105
+#: plugins/screencast/screencastmanager.cpp:100
 #, kde-format
 msgid "Could not find output"
 msgstr "Nije moguće pronaći izlaz"
 
-#: plugins/screencast/screencastmanager.cpp:138
+#: plugins/screencast/screencastmanager.cpp:136
 #, kde-format
 msgid "Invalid region"
 msgstr "Netočna regija"

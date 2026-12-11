@@ -126,9 +126,9 @@ msgid ""
 "for it will be used.\n"
 "Specifying this will block more generic window settings from taking effect."
 msgstr ""
-"Loga vērtību neietekmēs un tāpēc izmantos tā noklusējuma vērtību.\n"
-"Šī iestatījuma precizēšana neļaus stāties spēkā vispārīgākiem loga "
-"iestatījumiem."
+"Loga īpašība netiks ietekmēta, tāpēc tiks izmantota tās noklusējuma "
+"apstrāde.\n"
+"Norādot šo, vispārīgāki loga iestatījumi nestāsies spēkā."
 
 #: optionsmodel.cpp:226
 #, kde-format
@@ -152,8 +152,8 @@ msgid ""
 "The window property will be forced to the given value until it is hidden\n"
 "(this action will be deleted after the window is hidden)."
 msgstr ""
-"Loga īpašība vienmēr piespiedu veidā tiks iestatīta uz norādīto vērtību līdz "
-"loga paslēpšanai\n"
+"Loga īpašība piespiedu kārtā tiks iestatīta uz norādīto vērtību līdz loga "
+"paslēpšanai\n"
 "(šī darbība tiks dzēsta pēc loga paslēpšanas)."
 
 #: rulesmodel.cpp:228
@@ -343,8 +343,8 @@ msgstr ""
 "pieprasījumus.<nl/><nl/>Tas ietekmē <interface>Izmēru</interface> un "
 "<interface>Novietojumu</interface>, bet ne <interface>Maksimizēšanas</"
 "interface> vai <interface>Pilnekrāna</interface> stāvokļus.<nl/><nl/"
-">Ievērojiet, ka novietojums var tikt izmantots, lai ekrānam liktu atvērties "
-"citā <interface>Ekrānā</interface>."
+">Ievērojiet, ka novietojums var tikt izmantots, lai logu novietotu citā "
+"<interface>Ekrānā</interface>."
 
 #: rulesmodel.cpp:555
 #, kde-format
@@ -435,17 +435,17 @@ msgstr "Virsrakstjoslas krāsu shēma"
 #: rulesmodel.cpp:612
 #, kde-format
 msgid "Active opacity"
-msgstr "Aktīvā loga caurspīdība"
+msgstr "Aktīvā loga necaurspīdīgums"
 
 #: rulesmodel.cpp:617
 #, kde-format
 msgid "Inactive opacity"
-msgstr "Neaktīvā loga caurspīdība"
+msgstr "Neaktīvā loga necaurspīdīgums"
 
 #: rulesmodel.cpp:623
 #, kde-format
 msgid "Focus stealing prevention"
-msgstr "Fokusa zaudēšanas novēršana"
+msgstr "Fokusa nolaupīšanas novēršana"
 
 #: rulesmodel.cpp:625
 #, kde-kuit-format
@@ -470,21 +470,21 @@ msgid ""
 msgstr ""
 "„KWin“ mēģina novērst logu, kas netika atvērti ar tiešu lietotāja darbību, "
 "pacelšanos un fokusa pārņemšanu laikā, kad strādājat ar citu logu. Šī "
-"īpašība var tikt izmantota, lai mainītu fokusa zaudēšanas novēršanu "
-"attiecībā uz atsevišķiem logiem un programmām<nl/><nl/>Te ir parādīts, kas "
-"notiks ar logu, kas atvērts bez jūsu tiešas rīcības katrā fokusa zaudēšanas "
-"novēršanas līmenī:<nl/><list><item><emphasis strong='true'>Nekas:</emphasis> "
-"Logs pacelsies un pārņems fokusu.</item><item><emphasis strong='true'>Zems:</"
-"emphasis> Tiks izmantota fokusa zaudēšanas novēršana, tomēr situācijās, "
-"kuras „KWin“ uzskatīs par divdomīgām, logam tiks ļauts pacelties un pārņemt "
-"fokusu.</item><item><emphasis strong='true'>Normāls:</emphasis> Tiks "
-"izmantota fokusa zaudēšanas novēršana, tomēr situācijās, kuras „KWin“ "
-"uzskatīs par divdomīgām, logam <emphasis>netiks</emphasis> ļauts pacelties "
-"un pārņemt fokusu.</item><item><emphasis strong='true'>Augsts:</emphasis> "
-"Logam būs ļauts pacelties un pārņemt fokusu tikai gadījumos, ja tas pieder "
-"programmai, kurai attiecīgajā brīdī ir fokuss.</item><item><emphasis "
-"strong='true'>Ekstrēms:</emphasis> Logam nekad nebūs ļauts pacelties un "
-"pārņemt fokusu.</item></list>"
+"īpašība var tikt izmantota, lai mainītu fokusa nolaupīšanas novēršanu "
+"attiecībā uz atsevišķiem logiem un programmām.<nl/><nl/>Te ir parādīts, kas "
+"notiks ar logu, kas atvērts bez jūsu tiešas rīcības katrā fokusa "
+"nolaupīšanas novēršanas līmenī:<nl/><list><item><emphasis strong='true'>Nav:"
+"</emphasis> Logs pacelsies un pārņems fokusu.</item><item><emphasis "
+"strong='true'>Zems:</emphasis> Tiks izmantota fokusa nolaupīšanas novēršana, "
+"tomēr situācijās, kuras „KWin“ uzskatīs par divdomīgām, logam tiks ļauts "
+"pacelties un pārņemt fokusu.</item><item><emphasis strong='true'>Normāls:</"
+"emphasis> Tiks izmantota fokusa nolaupīšanas novēršana, tomēr situācijās, "
+"kuras „KWin“ uzskatīs par divdomīgām, logam <emphasis>netiks</emphasis> "
+"ļauts pacelties un pārņemt fokusu.</item><item><emphasis "
+"strong='true'>Augsts:</emphasis> Logam būs ļauts pacelties un pārņemt fokusu "
+"tikai gadījumos, ja tas pieder programmai, kurai attiecīgajā brīdī ir fokuss."
+"</item><item><emphasis strong='true'>Ekstrēms:</emphasis> Logam nekad nebūs "
+"ļauts pacelties un pārņemt fokusu.</item></list>"
 
 #: rulesmodel.cpp:650
 #, kde-format
@@ -515,23 +515,23 @@ msgid ""
 "item></list>"
 msgstr ""
 "Šī īpašība kontrolē fokusa aizsardzības līmeni pašreizējam aktīvajam logam. "
-"Tā ir izmantojama, lai pārrakstītu fokusa zaudēšanas novēršanu, kas attiecas "
-"uz jauniem logiem, kas ir atvērti bez jūsu tiešas darbības.<nl/><nl/>Te ir "
-"norādīts, kas notiek ar jauniem logiem, kuri tiek atvērti bez jūsu tiešas "
-"darbības katrā fokusa aizsardzības līmenī, kad logam ar aktīvu šo īpašību ir "
-"fokuss:<nl/><list><item><emphasis strong='true'>Nav</emphasis>: No jauna "
-"atvērtie logi vienmēr paceļas un pārņem fokusu.</item><item><emphasis "
-"strong='true'>Zema:</emphasis> Fokusa zaudēšanas novēršana tika piemērota no "
-"jauna atvērtiem logiem, bet gadījumos, kurus „KWin“ uzskata par divdomīgiem, "
-"logam tiks ļauts pacelties un pārņemt fokusu.</item><item><emphasis "
-"strong='true'>Normāls:</emphasis> Fokusa zaudēšanas novēršana tiks piemērota "
-"no jauna atvērtiem logiem, bet gadījumos, kurus „KWin“ uzskata par "
-"divdomīgiem, logam <emphasis>netiks</emphasis> ļauts pacelties un pārņemt "
-"fokusu..</item><item><emphasis strong='true'>Augsts:</emphasis> No jauna "
-"atvērtiem logiem būs ļauts pacelties un pārņemt fokusu tikai tad, ja tie "
-"pieder tai pašai programmai, kas attiecīgajā brīdī atrodas fokusā.</"
-"item><item><emphasis strong='true'>Ekstrēms:</emphasis> No jauna atvērtiem "
-"logiem nekad nebūs ļauts pacelties un pārņemt fokusu.</item></list>"
+"Tā ir izmantojama, lai pārrakstītu fokusa nolaupīšanas novēršanu, kas "
+"attiecas uz jauniem logiem, kas ir atvērti bez jūsu tiešas darbības.<nl/><nl/"
+">Te ir norādīts, kas notiek ar jauniem logiem, kuri tiek atvērti bez jūsu "
+"tiešas darbības katrā fokusa aizsardzības līmenī, kad logam ar aktīvu šo "
+"īpašību ir fokuss:<nl/><list><item><emphasis strong='true'>Nav</emphasis>: "
+"No jauna atvērtie logi vienmēr paceļas un pārņem fokusu.</"
+"item><item><emphasis strong='true'>Zema:</emphasis> Fokusa nolaupīšanas "
+"novēršana tiks piemērota no jauna atvērtiem logiem, bet gadījumos, kurus "
+"„KWin“ uzskata par divdomīgiem, logam tiks ļauts pacelties un pārņemt fokusu."
+"</item><item><emphasis strong='true'>Normāls:</emphasis> Fokusa nolaupīšanas "
+"novēršana tiks piemērota no jauna atvērtiem logiem, bet gadījumos, kurus "
+"„KWin“ uzskata par divdomīgiem, logam <emphasis>netiks</emphasis> ļauts "
+"pacelties un pārņemt fokusu.</item><item><emphasis strong='true'>Augsts:</"
+"emphasis> No jauna atvērtiem logiem būs ļauts pacelties un pārņemt fokusu "
+"tikai tad, ja tie pieder tai pašai programmai, kas attiecīgajā brīdī atrodas "
+"fokusā.</item><item><emphasis strong='true'>Ekstrēms:</emphasis> No jauna "
+"atvērtiem logiem nekad nebūs ļauts pacelties un pārņemt fokusu.</item></list>"
 
 #: rulesmodel.cpp:678
 #, kde-format
@@ -610,10 +610,11 @@ msgid ""
 "it, try to match other properties like the window title instead.<nl/><nl/"
 ">Please consider reporting this bug to the application's developers."
 msgstr ""
-"Šī programma nesniedz loga klasi, tāpēc „KWin“ to nevar izmantot un piemērot "
-"jebkādus noteikumus. Ja tomēr vēlaties šai programmai piemērot kādus "
-"noteikumus, mēģiniet to darīt pēc citām īpašībām, piemēram, loga nosaukuma."
-"<nl/><nl/>Apsveriet iespēju par šo kļūdu ziņot programmas izstrādātājiem."
+"Šī programma nesniedz loga klasi, tāpēc „KWin“ to nevar izmantot, lai "
+"atpazītu logu un piemērotu noteikumus. Ja tomēr vēlaties šai programmai "
+"piemērot kādus noteikumus, mēģiniet to darīt pēc citām īpašībām, piemēram, "
+"loga nosaukuma.<nl/><nl/>Apsveriet iespēju par šo kļūdu ziņot programmas "
+"izstrādātājiem."
 
 #: rulesmodel.cpp:810
 #, kde-format
@@ -628,7 +629,7 @@ msgstr "Normāls logs"
 #: rulesmodel.cpp:812
 #, kde-format
 msgid "Dialog window"
-msgstr "Lodziņš"
+msgstr "Dialoglodziņš"
 
 #: rulesmodel.cpp:813
 #, kde-format
@@ -653,7 +654,7 @@ msgstr "Atdalīta izvēlne"
 #: rulesmodel.cpp:817
 #, kde-format
 msgid "Splash screen"
-msgstr "Sākuma ekrāns"
+msgstr "Ielādēšanās ekrāns"
 
 #: rulesmodel.cpp:818 rulesmodel.cpp:919
 #, kde-format
@@ -664,7 +665,7 @@ msgstr "Darbvirsma"
 #: rulesmodel.cpp:820
 #, kde-format
 msgid "Standalone menubar"
-msgstr "Pastāvīga izvēlnes josla"
+msgstr "Atsevišķa izvēlņu josla"
 
 #: rulesmodel.cpp:821 rulesmodel.cpp:927
 #, kde-format
@@ -680,7 +681,7 @@ msgstr "Visas darbvirsmas"
 #, kde-format
 msgctxt "@info:tooltip in the virtual desktop list"
 msgid "Make the window available on all desktops"
-msgstr "Padarīt visus logus pieejamus uz visām darbvirsmām"
+msgstr "Padarīt logu pieejamu visās darbvirsmās"
 
 #: rulesmodel.cpp:852
 #, kde-format
@@ -691,7 +692,7 @@ msgstr "Visas aktivitātes"
 #, kde-format
 msgctxt "@info:tooltip in the activity list"
 msgid "Make the window available on all activities"
-msgstr "Padarīt logus pieejamus visās aktivitātēs"
+msgstr "Padarīt logu pieejamu visās aktivitātēs"
 
 #: rulesmodel.cpp:875
 #, kde-format
@@ -781,7 +782,7 @@ msgstr "Paziņojums"
 #: rulesmodel.cpp:925
 #, kde-format
 msgid "Popup"
-msgstr "Uzlecošais logs"
+msgstr "Uznirstošais logs"
 
 #: rulesmodel.cpp:926
 #, kde-format
@@ -791,7 +792,7 @@ msgstr "Kritisks paziņojums"
 #: rulesmodel.cpp:928
 #, kde-format
 msgid "Overlay"
-msgstr "Pārskats"
+msgstr "Pārklājums"
 
 #: rulesmodel.cpp:936
 #, kde-format
@@ -825,7 +826,7 @@ msgstr "Nepārvaldīts logs"
 #: rulesmodel.cpp:965
 #, kde-format
 msgid "Could not detect window properties. The window is not managed by KWin."
-msgstr "Neizdevās noteikt loga īpašības. Šo logu nepārvalda „KWin“"
+msgstr "Neizdevās noteikt loga īpašības. Šo logu nepārvalda „KWin“."
 
 #: ui/FileDialogLoader.qml:15
 #, kde-format
@@ -866,7 +867,7 @@ msgstr "Šobrīd nav iestatīti noteikumi atsevišķiem logiem"
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Click <interface>Add New…</interface> to add some"
-msgstr "Spiediet uz  <interface>Pievienot jaunu…</interface>, lai pievienotu"
+msgstr "Spiediet uz <interface>Pievienot jaunu…</interface>, lai pievienotu"
 
 #: ui/main.qml:97
 #, kde-format
@@ -876,7 +877,7 @@ msgstr "Atlasiet eksportējamos noteikumus"
 #: ui/main.qml:101
 #, kde-format
 msgid "Unselect All"
-msgstr "Noņemt atlasi visam"
+msgstr "Noņemt visu atlasi"
 
 #: ui/main.qml:101
 #, kde-format

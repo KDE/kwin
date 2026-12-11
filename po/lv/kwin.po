@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 01:04+0000\n"
+"POT-Creation-Date: 2026-12-11 01:07+0000\n"
 "PO-Revision-Date: 2026-11-23 14:00+0200\n"
 "Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
@@ -69,7 +69,7 @@ msgstr "Lai noņemtu ievades paņemšanu, spiediet labo „Ctrl“ taustiņu"
 #: backends/x11/x11_windowed_backend.cpp:503
 #, kde-format
 msgid "Press right control key to grab input"
-msgstr "Lai paņemtu ievadi, spiediet labo „Ctr“ taustiņu"
+msgstr "Lai paņemtu ievadi, spiediet labo „Ctrl“ taustiņu"
 
 #: backends/x11/x11_windowed_backend.cpp:504
 #, kde-format
@@ -159,7 +159,7 @@ msgstr "ICC profils „%1“ nedarbojas. Kļūda, rēķinot primāros elementus"
 #: core/iccprofile.cpp:507
 #, kde-format
 msgid "ICC profile \"%1\" with only BToD tags isn't supported"
-msgstr "ICC profils „%1“ ar tikai „BToD“ birku nav atbalstīti"
+msgstr "ICC profils „%1“ tikai ar „BToD“ birkām netiek atbalstīts"
 
 #: core/iccprofile.cpp:545
 #, kde-format
@@ -299,7 +299,7 @@ msgstr "Papildu taustiņš 16"
 #, kde-format
 msgctxt "A mouse button"
 msgid "Extra Button 17"
-msgstr "Papildu taustiņš 14"
+msgstr "Papildu taustiņš 17"
 
 #: debug_console.cpp:138
 #, kde-format
@@ -382,7 +382,7 @@ msgstr "Globālā pozīcija"
 #, kde-format
 msgctxt "A mouse pointer button press event"
 msgid "Pointer Button Press"
-msgstr "Rādītāja taustiņa nospiešana"
+msgstr "Rādītāja pogas nospiešana"
 
 #: debug_console.cpp:223 debug_console.cpp:230
 #, kde-format
@@ -412,7 +412,7 @@ msgstr "Rādītāja pogas atlaišana"
 #, kde-format
 msgctxt "A mouse pointer axis (wheel) event"
 msgid "Pointer Axis"
-msgstr "Rādītāja asis"
+msgstr "Rādītāja ass"
 
 #: debug_console.cpp:247
 #, kde-format
@@ -450,7 +450,7 @@ msgstr "Delta (V120)"
 #, kde-format
 msgctxt "A key press event"
 msgid "Key Press"
-msgstr "Taustiņa spiediens"
+msgstr "Taustiņa nospiešana"
 
 #: debug_console.cpp:269
 #, kde-format
@@ -498,7 +498,7 @@ msgstr "Grupas pārslēgšana"
 #, kde-format
 msgctxt "Whether the event is an automatic key repeat"
 msgid "Repeat"
-msgstr "Atkārtot"
+msgstr "Atkārtojums"
 
 #: debug_console.cpp:308
 #, kde-format
@@ -510,7 +510,7 @@ msgstr "Taustiņa kods"
 #, kde-format
 msgctxt "Key according to Qt"
 msgid "Qt::Key code"
-msgstr "Qt::Taustiņa kods"
+msgstr "Qt::Key kods"
 
 #: debug_console.cpp:310
 #, kde-format
@@ -630,7 +630,7 @@ msgstr "Pirkstu skaits"
 #, kde-format
 msgctxt "A swipe gesture is updated"
 msgid "Swipe update"
-msgstr "Pavilkšana augšup"
+msgstr "Pavilkšanas atjauninājums"
 
 #: debug_console.cpp:435
 #, kde-format
@@ -684,7 +684,7 @@ msgstr "Pieturēšana atcelta"
 #, kde-format
 msgctxt "A hardware switch (e.g. notebook lid) got toggled"
 msgid "Switch toggled"
-msgstr "Slēdzis iesl./izsl"
+msgstr "Slēdzis pārslēgts"
 
 #: debug_console.cpp:514
 #, kde-format
@@ -725,12 +725,12 @@ msgstr "Stāvoklis"
 #: debug_console.cpp:539
 #, kde-format
 msgid "Tablet Tool Proximity"
-msgstr "Planšetdatora rīka tuvinājums"
+msgstr "Planšetdatora rīka tuvums"
 
 #: debug_console.cpp:543
 #, kde-format
 msgid "Proximity"
-msgstr "Tuvinājums"
+msgstr "Tuvums"
 
 #: debug_console.cpp:543
 #, kde-format
@@ -751,7 +751,7 @@ msgstr "Novietojums"
 #: debug_console.cpp:546 debug_console.cpp:564 debug_console.cpp:584
 #, kde-format
 msgid "Tilt"
-msgstr "Savērsums"
+msgstr "Slīpums"
 
 #: debug_console.cpp:548 debug_console.cpp:566 debug_console.cpp:586
 #, kde-format
@@ -766,7 +766,7 @@ msgstr "Attālums"
 #: debug_console.cpp:558
 #, kde-format
 msgid "Tablet Tool Axis"
-msgstr "Planšetdatora rīka asis"
+msgstr "Planšetdatora rīka ass"
 
 #: debug_console.cpp:567 debug_console.cpp:587
 #, kde-format
@@ -842,17 +842,17 @@ msgstr "Ir režīma slēdzis"
 #: debug_console.cpp:629
 #, kde-format
 msgid "Tablet Pad Strip"
-msgstr "Planšetdatora josta"
+msgstr "Planšetes skārienjosla"
 
 #: debug_console.cpp:631 debug_console.cpp:648 debug_console.cpp:665
 #, kde-format
 msgid "Number"
-msgstr "Skaits"
+msgstr "Numurs"
 
 #: debug_console.cpp:633 debug_console.cpp:650
 #, kde-format
 msgid "isFinger"
-msgstr "ir Pirksts"
+msgstr "Ir pirksts"
 
 #: debug_console.cpp:646
 #, kde-format
@@ -1181,7 +1181,7 @@ msgstr "GPU klase:"
 #: debug_console.ui:163
 #, kde-format
 msgid "OpenGL Version:"
-msgstr "„OpenGL“ versija"
+msgstr "„OpenGL“ versija:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_8)
 #: debug_console.ui:170
@@ -1235,13 +1235,13 @@ msgstr "Aktīvie modifikatori"
 #: debug_console.ui:373
 #, kde-format
 msgid "LEDs"
-msgstr "Apgaismojums"
+msgstr "Indikatori"
 
 #. i18n: ectx: property (title), widget (QGroupBox, activeLedsBox)
 #: debug_console.ui:389
 #, kde-format
 msgid "Active LEDs"
-msgstr "Aktīvais apgaismojums"
+msgstr "Aktīvie indikatori"
 
 #. i18n: ectx: attribute (title), widget (QWidget, clipboard)
 #. i18n: ectx: property (text), widget (QLabel, label_10)
@@ -1504,8 +1504,9 @@ msgid ""
 "Select window to force close with left click or enter.\n"
 "Escape or right click to cancel."
 msgstr ""
-"Atlasiet logu, kuru aizvērt piespiedu kārtā, un nospiediet „Enter“.\n"
-"Lai atceltu darbību, spiediet „Escape“ vai peles labo taustiņu."
+"Lai logu aizvērtu piespiedu kārtā, atlasiet to ar kreiso klikšķi vai "
+"taustiņu „Enter“.\n"
+"Lai atceltu darbību, spiediet „Escape“ vai peles labo pogu."
 
 #: main.cpp:178 plugins/mouseclick/mouseclick_config.cpp:40
 #: plugins/mousemark/mousemark_config.cpp:43
@@ -1525,7 +1526,7 @@ msgstr "KDE logu pārvaldnieks"
 #: main.cpp:182
 #, kde-format
 msgid "(c) 1999-2019, The KDE Developers"
-msgstr "(c) 1999–2019, KDE Izstrādātāji"
+msgstr "(c) 1999–2019, KDE izstrādātāji"
 
 #: main.cpp:184
 #, kde-format
@@ -1572,12 +1573,12 @@ msgstr "Vlad Zahorodnii"
 msgid "Xaver Hugl"
 msgstr "Xaver Hugl"
 
-#: main_wayland.cpp:349
+#: main_wayland.cpp:359
 #, kde-format
 msgid "Start a rootless Xwayland server."
-msgstr "Sākt „XWayland“ serveri bez saknes lietotāja privilēģijām"
+msgstr "Sākt „XWayland“ serveri bez saknes lietotāja privilēģijām."
 
-#: main_wayland.cpp:352
+#: main_wayland.cpp:362
 #, kde-format
 msgid ""
 "Name of the Wayland socket to listen on. If not set \"wayland-0\" is used."
@@ -1585,57 +1586,57 @@ msgstr ""
 "„Wayland“ ligzdas nosaukums, ko klausīties. Ja nav norādīts, izmanto "
 "„wayland-0“."
 
-#: main_wayland.cpp:356
+#: main_wayland.cpp:366
 #, kde-format
 msgid "The X11 Display to use in windowed mode on platform X11."
-msgstr "X11 displejs, ko izmanto logu režīmā X11 platformā"
+msgstr "X11 displejs, ko izmanto logu režīmā X11 platformā."
 
-#: main_wayland.cpp:360
+#: main_wayland.cpp:370
 #, kde-format
 msgid "The Wayland Display to use in windowed mode on platform Wayland."
 msgstr "„Wayland“ displejs, ko izmantot logu režīmā „Wayland“ platformā."
 
-#: main_wayland.cpp:362
+#: main_wayland.cpp:372
 #, kde-format
 msgid "Render to a virtual framebuffer."
-msgstr "Atveidot virtuālā kadru atjaunošanas buferī."
+msgstr "Renderēt virtuālā kadru buferī."
 
-#: main_wayland.cpp:364
+#: main_wayland.cpp:374
 #, kde-format
 msgid "The width for windowed mode. Default width is 1024."
 msgstr "Logu režīma platums. Noklusējums ir 1024."
 
-#: main_wayland.cpp:368
+#: main_wayland.cpp:378
 #, kde-format
 msgid "The height for windowed mode. Default height is 768."
 msgstr "Logu režīma augstums. Noklusējums ir 768."
 
-#: main_wayland.cpp:373
+#: main_wayland.cpp:383
 #, kde-format
 msgid "Whether or not to make windowed mode fullscreen"
 msgstr "Vai izveidot loga režīma pilnekrānu"
 
-#: main_wayland.cpp:377
+#: main_wayland.cpp:387
 #, kde-format
 msgid "The scale for windowed mode. Default value is 1."
 msgstr "Loga režīma mērogs. Noklusējuma vērtība ir 1."
 
-#: main_wayland.cpp:382
+#: main_wayland.cpp:392
 #, kde-format
 msgid ""
 "The number of windows to open as outputs in windowed mode. Default value is 1"
 msgstr "Kā izejas logu režīmā atveramo logu skaits. Noklusējuma vērtība ir 1."
 
-#: main_wayland.cpp:387
+#: main_wayland.cpp:397
 #, kde-format
 msgid ""
 "Wayland socket to use for incoming connections. This can be combined with --"
 "socket to name the socket"
 msgstr ""
-"„Wayland“ ligzda ienākošiem savienojumiem. To iespējams kombinēt ar -- "
-"ligzdu, lai nosauktu ligzdu"
+"„Wayland“ ligzda ienākošiem savienojumiem. To iespējams kombinēt ar --"
+"socket, lai nosauktu ligzdu"
 
-#: main_wayland.cpp:391
+#: main_wayland.cpp:401
 #, kde-format
 msgid ""
 "XWayland socket to use for Xwayland's incoming connections. This can be set "
@@ -1644,75 +1645,75 @@ msgstr ""
 "„XWayland“ ligzda „XWayland“ ienākošiem savienojumiem. To iespējams iestatīt "
 "vairākas reizes"
 
-#: main_wayland.cpp:395
+#: main_wayland.cpp:405
 #, kde-format
 msgid "Name of the xwayland display that has been pre-set up"
 msgstr "Iepriekš definētais „XWayland“ displeja nosaukums"
 
-#: main_wayland.cpp:399
+#: main_wayland.cpp:409
 #, kde-format
 msgid "XWayland socket to use for Xwayland's init connections"
 msgstr "„XWayland“ ligzda „XWayland“ inicializācijas savienojumiem."
 
-#: main_wayland.cpp:403
+#: main_wayland.cpp:413
 #, kde-format
 msgid "Name of the xwayland init display that has been pre-set up"
 msgstr "Iepriekš definētais „XWayland“ inicializācijas displeja nosaukums"
 
-#: main_wayland.cpp:407
+#: main_wayland.cpp:417
 #, kde-format
 msgid "Name of the xauthority file "
 msgstr "„xauthority“ datnes nosaukums"
 
-#: main_wayland.cpp:411
+#: main_wayland.cpp:421
 #, kde-format
 msgid "Exits this instance so it can be restarted by kwin_wayland_wrapper."
 msgstr ""
 "Iziet no šīs instances, lai to varētu pārstartēt „kwin_wayland_wrapper“."
 
-#: main_wayland.cpp:413
+#: main_wayland.cpp:423
 #, kde-format
 msgid "Render through drm node."
-msgstr "Renderēt caur drm režīmu."
+msgstr "Renderēt caur drm mezglu."
 
-#: main_wayland.cpp:414
+#: main_wayland.cpp:424
 #, kde-format
 msgid ""
 "Extract locale information from locale1 rather than the user's configuration"
 msgstr ""
 "Izvilkt lokāles informāciju no locale1, bet ne lietotāja konfigurācijas"
 
-#: main_wayland.cpp:443
+#: main_wayland.cpp:453
 #, kde-format
 msgid "Input method that KWin starts."
 msgstr "Ievades metode, kuru palaiž „KWin“."
 
-#: main_wayland.cpp:449
+#: main_wayland.cpp:459
 #, kde-format
 msgid "Starts the session in locked mode."
 msgstr "Sāk sesiju slēgtā režīmā."
 
-#: main_wayland.cpp:454
+#: main_wayland.cpp:464
 #, kde-format
 msgid "Starts the session without lock screen support."
 msgstr "Sāk sesiju bez ekrāna slēgšanas atbalsta."
 
-#: main_wayland.cpp:458
+#: main_wayland.cpp:468
 #, kde-format
 msgid "Starts the session without global shortcuts support."
 msgstr "Sāk sesiju bez globālo taustiņu kombināciju atbalsta."
 
-#: main_wayland.cpp:462
+#: main_wayland.cpp:472
 #, kde-format
 msgid "Disable KActivities integration."
 msgstr "Izslēdz „KActivities“ integrāciju."
 
-#: main_wayland.cpp:466
+#: main_wayland.cpp:476
 #, kde-format
 msgid "Exit after the session application, which is started by KWin, closed."
 msgstr "Iziet pēc „KWin“ uzsāktās sesijas programmas aizvēršanas."
 
-#: main_wayland.cpp:471
+#: main_wayland.cpp:481
 #, kde-format
 msgid "Applications to start once Wayland and Xwayland server are started"
 msgstr "Palaižamās programmas pēc „Wayland“ un „XWayland“ palaišanas"
@@ -1765,8 +1766,8 @@ msgid ""
 "Select a position for color picking with left click or enter.\n"
 "Escape or right click to cancel."
 msgstr ""
-"Atlasiet krāsu atlases pozīciju ar kreiso klikšķi un spiediet „Enter“.\n"
-"Lai atceltu, spiediet „Escape“ vai peles labo klikšķi."
+"Atlasiet krāsas izvēles pozīciju ar kreiso klikšķi vai taustiņu „Enter“.\n"
+"Lai atceltu, spiediet „Escape“ vai peles labo pogu."
 
 #. i18n: ectx: property (text), widget (QLabel, label_Strength)
 #: plugins/diminactive/diminactive_config.ui:17
@@ -1850,7 +1851,7 @@ msgstr "Uzturēšanās krāsa"
 #, kde-format
 msgctxt "@action shortcut"
 msgid "Disable Active Input Capture"
-msgstr "Izslēdz aktīvās ievades uztveršanu"
+msgstr "Izslēgt aktīvās ievades uztveršanu"
 
 #: plugins/eis/eisprompter.cpp:51
 #, kde-format
@@ -1862,9 +1863,7 @@ msgstr "Attālā vadība"
 #, kde-kuit-format
 msgctxt "@info"
 msgid "<application>%1</application> is asking to control input devices"
-msgstr ""
-"„<application>%1</application>“ nereaģē. Vai vēlaties nobeigt šo "
-"lietojumprogrammu?"
+msgstr "„<application>%1</application>“ pieprasa vadīt ievades ierīces"
 
 #: plugins/eis/eisprompter.cpp:64
 #, kde-format
@@ -2132,7 +2131,7 @@ msgstr "minimizēt"
 #, kde-format
 msgctxt "Note this is a KRunner keyword"
 msgid "max"
-msgstr "maks."
+msgstr "maks"
 
 #: plugins/krunner-integration/windowsrunnerinterface.cpp:56
 #: plugins/krunner-integration/windowsrunnerinterface.cpp:58
@@ -2151,7 +2150,7 @@ msgstr "pilnekrāna režīms"
 #, kde-format
 msgctxt "Note this is a KRunner keyword"
 msgid "shade"
-msgstr "atritināt"
+msgstr "aizritināt"
 
 #: plugins/krunner-integration/windowsrunnerinterface.cpp:65
 #, kde-format
@@ -2213,7 +2212,7 @@ msgstr "Maksimizēt/atjaunot uz %1 atvērto logu"
 #: plugins/krunner-integration/windowsrunnerinterface.cpp:307
 #, kde-format
 msgid "Toggle fullscreen for running window on %1"
-msgstr "Iesl./izsk. uz %1 palaistā loga pilnekrānu"
+msgstr "Iesl./izsl. uz %1 palaistā loga pilnekrānu"
 
 #: plugins/krunner-integration/windowsrunnerinterface.cpp:310
 #, kde-format
@@ -2223,7 +2222,7 @@ msgstr "Aizritināt (atritināt) uz %1 atvērto logu"
 #: plugins/krunner-integration/windowsrunnerinterface.cpp:313
 #, kde-format
 msgid "Toggle keep above for running window on %1"
-msgstr "Iesl./izsl. uz %1 atvērto logu"
+msgstr "Iesl./izsl. paturēšanu virs logiem uz %1"
 
 #: plugins/krunner-integration/windowsrunnerinterface.cpp:316
 #, kde-format
@@ -2411,13 +2410,13 @@ msgstr "&Krāsa:"
 #: plugins/mousemark/mousemark_config.ui:82
 #, kde-format
 msgid "Draw with the mouse by holding modifier keys and moving the mouse"
-msgstr "Zīmē ar peli, turot modifikācijas taustiņus un pārvietojot peli."
+msgstr "Zīmē ar peli, turot modifikatora taustiņus un pārvietojot peli."
 
 #. i18n: ectx: property (text), widget (QLabel, label_FreedrawModifierKeys)
 #: plugins/mousemark/mousemark_config.ui:103
 #, kde-format
 msgid "Free draw modifier keys:"
-msgstr "Brīvroku zīmēšanas modifikācijas taustiņi:"
+msgstr "Brīvroku zīmēšanas modifikatora taustiņi:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_Freedrawalt)
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_Arrowdrawalt)
@@ -2511,7 +2510,7 @@ msgid ""
 "            "
 msgstr ""
 "\n"
-"                Nakts gaisma ir aktīva līdz tā tiks manuāli izslēgta.\n"
+"                Nakts gaisma ir aktīva, līdz tā tiks manuāli izslēgta.\n"
 "            "
 
 #. i18n: ectx: label, entry (DeactivatedUntil), group (NightLight)
@@ -2537,7 +2536,7 @@ msgid ""
 "            "
 msgstr ""
 "\n"
-"                Nakts gaisma ir pauzēta līdz tā tiks atkal manuāli "
+"                Nakts gaisma ir pauzēta, līdz tā tiks atkal manuāli "
 "ieslēgta.\n"
 "            "
 
@@ -2566,7 +2565,7 @@ msgstr "Sasniegts virtuālo darbvirsmu limits"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
-msgstr "Nav parādītas citas virtuālās darbvirsmas"
+msgstr "Nav citu virtuālo darbvirsmu, ko parādīt"
 
 #: plugins/overview/Main.qml:439
 #, kde-format
@@ -2642,25 +2641,24 @@ msgstr "Neizdevās palaist „PipeWire“ galveno ciklu"
 #: plugins/screencast/pipewirecore.cpp:79
 #, kde-format
 msgid "Failed to create PipeWire context"
-msgstr "Neizdevās palaist „PipeWire“ kontekstu"
+msgstr "Neizdevās izveidot „PipeWire“ kontekstu"
 
 #: plugins/screencast/pipewirecore.cpp:86
 #, kde-format
 msgid "Failed to connect PipeWire context"
 msgstr "Neizdevās pievienot „PipeWire“ kontekstu"
 
-#: plugins/screencast/screencastmanager.cpp:49
+#: plugins/screencast/screencastmanager.cpp:60
 #, kde-format
 msgid "Could not find window id %1"
 msgstr "Neizdevās atrast loga id %1"
 
-#: plugins/screencast/screencastmanager.cpp:81
-#: plugins/screencast/screencastmanager.cpp:105
+#: plugins/screencast/screencastmanager.cpp:100
 #, kde-format
 msgid "Could not find output"
 msgstr "Neizdevās atrast izvadi"
 
-#: plugins/screencast/screencastmanager.cpp:138
+#: plugins/screencast/screencastmanager.cpp:136
 #, kde-format
 msgid "Invalid region"
 msgstr "Nederīgs reģions"
@@ -2737,7 +2735,7 @@ msgstr "Vertikāli:"
 #: plugins/slide/slide_config.ui:72
 #, kde-format
 msgid "Slide desktop background"
-msgstr "Slidināt darbvirsmu fonu"
+msgstr "Slidināt darbvirsmas fonu"
 
 #: plugins/stickykeys/stickykeys.cpp:29
 msgid ""
@@ -2885,7 +2883,7 @@ msgstr "Caurspīdīgums"
 #: plugins/translucency/package/contents/ui/config.ui:20
 #, kde-format
 msgid "General Translucency Settings"
-msgstr "Pamata caurspīdīguma iestatījumi:"
+msgstr "Pamata caurspīdīguma iestatījumi"
 
 #. i18n: ectx: property (text), widget (QLabel, comboboxpopup_label)
 #: plugins/translucency/package/contents/ui/config.ui:64
@@ -2919,7 +2917,7 @@ msgstr "Caurspīdīgs"
 #: plugins/translucency/package/contents/ui/config.ui:188
 #, kde-format
 msgid "Menus:"
-msgstr "Izvēlne:"
+msgstr "Izvēlnes:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ExcludeFullScreen)
 #: plugins/translucency/package/contents/ui/config.ui:201
@@ -2955,7 +2953,7 @@ msgstr "Izkrītošās izvēlnes:"
 #: plugins/translucency/package/contents/ui/config.ui:339
 #, kde-format
 msgid "Popup menus:"
-msgstr "Uzlecošās izvēlnes:"
+msgstr "Uznirstošās izvēlnes:"
 
 #. i18n: ectx: property (text), widget (QLabel, tornoffmenus_label)
 #: plugins/translucency/package/contents/ui/config.ui:377
@@ -3062,7 +3060,7 @@ msgstr "&Stīvums:"
 #: plugins/wobblywindows/wobblywindows_config.ui:68
 #, kde-format
 msgid "Dra&g:"
-msgstr "Vil&kt:"
+msgstr "Pre&testība:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_6)
 #: plugins/wobblywindows/wobblywindows_config.ui:81
@@ -3263,7 +3261,7 @@ msgstr "Ir vecāklogs"
 #: rulesettings.kcfg:82
 #, kde-format
 msgid "Has parent window match type"
-msgstr "Ir vecāklogs ar atbilstošu tipu"
+msgstr "Vecākloga atbilstības tips"
 
 #. i18n: ectx: label, entry (types), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:89
@@ -3275,13 +3273,13 @@ msgstr "Atbilstošie loga tipi"
 #: rulesettings.kcfg:94
 #, kde-format
 msgid "Initial placement"
-msgstr "Sākotnējā atrašanās vieta"
+msgstr "Sākotnējais novietojums"
 
 #. i18n: ectx: label, entry (placementrule), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:99
 #, kde-format
 msgid "Initial placement rule type"
-msgstr "Sākotnējās atrašanās vietas noteikuma tips"
+msgstr "Sākotnējā novietojuma noteikuma tips"
 
 #. i18n: ectx: label, entry (position), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:104
@@ -3335,7 +3333,7 @@ msgstr "Loga maksimālā izmēra noteikuma tips"
 #: rulesettings.kcfg:143
 #, kde-format
 msgid "Active opacity"
-msgstr "Aktīvā necaurspīdība"
+msgstr "Aktīvā loga necaurspīdīgums"
 
 #. i18n: ectx: label, entry (opacityactiverule), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:149
@@ -3347,7 +3345,7 @@ msgstr "Aktīvās necaurspīdības noteikuma tips"
 #: rulesettings.kcfg:154
 #, kde-format
 msgid "Inactive opacity"
-msgstr "Neaktīvā necaurspīdība"
+msgstr "Neaktīvā loga necaurspīdīgums"
 
 #. i18n: ectx: label, entry (opacityinactiverule), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:160
@@ -3365,7 +3363,7 @@ msgstr "Ignorēt pieprasīto ģeometriju"
 #: rulesettings.kcfg:169
 #, kde-format
 msgid "Ignore requested geometry rule type"
-msgstr "Ignorēt pieprasītās ģeometrijas noteikuma tipu"
+msgstr "Pieprasītās ģeometrijas ignorēšanas noteikuma tips"
 
 #. i18n: ectx: label, entry (desktops), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:176
@@ -3407,7 +3405,7 @@ msgstr "Aktivitātes noteikuma tips"
 #: rulesettings.kcfg:208
 #, kde-format
 msgid "Maximized vertically"
-msgstr "Maksimizēt vertikāli"
+msgstr "Maksimizēts vertikāli"
 
 #. i18n: ectx: label, entry (maximizevertrule), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:212
@@ -3419,7 +3417,7 @@ msgstr "Vertikālās maksimizēšanas noteikuma tips"
 #: rulesettings.kcfg:219
 #, kde-format
 msgid "Maximized horizontally"
-msgstr "Maksimizēt horizontāli"
+msgstr "Maksimizēts horizontāli"
 
 #. i18n: ectx: label, entry (maximizehorizrule), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:223
@@ -3449,7 +3447,7 @@ msgstr "Izlaist uzdevumu joslu"
 #: rulesettings.kcfg:245
 #, kde-format
 msgid "Skip taskbar rule type"
-msgstr "Uzdevumu joslas uzlaišanas noteikuma tips"
+msgstr "Uzdevumu joslas izlaišanas noteikuma tips"
 
 #. i18n: ectx: label, entry (skippager), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:252
@@ -3503,7 +3501,7 @@ msgstr "Paturēšanas zem citiem logiem noteikuma tips"
 #: rulesettings.kcfg:296
 #, kde-format
 msgid "Fullscreen"
-msgstr "Pilnekrāna"
+msgstr "Pilnekrāns"
 
 #. i18n: ectx: label, entry (fullscreenrule), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:300
@@ -3653,7 +3651,7 @@ msgstr "Adaptīvā sinhronizācija"
 #: rulesettings.kcfg:441
 #, kde-format
 msgid "AdaptiveSync rule type"
-msgstr "Adaptīvās sinhronizācijas noteikumu tips"
+msgstr "Adaptīvās sinhronizācijas noteikuma tips"
 
 #. i18n: ectx: label, entry (tearing), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:446
@@ -3665,7 +3663,7 @@ msgstr "Atļaut ekrāna pārraušanu"
 #: rulesettings.kcfg:450
 #, kde-format
 msgid "Tearing rule type"
-msgstr "Pārraušanas noteikumu veids"
+msgstr "Pārraušanas noteikuma tips"
 
 #. i18n: ectx: label, entry (excludefromcapture), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:455
@@ -3761,7 +3759,7 @@ msgstr "Iet caur aktīvās programmas logiem, alternatīvi"
 
 #: tabbox/tabbox.cpp:329
 msgid "Walk Through Windows of Current Application Alternative (Reverse)"
-msgstr "Iet caur pašreizējās programmas logiem (pretējā virzienā)"
+msgstr "Iet caur aktīvās programmas logiem, alternatīvi (pretējā virzienā)"
 
 #: tabbox/tabboxhandler.cpp:190
 #, kde-format
@@ -3775,7 +3773,7 @@ msgstr ""
 #: tablet_input.cpp:119
 #, kde-format
 msgid "Move the tablet to the next output"
-msgstr "Pārvietojiet planšeti uz nākamo izvadi"
+msgstr "Pārvietot planšeti uz nākamo izvadi"
 
 #: tablet_input.cpp:199
 #, kde-format
@@ -3785,7 +3783,7 @@ msgstr "Planšete ir pārvietota uz %1"
 #: tablet_input.cpp:199
 #, kde-format
 msgid "Tablets switched outputs"
-msgstr "Planšešu pārslēgšanas izvades"
+msgstr "Planšetes pārslēgtas uz citu izvadi"
 
 #: useractions.cpp:220
 #, kde-format
@@ -3865,12 +3863,12 @@ msgstr "&Paplašinājumi"
 #: useractions.cpp:412
 #, kde-format
 msgid "&Desktops"
-msgstr "&Visas darbvirsmas"
+msgstr "&Darbvirsmas"
 
 #: useractions.cpp:428
 #, kde-format
 msgid "Move to &Screen"
-msgstr "Uz &ekrānu"
+msgstr "Pārvietot uz &ekrānu"
 
 #: useractions.cpp:444
 #, kde-format
@@ -3922,7 +3920,7 @@ msgstr "<b>%1</b> jau tiek lietots"
 #, kde-format
 msgctxt "keyboard shortcut '%1' is used by action '%2' in application '%3'"
 msgid "<b>%1</b> is used by %2 in %3"
-msgstr "<b>%1</b> jau lieto „%2“ darbība „%3“ programmā"
+msgstr "<b>%1</b> izmanto programmas „%3“ darbība „%2“"
 
 #: useractions.cpp:826
 #, kde-format
@@ -3982,7 +3980,7 @@ msgstr "Nolaist logu"
 #: useractions.cpp:850
 #, kde-format
 msgid "Toggle Window Raise/Lower"
-msgstr "Slēgt logu pacelšanu/nolaišanu"
+msgstr "Pārslēgt loga pacelšanu/nolaišanu"
 
 #: useractions.cpp:852
 #, kde-format
@@ -4012,7 +4010,7 @@ msgstr "Aktivizēt logu, kad tas pieprasa uzmanību"
 #: useractions.cpp:862
 #, kde-format
 msgid "Setup Window Shortcut"
-msgstr "Iestatīt loga īsceļu"
+msgstr "Iestatīt loga saīsni"
 
 #: useractions.cpp:864
 #, kde-format
@@ -4047,7 +4045,7 @@ msgstr "Paplašināt logu horizontāli"
 #: useractions.cpp:880
 #, kde-format
 msgid "Shrink Window Horizontally"
-msgstr "Saīsināt logu horizontāli"
+msgstr "Sašaurināt logu horizontāli"
 
 #: useractions.cpp:884
 #, kde-format
@@ -4057,7 +4055,7 @@ msgstr "Paplašināt logu vertikāli"
 #: useractions.cpp:886
 #, kde-format
 msgid "Shrink Window Vertically"
-msgstr "Saīsināt logu vertikāli"
+msgstr "Samazināt logu vertikāli"
 
 #: useractions.cpp:890
 #, kde-format
@@ -4107,7 +4105,7 @@ msgstr "Pārslēgties uz logu augstāk"
 #: useractions.cpp:908
 #, kde-format
 msgid "Switch to Window Below"
-msgstr "Pārslēgties uz logu zemām"
+msgstr "Pārslēgties uz logu zemāk"
 
 #: useractions.cpp:912
 #, kde-format
@@ -4122,12 +4120,12 @@ msgstr "Pārslēgties uz logu pa kreisi"
 #: useractions.cpp:918
 #, kde-format
 msgid "Increase Opacity of Active Window by 5%"
-msgstr "Palielināt aktīvā loga necaurspīdību par 5%"
+msgstr "Palielināt aktīvā loga necaurspīdīgumu par 5 %"
 
 #: useractions.cpp:920
 #, kde-format
 msgid "Decrease Opacity of Active Window by 5%"
-msgstr "Samazināt aktīvā loga necaurspīdību par 5%"
+msgstr "Samazināt aktīvā loga necaurspīdīgumu par 5 %"
 
 #: useractions.cpp:924
 #, kde-format
@@ -4157,7 +4155,7 @@ msgstr "Pielāgota ātrā logu flīzēšana apakšpusē"
 #: useractions.cpp:944
 #, kde-format
 msgid "Window to Desktop %1"
-msgstr "Logu uz darbvirsmu „%1“"
+msgstr "Logu uz %1. darbvirsmu"
 
 #: useractions.cpp:946
 #, kde-format
@@ -4446,14 +4444,13 @@ msgid ""
 "like https://paste.kde.org instead of pasting into support threads.\n"
 msgstr ""
 "„KWin“ atbalsta informācija:\n"
-"Lūdzot atbalstu https://discuss.kde.org. vai citur, ir jāizmanto šī "
-"informācija.\n"
+"Šī informācija ir jāizmanto, lūdzot atbalstu, piemēram, https://discuss.kde."
+"org.\n"
 "Tā sniedz informāciju par šobrīd palaisto instanci, izmantotajām opcijām,\n"
-"kāds „OpenGL“ draiveris darbojas.\n"
-"Sniedziet informāciju, kas ir norādīta zem šī teksta, izmantojot kādu "
-"pieejamu teksta nosūtīšanas pakalpojumu,\n"
-"piemēram, https://paste.kde.org, tā vietā, lai tekstu ielīmētu pašās "
-"atbalsta ziņās.\n"
+"kāds „OpenGL“ draiveris un kuri efekti darbojas.\n"
+"Zem šī teksta esošo informāciju ievietojiet kādā teksta ielīmēšanas "
+"pakalpojumā,\n"
+"piemēram, https://paste.kde.org, nevis ielīmējiet to pašās atbalsta ziņās.\n"
 
 #: xwayland/xwaylandlauncher.cpp:332
 #, kde-format

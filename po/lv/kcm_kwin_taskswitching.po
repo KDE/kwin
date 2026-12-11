@@ -70,7 +70,7 @@ msgstr "Iet caur aktīvās programmas logiem, alternatīvi"
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows of Current Application Alternative (Reverse)"
-msgstr "Iet caur pašreizējās programmas logiem (pretējā virzienā)"
+msgstr "Iet caur aktīvās programmas logiem, alternatīvi (pretējā virzienā)"
 
 #: kcm.cpp:219
 #, kde-format
@@ -177,9 +177,9 @@ msgid ""
 "Press %1 or %2, swipe up with four fingers on a touchpad or three on a "
 "touchscreen, or use screen edge gestures to toggle the overview"
 msgstr ""
-"Spiediet „%1“vai „%2“, pavelciet augšup ar četriem pirkstiem skārienpaliktnī "
-"vai ar trim pirkstiem skārienekrānā, vai lietojiet ekrāna malas žestu, lai "
-"ieietu pārskatā vai izietu no tā"
+"Spiediet „%1“ vai „%2“, pavelciet augšup ar četriem pirkstiem "
+"skārienpaliktnī vai ar trim pirkstiem skārienekrānā, vai lietojiet ekrāna "
+"malas žestu, lai ieietu pārskatā vai izietu no tā"
 
 #: ui/OverviewSettings.qml:31
 #, kde-format
@@ -197,7 +197,7 @@ msgstr "Rādīt minimizētus logus"
 #, kde-format
 msgctxt "@option:check"
 msgid "Search results include windows"
-msgstr "Meklēšanas rezultātus iekļaut logus"
+msgstr "Iekļaut logus meklēšanas rezultātos"
 
 #: ui/OverviewSettings.qml:77
 #, kde-format
@@ -334,7 +334,7 @@ msgstr "Kārtot logus pēc:"
 #, kde-format
 msgctxt "@item:inlistbox 'Sort windows by:'"
 msgid "Recently used"
-msgstr "Nesen atvērtie"
+msgstr "Nesen izmantotie"
 
 #: ui/TabBoxSettings.qml:186
 #, kde-format
@@ -436,4 +436,4 @@ msgstr "Tikai viens logs uz programmu"
 #, kde-format
 msgctxt "@label Hint for task switcher usage"
 msgid "Use shortcuts to activate the task switcher"
-msgstr "Lai aktivizētu uzdevumu pārslēdzēju, lietot saīsnes"
+msgstr "Lai aktivizētu uzdevumu pārslēdzēju, lietojiet saīsnes"

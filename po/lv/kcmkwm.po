@@ -38,7 +38,7 @@ msgstr "Klikšķināt, lai fokusētu"
 #, kde-format
 msgctxt "@info:tooltip Window focus policy"
 msgid "Window becomes focused when clicked."
-msgstr "Logs iegūst fokusu pēc uzklikšķināšanas uz tā"
+msgstr "Logs iegūst fokusu pēc uzklikšķināšanas uz tā."
 
 #: ui/Focus.qml:51
 #, kde-format
@@ -90,13 +90,13 @@ msgstr "Pēdējais fokusētais logs"
 #, kde-format
 msgctxt "@title:group"
 msgid "After closing a window, move focus to:"
-msgstr "Pēc loga aizvēršanas, fokusu pārvietot uz:"
+msgstr "Pēc loga aizvēršanas fokusu pārvietot uz:"
 
 #: ui/Focus.qml:86
 #, kde-format
 msgctxt "@option:radio After closing a window, move focus to:"
 msgid "Window under pointer"
-msgstr "Logu zem rādītāja"
+msgstr "Logs zem rādītāja"
 
 #: ui/Focus.qml:115
 #, kde-format
@@ -129,12 +129,12 @@ msgstr "Nav"
 #: ui/Focus.qml:151
 #, kde-format
 msgid "Low"
-msgstr "Zems"
+msgstr "Zema"
 
 #: ui/Focus.qml:152
 #, kde-format
 msgid "Medium"
-msgstr "Vidējs"
+msgstr "Vidēja"
 
 #: ui/Focus.qml:153
 #, kde-format
@@ -156,7 +156,7 @@ msgstr "Pārslēgties uz loga virtuālo darbvirsmu"
 #, kde-format
 msgctxt "@title:group"
 msgid "When focusing a window on a different Virtual Desktop:"
-msgstr "Fokusējoties uz logu uz citas darbvirsmas:"
+msgstr "Fokusējot logu citā virtuālajā darbvirsmā:"
 
 #: ui/Focus.qml:176
 #, kde-format
@@ -173,7 +173,7 @@ msgstr "Nedarīt neko"
 #: ui/Focus.qml:207
 #, kde-format
 msgid "Raising windows:"
-msgstr "Pacelt logus:"
+msgstr "Logu pacelšana:"
 
 #: ui/Focus.qml:208
 #, kde-format
@@ -183,7 +183,7 @@ msgstr "&Klikšķis paceļ fokusēto logu"
 #: ui/Focus.qml:228
 #, kde-format
 msgid "&Raise on hover, delayed by:"
-msgstr "&Pacelt un paturēt virs, ar aizturi:"
+msgstr "&Pacelt, uzvirzot kursoru, ar aizturi:"
 
 #: ui/Focus.qml:272
 #, kde-format
@@ -224,7 +224,7 @@ msgstr "Pārvietošana"
 #: ui/MovementAndPlacement.qml:22
 #, kde-format
 msgid "Screen &edge snap zone:"
-msgstr "&Robežu pielipšanas zona:"
+msgstr "&Ekrāna malu pielipšanas zona:"
 
 #: ui/MovementAndPlacement.qml:30 ui/MovementAndPlacement.qml:58
 #: ui/MovementAndPlacement.qml:87 ui/MovementAndPlacement.qml:199
@@ -332,7 +332,7 @@ msgstr "Augšā pa labi"
 #: ui/MovementAndPlacement.qml:174
 #, kde-format
 msgid "Bottom-left"
-msgstr "Apakšā pe kreisi"
+msgstr "Apakšā pa kreisi"
 
 #: ui/MovementAndPlacement.qml:175
 #, kde-format
@@ -531,7 +531,7 @@ msgstr "Nav fokusēts"
 #: ui/TitlebarActions.qml:122 ui/WindowActions.qml:46
 #, kde-format
 msgid "&Left click:"
-msgstr "&Kreisais klikšķi:"
+msgstr "&Kreisais klikšķis:"
 
 #: ui/TitlebarActions.qml:128
 #, kde-format
@@ -607,12 +607,12 @@ msgstr "Labais &klikšķis:"
 #: ui/WindowActions.qml:20 ui/WindowActions.qml:51
 #, kde-format
 msgid "Focus, raise, and click through"
-msgstr "Fokusēt, pacelt un klikšķināt"
+msgstr "Fokusēt, pacelt un nodot klikšķi"
 
 #: ui/WindowActions.qml:21 ui/WindowActions.qml:52
 #, kde-format
 msgid "Focus and click through"
-msgstr "Fokusēt un klikšķināt"
+msgstr "Fokusēt un nodot klikšķi"
 
 #: ui/WindowActions.qml:27
 #, kde-format
@@ -653,7 +653,7 @@ msgstr "Nefokusēta iekšējā loga darbības"
 #: ui/WindowActions.qml:50
 #, kde-format
 msgid "Focus, click through, and raise on release"
-msgstr "Fokusēt, klikšķināt un pacelt pēc klikšķa atlaišanas"
+msgstr "Fokusēt, nodot klikšķi un pacelt pēc atlaišanas"
 
 #: ui/WindowActions.qml:103
 #, kde-format
@@ -673,7 +673,7 @@ msgstr "Fokusēt, pacelt un ritināt"
 #: ui/WindowActions.qml:120
 #, kde-format
 msgid "Inner Window, Titlebar, and Frame Actions"
-msgstr "Iekšējā loga, virsraksta joslas un rāmja darbības"
+msgstr "Iekšējā loga, virsrakstjoslas un rāmja darbības"
 
 #: ui/WindowActions.qml:123
 #, kde-format

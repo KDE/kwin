@@ -83,12 +83,12 @@ msgstr "Režģis"
 #: main.cpp:168 touch.cpp:136
 #, kde-format
 msgid "Toggle window switching"
-msgstr "Iesl./izsl. logu pārslēgšanu"
+msgstr "Ieslēgt/izslēgt logu pārslēgšanu"
 
 #: main.cpp:169 touch.cpp:137
 #, kde-format
 msgid "Toggle alternative window switching"
-msgstr "Iesl./izsl. alternatīvu logu pārslēgšanu"
+msgstr "Ieslēgt/izslēgt alternatīvu logu pārslēgšanu"
 
 #. i18n: ectx: property (text), widget (QLabel, infoLabel)
 #: main.ui:23
@@ -140,7 +140,7 @@ msgstr "Palikt aktīvam, kad logi ir pilnekrāna režīmā"
 #: main.ui:115
 #, kde-format
 msgid "Trigger &quarter tiling in:"
-msgstr "Ieslēgt flīzēšanu četrās &daļās"
+msgstr "Ieslēgt izklāšanu četrās &daļās:"
 
 #. i18n: ectx: property (suffix), widget (QSpinBox, electricBorderCornerRatioSpin)
 #: main.ui:130
@@ -152,13 +152,13 @@ msgstr "%"
 #: main.ui:133
 #, kde-format
 msgid "Outer "
-msgstr "Ārpuse "
+msgstr "ārējos "
 
 #. i18n: ectx: property (text), widget (QLabel, label_1)
 #: main.ui:149
 #, kde-format
 msgid "of the screen"
-msgstr "ekrānam"
+msgstr "no ekrāna"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, desktopSwitchLabel)
 #: main.ui:174
@@ -228,13 +228,13 @@ msgstr "Laiks pēc vienas darbības aktivizēšanas līdz nākamajai aktivizēš
 #: main.ui:241
 #, kde-format
 msgid "&Reactivation delay:"
-msgstr "Dubultas aktivizācijas aizture:"
+msgstr "&Atkārtotas aktivizēšanas aizture:"
 
 #. i18n: ectx: property (text), widget (QLabel, CornerBarrierLabel)
 #: main.ui:270
 #, kde-format
 msgid "&Corner barrier:"
-msgstr "&Stūra barjera"
+msgstr "&Stūra barjera:"
 
 #. i18n: ectx: property (whatsThis), widget (QCheckBox, kcfg_CornerBarrier)
 #: main.ui:280
@@ -249,7 +249,7 @@ msgstr ""
 "Te varat ieslēgt vai izslēgt virtuālā stūra barjeru starp ekrāniem. Barjera "
 "liedz rādītājam nonākt citā ekrānā, kad tas jau pieskaras ekrāna stūrim. "
 "Tādējādi, lietojot vairākus monitorus, ir vieglāk veikt lietotāja saskarnes "
-"elementu darbības, piemēram, izslēgt maksimizētus logus."
+"elementu darbības, piemēram, maksimizētu logu aizvēršanas pogas."
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_CornerBarrier)
 #: main.ui:283
@@ -274,7 +274,7 @@ msgid ""
 "interface elements like Plasma Panels that are located on an edge between "
 "screens."
 msgstr ""
-"Šeit varat iestatīt malas barjeru starp diviem ekrāniem. Barjera pievienot "
+"Šeit varat iestatīt malas barjeru starp diviem ekrāniem. Barjera pievieno "
 "papildu attālumu, kādā ir jāpārvieto kursors, lai tas caur malu nonāktu citā "
 "ekrānā. Tas atvieglo piekļuvi lietotāja saskarnes elementiem, piemēram, "
 "„Plasma“ paneļiem, kas atrodas starp ekrāniem."

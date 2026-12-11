@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 01:04+0000\n"
+"POT-Creation-Date: 2026-12-11 01:07+0000\n"
 "PO-Revision-Date: 2026-11-19 22:54+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -1569,59 +1569,59 @@ msgstr "Vlad Zahorodnii"
 msgid "Xaver Hugl"
 msgstr "Xaver Hugl"
 
-#: main_wayland.cpp:349
+#: main_wayland.cpp:359
 #, kde-format
 msgid "Start a rootless Xwayland server."
 msgstr "啟動 rootless Xwayland 伺服器。"
 
-#: main_wayland.cpp:352
+#: main_wayland.cpp:362
 #, kde-format
 msgid ""
 "Name of the Wayland socket to listen on. If not set \"wayland-0\" is used."
 msgstr "Wayland 監聽的 socket 名稱。如果沒設定，則使用 \"wayland-0\"。"
 
-#: main_wayland.cpp:356
+#: main_wayland.cpp:366
 #, kde-format
 msgid "The X11 Display to use in windowed mode on platform X11."
 msgstr "在 X11 平台上的視窗模式要使用的 X11 顯示。"
 
-#: main_wayland.cpp:360
+#: main_wayland.cpp:370
 #, kde-format
 msgid "The Wayland Display to use in windowed mode on platform Wayland."
 msgstr "在 Wayland 平台上的視窗模式要使用的 Wayland 顯示。"
 
-#: main_wayland.cpp:362
+#: main_wayland.cpp:372
 #, kde-format
 msgid "Render to a virtual framebuffer."
 msgstr "成像到虛擬影格緩衝區。"
 
-#: main_wayland.cpp:364
+#: main_wayland.cpp:374
 #, kde-format
 msgid "The width for windowed mode. Default width is 1024."
 msgstr "視窗模式的寬度。預設為 1024。"
 
-#: main_wayland.cpp:368
+#: main_wayland.cpp:378
 #, kde-format
 msgid "The height for windowed mode. Default height is 768."
 msgstr "視窗模式的高度。預設為 768。"
 
-#: main_wayland.cpp:373
+#: main_wayland.cpp:383
 #, kde-format
 msgid "Whether or not to make windowed mode fullscreen"
 msgstr "視窗模式是否要全螢幕顯示"
 
-#: main_wayland.cpp:377
+#: main_wayland.cpp:387
 #, kde-format
 msgid "The scale for windowed mode. Default value is 1."
 msgstr "視窗模式的縮放係數。預設為 1。"
 
-#: main_wayland.cpp:382
+#: main_wayland.cpp:392
 #, kde-format
 msgid ""
 "The number of windows to open as outputs in windowed mode. Default value is 1"
 msgstr "視窗模式輸出要開啟的視窗數。預設為 1"
 
-#: main_wayland.cpp:387
+#: main_wayland.cpp:397
 #, kde-format
 msgid ""
 "Wayland socket to use for incoming connections. This can be combined with --"
@@ -1630,80 +1630,80 @@ msgstr ""
 "Wayland 接收到的連線所使用的 socket 名稱。這可以跟 --socket 一起使用來指定 "
 "socket 名稱"
 
-#: main_wayland.cpp:391
+#: main_wayland.cpp:401
 #, kde-format
 msgid ""
 "XWayland socket to use for Xwayland's incoming connections. This can be set "
 "multiple times"
 msgstr "Xwayland 接收到的連線所使用的 socket。這可以被重複設定"
 
-#: main_wayland.cpp:395
+#: main_wayland.cpp:405
 #, kde-format
 msgid "Name of the xwayland display that has been pre-set up"
 msgstr "已經先設定好的 xwayland 顯示的名稱"
 
-#: main_wayland.cpp:399
+#: main_wayland.cpp:409
 #, kde-format
 msgid "XWayland socket to use for Xwayland's init connections"
 msgstr "Xwayland 的初始化連線所使用的 socket"
 
-#: main_wayland.cpp:403
+#: main_wayland.cpp:413
 #, kde-format
 msgid "Name of the xwayland init display that has been pre-set up"
 msgstr "已經先設定好的 xwayland 初始顯示的名稱"
 
-#: main_wayland.cpp:407
+#: main_wayland.cpp:417
 #, kde-format
 msgid "Name of the xauthority file "
 msgstr "xauthority 檔案名稱"
 
-#: main_wayland.cpp:411
+#: main_wayland.cpp:421
 #, kde-format
 msgid "Exits this instance so it can be restarted by kwin_wayland_wrapper."
 msgstr "離開這個實體讓它能被 kwin_wayland_wrapper 重啟。"
 
-#: main_wayland.cpp:413
+#: main_wayland.cpp:423
 #, kde-format
 msgid "Render through drm node."
 msgstr "透過 drm 節點成像。"
 
-#: main_wayland.cpp:414
+#: main_wayland.cpp:424
 #, kde-format
 msgid ""
 "Extract locale information from locale1 rather than the user's configuration"
 msgstr "從 locale1 抓取地域資訊而非從使用者設定"
 
-#: main_wayland.cpp:443
+#: main_wayland.cpp:453
 #, kde-format
 msgid "Input method that KWin starts."
 msgstr "KWin 啟動的輸入法。"
 
-#: main_wayland.cpp:449
+#: main_wayland.cpp:459
 #, kde-format
 msgid "Starts the session in locked mode."
 msgstr "以鎖定模式啟動工作階段."
 
-#: main_wayland.cpp:454
+#: main_wayland.cpp:464
 #, kde-format
 msgid "Starts the session without lock screen support."
 msgstr "在無鎖定螢幕支援的情況下開啟工作階段。"
 
-#: main_wayland.cpp:458
+#: main_wayland.cpp:468
 #, kde-format
 msgid "Starts the session without global shortcuts support."
 msgstr "在無全域快速鍵支援的情況下開啟工作階段。"
 
-#: main_wayland.cpp:462
+#: main_wayland.cpp:472
 #, kde-format
 msgid "Disable KActivities integration."
 msgstr "關閉 KActivities 整合。"
 
-#: main_wayland.cpp:466
+#: main_wayland.cpp:476
 #, kde-format
 msgid "Exit after the session application, which is started by KWin, closed."
 msgstr "在由 KWin 啟動的工作階段應用程式關閉後離開。"
 
-#: main_wayland.cpp:471
+#: main_wayland.cpp:481
 #, kde-format
 msgid "Applications to start once Wayland and Xwayland server are started"
 msgstr "Wayland 與 Xwayland 伺服器啟動後要執行的應用程式"
@@ -2628,18 +2628,17 @@ msgstr "無法建立 PipeWire 內文"
 msgid "Failed to connect PipeWire context"
 msgstr "無法連線 PipeWire 內文"
 
-#: plugins/screencast/screencastmanager.cpp:49
+#: plugins/screencast/screencastmanager.cpp:60
 #, kde-format
 msgid "Could not find window id %1"
 msgstr "找不到視窗 ID %1"
 
-#: plugins/screencast/screencastmanager.cpp:81
-#: plugins/screencast/screencastmanager.cpp:105
+#: plugins/screencast/screencastmanager.cpp:100
 #, kde-format
 msgid "Could not find output"
 msgstr "找不到輸出"
 
-#: plugins/screencast/screencastmanager.cpp:138
+#: plugins/screencast/screencastmanager.cpp:136
 #, kde-format
 msgid "Invalid region"
 msgstr "無效的區域"
