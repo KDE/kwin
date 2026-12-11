@@ -203,7 +203,7 @@ void DebugConsoleFilter::pointerMotion(PointerMotionEvent *event)
         text.append(tableRow(i18nc("The relative mouse movement", "Delta (not accelerated)"),
                              QStringLiteral("%1/%2").arg(event->deltaUnaccelerated.x()).arg(event->deltaUnaccelerated.y())));
     }
-    text.append(tableRow(i18nc("The global mouse pointer position", "Global Position"), QStringLiteral("%1/%2").arg(event->position.x()).arg(event->position.y())));
+    text.append(tableRow(i18nc("The global mouse pointer position", "Global Position"), QStringLiteral("%1/%2").arg(event->position.x(), 0, 'f', 3).arg(event->position.y(), 0, 'f', 3)));
     text.append(s_tableEnd);
 
     m_textEdit->insertHtml(text);
