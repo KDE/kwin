@@ -76,14 +76,14 @@ public:
     QString activity() const;
     void setActivity(const QString &activity);
 
+    virtual void updateWindow();
+
 Q_SIGNALS:
     void outputChanged();
     void desktopChanged();
     void activityChanged();
 
 private:
-    void updateWindow();
-
     LogicalOutput *m_output = nullptr;
     VirtualDesktop *m_desktop = nullptr;
     QString m_activity;
