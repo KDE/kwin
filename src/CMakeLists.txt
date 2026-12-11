@@ -218,6 +218,7 @@ target_sources(kwin PRIVATE
     screenedgegestures.cpp
     scripting/dbuscall.cpp
     scripting/desktopbackgrounditem.cpp
+    scripting/desktopiconsitem.cpp
     scripting/gesturehandler.cpp
     scripting/screenedgehandler.cpp
     scripting/scriptedeffect.cpp
