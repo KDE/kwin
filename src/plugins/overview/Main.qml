@@ -568,7 +568,7 @@ FocusScope {
                     x: parent.width / 2 - width / 2
                     y: parent.height / 2 - height / 2
                     KWinComponents.DesktopBackground {
-                        id: desktopElement
+                        id: desktopWallpaperElement
                         anchors.fill: parent
                         anchors.margins: gridVal !== 0 ? Math.round(mainBackground.current * gridVal * (1.5 / gridScale.xScale)) : 0
                         activity: KWinComponents.Workspace.currentActivity
@@ -581,7 +581,7 @@ FocusScope {
                         anchors.fill: parent
 
                         color: "transparent"
-                        source: desktopElement
+                        source: desktopWallpaperElement
 
                         radius: Kirigami.Units.cornerRadius * (overviewVal + gridVal * 2)
 
@@ -595,6 +595,34 @@ FocusScope {
                         property var borderColor: desktopHover.hovered ? Kirigami.Theme.focusColor : (mainBackground.current ? Kirigami.Theme.highlightColor : "transparent")
                         border.width: gridVal == 1 ? borderWidth : 0
                         border.color: gridVal == 1 ? borderColor : "transparent"
+                    }
+
+                    KWinComponents.DesktopIcons {
+                        id: desktopIconsElement
+
+                        readonly property real wallpaperScale: {
+                            const wallpaperClient = desktopWallpaperElement.client;
+                            if (!wallpaperClient || wallpaperClient.width <= 0 || wallpaperClient.height <= 0) {
+                                return 1.0;
+                            }
+                            return Math.min(desktopWallpaperElement.width / wallpaperClient.width,
+                                            desktopWallpaperElement.height / wallpaperClient.height);
+                        }
+
+                        // The desktop view window is inset by the panels, so we cannot simply anchors.fill it.
+                        // TODO Or should we do it relative to the output? I would assume wallpaper is fullscreen but who knows?
+                        x: desktopWallpaperElement.x + ((client?.x ?? 0) - (desktopWallpaperElement.client?.x ?? 0)) * wallpaperScale
+                        y: desktopWallpaperElement.y + ((client?.y ?? 0) - (desktopWallpaperElement.client?.y ?? 0)) * wallpaperScale
+                        width: client ? client.width * wallpaperScale : desktopWallpaperElement.width
+                        height: client ? client.height * wallpaperScale : desktopWallpaperElement.height
+
+                        activity: desktopWallpaperElement.activity
+                        desktop: desktopWallpaperElement.desktop
+                        outputName: desktopWallpaperElement.outputName
+                        // Keep the desktop icons when there are no windows so you can still "peek at desktop" that way.
+                        // TODO use the right thing to fade out the desktop icons.
+                        opacity: heap.count > 0 ? 1 - desktopBar.opacity : 1
+                        visible: opacity > 0
                     }
 
                     DropArea {
