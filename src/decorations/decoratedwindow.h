@@ -23,7 +23,7 @@ class Window;
 namespace Decoration
 {
 
-class DecoratedWindowImpl : public QObject, public KDecoration3::DecoratedWindowPrivateV4
+class DecoratedWindowImpl : public QObject, public KDecoration3::DecoratedWindowPrivateV5
 {
     Q_OBJECT
 
@@ -55,6 +55,7 @@ public:
     QSizeF size() const override;
     qreal width() const override;
     QString windowClass() const override;
+    QString tag() const override;
     qreal scale() const override;
     qreal nextScale() const override;
     QString applicationMenuServiceName() const override;

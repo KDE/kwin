@@ -84,6 +84,7 @@ private Q_SLOTS:
     void testMinimizeWindowWithTransients();
     void testXdgDecoration_data();
     void testXdgDecoration();
+    void testDecorationTag();
     void testXdgNeverCommitted();
     void testXdgInitialState();
     void testXdgInitiallyMaximised();
@@ -266,7 +267,7 @@ void TestXdgShellWindow::init()
     QCOMPARE(outputs[0]->geometry(), Rect(0, 0, 1280, 1024));
     QCOMPARE(outputs[1]->geometry(), Rect(1280, 0, 1280, 1024));
 
-    QVERIFY(Test::setupWaylandConnection(Test::AdditionalWaylandInterface::Seat | Test::AdditionalWaylandInterface::XdgDecorationV1 | Test::AdditionalWaylandInterface::AppMenu | Test::AdditionalWaylandInterface::XdgDialogV1));
+    QVERIFY(Test::setupWaylandConnection(Test::AdditionalWaylandInterface::Seat | Test::AdditionalWaylandInterface::XdgDecorationV1 | Test::AdditionalWaylandInterface::AppMenu | Test::AdditionalWaylandInterface::XdgDialogV1 | Test::AdditionalWaylandInterface::XdgToplevelTagV1));
     QVERIFY(Test::waitForWaylandPointer());
 
     workspace()->setActiveOutput(QPoint(640, 512));
@@ -1055,6 +1056,34 @@ void TestXdgShellWindow::testXdgDecoration()
     auto window = Test::renderAndWaitForShown(surface.get(), QSize(200, 200), Qt::blue);
     QCOMPARE(window->isDecorated(), expectedMode == Test::XdgToplevelDecorationV1::mode_server_side);
     QCOMPARE(window->minSize(), QSizeF(window->isDecorated() ? 150 : 100, 50));
+}
+
+void TestXdgShellWindow::testDecorationTag()
+{
+    // This test verifies that the decoration can see the tag set with xdg-toplevel-tag-v1.
+    std::unique_ptr<KWayland::Client::Surface> surface(Test::createSurface());
+    std::unique_ptr<Test::XdgToplevel> shellSurface(Test::createXdgToplevelSurface(surface.get(), Test::CreationSetup::CreateOnly));
+    std::unique_ptr<Test::XdgToplevelDecorationV1> deco(Test::createXdgToplevelDecorationV1(shellSurface.get()));
+    QSignalSpy surfaceConfigureRequestedSpy(shellSurface->xdgSurface(), &Test::XdgSurface::configureRequested);
+
+    QVERIFY(Test::toplevelTagManager());
+    Test::toplevelTagManager()->set_toplevel_tag(shellSurface->object(), QStringLiteral("first-tag"));
+    deco->set_mode(Test::XdgToplevelDecorationV1::mode_server_side);
+    surface->commit(KWayland::Client::Surface::CommitFlag::None);
+    QVERIFY(surfaceConfigureRequestedSpy.wait());
+
+    shellSurface->xdgSurface()->ack_configure(surfaceConfigureRequestedSpy.last()[0].toInt());
+    auto window = Test::renderAndWaitForShown(surface.get(), QSize(200, 200), Qt::blue);
+    QVERIFY(window);
+    QVERIFY(window->isDecorated());
+
+    KDecoration3::DecoratedWindow *decoratedWindow = window->decoration()->window();
+    QCOMPARE(decoratedWindow->tag(), QStringLiteral("first-tag"));
+
+    QSignalSpy tagChangedSpy(decoratedWindow, &KDecoration3::DecoratedWindow::tagChanged);
+    Test::toplevelTagManager()->set_toplevel_tag(shellSurface->object(), QStringLiteral("second-tag"));
+    QVERIFY(tagChangedSpy.wait());
+    QCOMPARE(decoratedWindow->tag(), QStringLiteral("second-tag"));
 }
 
 void TestXdgShellWindow::testXdgNeverCommitted()
