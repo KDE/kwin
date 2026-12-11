@@ -254,6 +254,7 @@ void PlasmaWindowManagementInterfacePrivate::org_kde_plasma_window_management_ge
             auto windowResource = window->d->add(resource->client(), id, resource->version());
             static_cast<PlasmaWindowInterfacePrivate::PlasmaWindowResource *>(windowResource)->wmResource = resource;
             window->d->sendInitialState(windowResource);
+            return;
         }
     }
     // create a temp window just for the resource, bind then immediately delete it, sending an unmap event
