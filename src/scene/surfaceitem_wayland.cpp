@@ -258,6 +258,7 @@ SceneView *SurfaceItemWayland::primaryView() const
         }
         if (!current) {
             current = view;
+            currentPixels = local.width() * local.height();
             continue;
         }
         const uint64_t pixels = local.width() * local.height();
