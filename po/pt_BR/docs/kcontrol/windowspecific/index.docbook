@@ -183,7 +183,7 @@
 ><para
 ><menuchoice
 ><guimenu
->Configurações do Sistema</guimenu
+>Configurações do sistema</guimenu
 ><guisubmenu
 >Comportamento da janela</guisubmenu
 ><guimenuitem
@@ -1115,7 +1115,7 @@
     <para
 >Ative ou desative se deseja ignorar os atalhos globais (definidos em <menuchoice
 ><guimenu
->Configurações do Sistema</guimenu
+>Configurações do sistema</guimenu
 ><guisubmenu
 >Atalhos e gestos</guisubmenu
 ><guimenuitem

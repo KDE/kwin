@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:03+0000\n"
-"PO-Revision-Date: 2026-10-02 20:50+0200\n"
+"PO-Revision-Date: 2026-12-11 18:18+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
 "Language: sr\n"
@@ -106,11 +106,10 @@ msgstr "Врста %1"
 #, kde-format
 msgctxt "@title:group"
 msgid "Behavior:"
-msgstr ""
+msgstr "Понашање:"
 
 #: ui/main.qml:211
-#, fuzzy, kde-format
-#| msgid "Navigation wraps around"
+#, kde-format
 msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "Крећи се укруг"
@@ -122,34 +121,32 @@ msgid ""
 "Switching past the last desktop in a row or column wraps around to the first "
 "one in that row or column."
 msgstr ""
+"Пребацивање преко последње површи у врсти или колони води укруг на прву "
+"површ у тој врсти или колони."
 
 #: ui/main.qml:232
-#, fuzzy, kde-format
-#| msgid "Switch desktops independently for each screen"
+#, kde-format
 msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr "Пребацуј површи засебно за сваки екран"
 
 #: ui/main.qml:246
-#, fuzzy, kde-format
-#| msgid "Show animation when switching:"
+#, kde-format
 msgctxt "@title:group"
 msgid "When switching:"
-msgstr "Прикажи анимацију при пребацивању:"
+msgstr "При пребацивању:"
 
 #: ui/main.qml:250
-#, fuzzy, kde-format
-#| msgid "Show animation when switching:"
+#, kde-format
 msgctxt "@label"
 msgid "Show animation"
-msgstr "Прикажи анимацију при пребацивању:"
+msgstr "Прикажи анимацију"
 
 #: ui/main.qml:292
-#, fuzzy, kde-format
-#| msgid "Show on-screen display when switching:"
+#, kde-format
 msgctxt "@label"
 msgid "Show on-screen display"
-msgstr "Прикажи екрански приказ при пребацивању:"
+msgstr "Прикажи екрански приказ"
 
 #: ui/main.qml:310
 #, kde-format
@@ -157,11 +154,7 @@ msgid "%1 ms"
 msgstr "%1 ms"
 
 #: ui/main.qml:330
-#, fuzzy, kde-format
-#| msgid "Show desktop layout indicators"
+#, kde-format
 msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "Прикажи показатеље распореда површи"
-
-#~ msgid "Options:"
-#~ msgstr "Опције:"
