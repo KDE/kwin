@@ -24,6 +24,7 @@
 #include "x11window.h"
 #endif
 
+#include <QMetaEnum>
 #include <QSessionManager>
 #if KWIN_BUILD_NOTIFICATIONS
 #include <KLocalizedString>
@@ -316,16 +317,12 @@ SessionState SessionManager::state() const
 
 void SessionManager::setState(uint state)
 {
-    switch (state) {
-    case 0:
-        setState(SessionState::Saving);
-        break;
-    case 1:
-        setState(SessionState::Quitting);
-        break;
-    default:
-        setState(SessionState::Normal);
+    auto metaEnum = QMetaEnum::fromType<SessionState>();
+    if (Q_UNLIKELY(!metaEnum.valueToKey(state))) {
+        sendErrorReply(QDBusError::InvalidArgs);
+        return;
     }
+    setState(static_cast<SessionState>(state));
 }
 
 // TODO should we rethink this now that we have dedicated start end end save methods?
