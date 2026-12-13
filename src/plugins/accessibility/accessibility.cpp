@@ -9,6 +9,7 @@
 
 
 #include <QAccessible>
+#include <QAccessibleInterface>
 #include <QAccessibleEvent>
 
 #include "virtualdesktops.h"
@@ -19,8 +20,81 @@
 namespace KWin
 {
 
+AccessiblePluginInterface::AccessiblePluginInterface(AccessibilityEffect* effect)
+    : m_effect(effect)
+{
+
+}
+
+bool AccessiblePluginInterface::isValid() const
+{
+    return true;
+}
+
+QObject *AccessiblePluginInterface::object() const
+{
+    return m_effect;
+}
+
+QWindow *AccessiblePluginInterface::window() const
+{
+    return nullptr;
+}
+
+QAccessibleInterface *AccessiblePluginInterface::childAt(int x, int y) const
+{
+    return nullptr;
+}
+
+QAccessibleInterface *AccessiblePluginInterface::parent() const
+{
+    return nullptr;
+}
+
+QAccessibleInterface *AccessiblePluginInterface::child(int index) const
+{
+    return nullptr;
+}
+
+int AccessiblePluginInterface::childCount() const
+{
+    return 0;
+}
+
+int AccessiblePluginInterface::indexOfChild(const QAccessibleInterface *) const
+{
+    return -1;
+}
+
+QString AccessiblePluginInterface::text(QAccessible::Text t) const
+{
+    return QStringLiteral("KWin");
+}
+
+void AccessiblePluginInterface::setText(QAccessible::Text t, const QString &text)
+{
+}
+
+QRect AccessiblePluginInterface::rect() const
+{
+    return QRect(0, 0, 3840, 2160);
+}
+
+QAccessible::Role AccessiblePluginInterface::role() const
+{
+    return QAccessible::Role::Client;
+}
+
+QAccessible::State AccessiblePluginInterface::state() const
+{
+    return m_state;
+}
+
+
 AccessibilityEffect::AccessibilityEffect()
 {
+    m_accessibleInterface = new AccessiblePluginInterface(this);
+
     AccessibilityConfig::instance(effects->config());
     reconfigure(ReconfigureAll);
 
@@ -44,7 +118,7 @@ void AccessibilityEffect::desktopChanged(KWin::VirtualDesktop *old, KWin::Virtua
         return;
     }
 
-    QAccessibleAnnouncementEvent* e = new QAccessibleAnnouncementEvent(this, "Switched to new desktop");
+    QAccessibleAnnouncementEvent* e = new QAccessibleAnnouncementEvent(m_accessibleInterface, "Switched to new desktop");
     e->setPoliteness(QAccessible::AnnouncementPoliteness::Assertive);
     QAccessible::updateAccessibility(e);
 }
