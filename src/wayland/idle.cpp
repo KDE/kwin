@@ -54,11 +54,6 @@ IdleTimeoutInterface::IdleTimeoutInterface(std::chrono::milliseconds timeout, wl
     });
 }
 
-void IdleTimeoutInterface::org_kde_kwin_idle_timeout_release(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void IdleTimeoutInterface::org_kde_kwin_idle_timeout_destroy_resource(Resource *resource)
 {
     delete this;

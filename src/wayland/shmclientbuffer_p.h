@@ -26,7 +26,6 @@ public:
 protected:
     void shm_bind_resource(Resource *resource) override;
     void shm_create_pool(Resource *resource, uint32_t id, int32_t fd, int32_t size) override;
-    void shm_release(Resource *resource) override;
 };
 
 class ShmPool : public QtWaylandServer::wl_shm_pool
@@ -47,7 +46,6 @@ public:
 protected:
     void shm_pool_destroy_resource(Resource *resource) override;
     void shm_pool_create_buffer(Resource *resource, uint32_t id, int32_t offset, int32_t width, int32_t height, int32_t stride, uint32_t format) override;
-    void shm_pool_destroy(Resource *resource) override;
     void shm_pool_resize(Resource *resource, int32_t size) override;
 };
 

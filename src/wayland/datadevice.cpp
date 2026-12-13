@@ -127,11 +127,6 @@ void DataDeviceInterfacePrivate::data_device_set_selection(Resource *resource, w
     Q_EMIT q->selectionChanged(dataSource, serial);
 }
 
-void DataDeviceInterfacePrivate::data_device_release(QtWaylandServer::wl_data_device::Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 DataOfferInterface *DataDeviceInterfacePrivate::createDataOffer(AbstractDataSource *source)
 {
     if (!source) {

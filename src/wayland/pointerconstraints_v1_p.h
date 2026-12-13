@@ -36,7 +36,6 @@ protected:
                                                     struct ::wl_resource *pointer_resource,
                                                     struct ::wl_resource *region_resource,
                                                     uint32_t lifetime) override;
-    void zwp_pointer_constraints_v1_destroy(Resource *resource) override;
 };
 
 class LockedPointerV1InterfacePrivate : public QtWaylandServer::zwp_locked_pointer_v1
@@ -54,7 +53,6 @@ public:
 
 protected:
     void zwp_locked_pointer_v1_destroy_resource(Resource *resource) override;
-    void zwp_locked_pointer_v1_destroy(Resource *resource) override;
     void zwp_locked_pointer_v1_set_cursor_position_hint(Resource *resource, wl_fixed_t surface_x, wl_fixed_t surface_y) override;
     void zwp_locked_pointer_v1_set_region(Resource *resource, struct ::wl_resource *region_resource) override;
 };
@@ -78,7 +76,6 @@ public:
 
 protected:
     void zwp_confined_pointer_v1_destroy_resource(Resource *resource) override;
-    void zwp_confined_pointer_v1_destroy(Resource *resource) override;
     void zwp_confined_pointer_v1_set_region(Resource *resource, struct ::wl_resource *region_resource) override;
 };
 

@@ -21,11 +21,6 @@ SinglePixelBufferManagerV1::SinglePixelBufferManagerV1(Display *display, QObject
 {
 }
 
-void SinglePixelBufferManagerV1::wp_single_pixel_buffer_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void SinglePixelBufferManagerV1::wp_single_pixel_buffer_manager_v1_create_u32_rgba_buffer(Resource *resource, uint32_t id, uint32_t r, uint32_t g, uint32_t b, uint32_t a)
 {
     new SinglePixelClientBuffer(r, g, b, a, resource->client(), id);

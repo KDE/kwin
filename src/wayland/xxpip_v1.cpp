@@ -28,7 +28,6 @@ public:
     Display *display;
 
 protected:
-    void xx_pip_shell_v1_destroy(Resource *resource) override;
     void xx_pip_shell_v1_get_pip(Resource *resource, uint32_t id, struct ::wl_resource *xdg_surface) override;
 };
 
@@ -37,11 +36,6 @@ XXPipShellV1InterfacePrivate::XXPipShellV1InterfacePrivate(XXPipShellV1Interface
     , q(q)
     , display(display)
 {
-}
-
-void XXPipShellV1InterfacePrivate::xx_pip_shell_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void XXPipShellV1InterfacePrivate::xx_pip_shell_v1_get_pip(Resource *resource, uint32_t id, struct ::wl_resource *xdg_surface)
@@ -102,7 +96,6 @@ public:
 
 protected:
     void xx_pip_v1_destroy_resource(Resource *resource) override;
-    void xx_pip_v1_destroy(Resource *resource) override;
     void xx_pip_v1_set_app_id(Resource *resource, const QString &app_id) override;
     void xx_pip_v1_set_origin(Resource *resource, struct ::wl_resource *origin) override;
     void xx_pip_v1_set_origin_rect(Resource *resource, int32_t x, int32_t y, uint32_t width, uint32_t height) override;
@@ -152,11 +145,6 @@ void XXPipV1InterfacePrivate::xx_pip_v1_destroy_resource(Resource *resource)
 {
     Q_EMIT q->aboutToBeDestroyed();
     delete q;
-}
-
-void XXPipV1InterfacePrivate::xx_pip_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void XXPipV1InterfacePrivate::xx_pip_v1_set_app_id(Resource *resource, const QString &app_id)

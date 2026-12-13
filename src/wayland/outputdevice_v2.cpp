@@ -274,7 +274,6 @@ public:
 
 protected:
     void kde_output_device_v2_bind_resource(Resource *resource) override;
-    void kde_output_device_v2_release(Resource *resource) override;
 };
 
 class OutputDeviceModeV2InterfacePrivate : public QtWaylandServer::kde_output_device_mode_v2
@@ -304,7 +303,6 @@ public:
 
 protected:
     Resource *kde_output_device_mode_v2_allocate() override;
-    void kde_output_device_mode_v2_release(Resource *resource) override;
 };
 
 OutputDeviceV2InterfacePrivate::OutputDeviceV2InterfacePrivate(OutputDeviceV2Interface *q, BackendOutput *handle)
@@ -452,11 +450,6 @@ void OutputDeviceV2Interface::offer(wl_client *client, uint32_t version, Announc
 BackendOutput *OutputDeviceV2Interface::handle() const
 {
     return d->m_handle;
-}
-
-void OutputDeviceV2InterfacePrivate::kde_output_device_v2_release(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void OutputDeviceV2InterfacePrivate::kde_output_device_v2_bind_resource(Resource *resource)
@@ -1327,11 +1320,6 @@ OutputDeviceModeV2InterfacePrivate::Resource *OutputDeviceModeV2InterfacePrivate
 OutputDeviceModeV2InterfacePrivate::Resource *OutputDeviceModeV2InterfacePrivate::kde_output_device_mode_v2_allocate()
 {
     return new ModeResource;
-}
-
-void OutputDeviceModeV2InterfacePrivate::kde_output_device_mode_v2_release(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 std::weak_ptr<OutputMode> OutputDeviceModeV2Interface::handle() const

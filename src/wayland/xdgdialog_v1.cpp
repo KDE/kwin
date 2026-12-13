@@ -28,7 +28,6 @@ public:
 
 protected:
     void xdg_wm_dialog_v1_get_xdg_dialog(Resource *resource, uint32_t id, wl_resource *toplevel) override;
-    void xdg_wm_dialog_v1_destroy(Resource *resource) override;
 };
 
 class XdgDialogV1InterfacePrivate : public QtWaylandServer::xdg_dialog_v1
@@ -41,7 +40,6 @@ public:
     bool modal = false;
 
 protected:
-    void xdg_dialog_v1_destroy(Resource *resource) override;
     void xdg_dialog_v1_destroy_resource(Resource *resource) override;
     void xdg_dialog_v1_set_modal(Resource *resource) override;
     void xdg_dialog_v1_unset_modal(Resource *resource) override;
@@ -51,11 +49,6 @@ XdgDialogWmV1InterfacePrivate::XdgDialogWmV1InterfacePrivate(Display *display, X
     : xdg_wm_dialog_v1(*display, version)
     , q(q)
 {
-}
-
-void XdgDialogWmV1InterfacePrivate::xdg_wm_dialog_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void XdgDialogWmV1InterfacePrivate::xdg_wm_dialog_v1_get_xdg_dialog(Resource *resource, uint32_t id, wl_resource *toplevel_resource)
@@ -106,11 +99,6 @@ XdgDialogV1InterfacePrivate::XdgDialogV1InterfacePrivate(wl_resource *wl_resourc
 void XdgDialogV1InterfacePrivate::xdg_dialog_v1_destroy_resource(Resource *resource)
 {
     delete q;
-}
-
-void XdgDialogV1InterfacePrivate::xdg_dialog_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void XdgDialogV1InterfacePrivate::xdg_dialog_v1_set_modal(Resource *resource)

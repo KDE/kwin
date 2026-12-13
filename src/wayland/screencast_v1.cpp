@@ -149,11 +149,6 @@ public:
                                             ScreencastV1Interface::CursorMode(pointer));
     }
 
-    void zkde_screencast_unstable_v1_destroy(Resource *resource) override
-    {
-        wl_resource_destroy(resource->handle);
-    }
-
     ScreencastV1Interface *const q;
 };
 

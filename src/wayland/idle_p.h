@@ -37,7 +37,6 @@ public:
 
 protected:
     void org_kde_kwin_idle_timeout_destroy_resource(Resource *resource) override;
-    void org_kde_kwin_idle_timeout_release(Resource *resource) override;
     void org_kde_kwin_idle_timeout_simulate_user_activity(Resource *resource) override;
 };
 

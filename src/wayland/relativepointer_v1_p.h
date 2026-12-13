@@ -24,7 +24,6 @@ public:
     explicit RelativePointerManagerV1InterfacePrivate(Display *display);
 
 protected:
-    void zwp_relative_pointer_manager_v1_destroy(Resource *resource) override;
     void zwp_relative_pointer_manager_v1_get_relative_pointer(Resource *resource, uint32_t id, struct ::wl_resource *pointer_resource) override;
 };
 
@@ -35,9 +34,6 @@ public:
 
     static RelativePointerV1Interface *get(PointerInterface *pointer);
     void sendRelativeMotion(const QPointF &delta, const QPointF &deltaNonAccelerated, std::chrono::microseconds time);
-
-protected:
-    void zwp_relative_pointer_v1_destroy(Resource *resource) override;
 
 private:
     PointerInterface *pointer;

@@ -45,7 +45,6 @@ public:
 
 protected:
     void zwp_linux_dmabuf_v1_bind_resource(Resource *resource) override;
-    void zwp_linux_dmabuf_v1_destroy(Resource *resource) override;
     void zwp_linux_dmabuf_v1_create_params(Resource *resource, uint32_t params_id) override;
     void zwp_linux_dmabuf_v1_get_default_feedback(Resource *resource, uint32_t id) override;
     void zwp_linux_dmabuf_v1_get_surface_feedback(Resource *resource, uint32_t id, wl_resource *surface) override;
@@ -58,7 +57,6 @@ public:
 
 protected:
     void zwp_linux_buffer_params_v1_destroy_resource(Resource *resource) override;
-    void zwp_linux_buffer_params_v1_destroy(Resource *resource) override;
     void zwp_linux_buffer_params_v1_add(Resource *resource,
                                         int32_t fd,
                                         uint32_t plane_idx,
@@ -136,7 +134,6 @@ public:
 
 protected:
     void zwp_linux_dmabuf_feedback_v1_bind_resource(Resource *resource) override;
-    void zwp_linux_dmabuf_feedback_v1_destroy(Resource *resource) override;
 };
 
 }

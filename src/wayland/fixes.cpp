@@ -19,7 +19,6 @@ public:
     FixesInterfacePrivate(Display *display);
 
 protected:
-    void fixes_destroy(Resource *resource) override;
     void fixes_destroy_registry(Resource *resource, struct ::wl_resource *registry) override;
     void fixes_ack_global_remove(Resource *resource, struct ::wl_resource *registry, uint32_t name) override;
 };
@@ -27,11 +26,6 @@ protected:
 FixesInterfacePrivate::FixesInterfacePrivate(Display *display)
     : QtWaylandServer::wl_fixes(*display, s_version)
 {
-}
-
-void FixesInterfacePrivate::fixes_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void FixesInterfacePrivate::fixes_destroy_registry(Resource *resource, struct ::wl_resource *registry)

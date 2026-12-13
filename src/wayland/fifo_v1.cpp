@@ -19,11 +19,6 @@ FifoManagerV1::FifoManagerV1(Display *display, QObject *parent)
 {
 }
 
-void FifoManagerV1::wp_fifo_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void FifoManagerV1::wp_fifo_manager_v1_get_fifo(Resource *resource, uint32_t id, struct ::wl_resource *wlSurface)
 {
     const auto surface = SurfaceInterface::get(wlSurface);
@@ -51,11 +46,6 @@ FifoV1Surface::~FifoV1Surface()
 void FifoV1Surface::wp_fifo_v1_destroy_resource(Resource *resource)
 {
     delete this;
-}
-
-void FifoV1Surface::wp_fifo_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void FifoV1Surface::wp_fifo_v1_set_barrier(Resource *resource)

@@ -26,7 +26,6 @@ public:
 protected:
     void ext_data_control_manager_v1_create_data_source(Resource *resource, uint32_t id) override;
     void ext_data_control_manager_v1_get_data_device(Resource *resource, uint32_t id, wl_resource *seat) override;
-    void ext_data_control_manager_v1_destroy(Resource *resource) override;
 };
 
 DataControlDeviceManagerV1InterfacePrivate::DataControlDeviceManagerV1InterfacePrivate(DataControlDeviceManagerV1Interface *q, Display *d)
@@ -61,11 +60,6 @@ void DataControlDeviceManagerV1InterfacePrivate::ext_data_control_manager_v1_get
     }
     DataControlDeviceV1Interface *dataDevice = new DataControlDeviceV1Interface(s, data_device_resource);
     Q_EMIT q->dataDeviceCreated(dataDevice);
-}
-
-void DataControlDeviceManagerV1InterfacePrivate::ext_data_control_manager_v1_destroy(QtWaylandServer::ext_data_control_manager_v1::Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 DataControlDeviceManagerV1Interface::DataControlDeviceManagerV1Interface(Display *display, QObject *parent)

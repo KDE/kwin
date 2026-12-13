@@ -33,7 +33,6 @@ private:
 protected:
     void zwp_primary_selection_device_v1_destroy_resource(Resource *resource) override;
     void zwp_primary_selection_device_v1_set_selection(Resource *resource, wl_resource *source, uint32_t serial) override;
-    void zwp_primary_selection_device_v1_destroy(Resource *resource) override;
 };
 
 PrimarySelectionDeviceV1InterfacePrivate::PrimarySelectionDeviceV1InterfacePrivate(PrimarySelectionDeviceV1Interface *_q,
@@ -55,11 +54,6 @@ void PrimarySelectionDeviceV1InterfacePrivate::zwp_primary_selection_device_v1_s
     }
 
     Q_EMIT q->selectionChanged(dataSource, serial);
-}
-
-void PrimarySelectionDeviceV1InterfacePrivate::zwp_primary_selection_device_v1_destroy(QtWaylandServer::zwp_primary_selection_device_v1::Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 PrimarySelectionOfferV1Interface *PrimarySelectionDeviceV1InterfacePrivate::createDataOffer(AbstractDataSource *source)

@@ -63,11 +63,6 @@ void ColorManagerV1::wp_color_manager_v1_bind_resource(Resource *resource)
     send_done(resource->handle);
 }
 
-void ColorManagerV1::wp_color_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void ColorManagerV1::wp_color_manager_v1_get_output(Resource *resource, uint32_t id, struct ::wl_resource *output)
 {
     new ColorManagementOutputV1(resource->client(), id, resource->version(), OutputInterface::get(output));
@@ -173,11 +168,6 @@ void ColorFeedbackSurfaceV1::wp_color_management_surface_feedback_v1_destroy_res
     delete this;
 }
 
-void ColorFeedbackSurfaceV1::wp_color_management_surface_feedback_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void ColorFeedbackSurfaceV1::wp_color_management_surface_feedback_v1_get_preferred(Resource *resource, uint32_t image_description)
 {
     ImageDescriptionV1::createReady(resource->client(), image_description, resource->version(), m_preferred, ColorDescriptionType::Normal);
@@ -208,11 +198,6 @@ ColorSurfaceV1::~ColorSurfaceV1()
 void ColorSurfaceV1::wp_color_management_surface_v1_destroy_resource(Resource *resource)
 {
     delete this;
-}
-
-void ColorSurfaceV1::wp_color_management_surface_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 static std::optional<RenderingIntent> waylandToKwinIntent(uint32_t intent)
@@ -545,11 +530,6 @@ void ImageDescriptionV1::wp_image_description_v1_destroy_resource(Resource *reso
     delete this;
 }
 
-void ImageDescriptionV1::wp_image_description_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 static uint32_t kwinTFtoProtoTF(TransferFunction tf)
 {
     switch (tf.type) {
@@ -694,11 +674,6 @@ ColorManagementOutputV1::ColorManagementOutputV1(wl_client *client, uint32_t id,
 void ColorManagementOutputV1::wp_color_management_output_v1_destroy_resource(Resource *resource)
 {
     delete this;
-}
-
-void ColorManagementOutputV1::wp_color_management_output_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void ColorManagementOutputV1::wp_color_management_output_v1_get_image_description(Resource *resource, uint32_t image_description)

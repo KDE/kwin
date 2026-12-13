@@ -40,11 +40,6 @@ public:
     QIcon m_icon;
 
 protected:
-    void xdg_toplevel_icon_v1_destroy(Resource *resource) override
-    {
-        wl_resource_destroy(resource->handle);
-    }
-
     void xdg_toplevel_icon_v1_destroy_resource(Resource *resource) override
     {
         delete this;
@@ -104,11 +99,6 @@ public:
     }
 
 protected:
-    void xdg_toplevel_icon_manager_v1_destroy(Resource *resource) override
-    {
-        wl_resource_destroy(resource->handle);
-    }
-
     void xdg_toplevel_icon_manager_v1_bind_resource(Resource *resource) override
     {
         const int preferredSize = 96;

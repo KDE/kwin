@@ -27,7 +27,6 @@ public:
 
 private:
     void wp_presentation_bind_resource(Resource *resource) override;
-    void wp_presentation_destroy(Resource *resource) override;
     void wp_presentation_feedback(Resource *resource, wl_resource *surface, uint32_t callback) override;
 };
 

@@ -26,7 +26,6 @@ public:
 protected:
     void ext_data_control_source_v1_destroy_resource(Resource *resource) override;
     void ext_data_control_source_v1_offer(Resource *resource, const QString &mime_type) override;
-    void ext_data_control_source_v1_destroy(Resource *resource) override;
 };
 
 DataControlSourceV1InterfacePrivate::DataControlSourceV1InterfacePrivate(DataControlSourceV1Interface *_q, ::wl_resource *resource)
@@ -44,11 +43,6 @@ void DataControlSourceV1InterfacePrivate::ext_data_control_source_v1_destroy_res
 void DataControlSourceV1InterfacePrivate::ext_data_control_source_v1_offer(Resource *, const QString &mimeType)
 {
     mimeTypes << mimeType;
-}
-
-void DataControlSourceV1InterfacePrivate::ext_data_control_source_v1_destroy(QtWaylandServer::ext_data_control_source_v1::Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 DataControlSourceV1Interface::DataControlSourceV1Interface(DataControlDeviceManagerV1Interface *parent, ::wl_resource *resource)

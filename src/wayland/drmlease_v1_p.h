@@ -80,8 +80,6 @@ public:
     bool withdrawn() const;
 
 private:
-    void wp_drm_lease_connector_v1_destroy(Resource *resource) override;
-
     QPointer<DrmLeaseDeviceV1Interface> m_device;
     bool m_withdrawn = false;
     DrmOutput *const m_output;
@@ -127,7 +125,6 @@ private:
     std::unique_ptr<DrmLease> m_lease;
     bool m_finished = false;
 
-    void wp_drm_lease_v1_destroy(Resource *resource) override;
     void wp_drm_lease_v1_destroy_resource(Resource *resource) override;
 };
 

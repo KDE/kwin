@@ -20,11 +20,6 @@ void RegionInterface::region_destroy_resource(Resource *)
     delete this;
 }
 
-void RegionInterface::region_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void RegionInterface::region_add(Resource *, int32_t x, int32_t y, int32_t width, int32_t height)
 {
     if (auto rects = std::get_if<QList<Rect>>(&m_builder)) [[likely]] {

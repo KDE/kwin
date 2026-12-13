@@ -43,7 +43,6 @@ public:
 protected:
     void org_kde_kwin_dpms_destroy_resource(Resource *resource) override;
     void org_kde_kwin_dpms_set(Resource *resource, uint32_t mode) override;
-    void org_kde_kwin_dpms_release(Resource *resource) override;
 };
 
 DpmsManagerInterfacePrivate::DpmsManagerInterfacePrivate(Display *display)
@@ -93,11 +92,6 @@ DpmsInterface::DpmsInterface(OutputInterface *output, wl_resource *resource)
         sendMode();
         sendDone();
     });
-}
-
-void DpmsInterface::org_kde_kwin_dpms_release(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void DpmsInterface::org_kde_kwin_dpms_destroy_resource(Resource *resource)

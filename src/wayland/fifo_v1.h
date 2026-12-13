@@ -24,7 +24,6 @@ public:
     explicit FifoManagerV1(Display *display, QObject *parent);
 
 private:
-    void wp_fifo_manager_v1_destroy(Resource *resource) override;
     void wp_fifo_manager_v1_get_fifo(Resource *resource, uint32_t id, struct ::wl_resource *surface) override;
 };
 
@@ -36,7 +35,6 @@ public:
 
 private:
     void wp_fifo_v1_destroy_resource(Resource *resource) override;
-    void wp_fifo_v1_destroy(Resource *resource) override;
     void wp_fifo_v1_set_barrier(Resource *resource) override;
     void wp_fifo_v1_wait_barrier(Resource *resource) override;
 

@@ -94,11 +94,6 @@ void XdgExporterV2Interface::addExported(XdgExportedSurface *exported)
     m_exportedSurfaces[handle] = exported;
 }
 
-void XdgExporterV2Interface::zxdg_exporter_v2_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void XdgExporterV2Interface::zxdg_exporter_v2_export_toplevel(Resource *resource, uint32_t id, wl_resource *surface_resource)
 {
     SurfaceInterface *surface = SurfaceInterface::get(surface_resource);
@@ -133,11 +128,6 @@ SurfaceInterface *XdgImporterV2Interface::transientFor(SurfaceInterface *surface
         return nullptr;
     }
     return (*it)->surface();
-}
-
-void XdgImporterV2Interface::zxdg_importer_v2_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void XdgImporterV2Interface::zxdg_importer_v2_import_toplevel(Resource *resource, uint32_t id, const QString &handle)
@@ -220,11 +210,6 @@ XdgExportedV2Interface::XdgExportedV2Interface(SurfaceInterface *surface, wl_res
 {
 }
 
-void XdgExportedV2Interface::zxdg_exported_v2_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void XdgExportedV2Interface::zxdg_exported_v2_destroy_resource(Resource *resource)
 {
     delete this;
@@ -233,11 +218,6 @@ void XdgExportedV2Interface::zxdg_exported_v2_destroy_resource(Resource *resourc
 XdgDummyImportedV2Interface::XdgDummyImportedV2Interface(wl_resource *resource)
     : QtWaylandServer::zxdg_imported_v2(resource)
 {
-}
-
-void XdgDummyImportedV2Interface::zxdg_imported_v2_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void XdgDummyImportedV2Interface::zxdg_imported_v2_destroy_resource(Resource *resource)
@@ -272,11 +252,6 @@ void XdgImportedV2Interface::zxdg_imported_v2_set_parent_of(Resource *resource, 
 
     m_child = surf;
     Q_EMIT childChanged(surf);
-}
-
-void XdgImportedV2Interface::zxdg_imported_v2_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void XdgImportedV2Interface::zxdg_imported_v2_destroy_resource(Resource *resource)

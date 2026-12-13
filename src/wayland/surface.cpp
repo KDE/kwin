@@ -216,11 +216,6 @@ void SurfaceInterfacePrivate::surface_destroy_resource(Resource *)
     delete q;
 }
 
-void SurfaceInterfacePrivate::surface_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void SurfaceInterfacePrivate::surface_attach(Resource *resource, struct ::wl_resource *buffer, int32_t x, int32_t y)
 {
     if (wl_resource_get_version(resource->handle) >= WL_SURFACE_OFFSET_SINCE_VERSION) {

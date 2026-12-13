@@ -55,7 +55,6 @@ protected:
     void kde_output_configuration_v2_position(Resource *resource, wl_resource *outputdevice, int32_t x, int32_t y) override;
     void kde_output_configuration_v2_scale(Resource *resource, wl_resource *outputdevice, wl_fixed_t scale) override;
     void kde_output_configuration_v2_apply(Resource *resource) override;
-    void kde_output_configuration_v2_destroy(Resource *resource) override;
     void kde_output_configuration_v2_destroy_resource(Resource *resource) override;
     void kde_output_configuration_v2_overscan(Resource *resource, wl_resource *outputdevice, uint32_t overscan) override;
     void kde_output_configuration_v2_set_vrr_policy(Resource *resource, struct ::wl_resource *outputdevice, uint32_t policy) override;
@@ -96,7 +95,6 @@ public:
 
 private:
     void kde_mode_list_v2_destroy_resource(Resource *resource) override;
-    void kde_mode_list_v2_destroy(Resource *resource) override;
     void kde_mode_list_v2_add_mode(Resource *resource) override;
     void kde_mode_list_v2_set_resolution(Resource *resource, uint32_t width, uint32_t height) override;
     void kde_mode_list_v2_set_refresh_rate(Resource *resource, uint32_t rate) override;
@@ -580,11 +578,6 @@ void OutputConfigurationV2Interface::kde_output_configuration_v2_set_abm_level(R
     }
 }
 
-void OutputConfigurationV2Interface::kde_output_configuration_v2_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void OutputConfigurationV2Interface::kde_output_configuration_v2_destroy_resource(Resource *resource)
 {
     delete this;
@@ -598,11 +591,6 @@ OutputModeListV2::OutputModeListV2(wl_resource *resource)
 void OutputModeListV2::kde_mode_list_v2_destroy_resource(Resource *resource)
 {
     delete this;
-}
-
-void OutputModeListV2::kde_mode_list_v2_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void OutputModeListV2::kde_mode_list_v2_add_mode(Resource *resource)

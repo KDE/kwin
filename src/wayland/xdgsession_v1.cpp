@@ -29,7 +29,6 @@ public:
     std::unique_ptr<XdgSessionStorageV1> storage;
 
 protected:
-    void xdg_session_manager_v1_destroy(Resource *resource) override;
     void xdg_session_manager_v1_get_session(Resource *resource, uint32_t id, uint32_t reason, const QString &session) override;
 };
 
@@ -40,11 +39,6 @@ XdgSessionManagerV1InterfacePrivate::XdgSessionManagerV1InterfacePrivate(Display
     , q(q)
     , storage(std::move(storage))
 {
-}
-
-void XdgSessionManagerV1InterfacePrivate::xdg_session_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void XdgSessionManagerV1InterfacePrivate::xdg_session_manager_v1_get_session(Resource *resource, uint32_t id, uint32_t reason, const QString &session)
@@ -99,7 +93,6 @@ public:
 
 protected:
     void xdg_session_v1_destroy_resource(Resource *resource) override;
-    void xdg_session_v1_destroy(Resource *resource) override;
     void xdg_session_v1_remove(Resource *resource) override;
     void xdg_session_v1_add_toplevel(Resource *resource, uint32_t id, struct ::wl_resource *toplevel, const QString &toplevel_id) override;
     void xdg_session_v1_restore_toplevel(Resource *resource, uint32_t id, wl_resource *toplevel, const QString &toplevel_id) override;
@@ -135,11 +128,6 @@ XdgToplevelSessionV1Interface *XdgApplicationSessionV1InterfacePrivate::findTopl
 void XdgApplicationSessionV1InterfacePrivate::xdg_session_v1_destroy_resource(Resource *resource)
 {
     delete q;
-}
-
-void XdgApplicationSessionV1InterfacePrivate::xdg_session_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void XdgApplicationSessionV1InterfacePrivate::xdg_session_v1_remove(Resource *resource)
@@ -269,7 +257,6 @@ public:
 
 protected:
     void xdg_toplevel_session_v1_destroy_resource(Resource *resource) override;
-    void xdg_toplevel_session_v1_destroy(Resource *resource) override;
     void xdg_toplevel_session_v1_rename(Resource *resource, const QString &name) override;
 };
 
@@ -294,11 +281,6 @@ bool XdgToplevelSessionV1InterfacePrivate::isInert() const
 void XdgToplevelSessionV1InterfacePrivate::xdg_toplevel_session_v1_destroy_resource(Resource *resource)
 {
     delete q;
-}
-
-void XdgToplevelSessionV1InterfacePrivate::xdg_toplevel_session_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void XdgToplevelSessionV1InterfacePrivate::xdg_toplevel_session_v1_rename(Resource *resource, const QString &name)

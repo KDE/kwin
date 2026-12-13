@@ -27,7 +27,6 @@ public:
 
 private:
     void wp_color_manager_v1_bind_resource(Resource *resource) override;
-    void wp_color_manager_v1_destroy(Resource *resource) override;
     void wp_color_manager_v1_get_output(Resource *resource, uint32_t id, struct ::wl_resource *output) override;
     void wp_color_manager_v1_get_surface(Resource *resource, uint32_t id, struct ::wl_resource *surface) override;
     void wp_color_manager_v1_get_surface_feedback(Resource *resource, uint32_t id, struct ::wl_resource *surface) override;
@@ -47,7 +46,6 @@ public:
 
 private:
     void wp_color_management_surface_feedback_v1_destroy_resource(Resource *resource) override;
-    void wp_color_management_surface_feedback_v1_destroy(Resource *resource) override;
     void wp_color_management_surface_feedback_v1_get_preferred(Resource *resource, uint32_t image_description) override;
     void wp_color_management_surface_feedback_v1_get_preferred_parametric(Resource *resource, uint32_t image_description) override;
 
@@ -63,7 +61,6 @@ public:
 
 private:
     void wp_color_management_surface_v1_destroy_resource(Resource *resource) override;
-    void wp_color_management_surface_v1_destroy(Resource *resource) override;
     void wp_color_management_surface_v1_set_image_description(Resource *resource, struct ::wl_resource *image_description, uint32_t render_intent) override;
     void wp_color_management_surface_v1_unset_image_description(Resource *resource) override;
 
@@ -122,7 +119,6 @@ private:
     explicit ImageDescriptionV1(wl_client *client, uint32_t id, uint32_t version, const std::optional<std::shared_ptr<ColorDescription>> &color, ColorDescriptionType type);
 
     void wp_image_description_v1_destroy_resource(Resource *resource) override;
-    void wp_image_description_v1_destroy(Resource *resource) override;
     void wp_image_description_v1_get_information(Resource *resource, uint32_t information) override;
 
     const std::optional<std::shared_ptr<ColorDescription>> m_description;
@@ -139,7 +135,6 @@ public:
 private:
     void colorDescriptionChanged();
     void wp_color_management_output_v1_destroy_resource(Resource *resource) override;
-    void wp_color_management_output_v1_destroy(Resource *resource) override;
     void wp_color_management_output_v1_get_image_description(Resource *resource, uint32_t image_description) override;
 
     QPointer<OutputInterface> m_output;

@@ -117,7 +117,6 @@ protected:
     void org_kde_plasma_window_close(Resource *resource) override;
     void org_kde_plasma_window_request_move(Resource *resource) override;
     void org_kde_plasma_window_request_resize(Resource *resource) override;
-    void org_kde_plasma_window_destroy(Resource *resource) override;
     void org_kde_plasma_window_get_icon(Resource *resource, int32_t fd) override;
     void org_kde_plasma_window_request_enter_virtual_desktop(Resource *resource, const QString &id) override;
     void org_kde_plasma_window_request_enter_new_virtual_desktop(Resource *resource) override;
@@ -367,11 +366,6 @@ PlasmaWindowInterfacePrivate::PlasmaWindowInterfacePrivate(PlasmaWindowManagemen
 QtWaylandServer::org_kde_plasma_window::Resource *PlasmaWindowInterfacePrivate::org_kde_plasma_window_allocate()
 {
     return new PlasmaWindowResource;
-}
-
-void PlasmaWindowInterfacePrivate::org_kde_plasma_window_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void PlasmaWindowInterfacePrivate::sendInitialState(Resource *resource)
@@ -1089,9 +1083,6 @@ class PlasmaWindowActivationFeedbackInterfacePrivate : public QtWaylandServer::o
 {
 public:
     explicit PlasmaWindowActivationFeedbackInterfacePrivate(Display *display);
-
-protected:
-    void org_kde_plasma_activation_feedback_destroy(Resource *resource) override;
 };
 
 class PlasmaWindowActivationInterfacePrivate : public QtWaylandServer::org_kde_plasma_activation
@@ -1109,11 +1100,6 @@ public:
 PlasmaWindowActivationFeedbackInterfacePrivate::PlasmaWindowActivationFeedbackInterfacePrivate(Display *display)
     : QtWaylandServer::org_kde_plasma_activation_feedback(*display, s_activationVersion)
 {
-}
-
-void PlasmaWindowActivationFeedbackInterfacePrivate::org_kde_plasma_activation_feedback_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 PlasmaWindowActivationFeedbackInterface::PlasmaWindowActivationFeedbackInterface(Display *display, QObject *parent)

@@ -35,10 +35,6 @@ protected:
         }
         Q_EMIT q->allowRequested(surfaceIface);
     }
-    void kde_lockscreen_overlay_v1_destroy(Resource *resource) override
-    {
-        wl_resource_destroy(resource->handle);
-    }
 
 private:
     LockscreenOverlayV1Interface *const q;

@@ -31,7 +31,6 @@ protected:
     void data_offer_destroy_resource(Resource *resource) override;
     void data_offer_accept(Resource *resource, uint32_t serial, const QString &mime_type) override;
     void data_offer_receive(Resource *resource, const QString &mime_type, int32_t fd) override;
-    void data_offer_destroy(Resource *resource) override;
     void data_offer_finish(Resource *resource) override;
     void data_offer_set_actions(Resource *resource, uint32_t dnd_actions, uint32_t preferred_action) override;
 };
@@ -63,11 +62,6 @@ void DataOfferInterfacePrivate::data_offer_receive(Resource *resource, const QSt
     if (source && source->mimeTypes().contains(mime_type)) {
         source->requestData(mime_type, std::move(pipe));
     }
-}
-
-void DataOfferInterfacePrivate::data_offer_destroy(QtWaylandServer::wl_data_offer::Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void DataOfferInterfacePrivate::data_offer_finish(Resource *resource)

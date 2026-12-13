@@ -17,11 +17,6 @@ XdgDecorationManagerV1InterfacePrivate::XdgDecorationManagerV1InterfacePrivate(X
 {
 }
 
-void XdgDecorationManagerV1InterfacePrivate::zxdg_decoration_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void XdgDecorationManagerV1InterfacePrivate::zxdg_decoration_manager_v1_get_toplevel_decoration(Resource *resource,
                                                                                                 uint32_t id,
                                                                                                 ::wl_resource *toplevelResource)
@@ -66,11 +61,6 @@ XdgToplevelDecorationV1InterfacePrivate::XdgToplevelDecorationV1InterfacePrivate
 void XdgToplevelDecorationV1InterfacePrivate::zxdg_toplevel_decoration_v1_destroy_resource(Resource *resource)
 {
     delete q;
-}
-
-void XdgToplevelDecorationV1InterfacePrivate::zxdg_toplevel_decoration_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void XdgToplevelDecorationV1InterfacePrivate::zxdg_toplevel_decoration_v1_set_mode(Resource *resource, uint32_t mode)

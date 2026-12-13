@@ -18,7 +18,6 @@ public:
     TearingControlManagerV1InterfacePrivate(Display *display);
 
 private:
-    void wp_tearing_control_manager_v1_destroy(Resource *resource) override;
     void wp_tearing_control_manager_v1_get_tearing_control(Resource *resource, uint32_t id, struct ::wl_resource *surface) override;
 };
 
@@ -30,7 +29,6 @@ public:
 
 private:
     void wp_tearing_control_v1_set_presentation_hint(Resource *resource, uint32_t hint) override;
-    void wp_tearing_control_v1_destroy(Resource *resource) override;
     void wp_tearing_control_v1_destroy_resource(Resource *resource) override;
 
     const QPointer<SurfaceInterface> m_surface;
@@ -47,11 +45,6 @@ TearingControlManagerV1Interface::~TearingControlManagerV1Interface() = default;
 TearingControlManagerV1InterfacePrivate::TearingControlManagerV1InterfacePrivate(Display *display)
     : QtWaylandServer::wp_tearing_control_manager_v1(*display, s_version)
 {
-}
-
-void TearingControlManagerV1InterfacePrivate::wp_tearing_control_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void TearingControlManagerV1InterfacePrivate::wp_tearing_control_manager_v1_get_tearing_control(Resource *resource, uint32_t id, struct ::wl_resource *wlSurface)
@@ -91,11 +84,6 @@ void TearingControlV1Interface::wp_tearing_control_v1_set_presentation_hint(Reso
         }
         surfacePrivate->pending->committed |= SurfaceState::Field::PresentationModeHint;
     }
-}
-
-void TearingControlV1Interface::wp_tearing_control_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void TearingControlV1Interface::wp_tearing_control_v1_destroy_resource(Resource *resource)

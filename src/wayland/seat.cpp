@@ -88,11 +88,6 @@ void SeatInterfacePrivate::seat_get_touch(Resource *resource, uint32_t id)
     touchPrivate->add(resource->client(), id, resource->version());
 }
 
-void SeatInterfacePrivate::seat_release(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 SeatInterface::SeatInterface(Display *display, const QString &name, QObject *parent)
     : QObject(parent)
     , d(new SeatInterfacePrivate(this, display, name))

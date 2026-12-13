@@ -25,7 +25,6 @@ public:
 
 protected:
     void ext_data_control_offer_v1_receive(Resource *resource, const QString &mime_type, int32_t fd) override;
-    void ext_data_control_offer_v1_destroy(Resource *resource) override;
     void ext_data_control_offer_v1_destroy_resource(Resource *resource) override;
 };
 
@@ -34,11 +33,6 @@ DataControlOfferV1InterfacePrivate::DataControlOfferV1InterfacePrivate(DataContr
     , q(_q)
     , source(source)
 {
-}
-
-void DataControlOfferV1InterfacePrivate::ext_data_control_offer_v1_destroy(QtWaylandServer::ext_data_control_offer_v1::Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void DataControlOfferV1InterfacePrivate::ext_data_control_offer_v1_destroy_resource(QtWaylandServer::ext_data_control_offer_v1::Resource *resource)

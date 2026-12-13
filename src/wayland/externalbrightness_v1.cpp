@@ -17,11 +17,6 @@ ExternalBrightnessV1::ExternalBrightnessV1(Display *display, QObject *parent)
 {
 }
 
-void ExternalBrightnessV1::kde_external_brightness_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void ExternalBrightnessV1::kde_external_brightness_v1_create_brightness_control(Resource *resource, uint32_t id)
 {
     new ExternalBrightnessDeviceV1(this, resource->client(), id, resource->version());
@@ -99,11 +94,6 @@ int ExternalBrightnessDeviceV1::brightnessSteps() const
 void ExternalBrightnessDeviceV1::kde_external_brightness_device_v1_destroy_resource(Resource *resource)
 {
     delete this;
-}
-
-void ExternalBrightnessDeviceV1::kde_external_brightness_device_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void ExternalBrightnessDeviceV1::kde_external_brightness_device_v1_set_internal(Resource *resource, uint32_t internal)

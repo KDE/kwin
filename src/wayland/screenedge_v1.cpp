@@ -25,7 +25,6 @@ public:
     ScreenEdgeManagerV1Interface *q;
 
 protected:
-    void kde_screen_edge_manager_v1_destroy(Resource *resource) override;
     void kde_screen_edge_manager_v1_get_auto_hide_screen_edge(Resource *resource, uint32_t id, uint32_t border, struct ::wl_resource *surface) override;
 };
 
@@ -33,11 +32,6 @@ ScreenEdgeManagerV1InterfacePrivate::ScreenEdgeManagerV1InterfacePrivate(ScreenE
     : QtWaylandServer::kde_screen_edge_manager_v1(*display, s_version)
     , q(q)
 {
-}
-
-void ScreenEdgeManagerV1InterfacePrivate::kde_screen_edge_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void ScreenEdgeManagerV1InterfacePrivate::kde_screen_edge_manager_v1_get_auto_hide_screen_edge(Resource *resource, uint32_t id, uint32_t border, struct ::wl_resource *surface_resource)
@@ -94,7 +88,6 @@ public:
 
 protected:
     void kde_auto_hide_screen_edge_v1_destroy_resource(Resource *resource) override;
-    void kde_auto_hide_screen_edge_v1_destroy(Resource *resource) override;
     void kde_auto_hide_screen_edge_v1_deactivate(Resource *resource) override;
     void kde_auto_hide_screen_edge_v1_activate(Resource *resource) override;
 };
@@ -110,11 +103,6 @@ AutoHideScreenEdgeV1InterfacePrivate::AutoHideScreenEdgeV1InterfacePrivate(AutoH
 void AutoHideScreenEdgeV1InterfacePrivate::kde_auto_hide_screen_edge_v1_destroy_resource(Resource *resource)
 {
     delete q;
-}
-
-void AutoHideScreenEdgeV1InterfacePrivate::kde_auto_hide_screen_edge_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void AutoHideScreenEdgeV1InterfacePrivate::kde_auto_hide_screen_edge_v1_deactivate(Resource *resource)

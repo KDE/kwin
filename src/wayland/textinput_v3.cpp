@@ -144,11 +144,6 @@ TextInputManagerV3InterfacePrivate::TextInputManagerV3InterfacePrivate(TextInput
 {
 }
 
-void TextInputManagerV3InterfacePrivate::zwp_text_input_manager_v3_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void TextInputManagerV3InterfacePrivate::zwp_text_input_manager_v3_get_text_input(Resource *resource, uint32_t id, wl_resource *seat)
 {
     SeatInterface *s = SeatInterface::get(seat);
@@ -191,11 +186,6 @@ void TextInputV3InterfacePrivate::zwp_text_input_v3_destroy_resource(Resource *r
     stateMap.remove(resource);
     actionSerialHash.remove(resource);
     updateEnabled();
-}
-
-void TextInputV3InterfacePrivate::zwp_text_input_v3_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void TextInputV3InterfacePrivate::sendEnter(SurfaceInterface *newSurface)

@@ -26,7 +26,6 @@ public:
     CursorShapeManagerV1InterfacePrivate(Display *display);
 
 protected:
-    void wp_cursor_shape_manager_v1_destroy(Resource *resource) override;
     void wp_cursor_shape_manager_v1_get_pointer(Resource *resource, uint32_t cursor_shape_device, struct ::wl_resource *pointer) override;
     void wp_cursor_shape_manager_v1_get_tablet_tool_v2(Resource *resource, uint32_t cursor_shape_device, struct ::wl_resource *tablet_tool) override;
 };
@@ -42,18 +41,12 @@ public:
 
 protected:
     void wp_cursor_shape_device_v1_destroy_resource(Resource *resource) override;
-    void wp_cursor_shape_device_v1_destroy(Resource *resource) override;
     void wp_cursor_shape_device_v1_set_shape(Resource *resource, uint32_t serial, uint32_t shape) override;
 };
 
 CursorShapeManagerV1InterfacePrivate::CursorShapeManagerV1InterfacePrivate(Display *display)
     : QtWaylandServer::wp_cursor_shape_manager_v1(*display, s_version)
 {
-}
-
-void CursorShapeManagerV1InterfacePrivate::wp_cursor_shape_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void CursorShapeManagerV1InterfacePrivate::wp_cursor_shape_manager_v1_get_pointer(Resource *resource, uint32_t cursor_shape_device, struct ::wl_resource *pointer)
@@ -101,11 +94,6 @@ CursorShapeDeviceV1Interface::CursorShapeDeviceV1Interface(TabletToolV2Interface
 void CursorShapeDeviceV1Interface::wp_cursor_shape_device_v1_destroy_resource(Resource *resource)
 {
     delete this;
-}
-
-void CursorShapeDeviceV1Interface::wp_cursor_shape_device_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 static QByteArray shapeName(uint32_t shape)

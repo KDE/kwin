@@ -28,7 +28,6 @@ public:
     ~FractionalScaleManagerV2() override;
 
 protected:
-    void xx_fractional_scale_manager_v2_destroy(Resource *resource) override;
     void xx_fractional_scale_manager_v2_get_fractional_scale(Resource *resource, uint32_t id, struct ::wl_resource *surface) override;
 };
 
@@ -43,7 +42,6 @@ public:
 protected:
     void xx_fractional_scale_v2_destroy_resource(Resource *resource) override;
     void xx_fractional_scale_v2_set_scale_factor(Resource *resource, uint32_t scale_8_24) override;
-    void xx_fractional_scale_v2_destroy(Resource *resource) override;
 
 private:
     QPointer<SurfaceInterface> m_surface;

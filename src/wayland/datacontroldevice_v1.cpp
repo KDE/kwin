@@ -35,7 +35,6 @@ protected:
     void ext_data_control_device_v1_destroy_resource(Resource *resource) override;
     void ext_data_control_device_v1_set_selection(Resource *resource, wl_resource *source) override;
     void ext_data_control_device_v1_set_primary_selection(Resource *resource, struct ::wl_resource *source) override;
-    void ext_data_control_device_v1_destroy(Resource *resource) override;
 };
 
 DataControlDeviceV1InterfacePrivate::DataControlDeviceV1InterfacePrivate(DataControlDeviceV1Interface *_q, SeatInterface *seat, wl_resource *resource)
@@ -81,11 +80,6 @@ void DataControlDeviceV1InterfacePrivate::ext_data_control_device_v1_set_primary
     }
     primarySelection = dataSource;
     Q_EMIT q->primarySelectionChanged(primarySelection);
-}
-
-void DataControlDeviceV1InterfacePrivate::ext_data_control_device_v1_destroy(QtWaylandServer::ext_data_control_device_v1::Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 DataControlOfferV1Interface *DataControlDeviceV1InterfacePrivate::createDataOffer(AbstractDataSource *source)

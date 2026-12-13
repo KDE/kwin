@@ -25,7 +25,6 @@ public:
 
 private:
     void wp_linux_drm_syncobj_timeline_v1_destroy_resource(Resource *resource) override;
-    void wp_linux_drm_syncobj_timeline_v1_destroy(Resource *resource) override;
 
     const std::shared_ptr<SyncTimeline> m_timeline;
 };

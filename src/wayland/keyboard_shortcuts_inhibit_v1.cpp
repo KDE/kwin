@@ -35,8 +35,6 @@ public:
 
 protected:
     void zwp_keyboard_shortcuts_inhibitor_v1_destroy_resource(Resource *resource) override;
-
-    void zwp_keyboard_shortcuts_inhibitor_v1_destroy(Resource *resource) override;
 };
 
 class KeyboardShortcutsInhibitManagerV1InterfacePrivate : public QtWaylandServer::zwp_keyboard_shortcuts_inhibit_manager_v1
@@ -56,9 +54,6 @@ public:
     KeyboardShortcutsInhibitManagerV1Interface *q;
     Display *const m_display;
     QHash<std::pair<SurfaceInterface *, SeatInterface *>, KeyboardShortcutsInhibitorV1Interface *> m_inhibitors;
-
-protected:
-    void zwp_keyboard_shortcuts_inhibit_manager_v1_destroy(Resource *resource) override;
 };
 
 KeyboardShortcutsInhibitorV1InterfacePrivate::KeyboardShortcutsInhibitorV1InterfacePrivate(SurfaceInterface *surface,
@@ -73,11 +68,6 @@ KeyboardShortcutsInhibitorV1InterfacePrivate::KeyboardShortcutsInhibitorV1Interf
     , m_seat(seat)
     , m_active(false)
 {
-}
-
-void KeyboardShortcutsInhibitorV1InterfacePrivate::zwp_keyboard_shortcuts_inhibitor_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void KeyboardShortcutsInhibitorV1InterfacePrivate::zwp_keyboard_shortcuts_inhibitor_v1_destroy_resource(Resource *resource)
@@ -158,11 +148,6 @@ void KeyboardShortcutsInhibitManagerV1InterfacePrivate::zwp_keyboard_shortcuts_i
 KeyboardShortcutsInhibitorV1Interface *KeyboardShortcutsInhibitManagerV1InterfacePrivate::findInhibitor(SurfaceInterface *surface, SeatInterface *seat) const
 {
     return m_inhibitors.value({surface, seat}, nullptr);
-}
-
-void KeyboardShortcutsInhibitManagerV1InterfacePrivate::zwp_keyboard_shortcuts_inhibit_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void KeyboardShortcutsInhibitManagerV1InterfacePrivate::removeInhibitor(SurfaceInterface *const surface, SeatInterface *const seat)

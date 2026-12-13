@@ -106,11 +106,6 @@ void ShmPool::shm_pool_destroy_resource(Resource *resource)
     unref();
 }
 
-void ShmPool::shm_pool_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void ShmPool::shm_pool_create_buffer(Resource *resource, uint32_t id, int32_t offset, int32_t width, int32_t height, int32_t stride, uint32_t format)
 {
     const uint32_t drmFormat = shmFormatToDrmFormat(format);
@@ -404,11 +399,6 @@ void ShmClientBufferIntegrationPrivate::shm_create_pool(Resource *resource, uint
     }
 
     new ShmPool(q, resource->client(), id, resource->version(), std::move(fileDescriptor), std::move(mapping));
-}
-
-void ShmClientBufferIntegrationPrivate::shm_release(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 ShmClientBufferIntegration::ShmClientBufferIntegration(Display *display)

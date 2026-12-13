@@ -43,7 +43,6 @@ public:
 
 protected:
     void zxdg_output_v1_bind_resource(Resource *resource) override;
-    void zxdg_output_v1_destroy(Resource *resource) override;
 };
 
 class XdgOutputManagerV1InterfacePrivate : public QtWaylandServer::zxdg_output_manager_v1
@@ -54,7 +53,6 @@ public:
     QHash<OutputInterface *, XdgOutputV1Interface *> outputs;
 
 protected:
-    void zxdg_output_manager_v1_destroy(Resource *resource) override;
     void zxdg_output_manager_v1_get_xdg_output(Resource *resource, uint32_t id, wl_resource *output) override;
 };
 
@@ -95,11 +93,6 @@ void XdgOutputManagerV1InterfacePrivate::zxdg_output_manager_v1_get_xdg_output(R
         return; // client is requesting XdgOutput for an LogicalOutput that doesn't exist
     }
     xdgOutput->add(resource->client(), id, resource->version());
-}
-
-void XdgOutputManagerV1InterfacePrivate::zxdg_output_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 XdgOutputV1Interface::XdgOutputV1Interface(OutputInterface *output)
@@ -155,11 +148,6 @@ void XdgOutputV1Interface::update()
     }
 
     output->scheduleDone();
-}
-
-void XdgOutputV1Interface::zxdg_output_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void XdgOutputV1Interface::zxdg_output_v1_bind_resource(Resource *resource)

@@ -291,11 +291,6 @@ void DrmLeaseConnectorV1Interface::setAvailable()
     m_withdrawn = false;
 }
 
-void DrmLeaseConnectorV1Interface::wp_drm_lease_connector_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 DrmLeaseRequestV1Interface::DrmLeaseRequestV1Interface(DrmLeaseDeviceV1Interface *device, wl_resource *resource)
     : wp_drm_lease_request_v1(resource)
     , m_device(device)
@@ -424,11 +419,6 @@ void DrmLeaseV1Interface::revoke()
 bool DrmLeaseV1Interface::isGranted() const
 {
     return m_lease != nullptr;
-}
-
-void DrmLeaseV1Interface::wp_drm_lease_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void DrmLeaseV1Interface::wp_drm_lease_v1_destroy_resource(Resource *resource)

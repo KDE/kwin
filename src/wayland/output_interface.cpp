@@ -55,7 +55,6 @@ public:
 private:
     void output_destroy_global() override;
     void output_bind_resource(Resource *resource) override;
-    void output_release(Resource *resource) override;
 };
 
 OutputInterfacePrivate::OutputInterfacePrivate(Display *display, OutputInterface *q, LogicalOutput *handle)
@@ -152,11 +151,6 @@ void OutputInterfacePrivate::sendDone(Resource *resource)
 void OutputInterfacePrivate::output_destroy_global()
 {
     delete q;
-}
-
-void OutputInterfacePrivate::output_release(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void OutputInterfacePrivate::output_bind_resource(Resource *resource)

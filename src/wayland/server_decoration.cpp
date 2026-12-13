@@ -128,7 +128,6 @@ private:
 
 protected:
     void org_kde_kwin_server_decoration_destroy_resource(Resource *resource) override;
-    void org_kde_kwin_server_decoration_release(Resource *resource) override;
     void org_kde_kwin_server_decoration_request_mode(Resource *resource, uint32_t mode) override;
 };
 
@@ -157,11 +156,6 @@ void ServerSideDecorationInterfacePrivate::org_kde_kwin_server_decoration_reques
     }
     preferredMode = m;
     Q_EMIT q->preferredModeChanged();
-}
-
-void ServerSideDecorationInterfacePrivate::org_kde_kwin_server_decoration_release(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void ServerSideDecorationInterfacePrivate::org_kde_kwin_server_decoration_destroy_resource(Resource *resource)

@@ -32,7 +32,6 @@ public:
 
 private:
     void ext_background_effect_manager_v1_bind_resource(Resource *resource) override;
-    void ext_background_effect_manager_v1_destroy(Resource *resource) override;
     void ext_background_effect_manager_v1_get_background_effect(Resource *resource, uint32_t id, struct ::wl_resource *surface) override;
     void sendCapabilities();
 
@@ -48,7 +47,6 @@ public:
 
 private:
     void ext_background_effect_surface_v1_destroy_resource(Resource *resource) override;
-    void ext_background_effect_surface_v1_destroy(Resource *resource) override;
     void ext_background_effect_surface_v1_set_blur_region(Resource *resource, wl_resource *region) override;
 
     QPointer<SurfaceInterface> m_surface;

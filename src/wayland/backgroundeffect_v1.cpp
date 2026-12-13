@@ -58,11 +58,6 @@ void ExtBackgroundEffectManagerV1::ext_background_effect_manager_v1_bind_resourc
     send_capabilities(resource->handle, m_supportsBlur ? capability_blur : 0);
 }
 
-void ExtBackgroundEffectManagerV1::ext_background_effect_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void ExtBackgroundEffectManagerV1::ext_background_effect_manager_v1_get_background_effect(Resource *resource, uint32_t id, struct ::wl_resource *surface)
 {
     SurfaceInterface *surf = SurfaceInterface::get(surface);
@@ -93,11 +88,6 @@ ExtBackgroundEffectSurfaceV1::~ExtBackgroundEffectSurfaceV1()
 void ExtBackgroundEffectSurfaceV1::ext_background_effect_surface_v1_destroy_resource(Resource *resource)
 {
     delete this;
-}
-
-void ExtBackgroundEffectSurfaceV1::ext_background_effect_surface_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void ExtBackgroundEffectSurfaceV1::ext_background_effect_surface_v1_set_blur_region(Resource *resource, wl_resource *region)

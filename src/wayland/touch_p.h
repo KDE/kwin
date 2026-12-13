@@ -28,9 +28,6 @@ public:
     TouchInterface *q;
     SeatInterface *seat;
     QList<QPointer<ClientConnection>> m_clientsInFrame;
-
-protected:
-    void touch_release(Resource *resource) override;
 };
 
 } // namespace KWin

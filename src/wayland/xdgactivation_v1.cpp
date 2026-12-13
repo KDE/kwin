@@ -98,7 +98,6 @@ public:
 protected:
     void xdg_activation_v1_get_activation_token(Resource *resource, uint32_t id) override;
     void xdg_activation_v1_activate(Resource *resource, const QString &token, struct ::wl_resource *surface) override;
-    void xdg_activation_v1_destroy(Resource *resource) override;
 
 public:
     XdgActivationV1Interface::CreatorFunction m_creator;
@@ -113,11 +112,6 @@ void XdgActivationV1InterfacePrivate::xdg_activation_v1_get_activation_token(Res
 void XdgActivationV1InterfacePrivate::xdg_activation_v1_activate(Resource *resource, const QString &token, struct ::wl_resource *surface)
 {
     Q_EMIT q->activateRequested(SurfaceInterface::get(surface), token);
-}
-
-void XdgActivationV1InterfacePrivate::xdg_activation_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 XdgActivationV1Interface::XdgActivationV1Interface(Display *display, QObject *parent)

@@ -24,7 +24,6 @@ public:
 
 private:
     void wp_color_representation_manager_v1_bind_resource(Resource *resource) override;
-    void wp_color_representation_manager_v1_destroy(Resource *resource) override;
     void wp_color_representation_manager_v1_get_surface(Resource *resource, uint32_t color_representation, ::wl_resource *surface) override;
 };
 
@@ -38,7 +37,6 @@ public:
 
 private:
     void wp_color_representation_surface_v1_destroy_resource(Resource *resource) override;
-    void wp_color_representation_surface_v1_destroy(Resource *resource) override;
     void wp_color_representation_surface_v1_set_alpha_mode(Resource *resource, uint32_t alpha_mode) override;
     void wp_color_representation_surface_v1_set_coefficients_and_range(Resource *resource, uint32_t coefficients, uint32_t range) override;
     void wp_color_representation_surface_v1_set_chroma_location(Resource *resource, uint32_t chroma_location) override;

@@ -28,7 +28,6 @@ Q_SIGNALS:
     void warpRequested(KWin::SurfaceInterface *surface, KWin::PointerInterface *pointer, const QPointF &point, uint32_t serial);
 
 private:
-    void wp_pointer_warp_v1_destroy(Resource *resource) override;
     void wp_pointer_warp_v1_warp_pointer(Resource *resource, ::wl_resource *surface, ::wl_resource *pointer, wl_fixed_t x, wl_fixed_t y, uint32_t serial) override;
 };
 

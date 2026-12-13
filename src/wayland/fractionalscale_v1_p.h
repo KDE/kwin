@@ -27,7 +27,6 @@ public:
     QPointer<SurfaceInterface> surface;
 
 protected:
-    void wp_fractional_scale_v1_destroy(Resource *resource) override;
     void wp_fractional_scale_v1_destroy_resource(Resource *resource) override;
 };
 

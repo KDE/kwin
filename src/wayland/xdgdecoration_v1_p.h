@@ -21,7 +21,6 @@ public:
     XdgDecorationManagerV1Interface *q;
 
 protected:
-    void zxdg_decoration_manager_v1_destroy(Resource *resource) override;
     void zxdg_decoration_manager_v1_get_toplevel_decoration(Resource *resource, uint32_t id, ::wl_resource *toplevel) override;
 };
 
@@ -36,7 +35,6 @@ public:
 
 protected:
     void zxdg_toplevel_decoration_v1_destroy_resource(Resource *resource) override;
-    void zxdg_toplevel_decoration_v1_destroy(Resource *resource) override;
     void zxdg_toplevel_decoration_v1_set_mode(Resource *resource, uint32_t mode) override;
     void zxdg_toplevel_decoration_v1_unset_mode(Resource *resource) override;
 };

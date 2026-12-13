@@ -26,14 +26,8 @@ public:
     AppMenuManagerInterface *q;
 
 protected:
-    void org_kde_kwin_appmenu_manager_release(Resource *resource) override;
     void org_kde_kwin_appmenu_manager_create(Resource *resource, uint32_t id, wl_resource *surface) override;
 };
-
-void AppMenuManagerInterfacePrivate::org_kde_kwin_appmenu_manager_release(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
 
 void AppMenuManagerInterfacePrivate::org_kde_kwin_appmenu_manager_create(Resource *resource, uint32_t id, wl_resource *surface)
 {
@@ -74,7 +68,6 @@ public:
 protected:
     void org_kde_kwin_appmenu_destroy_resource(Resource *resource) override;
     void org_kde_kwin_appmenu_set_address(Resource *resource, const QString &service_name, const QString &object_path) override;
-    void org_kde_kwin_appmenu_release(Resource *resource) override;
 };
 
 AppMenuInterfacePrivate::AppMenuInterfacePrivate(AppMenuInterface *_q, SurfaceInterface *s, wl_resource *resource)
@@ -98,11 +91,6 @@ void AppMenuInterfacePrivate::org_kde_kwin_appmenu_set_address(Resource *resourc
     address.serviceName = service_name;
     address.objectPath = object_path;
     Q_EMIT q->addressChanged(address);
-}
-
-void AppMenuInterfacePrivate::org_kde_kwin_appmenu_release(QtWaylandServer::org_kde_kwin_appmenu::Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 AppMenuManagerInterface::AppMenuManagerInterface(Display *display, QObject *parent)

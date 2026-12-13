@@ -212,11 +212,6 @@ public:
         }
     }
 
-    void zwp_tablet_tool_v2_destroy(Resource *resource) override
-    {
-        wl_resource_destroy(resource->handle);
-    }
-
     Display *const m_display;
     quint32 m_proximitySerial = 0;
     std::optional<quint32> m_downSerial;
@@ -444,10 +439,6 @@ public:
         return std::ranges::subrange(start, end);
     }
 
-    void zwp_tablet_pad_ring_v2_destroy(Resource *resource) override
-    {
-        wl_resource_destroy(resource->handle);
-    }
     TabletPadRingV2Interface *const q;
     TabletPadV2Interface *m_pad;
 };
@@ -505,10 +496,6 @@ public:
         return std::ranges::subrange(start, end);
     }
 
-    void zwp_tablet_pad_strip_v2_destroy(Resource *resource) override
-    {
-        wl_resource_destroy(resource->handle);
-    }
     TabletPadV2Interface *m_pad = nullptr;
     TabletPadStripV2Interface *const q;
 };
@@ -566,10 +553,6 @@ public:
         return std::ranges::subrange(start, end);
     }
 
-    void zwp_tablet_pad_dial_v2_destroy(Resource *resource) override
-    {
-        wl_resource_destroy(resource->handle);
-    }
     TabletPadDialV2Interface *const q;
     TabletPadV2Interface *m_pad;
 };
@@ -632,11 +615,6 @@ public:
         ClientConnection *client = surface->client();
         const auto [start, end] = resourceMap().equal_range(*client);
         return std::ranges::subrange(start, end);
-    }
-
-    void zwp_tablet_pad_group_v2_destroy(Resource *resource) override
-    {
-        wl_resource_destroy(resource->handle);
     }
 
     TabletPadGroupV2Interface *const q;
@@ -709,11 +687,6 @@ public:
     ~TabletPadV2InterfacePrivate() override
     {
         qDeleteAll(m_groups);
-    }
-
-    void zwp_tablet_pad_v2_destroy(Resource *resource) override
-    {
-        wl_resource_destroy(resource->handle);
     }
 
     void zwp_tablet_pad_v2_set_feedback(Resource *resource, quint32 button, const QString &description, quint32 serial) override
@@ -826,11 +799,6 @@ public:
         for (auto tool : std::as_const(m_tools)) {
             sendToolAdded(resource, tool);
         }
-    }
-
-    void zwp_tablet_seat_v2_destroy(Resource *resource) override
-    {
-        wl_resource_destroy(resource->handle);
     }
 
     void sendToolAdded(Resource *resource, TabletToolV2Interface *tool)

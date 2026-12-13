@@ -20,11 +20,6 @@ AlphaModifierManagerV1::AlphaModifierManagerV1(Display *display, QObject *parent
 {
 }
 
-void AlphaModifierManagerV1::wp_alpha_modifier_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void AlphaModifierManagerV1::wp_alpha_modifier_v1_get_surface(Resource *resource, uint32_t id, ::wl_resource *surface)
 {
     SurfaceInterface *surf = SurfaceInterface::get(surface);
@@ -55,11 +50,6 @@ AlphaModifierSurfaceV1::~AlphaModifierSurfaceV1()
 void AlphaModifierSurfaceV1::wp_alpha_modifier_surface_v1_destroy_resource(Resource *resource)
 {
     delete this;
-}
-
-void AlphaModifierSurfaceV1::wp_alpha_modifier_surface_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void AlphaModifierSurfaceV1::wp_alpha_modifier_surface_v1_set_multiplier(Resource *resource, uint32_t factor)

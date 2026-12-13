@@ -26,7 +26,6 @@ public:
 protected:
     void zwp_primary_selection_device_manager_v1_create_source(Resource *resource, uint32_t id) override;
     void zwp_primary_selection_device_manager_v1_get_device(Resource *resource, uint32_t id, wl_resource *seat) override;
-    void zwp_primary_selection_device_manager_v1_destroy(Resource *resource) override;
 };
 
 PrimarySelectionDeviceManagerV1InterfacePrivate::PrimarySelectionDeviceManagerV1InterfacePrivate(PrimarySelectionDeviceManagerV1Interface *q, Display *d)
@@ -61,11 +60,6 @@ void PrimarySelectionDeviceManagerV1InterfacePrivate::zwp_primary_selection_devi
     }
     PrimarySelectionDeviceV1Interface *dataDevice = new PrimarySelectionDeviceV1Interface(s, data_device_resource);
     Q_EMIT q->dataDeviceCreated(dataDevice);
-}
-
-void PrimarySelectionDeviceManagerV1InterfacePrivate::zwp_primary_selection_device_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 PrimarySelectionDeviceManagerV1Interface::PrimarySelectionDeviceManagerV1Interface(Display *display, QObject *parent)

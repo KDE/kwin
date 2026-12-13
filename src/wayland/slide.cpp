@@ -98,7 +98,6 @@ protected:
     void org_kde_kwin_slide_commit(Resource *resource) override;
     void org_kde_kwin_slide_set_location(Resource *resource, uint32_t location) override;
     void org_kde_kwin_slide_set_offset(Resource *resource, int32_t offset) override;
-    void org_kde_kwin_slide_release(Resource *resource) override;
     void org_kde_kwin_slide_destroy_resource(Resource *resource) override;
 };
 
@@ -116,11 +115,6 @@ void SlideInterfacePrivate::org_kde_kwin_slide_set_location(Resource *resource, 
 void SlideInterfacePrivate::org_kde_kwin_slide_set_offset(Resource *resource, int32_t offset)
 {
     pendingOffset = offset;
-}
-
-void SlideInterfacePrivate::org_kde_kwin_slide_release(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void SlideInterfacePrivate::org_kde_kwin_slide_destroy_resource(Resource *resource)

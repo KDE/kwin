@@ -36,7 +36,6 @@ protected:
                                                struct ::wl_resource *output_resource,
                                                uint32_t layer,
                                                const QString &scope) override;
-    void zwlr_layer_shell_v1_destroy(Resource *resource) override;
 };
 
 class LayerSurfaceV1Commit : public SurfaceAttachedState<LayerSurfaceV1Commit>
@@ -91,7 +90,6 @@ protected:
     void zwlr_layer_surface_v1_set_keyboard_interactivity(Resource *resource, uint32_t keyboard_interactivity) override;
     void zwlr_layer_surface_v1_get_popup(Resource *resource, struct ::wl_resource *popup) override;
     void zwlr_layer_surface_v1_ack_configure(Resource *resource, uint32_t serial) override;
-    void zwlr_layer_surface_v1_destroy(Resource *resource) override;
     void zwlr_layer_surface_v1_set_layer(Resource *resource, uint32_t layer) override;
 };
 
@@ -135,11 +133,6 @@ void LayerShellV1InterfacePrivate::zwlr_layer_shell_v1_get_layer_surface(Resourc
 
     auto layerSurface = new LayerSurfaceV1Interface(q, surface, output, LayerSurfaceV1Interface::Layer(layer), scope, layerSurfaceResource);
     Q_EMIT q->surfaceCreated(layerSurface);
-}
-
-void LayerShellV1InterfacePrivate::zwlr_layer_shell_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 LayerShellV1Interface::LayerShellV1Interface(Display *display, QObject *parent)
@@ -274,11 +267,6 @@ void LayerSurfaceV1InterfacePrivate::zwlr_layer_surface_v1_ack_configure(Resourc
     if (!state.closed) {
         pending->acknowledgedConfigure = serial;
     }
-}
-
-void LayerSurfaceV1InterfacePrivate::zwlr_layer_surface_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void LayerSurfaceV1InterfacePrivate::zwlr_layer_surface_v1_set_layer(Resource *resource, uint32_t layer)

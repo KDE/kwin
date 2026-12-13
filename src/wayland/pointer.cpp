@@ -93,11 +93,6 @@ void PointerInterfacePrivate::pointer_set_cursor(Resource *resource, uint32_t se
     Q_EMIT q->cursorChanged(cursor.get());
 }
 
-void PointerInterfacePrivate::pointer_release(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void PointerInterfacePrivate::pointer_bind_resource(Resource *resource)
 {
     const ClientConnection *focusedClient = focusedSurface ? focusedSurface->client() : nullptr;

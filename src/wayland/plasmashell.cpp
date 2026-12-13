@@ -59,7 +59,6 @@ public:
 
 private:
     void org_kde_plasma_surface_destroy_resource(Resource *resource) override;
-    void org_kde_plasma_surface_destroy(Resource *resource) override;
     void org_kde_plasma_surface_set_output(Resource *resource, struct ::wl_resource *output) override;
     void org_kde_plasma_surface_set_position(Resource *resource, int32_t x, int32_t y) override;
     void org_kde_plasma_surface_set_role(Resource *resource, uint32_t role) override;
@@ -135,11 +134,6 @@ PlasmaShellSurfaceInterface::~PlasmaShellSurfaceInterface() = default;
 SurfaceInterface *PlasmaShellSurfaceInterface::surface() const
 {
     return d->surface;
-}
-
-void PlasmaShellSurfaceInterfacePrivate::org_kde_plasma_surface_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void PlasmaShellSurfaceInterfacePrivate::org_kde_plasma_surface_destroy_resource(Resource *resource)

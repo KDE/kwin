@@ -68,7 +68,6 @@ public:
     TextInputManagerV3Interface *q;
 
 protected:
-    void zwp_text_input_manager_v3_destroy(Resource *resource) override;
     void zwp_text_input_manager_v3_get_text_input(Resource *resource, uint32_t id, wl_resource *seat) override;
 };
 
@@ -143,7 +142,6 @@ public:
 protected:
     void zwp_text_input_v3_bind_resource(Resource *resource) override;
     void zwp_text_input_v3_destroy_resource(Resource *resource) override;
-    void zwp_text_input_v3_destroy(Resource *resource) override;
     void zwp_text_input_v3_enable(Resource *resource) override;
     void zwp_text_input_v3_disable(Resource *resource) override;
     void zwp_text_input_v3_set_surrounding_text(Resource *resource, const QString &text, int32_t cursor, int32_t anchor) override;

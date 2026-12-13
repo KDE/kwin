@@ -23,7 +23,6 @@ public:
     ContentTypeManagerV1Interface(Display *display, QObject *parent = nullptr);
 
 private:
-    void wp_content_type_manager_v1_destroy(QtWaylandServer::wp_content_type_manager_v1::Resource *resource) override;
     void wp_content_type_manager_v1_get_surface_content_type(Resource *resource, uint32_t id, struct ::wl_resource *surface) override;
 };
 
@@ -33,10 +32,10 @@ class ContentTypeV1Interface : public QObject, private QtWaylandServer::wp_conte
 
 public:
     ContentTypeV1Interface(SurfaceInterface *surface, wl_client *client, uint32_t id);
+    ~ContentTypeV1Interface() override;
 
 private:
     void wp_content_type_v1_set_content_type(QtWaylandServer::wp_content_type_v1::Resource *resource, uint32_t content_type) override;
-    void wp_content_type_v1_destroy(QtWaylandServer::wp_content_type_v1::Resource *resource) override;
     void wp_content_type_v1_destroy_resource(QtWaylandServer::wp_content_type_v1::Resource *resource) override;
 
     const QPointer<SurfaceInterface> m_surface;

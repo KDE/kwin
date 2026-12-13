@@ -18,11 +18,6 @@ XdgToplevelTagManagerV1::XdgToplevelTagManagerV1(Display *display, QObject *pare
 {
 }
 
-void XdgToplevelTagManagerV1::xdg_toplevel_tag_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void XdgToplevelTagManagerV1::xdg_toplevel_tag_manager_v1_set_toplevel_tag(Resource *resource, ::wl_resource *toplevel, const QString &tag)
 {
     auto interface = XdgToplevelInterfacePrivate::get(toplevel);

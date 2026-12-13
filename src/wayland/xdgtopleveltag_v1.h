@@ -22,7 +22,6 @@ public:
     explicit XdgToplevelTagManagerV1(Display *display, QObject *parent);
 
 private:
-    void xdg_toplevel_tag_manager_v1_destroy(Resource *resource) override;
     void xdg_toplevel_tag_manager_v1_set_toplevel_tag(Resource *resource, ::wl_resource *toplevel, const QString &tag) override;
     void xdg_toplevel_tag_manager_v1_set_toplevel_description(Resource *resource, ::wl_resource *toplevel, const QString &description) override;
 };

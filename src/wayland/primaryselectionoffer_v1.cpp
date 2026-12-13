@@ -24,7 +24,6 @@ public:
 
 protected:
     void zwp_primary_selection_offer_v1_receive(Resource *resource, const QString &mime_type, int32_t fd) override;
-    void zwp_primary_selection_offer_v1_destroy(Resource *resource) override;
     void zwp_primary_selection_offer_v1_destroy_resource(Resource *resource) override;
 };
 
@@ -35,11 +34,6 @@ PrimarySelectionOfferV1InterfacePrivate::PrimarySelectionOfferV1InterfacePrivate
     , q(_q)
     , source(source)
 {
-}
-
-void PrimarySelectionOfferV1InterfacePrivate::zwp_primary_selection_offer_v1_destroy(QtWaylandServer::zwp_primary_selection_offer_v1::Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void PrimarySelectionOfferV1InterfacePrivate::zwp_primary_selection_offer_v1_destroy_resource(

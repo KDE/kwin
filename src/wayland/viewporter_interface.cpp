@@ -17,14 +17,8 @@ namespace KWin
 class ViewporterInterfacePrivate : public QtWaylandServer::wp_viewporter
 {
 protected:
-    void wp_viewporter_destroy(Resource *resource) override;
     void wp_viewporter_get_viewport(Resource *resource, uint32_t id, struct ::wl_resource *surface) override;
 };
-
-void ViewporterInterfacePrivate::wp_viewporter_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
 
 void ViewporterInterfacePrivate::wp_viewporter_get_viewport(Resource *resource, uint32_t id, struct ::wl_resource *surface_resource)
 {
@@ -53,6 +47,10 @@ ViewportInterface::~ViewportInterface()
 {
     if (surface) {
         SurfaceInterfacePrivate *surfacePrivate = SurfaceInterfacePrivate::get(surface);
+        surfacePrivate->pending->viewport.sourceGeometry = RectF();
+        surfacePrivate->pending->committed |= SurfaceState::Field::SourceGeometry;
+        surfacePrivate->pending->viewport.destinationSize = QSizeF();
+        surfacePrivate->pending->committed |= SurfaceState::Field::DestinationSize;
         surfacePrivate->viewportExtension = nullptr;
     }
 }
@@ -65,19 +63,6 @@ ViewportInterface *ViewportInterface::get(SurfaceInterface *surface)
 void ViewportInterface::wp_viewport_destroy_resource(Resource *resource)
 {
     delete this;
-}
-
-void ViewportInterface::wp_viewport_destroy(Resource *resource)
-{
-    if (surface) {
-        SurfaceInterfacePrivate *surfacePrivate = SurfaceInterfacePrivate::get(surface);
-        surfacePrivate->pending->viewport.sourceGeometry = RectF();
-        surfacePrivate->pending->committed |= SurfaceState::Field::SourceGeometry;
-        surfacePrivate->pending->viewport.destinationSize = QSizeF();
-        surfacePrivate->pending->committed |= SurfaceState::Field::DestinationSize;
-    }
-
-    wl_resource_destroy(resource->handle);
 }
 
 void ViewportInterface::wp_viewport_set_source(Resource *resource, wl_fixed_t x_fixed, wl_fixed_t y_fixed, wl_fixed_t width_fixed, wl_fixed_t height_fixed)

@@ -49,7 +49,6 @@ protected:
     void data_device_destroy_resource(Resource *resource) override;
     void data_device_start_drag(Resource *resource, wl_resource *source, wl_resource *origin, wl_resource *icon, uint32_t serial) override;
     void data_device_set_selection(Resource *resource, wl_resource *source, uint32_t serial) override;
-    void data_device_release(Resource *resource) override;
 };
 
 } // namespace KWin

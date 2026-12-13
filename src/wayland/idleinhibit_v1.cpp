@@ -18,11 +18,6 @@ IdleInhibitManagerV1InterfacePrivate::IdleInhibitManagerV1InterfacePrivate(IdleI
 {
 }
 
-void IdleInhibitManagerV1InterfacePrivate::zwp_idle_inhibit_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void IdleInhibitManagerV1InterfacePrivate::zwp_idle_inhibit_manager_v1_create_inhibitor(Resource *resource, uint32_t id, wl_resource *wlsurface)
 {
     const auto surface = SurfaceInterface::get(wlsurface);
@@ -49,11 +44,6 @@ IdleInhibitorV1Interface::~IdleInhibitorV1Interface()
     if (m_surface) {
         SurfaceInterfacePrivate::get(m_surface)->removeIdleInhibitor(this);
     }
-}
-
-void IdleInhibitorV1Interface::zwp_idle_inhibitor_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void IdleInhibitorV1Interface::zwp_idle_inhibitor_v1_destroy_resource(Resource *resource)

@@ -76,7 +76,6 @@ public:
 
 protected:
     void xdg_positioner_destroy_resource(Resource *resource) override;
-    void xdg_positioner_destroy(Resource *resource) override;
     void xdg_positioner_set_size(Resource *resource, int32_t width, int32_t height) override;
     void xdg_positioner_set_anchor_rect(Resource *resource, int32_t x, int32_t y, int32_t width, int32_t height) override;
     void xdg_positioner_set_anchor(Resource *resource, uint32_t anchor) override;
@@ -167,7 +166,6 @@ public:
 
 protected:
     void xdg_toplevel_destroy_resource(Resource *resource) override;
-    void xdg_toplevel_destroy(Resource *resource) override;
     void xdg_toplevel_set_parent(Resource *resource, ::wl_resource *parent) override;
     void xdg_toplevel_set_title(Resource *resource, const QString &title) override;
     void xdg_toplevel_set_app_id(Resource *resource, const QString &app_id) override;

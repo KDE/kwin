@@ -34,11 +34,6 @@ ContentTypeManagerV1Interface::ContentTypeManagerV1Interface(Display *display, Q
 {
 }
 
-void ContentTypeManagerV1Interface::wp_content_type_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void ContentTypeManagerV1Interface::wp_content_type_manager_v1_get_surface_content_type(Resource *resource, uint32_t id, struct ::wl_resource *wlSurface)
 {
     SurfaceInterface *surface = SurfaceInterface::get(wlSurface);
@@ -56,6 +51,15 @@ ContentTypeV1Interface::ContentTypeV1Interface(SurfaceInterface *surface, wl_cli
 {
 }
 
+ContentTypeV1Interface::~ContentTypeV1Interface()
+{
+    if (m_surface) {
+        SurfaceInterfacePrivate *surfacePrivate = SurfaceInterfacePrivate::get(m_surface);
+        surfacePrivate->pending->contentType = ContentType::None;
+        surfacePrivate->pending->committed |= SurfaceState::Field::ContentType;
+    }
+}
+
 void ContentTypeV1Interface::wp_content_type_v1_set_content_type(Resource *, uint32_t content_type)
 {
     if (!m_surface) {
@@ -64,16 +68,6 @@ void ContentTypeV1Interface::wp_content_type_v1_set_content_type(Resource *, uin
     SurfaceInterfacePrivate *surfacePrivate = SurfaceInterfacePrivate::get(m_surface);
     surfacePrivate->pending->contentType = waylandToKwinContentType(content_type);
     surfacePrivate->pending->committed |= SurfaceState::Field::ContentType;
-}
-
-void ContentTypeV1Interface::wp_content_type_v1_destroy(Resource *resource)
-{
-    if (m_surface) {
-        SurfaceInterfacePrivate *surfacePrivate = SurfaceInterfacePrivate::get(m_surface);
-        surfacePrivate->pending->contentType = ContentType::None;
-        surfacePrivate->pending->committed |= SurfaceState::Field::ContentType;
-    }
-    wl_resource_destroy(resource->handle);
 }
 
 void ContentTypeV1Interface::wp_content_type_v1_destroy_resource(Resource *)

@@ -21,11 +21,6 @@ SubCompositorInterfacePrivate::SubCompositorInterfacePrivate(Display *display, S
 {
 }
 
-void SubCompositorInterfacePrivate::subcompositor_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void SubCompositorInterfacePrivate::subcompositor_get_subsurface(Resource *resource,
                                                                  uint32_t id,
                                                                  ::wl_resource *surface_resource,
@@ -97,11 +92,6 @@ SubSurfaceInterfacePrivate::SubSurfaceInterfacePrivate(SubSurfaceInterface *q, S
 void SubSurfaceInterfacePrivate::subsurface_destroy_resource(Resource *resource)
 {
     delete q;
-}
-
-void SubSurfaceInterfacePrivate::subsurface_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void SubSurfaceInterfacePrivate::subsurface_set_position(Resource *resource, int32_t x, int32_t y)

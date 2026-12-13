@@ -25,7 +25,6 @@ public:
     QHash<std::pair<const SurfaceInterface *, const SeatInterface *>, XWaylandKeyboardGrabV1Interface *> m_grabs;
 
 protected:
-    void zwp_xwayland_keyboard_grab_manager_v1_destroy(Resource *resource) override;
     void zwp_xwayland_keyboard_grab_manager_v1_grab_keyboard(Resource *resource, uint32_t id, wl_resource *surface, wl_resource *seat) override;
 };
 
@@ -36,7 +35,6 @@ public:
     XWaylandKeyboardGrabV1Interface *const q;
 
 protected:
-    void zwp_xwayland_keyboard_grab_v1_destroy(Resource *resource) override;
     void zwp_xwayland_keyboard_grab_v1_destroy_resource(Resource *resource) override;
 };
 
@@ -44,11 +42,6 @@ XWaylandKeyboardGrabManagerV1InterfacePrivate::XWaylandKeyboardGrabManagerV1Inte
     : zwp_xwayland_keyboard_grab_manager_v1(*display, version)
     , q(q)
 {
-}
-
-void XWaylandKeyboardGrabManagerV1InterfacePrivate::zwp_xwayland_keyboard_grab_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void XWaylandKeyboardGrabManagerV1InterfacePrivate::zwp_xwayland_keyboard_grab_manager_v1_grab_keyboard(Resource *resource, uint32_t id, wl_resource *surface, wl_resource *seat)
@@ -86,11 +79,6 @@ XWaylandKeyboardGrabV1InterfacePrivate::XWaylandKeyboardGrabV1InterfacePrivate(X
     : zwp_xwayland_keyboard_grab_v1(resource)
     , q(q)
 {
-}
-
-void XWaylandKeyboardGrabV1InterfacePrivate::zwp_xwayland_keyboard_grab_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void XWaylandKeyboardGrabV1InterfacePrivate::zwp_xwayland_keyboard_grab_v1_destroy_resource(Resource *resource)

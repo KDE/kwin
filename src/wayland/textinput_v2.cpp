@@ -121,11 +121,6 @@ TextInputManagerV2InterfacePrivate::TextInputManagerV2InterfacePrivate(TextInput
 {
 }
 
-void TextInputManagerV2InterfacePrivate::zwp_text_input_manager_v2_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void TextInputManagerV2InterfacePrivate::zwp_text_input_manager_v2_get_text_input(Resource *resource, uint32_t id, wl_resource *seat)
 {
     SeatInterface *s = SeatInterface::get(seat);

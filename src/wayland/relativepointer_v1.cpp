@@ -23,11 +23,6 @@ RelativePointerManagerV1InterfacePrivate::RelativePointerManagerV1InterfacePriva
 {
 }
 
-void RelativePointerManagerV1InterfacePrivate::zwp_relative_pointer_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void RelativePointerManagerV1InterfacePrivate::zwp_relative_pointer_manager_v1_get_relative_pointer(Resource *resource,
                                                                                                     uint32_t id,
                                                                                                     struct ::wl_resource *pointer_resource)
@@ -64,11 +59,6 @@ RelativePointerV1Interface *RelativePointerV1Interface::get(PointerInterface *po
         return pointerPrivate->relativePointersV1.get();
     }
     return nullptr;
-}
-
-void RelativePointerV1Interface::zwp_relative_pointer_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void RelativePointerV1Interface::sendRelativeMotion(const QPointF &delta, const QPointF &deltaNonAccelerated, std::chrono::microseconds time)

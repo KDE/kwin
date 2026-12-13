@@ -156,7 +156,6 @@ protected:
     void seat_get_pointer(Resource *resource, uint32_t id) override;
     void seat_get_keyboard(Resource *resource, uint32_t id) override;
     void seat_get_touch(Resource *resource, uint32_t id) override;
-    void seat_release(Resource *resource) override;
 
 private:
     void updateSelection(DataSourceInterface *dataSource, UInt32Serial serial);

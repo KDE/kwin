@@ -405,11 +405,6 @@ void XdgToplevelInterfacePrivate::xdg_toplevel_destroy_resource(Resource *resour
     delete q;
 }
 
-void XdgToplevelInterfacePrivate::xdg_toplevel_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void XdgToplevelInterfacePrivate::xdg_toplevel_set_parent(Resource *resource, ::wl_resource *parentResource)
 {
     XdgToplevelInterface *parent = XdgToplevelInterface::get(parentResource);
@@ -967,11 +962,6 @@ XdgPositionerPrivate *XdgPositionerPrivate::get(wl_resource *resource)
 void XdgPositionerPrivate::xdg_positioner_destroy_resource(Resource *resource)
 {
     delete this;
-}
-
-void XdgPositionerPrivate::xdg_positioner_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void XdgPositionerPrivate::xdg_positioner_set_size(Resource *resource, int32_t width, int32_t height)

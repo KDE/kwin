@@ -20,14 +20,8 @@ namespace KWin
 class FractionalScaleManagerV1InterfacePrivate : public QtWaylandServer::wp_fractional_scale_manager_v1
 {
 protected:
-    void wp_fractional_scale_manager_v1_destroy(Resource *resource) override;
     void wp_fractional_scale_manager_v1_get_fractional_scale(Resource *resource, uint32_t id, wl_resource *surface) override;
 };
-
-void FractionalScaleManagerV1InterfacePrivate::wp_fractional_scale_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
 
 void FractionalScaleManagerV1InterfacePrivate::wp_fractional_scale_manager_v1_get_fractional_scale(Resource *resource, uint32_t id, struct ::wl_resource *surface_resource)
 {
@@ -71,11 +65,6 @@ FractionalScaleV1Interface *FractionalScaleV1Interface::get(SurfaceInterface *su
 void FractionalScaleV1Interface::setPreferredScale(qreal scale)
 {
     send_preferred_scale(std::round(scale * 120));
-}
-
-void FractionalScaleV1Interface::wp_fractional_scale_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void FractionalScaleV1Interface::wp_fractional_scale_v1_destroy_resource(Resource *)

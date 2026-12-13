@@ -23,7 +23,6 @@ public:
 
 protected:
     void region_destroy_resource(Resource *resource) override;
-    void region_destroy(Resource *resource) override;
     void region_add(Resource *resource, int32_t x, int32_t y, int32_t width, int32_t height) override;
     void region_subtract(Resource *resource, int32_t x, int32_t y, int32_t width, int32_t height) override;
 

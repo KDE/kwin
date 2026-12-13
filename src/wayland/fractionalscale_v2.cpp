@@ -22,11 +22,6 @@ FractionalScaleManagerV2::~FractionalScaleManagerV2()
 {
 }
 
-void FractionalScaleManagerV2::xx_fractional_scale_manager_v2_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void FractionalScaleManagerV2::xx_fractional_scale_manager_v2_get_fractional_scale(Resource *resource, uint32_t id, struct ::wl_resource *surface_resource)
 {
     SurfaceInterface *surface = SurfaceInterface::get(surface_resource);
@@ -82,11 +77,6 @@ void FractionalScaleV2::xx_fractional_scale_v2_set_scale_factor(Resource *resour
 
     SurfaceInterfacePrivate *surfacePrivate = SurfaceInterfacePrivate::get(m_surface);
     surfacePrivate->clientToCompositorScale = scale_8_24 / qreal(1UL << 24);
-}
-
-void FractionalScaleV2::xx_fractional_scale_v2_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 }

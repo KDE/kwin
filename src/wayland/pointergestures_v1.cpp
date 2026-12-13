@@ -60,11 +60,6 @@ void PointerGesturesV1InterfacePrivate::zwp_pointer_gestures_v1_get_hold_gesture
     holdGesture->add(resource->client(), id, resource->version());
 }
 
-void PointerGesturesV1InterfacePrivate::zwp_pointer_gestures_v1_release(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 PointerGesturesV1Interface::PointerGesturesV1Interface(Display *display, QObject *parent)
     : QObject(parent)
     , d(new PointerGesturesV1InterfacePrivate(display))
@@ -87,11 +82,6 @@ PointerSwipeGestureV1Interface *PointerSwipeGestureV1Interface::get(PointerInter
         return pointerPrivate->swipeGesturesV1.get();
     }
     return nullptr;
-}
-
-void PointerSwipeGestureV1Interface::zwp_pointer_gesture_swipe_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void PointerSwipeGestureV1Interface::sendBegin(quint32 serial, quint32 fingerCount)
@@ -173,11 +163,6 @@ PointerPinchGestureV1Interface *PointerPinchGestureV1Interface::get(PointerInter
         return pointerPrivate->pinchGesturesV1.get();
     }
     return nullptr;
-}
-
-void PointerPinchGestureV1Interface::zwp_pointer_gesture_pinch_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void PointerPinchGestureV1Interface::sendBegin(quint32 serial, quint32 fingerCount)
@@ -264,11 +249,6 @@ PointerHoldGestureV1Interface *PointerHoldGestureV1Interface::get(PointerInterfa
         return pointerPrivate->holdGesturesV1.get();
     }
     return nullptr;
-}
-
-void PointerHoldGestureV1Interface::zwp_pointer_gesture_hold_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void PointerHoldGestureV1Interface::sendBegin(quint32 serial, quint32 fingerCount)

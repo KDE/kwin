@@ -57,11 +57,6 @@ void LinuxDrmSyncObjV1Interface::wp_linux_drm_syncobj_manager_v1_import_timeline
     new LinuxDrmSyncObjTimelineV1(resource->client(), id, std::make_unique<SyncTimeline>(m_drmDevice->fileDescriptor(), handle));
 }
 
-void LinuxDrmSyncObjV1Interface::wp_linux_drm_syncobj_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void LinuxDrmSyncObjV1Interface::setDrmDevice(DrmDevice *drmDevice)
 {
     m_drmDevice = drmDevice;
@@ -90,11 +85,6 @@ LinuxDrmSyncObjTimelineV1::~LinuxDrmSyncObjTimelineV1()
 void LinuxDrmSyncObjTimelineV1::wp_linux_drm_syncobj_timeline_v1_destroy_resource(Resource *resource)
 {
     delete this;
-}
-
-void LinuxDrmSyncObjTimelineV1::wp_linux_drm_syncobj_timeline_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 std::shared_ptr<SyncTimeline> LinuxDrmSyncObjTimelineV1::timeline() const
@@ -152,11 +142,6 @@ void LinuxDrmSyncObjSurfaceV1::wp_linux_drm_syncobj_surface_v1_set_release_point
 void LinuxDrmSyncObjSurfaceV1::wp_linux_drm_syncobj_surface_v1_destroy_resource(Resource *resource)
 {
     delete this;
-}
-
-void LinuxDrmSyncObjSurfaceV1::wp_linux_drm_syncobj_surface_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 bool LinuxDrmSyncObjSurfaceV1::maybeEmitProtocolErrors()

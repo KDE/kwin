@@ -19,11 +19,6 @@ PointerWarpV1::PointerWarpV1(Display *display, QObject *parent)
 {
 }
 
-void PointerWarpV1::wp_pointer_warp_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void PointerWarpV1::wp_pointer_warp_v1_warp_pointer(Resource *resource, ::wl_resource *surface, ::wl_resource *pointer, wl_fixed_t x, wl_fixed_t y, uint32_t serial)
 {
     // The pointer can't be warped while it's locked.

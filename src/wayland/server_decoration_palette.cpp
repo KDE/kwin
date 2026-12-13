@@ -91,13 +91,7 @@ public:
 protected:
     void org_kde_kwin_server_decoration_palette_destroy_resource(Resource *resource) override;
     void org_kde_kwin_server_decoration_palette_set_palette(Resource *resource, const QString &palette) override;
-    void org_kde_kwin_server_decoration_palette_release(Resource *resource) override;
 };
-
-void ServerSideDecorationPaletteInterfacePrivate::org_kde_kwin_server_decoration_palette_release(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
 
 void ServerSideDecorationPaletteInterfacePrivate::org_kde_kwin_server_decoration_palette_set_palette(Resource *resource, const QString &palette)
 {

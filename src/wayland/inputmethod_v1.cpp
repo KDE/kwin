@@ -40,7 +40,6 @@ public:
 
 protected:
     void keyboard_destroy_resource(Resource *resource) override;
-    void keyboard_release(Resource *resource) override;
 
 private:
     InputMethodGrabV1 *const q;
@@ -49,11 +48,6 @@ private:
 void InputKeyboardV1InterfacePrivate::keyboard_destroy_resource(Resource *resource)
 {
     delete q;
-}
-
-void InputKeyboardV1InterfacePrivate::keyboard_release(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 InputMethodGrabV1::InputMethodGrabV1(QObject *parent)
@@ -222,11 +216,6 @@ public:
             break;
         }
         Q_EMIT q->textDirection(serial, qtDirection);
-    }
-
-    void zwp_input_method_context_v1_destroy(Resource *resource) override
-    {
-        wl_resource_destroy(resource->handle);
     }
 
     InputMethodContextV1Interface *const q;

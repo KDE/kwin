@@ -25,18 +25,12 @@ public:
 protected:
     void org_kde_kwin_shadow_manager_create(Resource *resource, uint32_t id, wl_resource *surface) override;
     void org_kde_kwin_shadow_manager_unset(Resource *resource, wl_resource *surface) override;
-    void org_kde_kwin_shadow_manager_destroy(Resource *resource) override;
 };
 
 ShadowManagerInterfacePrivate::ShadowManagerInterfacePrivate(ShadowManagerInterface *_q, Display *display)
     : QtWaylandServer::org_kde_kwin_shadow_manager(*display, s_version)
     , q(_q)
 {
-}
-
-void ShadowManagerInterfacePrivate::org_kde_kwin_shadow_manager_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void ShadowManagerInterfacePrivate::org_kde_kwin_shadow_manager_create(Resource *resource, uint32_t id, wl_resource *surface)
@@ -141,7 +135,6 @@ protected:
     void org_kde_kwin_shadow_set_top_offset(Resource *resource, wl_fixed_t offset) override;
     void org_kde_kwin_shadow_set_right_offset(Resource *resource, wl_fixed_t offset) override;
     void org_kde_kwin_shadow_set_bottom_offset(Resource *resource, wl_fixed_t offset) override;
-    void org_kde_kwin_shadow_destroy(Resource *resource) override;
 };
 
 void ShadowInterfacePrivate::org_kde_kwin_shadow_commit(Resource *resource)
@@ -210,11 +203,6 @@ void ShadowInterfacePrivate::attach(Commit::Flags flag, wl_resource *buffer)
         break;
     }
     pending.flags = Commit::Flags(pending.flags | flag);
-}
-
-void ShadowInterfacePrivate::org_kde_kwin_shadow_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void ShadowInterfacePrivate::org_kde_kwin_shadow_destroy_resource(Resource *resource)

@@ -22,7 +22,6 @@ public:
     IdleNotifyV1InterfacePrivate(Display *display);
 
 protected:
-    void ext_idle_notifier_v1_destroy(Resource *resource) override;
     void ext_idle_notifier_v1_get_idle_notification(Resource *resource, uint32_t id, uint32_t timeout, struct ::wl_resource *seat) override;
     void ext_idle_notifier_v1_get_input_idle_notification(Resource *resource, uint32_t id, uint32_t timeout, wl_resource *seat) override;
 };
@@ -36,17 +35,11 @@ public:
 
 protected:
     void ext_idle_notification_v1_destroy_resource(Resource *resource) override;
-    void ext_idle_notification_v1_destroy(Resource *resource) override;
 };
 
 IdleNotifyV1InterfacePrivate::IdleNotifyV1InterfacePrivate(Display *display)
     : QtWaylandServer::ext_idle_notifier_v1(*display, s_version)
 {
-}
-
-void IdleNotifyV1InterfacePrivate::ext_idle_notifier_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void IdleNotifyV1InterfacePrivate::ext_idle_notifier_v1_get_idle_notification(Resource *resource, uint32_t id, uint32_t timeout, struct ::wl_resource *seat)
@@ -74,11 +67,6 @@ IdleNotificationV1Interface::IdleNotificationV1Interface(wl_client *client, int 
 void IdleNotificationV1Interface::ext_idle_notification_v1_destroy_resource(Resource *resource)
 {
     delete this;
-}
-
-void IdleNotificationV1Interface::ext_idle_notification_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 IdleNotifyV1Interface::IdleNotifyV1Interface(Display *display, QObject *parent)

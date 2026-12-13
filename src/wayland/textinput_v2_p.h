@@ -25,7 +25,6 @@ public:
     TextInputManagerV2Interface *q;
 
 protected:
-    void zwp_text_input_manager_v2_destroy(Resource *resource) override;
     void zwp_text_input_manager_v2_get_text_input(Resource *resource, uint32_t id, wl_resource *seat) override;
 };
 

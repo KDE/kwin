@@ -32,7 +32,6 @@ Q_SIGNALS:
     void devicesChanged();
 
 private:
-    void kde_external_brightness_v1_destroy(Resource *resource) override;
     void kde_external_brightness_v1_create_brightness_control(Resource *resource, uint32_t id) override;
 
     void addDevice(ExternalBrightnessDeviceV1 *device);
@@ -58,7 +57,6 @@ public:
 
 private:
     void kde_external_brightness_device_v1_destroy_resource(Resource *resource) override;
-    void kde_external_brightness_device_v1_destroy(Resource *resource) override;
     void kde_external_brightness_device_v1_set_internal(Resource *resource, uint32_t internal) override;
     void kde_external_brightness_device_v1_set_edid(Resource *resource, const QString &string) override;
     void kde_external_brightness_device_v1_set_uses_ddc_ci(Resource *resource, uint32_t uses) override;

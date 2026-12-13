@@ -36,7 +36,6 @@ public:
 protected:
     void data_source_destroy_resource(Resource *resource) override;
     void data_source_offer(Resource *resource, const QString &mime_type) override;
-    void data_source_destroy(Resource *resource) override;
     void data_source_set_actions(Resource *resource, uint32_t dnd_actions) override;
 
 private:

@@ -71,12 +71,3 @@ methods of the privateClass to send events to the resource set in the constructo
 
 `_destroy_resource` is a hook called whenever a resource has been unbound.
 Note one should not call wl_resource_destroy in this hook.
-
-## Resource destructors
-
-destructors (tagged with type="destructor" in the XML) are not handled specially in QtWayland it is up to the class implementation to implement the event handler and call 
-```cpp
-wl_resource_destroy(resource->handle)
-```
-in the relevant method
-

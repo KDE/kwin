@@ -950,9 +950,12 @@ bool Scanner::process()
                 for (const WaylandEvent &e : interface.requests) {
                     printf("\n");
                     printf("    void %s::%s_", interfaceName, interfaceNameStripped);
-                    printEvent(e, true);
+                    printEvent(e, false);
                     printf("\n");
                     printf("    {\n");
+                    if (e.type == "destructor") {
+                        printf("        wl_resource_destroy(resource->handle);\n");
+                    }
                     printf("    }\n");
                 }
                 printf("\n");

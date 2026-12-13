@@ -43,7 +43,6 @@ public:
     XdgExportedSurface *exportSurface(SurfaceInterface *surface);
 
 protected:
-    void zxdg_exporter_v2_destroy(Resource *resource) override;
     void zxdg_exporter_v2_export_toplevel(Resource *resource, uint32_t id, wl_resource *surface) override;
 
 private:
@@ -65,7 +64,6 @@ public:
     SurfaceInterface *transientFor(SurfaceInterface *surface);
 
 protected:
-    void zxdg_importer_v2_destroy(Resource *resource) override;
     void zxdg_importer_v2_import_toplevel(Resource *resource, uint32_t id, const QString &handle) override;
 
 private:
@@ -82,7 +80,6 @@ public:
     explicit XdgExportedV2Interface(SurfaceInterface *surface, wl_resource *resource);
 
 protected:
-    void zxdg_exported_v2_destroy(Resource *resource) override;
     void zxdg_exported_v2_destroy_resource(Resource *resource) override;
 };
 
@@ -92,7 +89,6 @@ public:
     explicit XdgDummyImportedV2Interface(wl_resource *resource);
 
 protected:
-    void zxdg_imported_v2_destroy(Resource *resource) override;
     void zxdg_imported_v2_destroy_resource(Resource *resource) override;
 };
 
@@ -118,7 +114,6 @@ private:
 
 protected:
     void zxdg_imported_v2_set_parent_of(Resource *resource, wl_resource *surface) override;
-    void zxdg_imported_v2_destroy(Resource *resource) override;
     void zxdg_imported_v2_destroy_resource(Resource *resource) override;
 };
 

@@ -27,7 +27,6 @@ public:
 
 protected:
     void xdg_system_bell_v1_ring(Resource *resource, wl_resource *surface) override;
-    void xdg_system_bell_v1_destroy(Resource *resource) override;
 };
 
 XdgSystemBellV1InterfacePrivate::XdgSystemBellV1InterfacePrivate(XdgSystemBellV1Interface *q, Display *display)
@@ -35,11 +34,6 @@ XdgSystemBellV1InterfacePrivate::XdgSystemBellV1InterfacePrivate(XdgSystemBellV1
     , q(q)
     , display(display)
 {
-}
-
-void XdgSystemBellV1InterfacePrivate::xdg_system_bell_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void XdgSystemBellV1InterfacePrivate::xdg_system_bell_v1_ring(Resource *resource, wl_resource *surface_resource)

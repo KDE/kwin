@@ -21,7 +21,6 @@ public:
     explicit SinglePixelBufferManagerV1(Display *display, QObject *parent);
 
 private:
-    void wp_single_pixel_buffer_manager_v1_destroy(Resource *resource) override;
     void wp_single_pixel_buffer_manager_v1_create_u32_rgba_buffer(Resource *resource, uint32_t id, uint32_t r, uint32_t g, uint32_t b, uint32_t a) override;
 };
 

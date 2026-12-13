@@ -24,7 +24,6 @@ public:
 
 protected:
     void kde_output_order_v1_bind_resource(Resource *resource) override;
-    void kde_output_order_v1_destroy(Resource *resource) override;
 };
 
 OutputOrderV1Interface::OutputOrderV1Interface(Display *display, QObject *parent)
@@ -63,11 +62,6 @@ void OutputOrderV1InterfacePrivate::sendList(wl_resource *resource)
         kde_output_order_v1_send_output(resource, output->name().toUtf8().constData());
     }
     kde_output_order_v1_send_done(resource);
-}
-
-void OutputOrderV1InterfacePrivate::kde_output_order_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 }

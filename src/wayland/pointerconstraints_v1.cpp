@@ -107,11 +107,6 @@ void PointerConstraintsV1InterfacePrivate::zwp_pointer_constraints_v1_confine_po
     new ConfinedPointerV1Interface(surface, PointerConstraintLifetime(lifetime), std::move(region), confinedPointerResource);
 }
 
-void PointerConstraintsV1InterfacePrivate::zwp_pointer_constraints_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 PointerConstraintsV1Interface::PointerConstraintsV1Interface(Display *display, QObject *parent)
     : QObject(parent)
     , d(new PointerConstraintsV1InterfacePrivate(display))
@@ -146,11 +141,6 @@ LockedPointerV1InterfacePrivate::~LockedPointerV1InterfacePrivate()
 void LockedPointerV1InterfacePrivate::zwp_locked_pointer_v1_destroy_resource(Resource *resource)
 {
     delete q;
-}
-
-void LockedPointerV1InterfacePrivate::zwp_locked_pointer_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void LockedPointerV1InterfacePrivate::zwp_locked_pointer_v1_set_cursor_position_hint(Resource *resource, wl_fixed_t surface_x, wl_fixed_t surface_y)
@@ -281,11 +271,6 @@ ConfinedPointerV1InterfacePrivate::~ConfinedPointerV1InterfacePrivate()
 void ConfinedPointerV1InterfacePrivate::zwp_confined_pointer_v1_destroy_resource(Resource *resource)
 {
     delete q;
-}
-
-void ConfinedPointerV1InterfacePrivate::zwp_confined_pointer_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void ConfinedPointerV1InterfacePrivate::zwp_confined_pointer_v1_set_region(Resource *resource, ::wl_resource *region_resource)

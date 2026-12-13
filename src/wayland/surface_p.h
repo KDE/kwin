@@ -231,7 +231,6 @@ public:
 
 protected:
     void surface_destroy_resource(Resource *resource) override;
-    void surface_destroy(Resource *resource) override;
     void surface_attach(Resource *resource, struct ::wl_resource *buffer, int32_t x, int32_t y) override;
     void surface_damage(Resource *resource, int32_t x, int32_t y, int32_t width, int32_t height) override;
     void surface_frame(Resource *resource, uint32_t callback) override;

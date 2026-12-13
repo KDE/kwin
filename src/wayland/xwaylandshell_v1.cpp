@@ -26,7 +26,6 @@ public:
     QList<XwaylandSurfaceV1Interface *> m_surfaces;
 
 protected:
-    void xwayland_shell_v1_destroy(Resource *resource) override;
     void xwayland_shell_v1_get_xwayland_surface(Resource *resource, uint32_t id, struct ::wl_resource *surface) override;
 };
 
@@ -50,18 +49,12 @@ public:
 protected:
     void xwayland_surface_v1_destroy_resource(Resource *resource) override;
     void xwayland_surface_v1_set_serial(Resource *resource, uint32_t serial_lo, uint32_t serial_hi) override;
-    void xwayland_surface_v1_destroy(Resource *resource) override;
 };
 
 XwaylandShellV1InterfacePrivate::XwaylandShellV1InterfacePrivate(Display *display, XwaylandShellV1Interface *q)
     : QtWaylandServer::xwayland_shell_v1(*display, s_version)
     , q(q)
 {
-}
-
-void XwaylandShellV1InterfacePrivate::xwayland_shell_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void XwaylandShellV1InterfacePrivate::xwayland_shell_v1_get_xwayland_surface(Resource *resource, uint32_t id, ::wl_resource *surface_resource)
@@ -120,11 +113,6 @@ void XwaylandSurfaceV1InterfacePrivate::xwayland_surface_v1_set_serial(Resource 
     }
 
     pending->serial = serial;
-}
-
-void XwaylandSurfaceV1InterfacePrivate::xwayland_surface_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 XwaylandShellV1Interface::XwaylandShellV1Interface(Display *display, QObject *parent)

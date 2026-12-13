@@ -26,11 +26,6 @@ TouchInterfacePrivate::TouchInterfacePrivate(TouchInterface *q, SeatInterface *s
 {
 }
 
-void TouchInterfacePrivate::touch_release(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 QList<TouchInterfacePrivate::Resource *> TouchInterfacePrivate::touchesForClient(ClientConnection *client) const
 {
     return resourceMap().values(client->client());

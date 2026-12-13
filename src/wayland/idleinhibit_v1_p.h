@@ -23,7 +23,6 @@ public:
     IdleInhibitManagerV1Interface *q;
 
 protected:
-    void zwp_idle_inhibit_manager_v1_destroy(Resource *resource) override;
     void zwp_idle_inhibit_manager_v1_create_inhibitor(Resource *resource, uint32_t id, wl_resource *surface) override;
 };
 
@@ -35,7 +34,6 @@ public:
 
 protected:
     void zwp_idle_inhibitor_v1_destroy_resource(Resource *resource) override;
-    void zwp_idle_inhibitor_v1_destroy(Resource *resource) override;
 
     const QPointer<SurfaceInterface> m_surface;
 };

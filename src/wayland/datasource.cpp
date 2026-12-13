@@ -34,11 +34,6 @@ void DataSourceInterfacePrivate::data_source_offer(QtWaylandServer::wl_data_sour
     mimeTypes << mime_type;
 }
 
-void DataSourceInterfacePrivate::data_source_destroy(QtWaylandServer::wl_data_source::Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void DataSourceInterfacePrivate::offer(const QString &mimeType)
 {
     mimeTypes << mimeType;

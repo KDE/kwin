@@ -23,11 +23,6 @@ void PresentationTime::wp_presentation_bind_resource(Resource *resource)
     send_clock_id(resource->handle, CLOCK_MONOTONIC);
 }
 
-void PresentationTime::wp_presentation_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void PresentationTime::wp_presentation_feedback(Resource *resource, wl_resource *surface, uint32_t callback)
 {
     SurfaceInterface *surf = SurfaceInterface::get(surface);

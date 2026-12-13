@@ -33,11 +33,6 @@ void ColorRepresentationManagerV1::wp_color_representation_manager_v1_bind_resou
     send_done(resource->handle);
 }
 
-void ColorRepresentationManagerV1::wp_color_representation_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void ColorRepresentationManagerV1::wp_color_representation_manager_v1_get_surface(Resource *resource, uint32_t id, struct ::wl_resource *surface)
 {
     SurfaceInterface *surf = SurfaceInterface::get(surface);
@@ -68,11 +63,6 @@ ColorRepresentationSurfaceV1::~ColorRepresentationSurfaceV1()
 void ColorRepresentationSurfaceV1::wp_color_representation_surface_v1_destroy_resource(Resource *resource)
 {
     delete this;
-}
-
-void ColorRepresentationSurfaceV1::wp_color_representation_surface_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 void ColorRepresentationSurfaceV1::wp_color_representation_surface_v1_set_alpha_mode(Resource *resource, uint32_t alpha_mode)

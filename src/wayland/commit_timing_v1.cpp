@@ -18,11 +18,6 @@ CommitTimingManagerV1::CommitTimingManagerV1(Display *display, QObject *parent)
 {
 }
 
-void CommitTimingManagerV1::wp_commit_timing_manager_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
-}
-
 void CommitTimingManagerV1::wp_commit_timing_manager_v1_get_timer(Resource *resource, uint32_t id, struct ::wl_resource *wlSurface)
 {
     const auto surface = SurfaceInterface::get(wlSurface);
@@ -66,11 +61,6 @@ void CommitTimingSurfaceV1::wp_commit_timer_v1_set_timestamp(Resource *resource,
     const uint64_t seconds = (uint64_t(tv_sec_hi) << 32) | uint64_t(tv_sec_lo);
     const auto time = std::chrono::seconds(seconds) + std::chrono::nanoseconds(tv_nsec);
     timing = std::chrono::steady_clock::time_point(time);
-}
-
-void CommitTimingSurfaceV1::wp_commit_timer_v1_destroy(Resource *resource)
-{
-    wl_resource_destroy(resource->handle);
 }
 
 }

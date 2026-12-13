@@ -23,7 +23,6 @@ public:
     explicit AlphaModifierManagerV1(Display *display, QObject *parent);
 
 private:
-    void wp_alpha_modifier_v1_destroy(Resource *resource) override;
     void wp_alpha_modifier_v1_get_surface(Resource *resource, uint32_t id, ::wl_resource *surface) override;
 };
 
@@ -35,7 +34,6 @@ public:
 
 private:
     void wp_alpha_modifier_surface_v1_destroy_resource(Resource *resource) override;
-    void wp_alpha_modifier_surface_v1_destroy(Resource *resource) override;
     void wp_alpha_modifier_surface_v1_set_multiplier(Resource *resource, uint32_t factor) override;
 
     const QPointer<SurfaceInterface> m_surface;
