@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 01:07+0000\n"
+"POT-Creation-Date: 2026-12-13 01:16+0000\n"
 "PO-Revision-Date: 2026-11-23 14:00+0200\n"
 "Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
@@ -3694,19 +3694,19 @@ msgstr "Lodziņš"
 msgid "..."
 msgstr "..."
 
-#: sm.cpp:421
+#: sm.cpp:418
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel Logout"
 msgstr "Atcelt izrakstīšanos"
 
-#: sm.cpp:422
+#: sm.cpp:419
 #, kde-format
 msgctxt "@action::button"
 msgid "Log Out Anyway"
 msgstr "Izrakstīties tāpat"
 
-#: sm.cpp:468
+#: sm.cpp:465
 #, kde-format
 msgid ""
 "The following applications did not close:\n"

@@ -107,11 +107,10 @@ msgstr "Riadok %1"
 #, kde-format
 msgctxt "@title:group"
 msgid "Behavior:"
-msgstr ""
+msgstr "Správanie:"
 
 #: ui/main.qml:211
-#, fuzzy, kde-format
-#| msgid "Navigation wraps around"
+#, kde-format
 msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "Navigovať v plochách dookola"
@@ -123,34 +122,32 @@ msgid ""
 "Switching past the last desktop in a row or column wraps around to the first "
 "one in that row or column."
 msgstr ""
+"Prepnutie za poslednú plochu v riadku alebo stĺpci prejde na prvú plochu v "
+"danom riadku alebo stĺpci."
 
 #: ui/main.qml:232
-#, fuzzy, kde-format
-#| msgid "Switch desktops independently for each screen"
+#, kde-format
 msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr "Prepínať plochy nezávisle pre každú obrazovku"
 
 #: ui/main.qml:246
-#, fuzzy, kde-format
-#| msgid "Switching"
+#, kde-format
 msgctxt "@title:group"
 msgid "When switching:"
-msgstr "Prepínanie"
+msgstr "Pri prepínaní:"
 
 #: ui/main.qml:250
-#, fuzzy, kde-format
-#| msgid "No Animation"
+#, kde-format
 msgctxt "@label"
 msgid "Show animation"
-msgstr "Žiadna animácia"
+msgstr "Zobraziť animáciu"
 
 #: ui/main.qml:292
-#, fuzzy, kde-format
-#| msgid "Show on-screen display when switching:"
+#, kde-format
 msgctxt "@label"
 msgid "Show on-screen display"
-msgstr "Zobraziť OSD pri prepínaní:"
+msgstr "Zobraziť OSD"
 
 #: ui/main.qml:310
 #, kde-format
@@ -158,8 +155,7 @@ msgid "%1 ms"
 msgstr "%1 ms"
 
 #: ui/main.qml:330
-#, fuzzy, kde-format
-#| msgid "Show desktop layout indicators"
+#, kde-format
 msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "Zobraziť indikátory rozloženia pracovnej plochy"

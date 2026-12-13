@@ -101,11 +101,10 @@ msgstr "行 %1"
 #, kde-format
 msgctxt "@title:group"
 msgid "Behavior:"
-msgstr ""
+msgstr "行为："
 
 #: ui/main.qml:211
-#, fuzzy, kde-format
-#| msgid "Navigation wraps around"
+#, kde-format
 msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "循环切换"
@@ -116,35 +115,31 @@ msgctxt "@info:whatsthis"
 msgid ""
 "Switching past the last desktop in a row or column wraps around to the first "
 "one in that row or column."
-msgstr ""
+msgstr "切换离开行/列的最后一个桌面时，循环切换回该行/列的第一个桌面。"
 
 #: ui/main.qml:232
-#, fuzzy, kde-format
-#| msgid "Switch desktops independently for each screen"
+#, kde-format
 msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr "每个屏幕独立切换桌面"
 
 #: ui/main.qml:246
-#, fuzzy, kde-format
-#| msgid "Show animation when switching:"
+#, kde-format
 msgctxt "@title:group"
 msgid "When switching:"
-msgstr "切换时显示动画："
+msgstr "切换时："
 
 #: ui/main.qml:250
-#, fuzzy, kde-format
-#| msgid "Show animation when switching:"
+#, kde-format
 msgctxt "@label"
 msgid "Show animation"
-msgstr "切换时显示动画："
+msgstr "显示动效"
 
 #: ui/main.qml:292
-#, fuzzy, kde-format
-#| msgid "Show on-screen display when switching:"
+#, kde-format
 msgctxt "@label"
 msgid "Show on-screen display"
-msgstr "切换时显示屏幕提示："
+msgstr "显示屏显信息"
 
 #: ui/main.qml:310
 #, kde-format
@@ -152,11 +147,7 @@ msgid "%1 ms"
 msgstr "%1 毫秒"
 
 #: ui/main.qml:330
-#, fuzzy, kde-format
-#| msgid "Show desktop layout indicators"
+#, kde-format
 msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "显示桌面布局指示图"
-
-#~ msgid "Options:"
-#~ msgstr "选项："

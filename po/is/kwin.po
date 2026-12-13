@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 01:07+0000\n"
+"POT-Creation-Date: 2026-12-13 01:16+0000\n"
 "PO-Revision-Date: 2026-06-01 10:08+0000\n"
 "Last-Translator: Sveinn í Felli <sv1@fellsnet.is>\n"
 "Language-Team: Icelandic\n"
@@ -3699,19 +3699,19 @@ msgstr "Svargluggi"
 msgid "..."
 msgstr "..."
 
-#: sm.cpp:421
+#: sm.cpp:418
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel Logout"
 msgstr "Hætta við útskráningu"
 
-#: sm.cpp:422
+#: sm.cpp:419
 #, kde-format
 msgctxt "@action::button"
 msgid "Log Out Anyway"
 msgstr "Skrá samt út"
 
-#: sm.cpp:468
+#: sm.cpp:465
 #, kde-format
 msgid ""
 "The following applications did not close:\n"
