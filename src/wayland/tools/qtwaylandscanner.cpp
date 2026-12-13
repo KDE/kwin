@@ -485,9 +485,7 @@ bool Scanner::process()
         printf("#include %s\n", b.constData());
 
     if (m_option == ServerHeader) {
-        QByteArray inclusionGuard = QByteArray("QT_WAYLAND_SERVER_") + preProcessorProtocolName.constData();
-        printf("#ifndef %s\n", inclusionGuard.constData());
-        printf("#define %s\n", inclusionGuard.constData());
+        printf("#pragma once\n");
         printf("\n");
         printf("#include \"wayland-server-core.h\"\n");
         if (m_headerPath.isEmpty())
@@ -672,7 +670,6 @@ bool Scanner::process()
         printf("QT_WARNING_POP\n");
         printf("QT_END_NAMESPACE\n");
         printf("\n");
-        printf("#endif\n");
     }
 
     if (m_option == ServerCode) {
@@ -1062,9 +1059,7 @@ bool Scanner::process()
     }
 
     if (m_option == ClientHeader) {
-        QByteArray inclusionGuard = QByteArray("QT_WAYLAND_") + preProcessorProtocolName.constData();
-        printf("#ifndef %s\n", inclusionGuard.constData());
-        printf("#define %s\n", inclusionGuard.constData());
+        printf("#pragma once\n");
         printf("\n");
         if (m_headerPath.isEmpty())
             printf("#include \"wayland-%s-client-protocol.h\"\n", m_basename.constData());
