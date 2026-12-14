@@ -23,7 +23,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 03:12+0000\n"
+"POT-Creation-Date: 2026-12-14 03:11+0000\n"
 "PO-Revision-Date: 2026-11-11 20:46+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -3713,19 +3713,19 @@ msgstr "Dialog"
 msgid "..."
 msgstr "..."
 
-#: sm.cpp:421
+#: sm.cpp:418
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel Logout"
 msgstr "Отменить завершение сеанса"
 
-#: sm.cpp:422
+#: sm.cpp:419
 #, kde-format
 msgctxt "@action::button"
 msgid "Log Out Anyway"
 msgstr "Завершить сеанс"
 
-#: sm.cpp:468
+#: sm.cpp:465
 #, kde-format
 msgid ""
 "The following applications did not close:\n"

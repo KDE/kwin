@@ -1,5 +1,5 @@
 # translation of kwin.po to
-# Version: $Revision: 1754952 $
+# Version: $Revision: 1755656 $
 # translation of kwin.po to Polish
 # translation of kwin.po to
 # SPDX-FileCopyrightText: 2011-2026 Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>
@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 03:12+0000\n"
+"POT-Creation-Date: 2026-12-14 03:11+0000\n"
 "PO-Revision-Date: 2026-11-28 11:26+0100\n"
 "Last-Translator: Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>\n"
 "Language-Team: pl\n"
@@ -3689,19 +3689,19 @@ msgstr "Okno dialogowe"
 msgid "..."
 msgstr "…"
 
-#: sm.cpp:421
+#: sm.cpp:418
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel Logout"
 msgstr "Nie wychodź"
 
-#: sm.cpp:422
+#: sm.cpp:419
 #, kde-format
 msgctxt "@action::button"
 msgid "Log Out Anyway"
 msgstr "Wyjdź mimo tego"
 
-#: sm.cpp:468
+#: sm.cpp:465
 #, kde-format
 msgid ""
 "The following applications did not close:\n"
