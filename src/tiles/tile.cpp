@@ -880,9 +880,7 @@ void Tile::remove()
 
 QList<Tile *> Tile::split(KWin::Tile::LayoutDirection newDirection)
 {
-    if (!m_children.isEmpty()) {
-        return {};
-    }
+    Q_ASSERT(m_children.isEmpty());
 
     QList<Tile *> splitTiles;
 
