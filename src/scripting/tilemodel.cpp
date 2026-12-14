@@ -192,7 +192,7 @@ void TileModel::watchTree(Tile *tile)
     watch(tile);
 
     for (const auto children = tile->childTiles(); const auto &child : children) {
-        watch(child);
+        watchTree(child);
     }
 }
 
@@ -210,7 +210,7 @@ void TileModel::unwatchTree(Tile *tile)
     unwatch(tile);
 
     for (const auto children = tile->childTiles(); const auto &child : children) {
-        unwatch(child);
+        unwatchTree(child);
     }
 }
 
