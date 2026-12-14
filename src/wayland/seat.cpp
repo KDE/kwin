@@ -164,7 +164,6 @@ void SeatInterfacePrivate::registerDataDevice(DataDeviceInterface *dataDevice)
     auto dataDeviceCleanup = [this, dataDevice] {
         dataDevices.removeOne(dataDevice);
         globalDataDevice.selections.removeOne(dataDevice);
-        drag.targets.removeOne(dataDevice);
     };
     QObject::connect(dataDevice, &QObject::destroyed, q, dataDeviceCleanup);
     QObject::connect(dataDevice, &DataDeviceInterface::selectionChanged, q, [this](DataSourceInterface *source, quint32 serial) {
@@ -493,6 +492,12 @@ void SeatInterface::setTimestamp(std::chrono::microseconds time)
     d->timestamp = std::chrono::duration_cast<std::chrono::milliseconds>(time);
 }
 
+void SeatInterface::dropTargetDestroyed()
+{
+    auto dropTarget = static_cast<AbstractDropHandler *>(sender());
+    d->drag.targets.removeOne(dropTarget);
+}
+
 void SeatInterface::setDragTarget(AbstractDropHandler *dropTarget,
                                   SurfaceInterface *surface,
                                   const QPointF &globalPosition,
@@ -515,6 +520,7 @@ void SeatInterface::setDragTarget(AbstractDropHandler *dropTarget,
         }
         if (d->drag.targets.isEmpty() && dropTarget) {
             d->drag.targets.append(dropTarget);
+            connect(dropTarget, &QObject::destroyed, this, &SeatInterface::dropTargetDestroyed, Qt::UniqueConnection);
         }
     }
 
