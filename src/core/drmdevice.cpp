@@ -100,6 +100,16 @@ std::unique_ptr<DrmDevice> DrmDevice::openWithAuthentication(const QString &path
         qCWarning(KWIN_CORE) << "Failed to fstat drm fd" << path;
         return nullptr;
     }
+    // If no other file descriptor holds DRM master on this device, for example because
+    // the session was paused again before this device got opened, the kernel makes this
+    // new file descriptor the master. It must not keep that: the session's own file
+    // descriptor could then never become master again, and the device would stay paused.
+    if (drmIsMaster(fd.get())) {
+        qCWarning(KWIN_CORE) << "Opened" << path << "as DRM master, dropping it";
+        if (drmDropMaster(fd.get()) != 0) {
+            qCWarning(KWIN_CORE) << "Failed to drop DRM master for" << path << "error:" << strerror(errno);
+        }
+    }
     if (authenticatedFd != -1) {
         drm_magic_t magic;
         if (drmGetMagic(fd.get(), &magic) < 0) {
