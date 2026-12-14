@@ -309,6 +309,12 @@ public:
      */
     qreal minHeightInPixels() const;
 
+    /*!
+     * Returns \c true if the tile should not be removed if it becomes empty; otherwise returns \c false.
+     */
+    bool isPersistent() const;
+    void setPersistent(bool persistent);
+
 Q_SIGNALS:
     void activeChanged(bool active);
     void relativeGeometryChanged();
@@ -366,6 +372,7 @@ protected:
     LayoutDirection m_layoutDirection = LayoutDirection::Horizontal;
     QuickTileMode m_quickTileMode = QuickTileFlag::Custom;
     qreal m_padding = 4.0;
+    bool m_persistent = true;
 };
 
 enum class TileInsertionPoint {

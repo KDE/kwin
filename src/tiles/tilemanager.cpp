@@ -211,17 +211,24 @@ Tile *TileManager::parseTilingJSon(const QJsonValue &val, const RectF &available
             }
         }
 
-        if (createdTile && obj.contains(QStringLiteral("tiles"))) {
-            // It's a layout
-            const auto arr = obj.value(QStringLiteral("tiles"));
-            const auto direction = obj.value(QStringLiteral("layoutDirection"));
-            // Ignore arrays with only a single item in it
-            if (arr.isArray() && arr.toArray().count() > 0) {
-                const Tile::LayoutDirection dir = strToLayoutDirection(direction.toString());
-                createdTile->setLayoutDirection(dir);
-                parseTilingJSon(arr, createdTile->relativeGeometry(), createdTile);
+        if (createdTile) {
+            if (const auto it = obj.find(QStringLiteral("persistent")); it != obj.end()) {
+                createdTile->setPersistent(it->toBool(true));
+            }
+
+            if (obj.contains(QStringLiteral("tiles"))) {
+                // It's a layout
+                const auto arr = obj.value(QStringLiteral("tiles"));
+                const auto direction = obj.value(QStringLiteral("layoutDirection"));
+                // Ignore arrays with only a single item in it
+                if (arr.isArray() && arr.toArray().count() > 0) {
+                    const Tile::LayoutDirection dir = strToLayoutDirection(direction.toString());
+                    createdTile->setLayoutDirection(dir);
+                    parseTilingJSon(arr, createdTile->relativeGeometry(), createdTile);
+                }
             }
         }
+
         return createdTile;
     } else if (val.isArray()) {
         const auto arr = val.toArray();
@@ -346,6 +353,8 @@ QJsonObject TileManager::tileToJSon(Tile *tile)
         }
         obj[QStringLiteral("tiles")] = tiles;
     }
+
+    obj[QStringLiteral("persistent")] = tile->isPersistent();
 
     return obj;
 }

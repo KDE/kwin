@@ -254,6 +254,10 @@ bool Tile::isLayout() const
 
 bool Tile::canBeRemovedOnEmpty() const
 {
+    if (m_persistent) {
+        return false;
+    }
+
     if (m_quickTileMode != QuickTileFlag::Custom) {
         return false;
     }
@@ -1187,6 +1191,16 @@ qreal Tile::minHeightInPixels() const
     return minHeight;
 }
 
+bool Tile::isPersistent() const
+{
+    return m_persistent;
+}
+
+void Tile::setPersistent(bool persistent)
+{
+    m_persistent = persistent;
+}
+
 RectF TileOperation::outline() const
 {
     return tile->windowGeometry();
@@ -1289,6 +1303,7 @@ void InsertTileOperation::apply(Window *window)
         layoutTile->arrange();
     }
 
+    insertedTile->setPersistent(false);
     insertedTile->manage(window);
 }
 
@@ -1320,12 +1335,19 @@ RectF SplitTileOperation::outline() const
 
 void SplitTileOperation::apply(Window *window)
 {
+    QList<Tile *> splitTiles;
     if (insertionPoint == TileInsertionPoint::Before) {
-        const auto splitTiles = reference->split(direction, Tile::SplitOption::MoveWindowsToSecondChild);
+        splitTiles = reference->split(direction, Tile::SplitOption::MoveWindowsToSecondChild);
         splitTiles[0]->manage(window);
     } else {
-        const auto splitTiles = reference->split(direction, Tile::SplitOption::MoveWindowsToFirstChild);
+        splitTiles = reference->split(direction, Tile::SplitOption::MoveWindowsToFirstChild);
         splitTiles[1]->manage(window);
+    }
+
+    for (Tile *tile : std::as_const(splitTiles)) {
+        if (tile != reference) {
+            tile->setPersistent(false);
+        }
     }
 }
 
