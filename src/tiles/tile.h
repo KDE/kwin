@@ -127,7 +127,6 @@ public:
     Q_ENUM(SplitOption)
 
     explicit Tile(TileManager *tiling, Tile *parentItem = nullptr);
-    ~Tile();
 
     VirtualDesktop *desktop() const;
     bool isActive() const;
@@ -172,6 +171,7 @@ public:
     bool isRoot() const;
     bool isLayout() const;
     bool canBeRemoved() const;
+    bool canBeRemovedOnEmpty() const;
 
     qreal padding() const;
     void setPadding(qreal padding);

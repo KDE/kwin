@@ -56,38 +56,6 @@ Tile::Tile(TileManager *tiling, Tile *parent)
     connect(Workspace::self(), &Workspace::windowRemoved, this, &Tile::unmanage);
 }
 
-Tile::~Tile()
-{
-    for (auto *t : std::as_const(m_children)) {
-        // Prevents access upon child tiles destruction
-        t->m_parentTile = nullptr;
-    }
-    if (m_parentTile) {
-        m_parentTile->removeChild(this);
-    }
-
-    if (m_tiling->tearingDown()) {
-        return;
-    }
-
-    // TODO: Look for alternative designs to evacuate windows from removed tiles.
-    auto windows = m_windows;
-    for (auto *w : windows) {
-        if (m_quickTileMode != QuickTileFlag::Custom) {
-            unmanage(w);
-        } else {
-            Tile *tile = nullptr;
-            if (RootTile *root = m_tiling->rootTile(m_desktop)) {
-                tile = root->pick(w->moveResizeGeometry().center());
-            }
-            unmanage(w);
-            if (tile) {
-                tile->manage(w);
-            }
-        }
-    }
-}
-
 VirtualDesktop *Tile::desktop() const
 {
     return m_desktop;
@@ -282,6 +250,15 @@ bool Tile::isLayout() const
 {
     // Items with a single child are not allowed, unless the root which is *always* layout
     return m_children.count() > 0 || !m_parentTile;
+}
+
+bool Tile::canBeRemovedOnEmpty() const
+{
+    if (m_quickTileMode != QuickTileFlag::Custom) {
+        return false;
+    }
+
+    return m_children.isEmpty() && m_windows.isEmpty();
 }
 
 bool Tile::canBeRemoved() const
@@ -740,6 +717,11 @@ bool Tile::unmanage(Window *window)
     if (window->requestedTile() == this) {
         window->requestTile(nullptr);
     }
+
+    if (canBeRemovedOnEmpty()) {
+        remove();
+    }
+
     return true;
 }
 
@@ -747,6 +729,10 @@ void Tile::forget(Window *window)
 {
     if (remove(window)) {
         window->forgetTile(this);
+
+        if (canBeRemovedOnEmpty()) {
+            remove();
+        }
     }
 }
 
@@ -870,15 +856,21 @@ void Tile::remove()
         }
     }
 
-    const auto windows = std::exchange(m_windows, {});
-    for (Window *window : windows) {
-        Tile *tile = m_tiling->rootTile(m_desktop)->pick(window->moveResizeGeometry().center());
-        if (tile) {
-            tile->manage(window);
+    visitDescendants([this](Tile *tile) {
+        const auto windows = tile->windows();
+        for (Window *window : windows) {
+            Tile *tile = m_tiling->rootTile(m_desktop)->pick(window->moveResizeGeometry().center());
+            if (tile) {
+                tile->manage(window);
+            }
         }
-    }
+    });
 
     deleteLater(); // not using "delete this" because QQmlEngine will crash
+
+    if (parentTile->canBeRemovedOnEmpty()) {
+        parentTile->remove();
+    }
 }
 
 QList<Tile *> Tile::split(LayoutDirection newDirection, SplitOption option)

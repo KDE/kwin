@@ -1685,6 +1685,21 @@ void Workspace::slotDesktopRemoved(VirtualDesktop *desktop)
         tryEvacuateWindow(window);
     }
 
+    for (auto &[output, manager] : m_tileManagers) {
+        const auto evacuateTiledWindows = [](Tile *tile) {
+            const auto windows = tile->windows();
+            for (Window *window : windows) {
+                tile->unmanage(window);
+            }
+        };
+
+        RootTile *rootTile = manager->rootTile(desktop);
+        rootTile->visitDescendants(evacuateTiledWindows);
+
+        QuickRootTile *quickRootTile = manager->quickRootTile(desktop);
+        quickRootTile->visitDescendants(evacuateTiledWindows);
+    }
+
     rearrange();
     m_focusChain->removeDesktop(desktop);
 }

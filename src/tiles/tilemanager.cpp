@@ -96,16 +96,6 @@ TileManager::TileManager(LogicalOutput *parent)
     });
 }
 
-TileManager::~TileManager()
-{
-    m_tearingDown = true;
-}
-
-bool TileManager::tearingDown() const
-{
-    return m_tearingDown;
-}
-
 LogicalOutput *TileManager::output() const
 {
     return m_output;

@@ -42,9 +42,6 @@ class KWIN_EXPORT TileManager : public QObject
 
 public:
     explicit TileManager(LogicalOutput *parent = nullptr);
-    ~TileManager() override;
-
-    bool tearingDown() const;
 
     LogicalOutput *output() const;
 
@@ -74,8 +71,6 @@ private:
 
     QHash<VirtualDesktop *, RootTile *> m_rootTiles;
     QHash<VirtualDesktop *, QuickRootTile *> m_quickRootTiles;
-
-    bool m_tearingDown = false;
 };
 
 KWIN_EXPORT QDebug operator<<(QDebug debug, const TileManager *tileManager);
