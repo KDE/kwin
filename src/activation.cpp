@@ -505,7 +505,7 @@ void Workspace::switchToOutput(LogicalOutput *output)
 bool Workspace::allowFullClientRaising(const KWin::Window *window, uint32_t time)
 {
     FocusStealingPreventionLevel level = window->rules()->checkFSP(options->focusStealingPreventionLevel());
-    if (sessionManager()->state() == SessionState::Saving && level <= FocusStealingPreventionLevel::Medium) {
+    if (x11SessionManager()->state() == SessionState::Saving && level <= FocusStealingPreventionLevel::Medium) {
         return true;
     }
     Window *ac = activeWindow();

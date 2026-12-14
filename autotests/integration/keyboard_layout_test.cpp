@@ -27,6 +27,8 @@
 #include <QDBusConnectionInterface>
 #include <QDBusMessage>
 #include <QDBusPendingCall>
+#include <QDBusReply>
+#include <QXmlStreamReader>
 
 #include <linux/input.h>
 
@@ -54,6 +56,7 @@ private Q_SLOTS:
     void init();
     void cleanup();
 
+    void testSessionDBusInterfaces();
     void testReconfigure();
     void testChangeLayoutThroughDBus();
     void testPerLayoutShortcut();
@@ -117,8 +120,8 @@ auto KeyboardLayoutTest::changeLayout(uint index)
 void KeyboardLayoutTest::callSession(const QString &method)
 {
     QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"),
-                                                      QStringLiteral("/Session"),
-                                                      QStringLiteral("org.kde.KWin.Session"),
+                                                      QStringLiteral("/X11Session"),
+                                                      QStringLiteral("org.kde.KWin.X11Session"),
                                                       method);
     msg << QLatin1StringView(); // session name
     QVERIFY(QDBusConnection::sessionBus().call(msg).type() != QDBusMessage::ErrorMessage);
@@ -157,6 +160,54 @@ void KeyboardLayoutTest::cleanup()
 {
     Test::destroyWaylandConnection();
     VirtualDesktopManager::self()->setPerOutputVirtualDesktops(false);
+}
+
+void KeyboardLayoutTest::testSessionDBusInterfaces()
+{
+    const auto methodsForInterface = [](const QString &path, const QString &interface) {
+        const auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"),
+                                                            path,
+                                                            QStringLiteral("org.freedesktop.DBus.Introspectable"),
+                                                            QStringLiteral("Introspect"));
+        const QDBusReply<QString> reply = QDBusConnection::sessionBus().call(message);
+        QStringList methods;
+        if (!reply.isValid()) {
+            return methods;
+        }
+        QXmlStreamReader xml(reply.value());
+        bool inInterface = false;
+        while (!xml.atEnd()) {
+            xml.readNext();
+            if (xml.isStartElement() && xml.name() == QLatin1StringView("interface")) {
+                inInterface = xml.attributes().value(QLatin1StringView("name")) == interface;
+            } else if (xml.isEndElement() && xml.name() == QLatin1StringView("interface")) {
+                inInterface = false;
+            } else if (inInterface && xml.isStartElement() && xml.name() == QLatin1StringView("method")) {
+                methods.append(xml.attributes().value(QLatin1StringView("name")).toString());
+            }
+        }
+        methods.sort();
+        return methods;
+    };
+
+    const QString sessionPath = QStringLiteral("/Session");
+    const QString sessionInterface = QStringLiteral("org.kde.KWin.Session");
+    const QString x11Path = QStringLiteral("/X11Session");
+    const QString x11Interface = QStringLiteral("org.kde.KWin.X11Session");
+    QCOMPARE(methodsForInterface(sessionPath, sessionInterface), QStringList({QStringLiteral("closeWaylandWindows"), QStringLiteral("quit")}));
+    QCOMPARE(methodsForInterface(x11Path, x11Interface),
+             QStringList({QStringLiteral("aboutToSaveSession"), QStringLiteral("finishSaveSession"), QStringLiteral("loadSession"), QStringLiteral("setState")}));
+    QVERIFY(methodsForInterface(sessionPath, x11Interface).isEmpty());
+    QVERIFY(methodsForInterface(x11Path, sessionInterface).isEmpty());
+
+    auto setState = [&](uint state) {
+        auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), x11Path, x11Interface, QStringLiteral("setState"));
+        message << state;
+        return QDBusConnection::sessionBus().call(message);
+    };
+    QCOMPARE(setState(1).type(), QDBusMessage::ReplyMessage);
+    QCOMPARE(setState(0).type(), QDBusMessage::ReplyMessage);
+    QCOMPARE(setState(99).type(), QDBusMessage::ErrorMessage);
 }
 
 void KeyboardLayoutTest::testReconfigure()

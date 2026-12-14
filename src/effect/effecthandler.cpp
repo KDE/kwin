@@ -40,11 +40,11 @@
 #include "scene/workspacescene.h"
 #include "screenedge.h"
 #include "scripting/scripting.h"
-#include "sm.h"
 #include "virtualdesktops.h"
 #include "wayland_server.h"
 #include "window_property_notify_x11_filter.h"
 #include "workspace.h"
+#include "x11sessionmanagement.h"
 #if KWIN_BUILD_X11
 #include "x11window.h"
 #endif
@@ -166,7 +166,7 @@ EffectsHandler::EffectsHandler(Compositor *compositor, WorkspaceScene *scene)
     connect(ws, &Workspace::startupAdded, this, &EffectsHandler::startupAdded);
     connect(ws, &Workspace::startupRemoved, this, &EffectsHandler::startupRemoved);
     connect(ws, &Workspace::startupChanged, this, &EffectsHandler::startupChanged);
-    connect(ws->sessionManager(), &SessionManager::stateChanged, this, &KWin::EffectsHandler::sessionStateChanged);
+    connect(ws->x11SessionManager(), &X11SessionManager::stateChanged, this, &KWin::EffectsHandler::sessionStateChanged);
     connect(vds, &VirtualDesktopManager::layoutChanged, this, [this](int width, int height) {
         Q_EMIT desktopGridSizeChanged(QSize(width, height));
         Q_EMIT desktopGridWidthChanged(width);
@@ -1492,7 +1492,7 @@ Effect *EffectsHandler::findEffect(const QString &name) const
 
 SessionState EffectsHandler::sessionState() const
 {
-    return Workspace::self()->sessionManager()->state();
+    return Workspace::self()->x11SessionManager()->state();
 }
 
 QList<LogicalOutput *> EffectsHandler::screens() const

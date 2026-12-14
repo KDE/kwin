@@ -32,7 +32,6 @@
 #include "pointer_input.h"
 #include "scene/workspacescene.h"
 #include "screenedge.h"
-#include "sm.h"
 #include "tabletmodemanager.h"
 #include "utils/envvar.h"
 #include "wayland/surface.h"

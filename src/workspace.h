@@ -15,10 +15,10 @@
 
 // kwin
 #include "options.h"
-#include "sm.h"
 #include "utils/common.h"
 #include "utils/filedescriptor.h"
 #include "utils/serial.h"
+#include "x11sessionmanagement.h"
 // KF
 #include <netwm_def.h>
 // Qt
@@ -215,7 +215,7 @@ public:
         return m_windows;
     }
 
-    SessionManager *sessionManager() const;
+    X11SessionManager *x11SessionManager() const;
 
     /**
      * @returns the TileManager associated to a given output
@@ -735,7 +735,7 @@ private:
 
     std::unique_ptr<KillWindow> m_windowKiller;
 
-    SessionManager *m_sessionManager;
+    X11SessionManager *m_x11SessionManager;
     std::unique_ptr<FocusChain> m_focusChain;
     std::unique_ptr<ApplicationMenu> m_applicationMenu;
     std::unique_ptr<Decoration::DecorationBridge> m_decorationBridge;
@@ -836,9 +836,9 @@ inline bool Workspace::wasUserInteraction() const
     return was_user_interaction;
 }
 
-inline SessionManager *Workspace::sessionManager() const
+inline X11SessionManager *Workspace::x11SessionManager() const
 {
-    return m_sessionManager;
+    return m_x11SessionManager;
 }
 
 inline bool Workspace::showingDesktop() const

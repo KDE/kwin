@@ -452,7 +452,7 @@ bool X11Window::manage(xcb_window_t w, bool isMapped)
     // Make sure that the input window is created before we update the stacking order
     updateLayer();
 
-    std::optional<SessionInfo> session = workspace()->sessionManager()->takeSessionInfo(this);
+    std::optional<SessionInfo> session = workspace()->x11SessionManager()->takeSessionInfo(this);
     if (session) {
         init_minimize = session->minimized;
         m_decorationPolicy = session->decorationPolicy;
@@ -734,7 +734,7 @@ bool X11Window::manage(xcb_window_t w, bool isMapped)
         }
     }
     // If a dialog is shown for minimized window, minimize it too
-    if (!init_minimize && isTransient() && mainWindows().count() > 0 && workspace()->sessionManager()->state() != SessionState::Saving) {
+    if (!init_minimize && isTransient() && mainWindows().count() > 0 && workspace()->x11SessionManager()->state() != SessionState::Saving) {
         bool visible_parent = false;
         // Use allMainWindows(), to include also main clients of group transients
         // that have been optimized out in X11Window::checkGroupTransients()
@@ -830,7 +830,7 @@ bool X11Window::manage(xcb_window_t w, bool isMapped)
             allow = allowWindowActivationOnMap(userTime());
         }
 
-        const bool isSessionSaving = workspace()->sessionManager()->state() == SessionState::Saving;
+        const bool isSessionSaving = workspace()->x11SessionManager()->state() == SessionState::Saving;
 
         // If session saving, force showing new windows (i.e. "save file?" dialogs etc.)
         // also force if activation is allowed
@@ -4185,7 +4185,7 @@ bool X11Window::allowWindowActivation(xcb_timestamp_t time)
         time = window->userTime();
     }
     const FocusStealingPreventionLevel level = window->rules()->checkFSP(options->focusStealingPreventionLevel());
-    if (workspace()->sessionManager()->state() == SessionState::Saving && level <= FocusStealingPreventionLevel::Medium) { // <= normal
+    if (workspace()->x11SessionManager()->state() == SessionState::Saving && level <= FocusStealingPreventionLevel::Medium) { // <= normal
         return true;
     }
     Window *ac = workspace()->activeWindow();

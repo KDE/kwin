@@ -77,14 +77,14 @@ const QString GlobalPolicy::defaultLayoutEntryKey() const
 GlobalPolicy::GlobalPolicy(Xkb *xkb, KeyboardLayout *_layout, const KConfigGroup &config)
     : Policy(xkb, _layout, config)
 {
-    connect(workspace()->sessionManager(), &SessionManager::prepareSessionSaveRequested, this, [this, xkb](const QString &name) {
+    connect(workspace()->x11SessionManager(), &X11SessionManager::prepareSessionSaveRequested, this, [this, xkb](const QString &name) {
         clearLayouts();
         if (const uint layout = xkb->currentLayout()) {
             m_config.writeEntry(defaultLayoutEntryKey(), layout);
         }
     });
 
-    connect(workspace()->sessionManager(), &SessionManager::loadSessionRequested, this, [this, xkb](const QString &name) {
+    connect(workspace()->x11SessionManager(), &X11SessionManager::loadSessionRequested, this, [this, xkb](const QString &name) {
         if (xkb->numberOfLayouts() > 1) {
             setLayout(m_config.readEntry(defaultLayoutEntryKey(), 0));
         }
@@ -100,7 +100,7 @@ VirtualDesktopPolicy::VirtualDesktopPolicy(Xkb *xkb, KeyboardLayout *layout, con
             this, &VirtualDesktopPolicy::desktopChanged);
     connect(workspace(), &Workspace::activeOutputChanged, this, &VirtualDesktopPolicy::desktopChanged);
 
-    connect(workspace()->sessionManager(), &SessionManager::prepareSessionSaveRequested, this, [this](const QString &name) {
+    connect(workspace()->x11SessionManager(), &X11SessionManager::prepareSessionSaveRequested, this, [this](const QString &name) {
         clearLayouts();
 
         for (auto i = m_layouts.constBegin(); i != m_layouts.constEnd(); ++i) {
@@ -110,7 +110,7 @@ VirtualDesktopPolicy::VirtualDesktopPolicy(Xkb *xkb, KeyboardLayout *layout, con
         }
     });
 
-    connect(workspace()->sessionManager(), &SessionManager::loadSessionRequested, this, [this, xkb](const QString &name) {
+    connect(workspace()->x11SessionManager(), &X11SessionManager::loadSessionRequested, this, [this, xkb](const QString &name) {
         if (xkb->numberOfLayouts() > 1) {
             const auto &desktops = VirtualDesktopManager::self()->desktops();
             for (KWin::VirtualDesktop *const desktop : desktops) {
@@ -233,7 +233,7 @@ ApplicationPolicy::ApplicationPolicy(KWin::Xkb *xkb, KWin::KeyboardLayout *layou
 {
     connect(workspace(), &Workspace::windowActivated, this, &ApplicationPolicy::windowActivated);
 
-    connect(workspace()->sessionManager(), &SessionManager::prepareSessionSaveRequested, this, [this](const QString &name) {
+    connect(workspace()->x11SessionManager(), &X11SessionManager::prepareSessionSaveRequested, this, [this](const QString &name) {
         clearLayouts();
 
         // applications that have no window open; an open window of the same application overrides this below
@@ -252,7 +252,7 @@ ApplicationPolicy::ApplicationPolicy(KWin::Xkb *xkb, KWin::KeyboardLayout *layou
         }
     });
 
-    connect(workspace()->sessionManager(), &SessionManager::loadSessionRequested, this, [this, xkb](const QString &name) {
+    connect(workspace()->x11SessionManager(), &X11SessionManager::loadSessionRequested, this, [this, xkb](const QString &name) {
         if (xkb->numberOfLayouts() > 1) {
             const QString keyPrefix = defaultLayoutEntryKey();
             const QStringList keyList = m_config.keyList().filter(keyPrefix);
