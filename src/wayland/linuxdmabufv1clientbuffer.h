@@ -55,7 +55,7 @@ public:
     void sendTranches();
 
 private:
-    static QList<Tranche> createScanoutTranches(const QList<Tranche> &tranches, dev_t mainDevice, DrmDevice *scanoutDevice, const FormatModifierMap &formats);
+    static QList<Tranche> createScanoutTranches(const QList<Tranche> &tranches, DrmDevice *scanoutDevice, const FormatModifierMap &formats);
 
     friend class LinuxDmaBufV1ClientBufferIntegrationPrivate;
     friend class LinuxDmaBufV1FeedbackPrivate;

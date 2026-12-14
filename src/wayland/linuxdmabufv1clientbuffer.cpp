@@ -498,8 +498,7 @@ LinuxDmaBufV1Feedback::~LinuxDmaBufV1Feedback() = default;
 void LinuxDmaBufV1Feedback::setScanoutTranches(DrmDevice *scanoutDevice, const FormatModifierMap &formats)
 {
     Q_ASSERT(d->m_client);
-    const dev_t mainDevice = d->m_bufferintegration->q->mainDevice(d->m_client).value();
-    setScanoutTranches(createScanoutTranches(d->m_bufferintegration->defaultTranches, mainDevice, scanoutDevice, formats));
+    setScanoutTranches(createScanoutTranches(d->m_bufferintegration->defaultTranches, scanoutDevice, formats));
 }
 
 void LinuxDmaBufV1Feedback::setScanoutTranches(const QList<Tranche> &tranches)
@@ -518,8 +517,7 @@ void LinuxDmaBufV1Feedback::sendTranches()
     }
 }
 
-QList<LinuxDmaBufV1Feedback::Tranche> LinuxDmaBufV1Feedback::createScanoutTranches(const QList<Tranche> &tranches,
-                                                                                   dev_t mainDevice, DrmDevice *scanoutDevice,
+QList<LinuxDmaBufV1Feedback::Tranche> LinuxDmaBufV1Feedback::createScanoutTranches(const QList<Tranche> &tranches, DrmDevice *scanoutDevice,
                                                                                    const FormatModifierMap &formats)
 {
     QList<LinuxDmaBufV1Feedback::Tranche> ret;
@@ -540,7 +538,13 @@ QList<LinuxDmaBufV1Feedback::Tranche> LinuxDmaBufV1Feedback::createScanoutTranch
         }
         if (!scanoutTranche.formatTable.isEmpty()) {
             scanoutTranche.device = scanoutDevice->deviceId();
-            scanoutTranche.flags = LinuxDmaBufV1Feedback::TrancheFlag::Scanout;
+            scanoutTranche.flags = TrancheFlag::Scanout;
+            const auto renderDevice = GpuManager::self()->findDevice(tranche.device);
+            const bool sameGpu = tranche.device == scanoutTranche.device
+                || (renderDevice && renderDevice->drmDevice() && scanoutDevice->equals(renderDevice->drmDevice()));
+            if (sameGpu && tranche.flags.testFlag(TrancheFlag::Sampling)) {
+                scanoutTranche.flags |= TrancheFlag::Sampling;
+            }
             ret.push_back(scanoutTranche);
         }
     }
@@ -591,8 +595,7 @@ void LinuxDmaBufV1FeedbackPrivate::send(Resource *resource)
         if (tranche.flags & LinuxDmaBufV1Feedback::TrancheFlag::Scanout) {
             flags |= tranche_flags_scanout;
         }
-        if (resource->version() >= ZWP_LINUX_BUFFER_PARAMS_V1_SET_SAMPLING_DEVICE_SINCE_VERSION
-            && (tranche.flags & LinuxDmaBufV1Feedback::TrancheFlag::Sampling)) {
+        if (supportsSamplingFlag && (tranche.flags & LinuxDmaBufV1Feedback::TrancheFlag::Sampling)) {
             flags |= tranche_flags_sampling;
         }
         send_tranche_flags(resource->handle, flags);
