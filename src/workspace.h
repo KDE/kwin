@@ -331,6 +331,8 @@ public:
     QList<LogicalOutput *> outputs() const;
     LogicalOutput *outputAt(const QPointF &pos) const;
 
+    QList<BackendOutput *> backendOutputs() const;
+
     /**
      * Set "Show Desktop" status
      *
@@ -669,6 +671,8 @@ private:
     LogicalOutput *m_activeOutput = nullptr;
     QList<LogicalOutput *> m_outputOrder;
 
+    QList<BackendOutput *> m_backendOutputs;
+
     Window *m_activeWindow;
     Window *m_moveResizeWindow;
 
@@ -769,7 +773,6 @@ private:
 
     DpmsState m_dpms = DpmsState::On;
     QList<QString> m_recentlyRemovedDpmsOffOutputs;
-    QList<QString> m_previousBackendOutputs;
     QTimer m_dpmsTimer;
     std::shared_ptr<FileDescriptor> m_sleepInhibitor;
     bool m_sleepPending = false;

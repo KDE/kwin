@@ -1381,13 +1381,45 @@ LogicalOutput *Workspace::findOutput(const BackendOutput *backendOutput) const
     return it == m_outputs.end() ? nullptr : *it;
 }
 
+static const int s_dpmsTimeout = environmentVariableIntValue("KWIN_DPMS_WORKAROUND_TIMEOUT").value_or(2000);
+
 void Workspace::slotOutputBackendOutputsQueried()
 {
+    const auto availableOutputs = kwinApp()->outputBackend()->outputs();
+    const auto availableSet = availableOutputs | std::ranges::to<QSet>();
+    const auto oldSet = m_backendOutputs | std::ranges::to<QSet>();
+
+    m_backendOutputs = availableOutputs;
+
     updateOutputConfiguration();
     updateOutputs();
-}
 
-static const int s_dpmsTimeout = environmentVariableIntValue("KWIN_DPMS_WORKAROUND_TIMEOUT").value_or(2000);
+    const auto addedBackendOutputs = availableSet - oldSet;
+    for (BackendOutput *output : addedBackendOutputs) {
+        output->ref();
+    }
+
+    const auto removedBackendOutputs = oldSet - availableSet;
+    for (BackendOutput *output : removedBackendOutputs) {
+        if (m_dpms == Workspace::DpmsState::Off) {
+            const auto uuid = output->uuid();
+            m_recentlyRemovedDpmsOffOutputs.push_back(uuid);
+            QTimer::singleShot(s_dpmsTimeout, [this, uuid]() {
+                m_recentlyRemovedDpmsOffOutputs.removeOne(uuid);
+            });
+        }
+        output->unref();
+    }
+
+    // if a new output was added, turn all displays on
+    const bool wakeUp = std::ranges::any_of(addedBackendOutputs, [this](BackendOutput *output) {
+        return !output->isNonDesktop()
+            && !m_recentlyRemovedDpmsOffOutputs.contains(output->uuid());
+    });
+    if (wakeUp) {
+        requestDpmsState(DpmsState::On);
+    }
+}
 
 static QString generateDescription(BackendOutput *output, const QList<BackendOutput *> &relevantOutputs)
 {
@@ -1432,33 +1464,32 @@ void Workspace::updateOutputs()
         }
     }
 
-    const auto availableOutputs = kwinApp()->outputBackend()->outputs();
     const auto oldLogicalOutputs = m_outputs;
-    QList<BackendOutput *> newBackendOutputs;
+    QList<BackendOutput *> newRelevantBackendOutputs;
 
-    for (BackendOutput *output : availableOutputs) {
+    for (BackendOutput *output : m_backendOutputs) {
         output->setAutoRotateAvailable(m_orientationSensor->isAvailable());
         output->setAutoBrightnessAvailable(m_lightSensor->isAvailable());
         if (!wantsToManage(output)) {
             continue;
         }
-        const auto replicationSource = std::ranges::find_if(availableOutputs, [output](BackendOutput *other) {
+        const auto replicationSource = std::ranges::find_if(m_backendOutputs, [output](BackendOutput *other) {
             return other->uuid() == output->replicationSource();
         });
-        if (replicationSource != availableOutputs.end() && (*replicationSource)->isEnabled()) {
+        if (replicationSource != m_backendOutputs.end() && (*replicationSource)->isEnabled()) {
             continue;
         }
-        newBackendOutputs.append(output);
+        newRelevantBackendOutputs.append(output);
     }
 
     // The workspace requires at least one output connected.
-    if (newBackendOutputs.isEmpty()) {
+    if (newRelevantBackendOutputs.isEmpty()) {
         if (!m_placeholderOutput) {
             m_placeholderOutput = new PlaceholderOutput(QSize(1920, 1080), 1);
             m_placeholderFilter = std::make_unique<PlaceholderInputEventFilter>();
             input()->installInputEventFilter(m_placeholderFilter.get());
         }
-        newBackendOutputs.append(m_placeholderOutput);
+        newRelevantBackendOutputs.append(m_placeholderOutput);
     } else {
         if (m_placeholderOutput) {
             m_placeholderOutput->unref();
@@ -1473,11 +1504,11 @@ void Workspace::updateOutputs()
     // we need to normalize output positions, as some applications
     // make assumptions about output positions starting at 0,0
     QPoint topLeftMostCoordinates = QPoint(std::numeric_limits<int>::max(), std::numeric_limits<int>::max());
-    for (BackendOutput *output : newBackendOutputs) {
+    for (BackendOutput *output : newRelevantBackendOutputs) {
         topLeftMostCoordinates.setX(std::min(topLeftMostCoordinates.x(), output->position().x()));
         topLeftMostCoordinates.setY(std::min(topLeftMostCoordinates.y(), output->position().y()));
     }
-    for (BackendOutput *output : newBackendOutputs) {
+    for (BackendOutput *output : newRelevantBackendOutputs) {
         const auto existing = std::ranges::find_if(oldLogicalOutputs, [output](LogicalOutput *logical) {
             return output == logical->backendOutput();
         });
@@ -1489,7 +1520,7 @@ void Workspace::updateOutputs()
         // update geometry
         m_outputs.back()->setData(output->position() - topLeftMostCoordinates, output->modeSize(),
                                   output->refreshRate(), output->transform(), output->scale(),
-                                  generateDescription(output, newBackendOutputs));
+                                  generateDescription(output, newRelevantBackendOutputs));
         if (existing != oldLogicalOutputs.end()) {
             Q_EMIT m_outputs.back()->changed();
         }
@@ -1572,30 +1603,6 @@ void Workspace::updateOutputs()
         output->backendOutput()->unref();
         output->unref();
     }
-
-    // if a new output was added, turn all displays on
-    const bool wakeUp = std::ranges::any_of(availableOutputs, [this](BackendOutput *output) {
-        return !output->isPlaceholder()
-            && !output->isNonDesktop()
-            && !m_previousBackendOutputs.contains(output->uuid())
-            && !m_recentlyRemovedDpmsOffOutputs.contains(output->uuid());
-    });
-    if (wakeUp) {
-        requestDpmsState(DpmsState::On);
-    }
-
-    if (m_dpms == Workspace::DpmsState::Off) {
-        auto removedOutputs = m_previousBackendOutputs | std::views::filter([&availableOutputs](const QString &uuid) {
-            return !std::ranges::contains(availableOutputs, uuid, &BackendOutput::uuid);
-        });
-        for (const QString &uuid : removedOutputs) {
-            m_recentlyRemovedDpmsOffOutputs.push_back(uuid);
-            QTimer::singleShot(s_dpmsTimeout, [this, uuid]() {
-                m_recentlyRemovedDpmsOffOutputs.removeOne(uuid);
-            });
-        }
-    }
-    m_previousBackendOutputs = availableOutputs | std::views::transform(&BackendOutput::uuid) | std::ranges::to<QList>();
 }
 
 void Workspace::assignBrightnessDevices(OutputConfiguration &outputConfig)
@@ -3273,6 +3280,11 @@ OutputConfigurationStore *Workspace::outputConfigureStore() const
 Scripting *Workspace::scripting() const
 {
     return m_scripting.get();
+}
+
+QList<BackendOutput *> Workspace::backendOutputs() const
+{
+    return m_backendOutputs;
 }
 
 } // namespace
