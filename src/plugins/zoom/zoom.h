@@ -92,8 +92,8 @@ private:
         std::unique_ptr<SceneView> view;
     };
 
-    void moveZoom(int x, int y);
-    bool screenExistsAt(const QPoint &point) const;
+    void moveZoom(double x, double y);
+    bool screenExistsAt(const QPointF &point) const;
     void realtimeZoom(double delta);
     bool updateZoomParameters(SceneView *view);
 
@@ -108,12 +108,12 @@ private:
     double m_prevZoom = 1.0;
     double m_zoomFactor = 1.25;
     MouseTrackingType m_mouseTracking = MouseTrackingProportional;
-    QPoint m_cursorPoint;
-    QPoint m_prevPoint;
+    QPointF m_cursorPoint;
+    QPointF m_prevPoint;
     QTime m_lastMouseEvent;
     QTimeLine m_timeline;
-    int m_xMove = 0;
-    int m_yMove = 0;
+    double m_xMove = 0.0;
+    double m_yMove = 0.0;
     QPointF m_translation;
     double m_moveFactor = 20.0;
     AnimationClock m_clock;
@@ -132,7 +132,7 @@ private:
     bool m_zoomAllScreens = true;
 
     std::unique_ptr<TextCaretTracker> m_textCaretTracker;
-    std::optional<QPoint> m_focusPoint = std::nullopt;
+    std::optional<QPointF> m_focusPoint = std::nullopt;
     QTime m_lastFocusEvent;
     int m_focusDelay = 350; // in milliseconds
 };

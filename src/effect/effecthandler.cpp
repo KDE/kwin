@@ -1519,7 +1519,7 @@ QList<LogicalOutput *> EffectsHandler::screens() const
     return Workspace::self()->outputs();
 }
 
-LogicalOutput *EffectsHandler::screenAt(const QPoint &point) const
+LogicalOutput *EffectsHandler::screenAt(const QPointF &point) const
 {
     return Workspace::self()->outputAt(point);
 }

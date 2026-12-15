@@ -225,9 +225,9 @@ bool ZoomEffect::updateZoomParameters(SceneView *view)
         m_focusPoint.reset();
     }
 
-    const QSize screenSize = effects->virtualScreenSize();
+    const QSizeF screenSize = effects->virtualScreenSize();
 
-    QPoint trackPoint = m_cursorPoint;
+    QPointF trackPoint = m_cursorPoint;
 
     // use the focusPoint if focus tracking is enabled
     if (m_focusPoint) {
@@ -278,30 +278,30 @@ bool ZoomEffect::updateZoomParameters(SceneView *view)
     case MouseTrackingPush: {
         if (m_zoom != m_prevZoom && m_zoom > 1.0) {
             // zoom towards the pointer by keeping it at the same place on the screen
-            const QPoint anchor = trackPoint + (m_prevPoint - trackPoint) * ((m_prevZoom - 1.0) / (m_zoom - 1.0));
-            m_prevPoint.setX(std::clamp(anchor.x(), 0, screenSize.width()));
-            m_prevPoint.setY(std::clamp(anchor.y(), 0, screenSize.height()));
+            const QPointF anchor = trackPoint + (m_prevPoint - trackPoint) * ((m_prevZoom - 1.0) / (m_zoom - 1.0));
+            m_prevPoint.setX(std::clamp(anchor.x(), 0.0, screenSize.width()));
+            m_prevPoint.setY(std::clamp(anchor.y(), 0.0, screenSize.height()));
         }
         m_prevZoom = m_zoom;
 
         // touching an edge of the screen moves the zoom-area in that direction.
-        const int x = trackPoint.x() * m_zoom - m_prevPoint.x() * (m_zoom - 1.0);
-        const int y = trackPoint.y() * m_zoom - m_prevPoint.y() * (m_zoom - 1.0);
-        const int threshold = 4;
-        const RectF currScreen = m_zoomAllScreens ? effects->screenAt(QPoint(x, y))->geometry() : effects->screenAt(trackPoint)->geometry();
+        const double x = trackPoint.x() * m_zoom - m_prevPoint.x() * (m_zoom - 1.0);
+        const double y = trackPoint.y() * m_zoom - m_prevPoint.y() * (m_zoom - 1.0);
+        const double threshold = 4;
+        const RectF currScreen = m_zoomAllScreens ? effects->screenAt(QPointF(x, y))->geometry() : effects->screenAt(trackPoint)->geometry();
 
         // bounds of the screen the cursor's on
-        const int screenTop = currScreen.top();
-        const int screenLeft = currScreen.left();
-        const int screenRight = currScreen.right();
-        const int screenBottom = currScreen.bottom();
+        const double screenTop = currScreen.top();
+        const double screenLeft = currScreen.left();
+        const double screenRight = currScreen.right();
+        const double screenBottom = currScreen.bottom();
 
         // figure out whether we have adjacent displays in all 4 directions
         // We pan within the screen in directions where there are no adjacent screens.
-        const bool adjacentLeft = m_zoomAllScreens && screenExistsAt(QPoint(screenLeft - 1, y));
-        const bool adjacentRight = m_zoomAllScreens && screenExistsAt(QPoint(screenRight + 1, y));
-        const bool adjacentTop = m_zoomAllScreens && screenExistsAt(QPoint(x, screenTop - 1));
-        const bool adjacentBottom = m_zoomAllScreens && screenExistsAt(QPoint(x, screenBottom + 1));
+        const bool adjacentLeft = m_zoomAllScreens && screenExistsAt(QPointF(screenLeft - 1, y));
+        const bool adjacentRight = m_zoomAllScreens && screenExistsAt(QPointF(screenRight + 1, y));
+        const bool adjacentTop = m_zoomAllScreens && screenExistsAt(QPointF(x, screenTop - 1));
+        const bool adjacentBottom = m_zoomAllScreens && screenExistsAt(QPointF(x, screenBottom + 1));
 
         m_xMove = m_yMove = 0;
         if (x < screenLeft + threshold && !adjacentLeft) {
@@ -314,10 +314,10 @@ bool ZoomEffect::updateZoomParameters(SceneView *view)
         } else if (y > screenBottom - threshold && !adjacentBottom) {
             m_yMove = (y + threshold - screenBottom) / m_zoom;
         }
-        if (m_xMove) {
+        if (m_xMove != 0.0) {
             m_prevPoint.setX(m_prevPoint.x() + m_xMove);
         }
-        if (m_yMove) {
+        if (m_yMove != 0.0) {
             m_prevPoint.setY(m_prevPoint.y() + m_yMove);
         }
         m_translation = -m_prevPoint * (m_zoom - 1.0);
@@ -516,7 +516,7 @@ void ZoomEffect::zoomTo(double to)
     } else {
         setTargetZoom(to);
     }
-    m_cursorPoint = effects->cursorPos().toPoint();
+    m_cursorPoint = effects->cursorPos();
     if (m_mouseTracking == MouseTrackingDisabled) {
         m_prevPoint = m_cursorPoint;
     }
@@ -530,7 +530,7 @@ void ZoomEffect::zoomOut()
         setTargetZoom(1);
     }
     if (m_mouseTracking == MouseTrackingDisabled) {
-        m_prevPoint = effects->cursorPos().toPoint();
+        m_prevPoint = effects->cursorPos();
     }
 }
 
@@ -542,20 +542,20 @@ void ZoomEffect::actualSize()
 
 void ZoomEffect::timelineFrameChanged(int /* frame */)
 {
-    const QSize screenSize = effects->virtualScreenSize();
-    m_prevPoint.setX(std::max(0, std::min(screenSize.width(), m_prevPoint.x() + m_xMove)));
-    m_prevPoint.setY(std::max(0, std::min(screenSize.height(), m_prevPoint.y() + m_yMove)));
+    const QSizeF screenSize = effects->virtualScreenSize();
+    m_prevPoint.setX(std::max(0.0, std::min(screenSize.width(), m_prevPoint.x() + m_xMove)));
+    m_prevPoint.setY(std::max(0.0, std::min(screenSize.height(), m_prevPoint.y() + m_yMove)));
     m_cursorPoint = m_prevPoint;
     effects->scheduleFrame();
 }
 
-void ZoomEffect::moveZoom(int x, int y)
+void ZoomEffect::moveZoom(double x, double y)
 {
     if (m_timeline.state() == QTimeLine::Running) {
         m_timeline.stop();
     }
 
-    const QSize screenSize = effects->virtualScreenSize();
+    const QSizeF screenSize = effects->virtualScreenSize();
     if (x < 0) {
         m_xMove = -std::max(1.0, screenSize.width() / m_zoom / m_moveFactor);
     } else if (x > 0) {
@@ -601,7 +601,7 @@ void ZoomEffect::slotMouseChanged(const QPointF &pos, const QPointF &old)
         return;
     }
     if (pos != old) {
-        m_cursorPoint = pos.toPoint();
+        m_cursorPoint = pos;
         m_lastMouseEvent = QTime::currentTime();
     }
 }
@@ -611,7 +611,7 @@ void ZoomEffect::moveFocus(const QPointF &point)
     if (m_zoom == 1.0) {
         return;
     }
-    m_focusPoint = point.toPoint();
+    m_focusPoint = point;
     m_lastFocusEvent = QTime::currentTime();
     effects->addRepaintFull();
 }
@@ -657,10 +657,10 @@ void ZoomEffect::saveInitialZoom()
     ZoomConfig::self()->save();
 }
 
-bool ZoomEffect::screenExistsAt(const QPoint &point) const
+bool ZoomEffect::screenExistsAt(const QPointF &point) const
 {
     const LogicalOutput *output = effects->screenAt(point);
-    return output && output->geometry().contains(point);
+    return output && output->geometryF().contains(point);
 }
 
 void ZoomEffect::setTargetZoom(double value)
@@ -677,7 +677,7 @@ void ZoomEffect::setTargetZoom(double value)
         }
 
         connect(effects, &EffectsHandler::mouseChanged, this, &ZoomEffect::slotMouseChanged);
-        m_cursorPoint = effects->cursorPos().toPoint();
+        m_cursorPoint = effects->cursorPos();
         if (m_zoom == 1.0) {
             // start at the pointer rather than where the previous zoom ended
             m_prevPoint = m_cursorPoint;
