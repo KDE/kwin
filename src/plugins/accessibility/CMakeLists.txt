@@ -22,4 +22,5 @@ target_link_libraries(accessibility PRIVATE
         kwin
 
         KF6::ConfigGui
+        KF6::I18n
 )

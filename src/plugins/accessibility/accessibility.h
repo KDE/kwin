@@ -22,10 +22,10 @@ class AccessibilityEffect;
 class AccessiblePluginInterface : public QAccessibleInterface
 {
 public:
-    AccessiblePluginInterface(AccessibilityEffect* effect);
+    AccessiblePluginInterface(AccessibilityEffect* effect, KWin::LogicalOutput* output);
 
 public:
-    // check for valid pointers
+    void announce(const QString& message, const QAccessible::AnnouncementPoliteness& politeness);
     bool isValid() const override;
     QObject *object() const override;
     QWindow *window() const override;
@@ -41,6 +41,7 @@ public:
     QAccessible::State state() const override;
 
 private:
+    KWin::LogicalOutput* m_output;
     AccessibilityEffect* m_effect;
     QAccessible::State m_state;
 };
@@ -63,10 +64,12 @@ public:
     bool announceVirtualDesktopChanges() const;
 
 private Q_SLOTS:
+    void outputAdded(KWin::LogicalOutput* output);
+    void outputRemoved(KWin::LogicalOutput* output);
     void desktopChanged(KWin::VirtualDesktop *old, KWin::VirtualDesktop *current, KWin::EffectWindow *with, KWin::LogicalOutput *output);
 
 private:
-    AccessiblePluginInterface* m_accessibleInterface;
+    QMap<QString, AccessiblePluginInterface*> m_outputs;
     bool m_announceVirtualDesktopChanges;
 };
 

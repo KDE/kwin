@@ -11,19 +11,30 @@
 #include <QAccessible>
 #include <QAccessibleInterface>
 #include <QAccessibleEvent>
+#include <KLocalizedString>
 
 #include "virtualdesktops.h"
 #include "effect/effecthandler.h"
 #include "accessibilityconfig.h"
 #include "accessibility.h"
 
+#include "workspace.h"
+
 namespace KWin
 {
 
-AccessiblePluginInterface::AccessiblePluginInterface(AccessibilityEffect* effect)
-    : m_effect(effect)
+AccessiblePluginInterface::AccessiblePluginInterface(AccessibilityEffect* effect, KWin::LogicalOutput* output)
+    : m_output(output),
+      m_effect(effect)
 {
 
+}
+
+void AccessiblePluginInterface::announce(const QString& message, const QAccessible::AnnouncementPoliteness& politeness)
+{
+    auto announcement = new QAccessibleAnnouncementEvent(this, message);
+    announcement->setPoliteness(politeness);
+    QAccessible::updateAccessibility(announcement);
 }
 
 bool AccessiblePluginInterface::isValid() const
@@ -77,7 +88,7 @@ void AccessiblePluginInterface::setText(QAccessible::Text t, const QString &text
 
 QRect AccessiblePluginInterface::rect() const
 {
-    return QRect(0, 0, 3840, 2160);
+    return m_output->geometry();
 }
 
 QAccessible::Role AccessiblePluginInterface::role() const
@@ -93,12 +104,16 @@ QAccessible::State AccessiblePluginInterface::state() const
 
 AccessibilityEffect::AccessibilityEffect()
 {
-    m_accessibleInterface = new AccessiblePluginInterface(this);
-
     AccessibilityConfig::instance(effects->config());
     reconfigure(ReconfigureAll);
 
     connect(effects, &EffectsHandler::desktopChanged, this, &AccessibilityEffect::desktopChanged);
+    connect(Workspace::self(), &Workspace::outputAdded, this, &AccessibilityEffect::outputAdded);
+    connect(Workspace::self(), &Workspace::outputRemoved, this, &AccessibilityEffect::outputRemoved);
+    
+    for (LogicalOutput* output : Workspace::self()->outputs()) {
+        this->outputAdded(output);
+    }
 }
 
 AccessibilityEffect::~AccessibilityEffect()
@@ -112,15 +127,30 @@ void AccessibilityEffect::reconfigure(ReconfigureFlags flags)
     Effect::reconfigure(flags);
 }
 
+void AccessibilityEffect::outputAdded(KWin::LogicalOutput* output)
+{
+    auto outputInterface = new AccessiblePluginInterface(this, output);
+    m_outputs[output->uuid()] = outputInterface;
+}
+
+void AccessibilityEffect::outputRemoved(KWin::LogicalOutput* output)
+{
+    m_outputs.remove(output->uuid());
+}
+
+
 void AccessibilityEffect::desktopChanged(KWin::VirtualDesktop *old, KWin::VirtualDesktop *current, KWin::EffectWindow *with, KWin::LogicalOutput *output)
 {
     if (!m_announceVirtualDesktopChanges || !QAccessible::isActive()) {
         return;
     }
 
-    QAccessibleAnnouncementEvent* e = new QAccessibleAnnouncementEvent(m_accessibleInterface, "Switched to new desktop");
-    e->setPoliteness(QAccessible::AnnouncementPoliteness::Assertive);
-    QAccessible::updateAccessibility(e);
+    auto outputInterface = this->m_outputs.find(output->uuid());
+    if (outputInterface == this->m_outputs.end()) {
+        return;
+    }
+
+    outputInterface.value()->announce(i18nc("@info Read by screen reader when switching between virtual desktops, %1 is the name of the new virtual desktop", "Switched to %1", current->name()), QAccessible::AnnouncementPoliteness::Assertive);
 }
 
 bool AccessibilityEffect::isActive() const
