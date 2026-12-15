@@ -285,8 +285,8 @@ void WorkspaceTest::activeOutputAfterActivateNextWindowOnOutputAdded()
     // This test verifies that the workspace doesn't end up with corrupted state when the Workspace::outputAdded() signal is emitted.
     // activateNextWindow() is interesting because it changes the active output.
 
-    const auto firstOutput = kwinApp()->outputBackend()->outputs()[0];
-    const auto secondOutput = kwinApp()->outputBackend()->outputs()[1];
+    const auto firstOutput = workspace()->backendOutputs()[0];
+    const auto secondOutput = workspace()->backendOutputs()[1];
 
     {
         OutputConfiguration config;

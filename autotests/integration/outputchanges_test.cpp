@@ -210,7 +210,7 @@ void OutputChangesTest::cleanup()
 
 void OutputChangesTest::testWindowSticksToOutputAfterOutputIsDisabled()
 {
-    auto outputs = kwinApp()->outputBackend()->outputs();
+    auto outputs = workspace()->backendOutputs();
 
     // Create a window.
     std::unique_ptr<KWayland::Client::Surface> surface(Test::createSurface());
@@ -236,7 +236,7 @@ void OutputChangesTest::testWindowSticksToOutputAfterOutputIsDisabled()
 
 void OutputChangesTest::testWindowSticksToOutputAfterAnotherOutputIsDisabled()
 {
-    auto outputs = kwinApp()->outputBackend()->outputs();
+    auto outputs = workspace()->backendOutputs();
 
     // Create a window.
     std::unique_ptr<KWayland::Client::Surface> surface(Test::createSurface());
@@ -281,7 +281,7 @@ void OutputChangesTest::testWindowSticksToOutputAfterOutputIsMoved_data()
 
 void OutputChangesTest::testWindowSticksToOutputAfterOutputIsMoved()
 {
-    auto outputs = kwinApp()->outputBackend()->outputs();
+    auto outputs = workspace()->backendOutputs();
 
     Test::XdgToplevelWindow window;
     QVERIFY(window.show(QSize(100, 50)));
@@ -323,7 +323,7 @@ void OutputChangesTest::testWindowSticksToOutputAfterOutputsAreSwappedLeftToRigh
     // This test verifies that a window placed on the left monitor sticks
     // to that monitor even after the monitors are swapped horizontally.
 
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
 
     // Create a window.
     std::unique_ptr<KWayland::Client::Surface> surface(Test::createSurface());
@@ -356,7 +356,7 @@ void OutputChangesTest::testWindowSticksToOutputAfterOutputsAreSwappedRightToLef
     // This test verifies that a window placed on the right monitor sticks
     // to that monitor even after the monitors are swapped horizontally.
 
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
 
     // Create a window.
     std::unique_ptr<KWayland::Client::Surface> surface(Test::createSurface());
@@ -388,7 +388,7 @@ void OutputChangesTest::testWindowRestoredAfterEnablingOutput()
 {
     // This test verifies that a window will be moved back to its original output when it's hotplugged.
 
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
 
     // Create a window.
     std::unique_ptr<KWayland::Client::Surface> surface(Test::createSurface());
@@ -431,7 +431,7 @@ void OutputChangesTest::testMaximizedWindowRestoredAfterEnablingOutput()
     // This test verifies that a maximized window will be moved to its original
     // output when it's re-enabled.
 
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
 
     // Create a window.
     std::unique_ptr<KWayland::Client::Surface> surface(Test::createSurface());
@@ -498,7 +498,7 @@ void OutputChangesTest::testFullScreenWindowRestoredAfterEnablingOutput()
     // This test verifies that a fullscreen window will be moved to its original
     // output when it's re-enabled.
 
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
 
     // Create a window.
     std::unique_ptr<KWayland::Client::Surface> surface(Test::createSurface());
@@ -565,7 +565,7 @@ void OutputChangesTest::testQuickTiledWindowRestoredAfterEnablingOutput()
     // This test verifies that a quick tiled window will be moved to
     // its original output and tile when the output is re-enabled
 
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
 
     // Create a window.
     std::unique_ptr<KWayland::Client::Surface> surface(Test::createSurface());
@@ -643,7 +643,7 @@ void OutputChangesTest::testQuickTileUntileWindowRestoredAfterEnablingOutput()
     // This test verifies that a quick tiled window will be moved to
     // its original output and tile when the output is re-enabled
     // even if the window changed quick tile state
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
 
     // start with only one output
     {
@@ -749,7 +749,7 @@ void OutputChangesTest::testCustomTiledWindowRestoredAfterEnablingOutput()
     // This test verifies that a custom tiled window will be moved to
     // its original output and tile when the output is re-enabled
 
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
 
     // start with only one output
     {
@@ -850,7 +850,7 @@ void OutputChangesTest::testWindowRestoredAfterChangingScale()
 {
     // This test verifies that a window will be moved to its original position after changing the scale of an output
 
-    const auto output = kwinApp()->outputBackend()->outputs().front();
+    const auto output = workspace()->backendOutputs().front();
     const auto logicalOutput = workspace()->findOutput(output);
 
     // Create a window.
@@ -905,7 +905,7 @@ void OutputChangesTest::testMaximizeStateRestoredAfterEnablingOutput()
 
     QFETCH(MaximizeMode, maximizeMode);
 
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
 
     // Disable the right output
     {
@@ -997,7 +997,7 @@ void OutputChangesTest::testInvalidGeometryRestoreAfterEnablingOutput()
 {
     // This test verifies that the geometry restore gets restore correctly, even if it's invalid
 
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
 
     // Disable the right output
     {
@@ -1111,7 +1111,7 @@ void OutputChangesTest::testMaximizedWindowDoesntDisappear()
             .internal = false,
         },
     });
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
     QFETCH(MaximizeMode, maximizeMode);
 
     workspace()->setActiveOutput(workspace()->findOutput(outputs[1]));
@@ -1182,7 +1182,7 @@ void OutputChangesTest::testLaptopLidClosed()
             .internal = false,
         },
     });
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
     const auto internal = outputs.front();
     QVERIFY(internal->isInternal());
     const auto external = outputs.back();
@@ -1247,7 +1247,7 @@ void OutputChangesTest::testXwaylandScaleChange()
         Rect(0, 0, 1280, 1024),
         Rect(1280, 0, 1280, 1024),
     });
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
 
     {
         OutputConfiguration config;
@@ -1565,7 +1565,7 @@ void OutputChangesTest::testGenerateConfigs()
     // delete the previous config to avoid loading the config from workspace
     QFile(QStandardPaths::locate(QStandardPaths::ConfigLocation, QStringLiteral("kwinoutputconfig.json"))).remove();
 
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
     OutputConfigurationStore configs;
     auto cfg = configs.queryConfig(outputs, OutputConfigurationStore::Parameters{});
     QVERIFY(cfg.has_value());
@@ -1608,7 +1608,7 @@ void OutputChangesTest::testGeneratePartialConfigs()
             .edidIdentifierOverride = QByteArrayLiteral("GeneratePartialConfigs-2"),
         },
     });
-    auto outputs = kwinApp()->outputBackend()->outputs();
+    auto outputs = workspace()->backendOutputs();
 
     // workspace should have the outputs configured to be next to each other,
     // with default priority in the order of the outputs
@@ -1647,7 +1647,7 @@ void OutputChangesTest::testGeneratePartialConfigs()
             .size = QSize(1920, 1080),
         },
     });
-    outputs = kwinApp()->outputBackend()->outputs();
+    outputs = workspace()->backendOutputs();
 
     // position and priority should still be what we applied before
     QCOMPARE(outputs[0]->position(), QPoint(0, 1080));
@@ -1702,7 +1702,7 @@ void OutputChangesTest::testAutorotate()
 
     QFETCH(AccelerometerOrientation, orientation);
 
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
     OutputConfigurationStore configs;
     auto cfg = configs.queryConfig(outputs, OutputConfigurationStore::Parameters{
                                                 .isLidClosed = false,
@@ -1905,7 +1905,7 @@ void OutputChangesTest::testSettingRestoration()
     OutputConfigurationStore *configurationStore = workspace()->outputConfigureStore();
     configurationStore->clear();
 
-    auto outputs = kwinApp()->outputBackend()->outputs();
+    auto outputs = workspace()->backendOutputs();
 
     QList<std::optional<QPoint>> outputPositions;
     {
@@ -1957,7 +1957,7 @@ void OutputChangesTest::testSettingRestoration()
             .mstPath = data.mstPath,
         };
     }) | std::ranges::to<QList>());
-    outputs = kwinApp()->outputBackend()->outputs();
+    outputs = workspace()->backendOutputs();
 
     {
         auto cfg = configurationStore->queryConfig(outputs, OutputConfigurationStore::Parameters{});
@@ -2014,7 +2014,7 @@ void OutputChangesTest::testSettingRestoration_initialParsingFailure()
     OutputConfigurationStore *configurationStore = workspace()->outputConfigureStore();
     configurationStore->clear();
 
-    auto outputs = kwinApp()->outputBackend()->outputs();
+    auto outputs = workspace()->backendOutputs();
 
     {
         // query the generated config, like KWin normally would
@@ -2072,7 +2072,7 @@ void OutputChangesTest::testSettingRestoration_initialParsingFailure()
             .mstPath = QByteArrayLiteral("MST-1-2"),
         },
     });
-    outputs = kwinApp()->outputBackend()->outputs();
+    outputs = workspace()->backendOutputs();
 
     {
         auto cfg = configurationStore->queryConfig(outputs, OutputConfigurationStore::Parameters{});
@@ -2105,7 +2105,7 @@ void OutputChangesTest::testSettingRestoration_replacedMode()
     OutputConfigurationStore *configurationStore = workspace()->outputConfigureStore();
     configurationStore->clear();
 
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
     const auto output = outputs.front();
 
     {
@@ -2147,7 +2147,7 @@ void OutputChangesTest::testCursorRestoration()
 
     BackendOutput *tmp = kwinApp()->outputBackend()->createVirtualOutput("DP-1", "", QSize(5120, 1440), 1.0);
 
-    auto outputs = kwinApp()->outputBackend()->outputs();
+    auto outputs = workspace()->backendOutputs();
 
     OutputConfiguration config;
     config.changeSet(outputs[0])->pos = QPoint(1691, 1440);
@@ -2159,12 +2159,12 @@ void OutputChangesTest::testCursorRestoration()
     // if an unrelated output is removed, the cursor should stay where it was
     // relative to the output it's on
     kwinApp()->outputBackend()->removeVirtualOutput(tmp);
-    outputs = kwinApp()->outputBackend()->outputs();
+    outputs = workspace()->backendOutputs();
     QCOMPARE(input()->pointer()->pos(), outputs[0]->position() + QPoint(1500, 1000));
 
     // same when it's added back
     tmp = kwinApp()->outputBackend()->createVirtualOutput("DP-1", "", QSize(5120, 1440), 1.0);
-    outputs = kwinApp()->outputBackend()->outputs();
+    outputs = workspace()->backendOutputs();
     QCOMPARE(input()->pointer()->pos(), outputs[0]->position() + QPoint(1500, 1000));
 }
 
@@ -2194,7 +2194,7 @@ void OutputChangesTest::testEvacuateTiledWindowFromRemovedOutput()
         },
     });
 
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
     const auto external = outputs[0];
     const auto internal = outputs[1];
     QVERIFY(!external->isInternal());
@@ -2304,8 +2304,8 @@ void OutputChangesTest::testMirroring()
         },
     });
 
-    BackendOutput *internal = kwinApp()->outputBackend()->outputs().front();
-    BackendOutput *external = kwinApp()->outputBackend()->outputs().back();
+    BackendOutput *internal = workspace()->backendOutputs().front();
+    BackendOutput *external = workspace()->backendOutputs().back();
     QVERIFY(internal->isInternal());
     QVERIFY(!external->isInternal());
 
@@ -2370,7 +2370,7 @@ void OutputChangesTest::testMirrorNormalDisplay()
         },
     });
 
-    const auto backendOutputs = kwinApp()->outputBackend()->outputs();
+    const auto backendOutputs = workspace()->backendOutputs();
 
     {
         OutputConfiguration cfg;
@@ -2479,7 +2479,7 @@ void OutputChangesTest::testPerOutputDesktopsOutputToggle()
 {
     // This test verifies per-output desktops work with output hotplugging/unplugging.
 
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
     VirtualDesktopManager::self()->setPerOutputVirtualDesktops(true);
     VirtualDesktopManager::self()->setCount(3);
     const auto desktops = VirtualDesktopManager::self()->desktops();
@@ -2612,9 +2612,9 @@ void OutputChangesTest::testTemporaryDpmsHotplugEnableChange()
     };
     Test::setOutputConfig(outputs);
 
-    QCOMPARE(kwinApp()->outputBackend()->outputs()[0]->name(), QStringLiteral("TEST-1"));
+    QCOMPARE(workspace()->backendOutputs()[0]->name(), QStringLiteral("TEST-1"));
     OutputConfiguration config;
-    config.changeSet(kwinApp()->outputBackend()->outputs()[0])->enabled = false;
+    config.changeSet(workspace()->backendOutputs()[0])->enabled = false;
     QVERIFY(workspace()->applyOutputConfiguration(config));
 
     // turn off the outputs

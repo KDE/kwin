@@ -44,12 +44,12 @@ ScreenTransformEffect::ScreenTransformEffect()
     // Make sure that shaders in /effects/screentransform/shaders/* are loaded.
     ensureResources();
 
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
     for (BackendOutput *output : outputs) {
         addOutput(output);
     }
-    connect(kwinApp()->outputBackend(), &OutputBackend::outputAdded, this, &ScreenTransformEffect::addOutput);
-    connect(kwinApp()->outputBackend(), &OutputBackend::outputRemoved, this, &ScreenTransformEffect::removeOutput);
+    connect(workspace(), &Workspace::backendOutputAdded, this, &ScreenTransformEffect::addOutput);
+    connect(workspace(), &Workspace::backendOutputRemoved, this, &ScreenTransformEffect::removeOutput);
     connect(GpuManager::self(), &GpuManager::renderDeviceRemoved, this, &ScreenTransformEffect::removeRenderDevice);
 }
 

@@ -581,6 +581,8 @@ Q_SIGNALS:
     void outputAdded(KWin::LogicalOutput *);
     void outputRemoved(KWin::LogicalOutput *);
     void outputsChanged();
+    void backendOutputAdded(KWin::BackendOutput *);
+    void backendOutputRemoved(KWin::BackendOutput *);
     void activeOutputChanged(KWin::LogicalOutput *);
     /**
      * This signal is emitted when the stacking order changed, i.e. a window is risen

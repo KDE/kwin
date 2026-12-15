@@ -221,7 +221,7 @@ static RenderDevice *selectRenderDevice()
         return nullptr;
     }
     const auto filterOutputs = [](RenderDevice *device) {
-        return kwinApp()->outputBackend()->outputs()
+        return workspace()->backendOutputs()
             | std::views::filter([device](BackendOutput *output) {
             return output->scanoutDevice()
                 && GpuManager::self()->compatibleRenderDevice(&*output->scanoutDevice()) == device;
@@ -332,7 +332,7 @@ void Compositor::start()
 
     handleOutputsChanged();
     connect(workspace(), &Workspace::outputsChanged, this, &Compositor::handleOutputsChanged);
-    connect(kwinApp()->outputBackend(), &OutputBackend::outputRemoved, this, &Compositor::removeOutput);
+    connect(workspace(), &Workspace::backendOutputRemoved, this, &Compositor::removeOutput);
 
     m_state = State::On;
 
@@ -358,7 +358,7 @@ void Compositor::stop()
     effects = nullptr;
 
     disconnect(workspace(), &Workspace::outputsChanged, this, &Compositor::handleOutputsChanged);
-    disconnect(kwinApp()->outputBackend(), &OutputBackend::outputRemoved, this, &Compositor::removeOutput);
+    disconnect(workspace(), &Workspace::backendOutputRemoved, this, &Compositor::removeOutput);
 
     const auto loops = m_outputs | std::views::keys | std::ranges::to<QList>();
     for (BackendOutput *output : loops) {
@@ -1088,7 +1088,7 @@ void Compositor::handleOutputsChanged()
         disconnect(output, nullptr, this, nullptr);
     }
     m_outputs.clear();
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
     for (BackendOutput *output : outputs) {
         if (LogicalOutput *logicalOutput = workspace()->findOutput(output)) {
             addOutput(logicalOutput, output);

@@ -17,6 +17,7 @@
 #include "nightlightlogging.h"
 #include "nightlightsettings.h"
 #include "nightlightstate.h"
+#include "workspace.h"
 
 #include <KDarkLightScheduleProvider>
 #include <KGlobalAccel>
@@ -80,7 +81,7 @@ NightLightManager::NightLightManager()
     KGlobalAccel::setGlobalShortcut(toggleAction, QList<QKeySequence>());
     connect(toggleAction, &QAction::triggered, this, &NightLightManager::toggle);
 
-    connect(kwinApp()->outputBackend(), &OutputBackend::outputAdded, this, &NightLightManager::hardReset);
+    connect(workspace(), &Workspace::outputsChanged, this, &NightLightManager::hardReset);
 
     connect(kwinApp()->session(), &Session::activeChanged, this, [this](bool active) {
         if (active) {
@@ -712,7 +713,7 @@ int NightLightManager::currentTargetTemperature() const
 void NightLightManager::commitGammaRamps(int temperature)
 {
     // TODO this list should ideally be filtered by workspace
-    const QList<BackendOutput *> outputs = kwinApp()->outputBackend()->outputs();
+    const QList<BackendOutput *> outputs = workspace()->backendOutputs();
     const QVector3D rgbFactors = sampleColorTemperature(temperature);
     for (BackendOutput *output : outputs) {
         output->setChannelFactors(rgbFactors);

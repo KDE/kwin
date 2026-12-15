@@ -3099,7 +3099,7 @@ void TestXdgShellWindowRules::testScreenRemember()
 
 void TestXdgShellWindowRules::testScreenForce()
 {
-    const QList<KWin::BackendOutput *> outputs = kwinApp()->outputBackend()->outputs();
+    const QList<KWin::BackendOutput *> outputs = workspace()->backendOutputs();
 
     createTestWindow();
     QVERIFY(m_window->isActive());

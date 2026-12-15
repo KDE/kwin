@@ -649,7 +649,7 @@ void Connection::applyScreenToDevice(Device *device)
     }
 
     BackendOutput *deviceOutput = nullptr;
-    const QList<BackendOutput *> outputs = kwinApp()->outputBackend()->outputs();
+    const QList<BackendOutput *> outputs = workspace()->backendOutputs();
     if (outputs.isEmpty()) {
         return;
     }

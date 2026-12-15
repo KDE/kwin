@@ -323,7 +323,7 @@ void Test::setOutputConfig(const QList<OutputInfo> &infos)
     });
     static_cast<VirtualBackend *>(kwinApp()->outputBackend())->setVirtualOutputs(converted);
 
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
     OutputConfiguration config;
     for (int i = 0; i < outputs.size(); i++) {
         const auto &info = infos[i];

@@ -941,7 +941,7 @@ void Device::setOutputName(const QString &name)
         return;
     }
     m_outputName = name;
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
     const auto it = std::ranges::find_if(outputs, [&name](BackendOutput *output) {
         return output->name() == name && workspace()->findOutput(output) != nullptr;
     });
@@ -977,7 +977,7 @@ void Device::setOutputUuid(const QString &uuid)
         return;
     }
     m_outputUuid = uuid;
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = workspace()->backendOutputs();
     const auto it = std::ranges::find_if(outputs, [&uuid](BackendOutput *output) {
         return output->uuid() == uuid && workspace()->findOutput(output) != nullptr;
     });

@@ -236,15 +236,14 @@ void Workspace::init()
     m_outputConfigStore = std::make_unique<OutputConfigurationStore>();
 
     const auto applySensorChanges = [this]() {
-        const auto outputs = kwinApp()->outputBackend()->outputs();
-        m_orientationSensor->setEnabled(m_outputConfigStore->isAutoRotateActive(outputs, kwinApp()->tabletModeManager()->effectiveTabletMode()));
-        m_lightSensor->setEnabled(m_outputConfigStore->isAutoBrightnessActive(outputs));
-        auto opt = m_outputConfigStore->queryConfig(outputs, OutputConfigurationStore::OutputConfigurationStore::Parameters{
-                                                                 .isLidClosed = m_lidSwitchTracker->isLidClosed(),
-                                                                 .orientation = m_orientationSensor->reading(),
-                                                                 .isTabletMode = kwinApp()->tabletModeManager()->effectiveTabletMode(),
-                                                                 .isSoftwareRendered = Compositor::self()->primaryDevice()->isSoftwareDevice(),
-                                                             });
+        m_orientationSensor->setEnabled(m_outputConfigStore->isAutoRotateActive(m_backendOutputs, kwinApp()->tabletModeManager()->effectiveTabletMode()));
+        m_lightSensor->setEnabled(m_outputConfigStore->isAutoBrightnessActive(m_backendOutputs));
+        auto opt = m_outputConfigStore->queryConfig(m_backendOutputs, OutputConfigurationStore::OutputConfigurationStore::Parameters{
+                                                                          .isLidClosed = m_lidSwitchTracker->isLidClosed(),
+                                                                          .orientation = m_orientationSensor->reading(),
+                                                                          .isTabletMode = kwinApp()->tabletModeManager()->effectiveTabletMode(),
+                                                                          .isSoftwareRendered = Compositor::self()->primaryDevice()->isSoftwareDevice(),
+                                                                      });
         if (!opt) {
             return;
         }
@@ -259,7 +258,7 @@ void Workspace::init()
     // NOTE that enabling or disabling the orientation sensor can trigger the orientation to change immediately.
     // As we do enable or disable it in applySensorChanges, it must be done asynchronously / with a queued connection!
     connect(m_orientationSensor.get(), &OrientationSensor::readingReceived, this, applySensorChanges, Qt::QueuedConnection);
-    m_orientationSensor->setEnabled(m_outputConfigStore->isAutoRotateActive(kwinApp()->outputBackend()->outputs(), kwinApp()->tabletModeManager()->effectiveTabletMode()));
+    m_orientationSensor->setEnabled(m_outputConfigStore->isAutoRotateActive(m_backendOutputs, kwinApp()->tabletModeManager()->effectiveTabletMode()));
 
     const auto applyLightChanges = [this]() {
         const auto &reading = m_lightSensor->reading();
@@ -267,10 +266,9 @@ void Workspace::init()
             return;
         }
         const double lux = *reading;
-        const auto outputs = kwinApp()->outputBackend()->outputs();
         OutputConfiguration config;
         bool outsideDeadzone = false;
-        for (BackendOutput *output : outputs) {
+        for (BackendOutput *output : m_backendOutputs) {
             if ((output->capabilities() & BackendOutput::Capability::AutomaticBrightness) && output->automaticBrightness()) {
                 const auto change = config.changeSet(output);
                 change->brightness = output->autoBrightnessCurve().sample(lux);
@@ -306,11 +304,10 @@ void Workspace::init()
     m_delayedLightTimer->setSingleShot(true);
     m_delayedLightTimer->setInterval(std::chrono::seconds(2));
     connect(m_delayedLightTimer.get(), &QTimer::timeout, this, applyLightChanges);
-    m_lightSensor->setEnabled(m_outputConfigStore->isAutoBrightnessActive(kwinApp()->outputBackend()->outputs()));
+    m_lightSensor->setEnabled(m_outputConfigStore->isAutoBrightnessActive(m_backendOutputs));
 
     const auto updateSensorAvailability = [this]() {
-        const auto outputs = kwinApp()->outputBackend()->outputs();
-        for (const auto output : outputs) {
+        for (const auto output : m_backendOutputs) {
             output->setAutoRotateAvailable(m_orientationSensor->isAvailable());
             output->setAutoBrightnessAvailable(m_lightSensor->isAvailable());
         }
@@ -374,14 +371,6 @@ void Workspace::init()
 #if KWIN_BUILD_SCREENLOCKER
     connect(ScreenLocker::KSldApp::self(), &ScreenLocker::KSldApp::locked, this, &Workspace::slotEndInteractiveMoveResize);
 #endif
-
-    const auto outputs = kwinApp()->outputBackend()->outputs();
-    for (BackendOutput *output : outputs) {
-        connect(output, &BackendOutput::dpmsModeChanged, this, &Workspace::maybeUpdateDpmsState);
-    }
-    connect(kwinApp()->outputBackend(), &OutputBackend::outputAdded, this, [this](BackendOutput *output) {
-        connect(output, &BackendOutput::dpmsModeChanged, this, &Workspace::maybeUpdateDpmsState);
-    });
 
     connect(kwinApp()->session(), &Session::aboutToSleep, this, [this]() {
         // Once the system is going to sleep, the screens must stay off. Waking
@@ -552,11 +541,10 @@ Workspace::~Workspace()
 std::expected<void, OutputError> Workspace::applyOutputConfiguration(OutputConfiguration &config)
 {
     assignBrightnessDevices(config);
-    const auto backendOutputs = kwinApp()->outputBackend()->outputs();
     if (config.source == OutputConfiguration::Source::User) {
         // if the user adjusted brightness setting of an output,
         // adjust its brightness map to fit the new preference
-        for (BackendOutput *output : backendOutputs) {
+        for (BackendOutput *output : m_backendOutputs) {
             if (!(output->capabilities() & BackendOutput::Capability::AutomaticBrightness) || !output->automaticBrightness() || !m_lightSensor->isAvailable() || !m_lightSensor->reading()) {
                 continue;
             }
@@ -570,7 +558,7 @@ std::expected<void, OutputError> Workspace::applyOutputConfiguration(OutputConfi
     }
 
     // if the configuration contains a diabled output, but the output is not disable-able, abort
-    for (BackendOutput *output : backendOutputs) {
+    for (BackendOutput *output : m_backendOutputs) {
         if (config.changeSet(output)->enabled == false && !(output->capabilities() & BackendOutput::Capability::Disable)) {
             return std::unexpected(OutputError{
                 .code = OutputErrorCode::InvalidApiUsage,
@@ -579,8 +567,8 @@ std::expected<void, OutputError> Workspace::applyOutputConfiguration(OutputConfi
         }
     }
 
-    m_outputConfigStore->applyMirroring(config, backendOutputs);
-    for (BackendOutput *output : backendOutputs) {
+    m_outputConfigStore->applyMirroring(config, m_backendOutputs);
+    for (BackendOutput *output : m_backendOutputs) {
         if (m_dpms == DpmsState::Off || m_dpms == DpmsState::TurningOff) {
             config.changeSet(output)->dpmsMode = BackendOutput::DpmsMode::Off;
         } else {
@@ -592,9 +580,9 @@ std::expected<void, OutputError> Workspace::applyOutputConfiguration(OutputConfi
         return result;
     }
     updateOutputs();
-    m_outputConfigStore->storeConfig(backendOutputs, m_lidSwitchTracker->isLidClosed());
-    m_orientationSensor->setEnabled(m_outputConfigStore->isAutoRotateActive(backendOutputs, kwinApp()->tabletModeManager()->effectiveTabletMode()));
-    m_lightSensor->setEnabled(m_outputConfigStore->isAutoBrightnessActive(backendOutputs));
+    m_outputConfigStore->storeConfig(m_backendOutputs, m_lidSwitchTracker->isLidClosed());
+    m_orientationSensor->setEnabled(m_outputConfigStore->isAutoRotateActive(m_backendOutputs, kwinApp()->tabletModeManager()->effectiveTabletMode()));
+    m_lightSensor->setEnabled(m_outputConfigStore->isAutoBrightnessActive(m_backendOutputs));
 
     updateXwaylandScale();
 
@@ -629,7 +617,7 @@ void Workspace::requestDpmsState(DpmsState state)
         m_dpmsFilter.reset();
         m_dpmsTimer.stop();
         m_sleepInhibitor = kwinApp()->session()->delaySleep("turning screens off");
-    } else if (kwinApp()->outputBackend()->outputs().isEmpty()) {
+    } else if (m_backendOutputs.isEmpty()) {
         // Immediately transition to dpms off, to avoid being stuck in the
         // AboutToTurnOff state, inhibiting sleep forever.
         m_dpms = DpmsState::Off;
@@ -650,8 +638,7 @@ void Workspace::maybeUpdateDpmsState()
     if (m_dpms != DpmsState::TurningOff) {
         return;
     }
-    const auto outputs = kwinApp()->outputBackend()->outputs();
-    const bool allOff = std::ranges::all_of(outputs, [](BackendOutput *output) {
+    const bool allOff = std::ranges::all_of(m_backendOutputs, [](BackendOutput *output) {
         return output->dpmsMode() == BackendOutput::DpmsMode::Off;
     });
     if (!allOff) {
@@ -708,7 +695,7 @@ void Workspace::updateXwaylandScale()
 
 void Workspace::updateOutputConfiguration()
 {
-    const auto outputs = kwinApp()->outputBackend()->outputs();
+    const auto outputs = m_backendOutputs;
     if (outputs.empty()) {
         // nothing to do
         updateOutputOrder();
@@ -1396,7 +1383,9 @@ void Workspace::slotOutputBackendOutputsQueried()
 
     const auto addedBackendOutputs = availableSet - oldSet;
     for (BackendOutput *output : addedBackendOutputs) {
+        connect(output, &BackendOutput::dpmsModeChanged, this, &Workspace::maybeUpdateDpmsState);
         output->ref();
+        Q_EMIT backendOutputAdded(output);
     }
 
     const auto removedBackendOutputs = oldSet - availableSet;
@@ -1408,6 +1397,7 @@ void Workspace::slotOutputBackendOutputsQueried()
                 m_recentlyRemovedDpmsOffOutputs.removeOne(uuid);
             });
         }
+        Q_EMIT backendOutputRemoved(output);
         output->unref();
     }
 
@@ -1607,7 +1597,7 @@ void Workspace::updateOutputs()
 
 void Workspace::assignBrightnessDevices(OutputConfiguration &outputConfig)
 {
-    QList<BackendOutput *> candidates = kwinApp()->outputBackend()->outputs();
+    QList<BackendOutput *> candidates = m_backendOutputs;
     const auto devices = waylandServer()->externalBrightness()->devices();
     for (BrightnessDevice *device : devices) {
         // assign the device to the most fitting output
@@ -2034,7 +2024,7 @@ QString Workspace::supportInformation() const
     }
     support.append(QStringLiteral("\nScreens\n"));
     support.append(QStringLiteral("=======\n"));
-    const QList<BackendOutput *> outputs = kwinApp()->outputBackend()->outputs();
+    const QList<BackendOutput *> outputs = m_backendOutputs;
     support.append(QStringLiteral("Number of Screens: %1\n\n").arg(outputs.count()));
     for (int i = 0; i < outputs.count(); ++i) {
         const auto output = outputs[i];

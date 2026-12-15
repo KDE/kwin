@@ -574,12 +574,12 @@ void WaylandServer::initWorkspace()
         });
     }
 
-    const auto availableOutputs = kwinApp()->outputBackend()->outputs();
+    const auto availableOutputs = workspace()->backendOutputs();
     for (BackendOutput *output : availableOutputs) {
         handleOutputAdded(output);
     }
-    connect(kwinApp()->outputBackend(), &OutputBackend::outputAdded, this, &WaylandServer::handleOutputAdded);
-    connect(kwinApp()->outputBackend(), &OutputBackend::outputRemoved, this, &WaylandServer::handleOutputRemoved);
+    connect(workspace(), &Workspace::backendOutputAdded, this, &WaylandServer::handleOutputAdded);
+    connect(workspace(), &Workspace::backendOutputRemoved, this, &WaylandServer::handleOutputRemoved);
 
     const auto outputs = workspace()->outputs();
     for (LogicalOutput *output : outputs) {

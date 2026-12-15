@@ -140,8 +140,8 @@ OutputConfigurationV2Interface::OutputConfigurationV2Interface(wl_resource *reso
     const auto reject = [this]() {
         invalid = true;
     };
-    connect(kwinApp()->outputBackend(), &OutputBackend::outputAdded, this, reject);
-    connect(kwinApp()->outputBackend(), &OutputBackend::outputRemoved, this, reject);
+    connect(workspace(), &Workspace::backendOutputAdded, this, reject);
+    connect(workspace(), &Workspace::backendOutputRemoved, this, reject);
 }
 
 void OutputConfigurationV2Interface::kde_output_configuration_v2_enable(Resource *resource, wl_resource *outputdevice, int32_t enable)
@@ -666,7 +666,7 @@ void OutputConfigurationV2Interface::kde_output_configuration_v2_apply(Resource 
         return;
     }
 
-    const auto allOutputs = kwinApp()->outputBackend()->outputs();
+    const auto allOutputs = workspace()->backendOutputs();
     const bool allDisabled = !std::any_of(allOutputs.begin(), allOutputs.end(), [this](BackendOutput *output) {
         const auto changeset = config.constChangeSet(output);
         if (changeset && changeset->enabled.has_value()) {

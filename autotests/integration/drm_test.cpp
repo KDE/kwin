@@ -322,7 +322,7 @@ void DrmTest::init()
                                          | Test::AdditionalWaylandInterface::CursorShapeV1
                                          | Test::AdditionalWaylandInterface::LinuxDmabuf));
 
-    const auto allOutputs = kwinApp()->outputBackend()->outputs();
+    const auto allOutputs = workspace()->backendOutputs();
     QVERIFY(!allOutputs.isEmpty());
 
     // Create a simple setup that's useful for most tests.
@@ -417,7 +417,7 @@ void DrmTest::testModesets()
     Test::XdgToplevelWindow window;
     QVERIFY(window.show());
 
-    BackendOutput *output = kwinApp()->outputBackend()->outputs().front();
+    BackendOutput *output = workspace()->backendOutputs().front();
     window.m_window->move(output->position());
 
     // verify that we can cycle through modes
@@ -441,7 +441,7 @@ void DrmTest::testPresentation()
     Test::XdgToplevelWindow window;
     QVERIFY(window.show());
 
-    BackendOutput *output = kwinApp()->outputBackend()->outputs().front();
+    BackendOutput *output = workspace()->backendOutputs().front();
     window.m_window->move(output->position());
 
     for (int i = 0; i < 5; i++) {
@@ -453,7 +453,7 @@ void DrmTest::testCursorLayer()
 {
     // verify that the cursor layer is used, if it is available
     uint32_t time = 0;
-    BackendOutput *output = kwinApp()->outputBackend()->outputs().front();
+    BackendOutput *output = workspace()->backendOutputs().front();
 
     const auto layers = output->compatibleOutputLayers();
     if (layers.size() == 1) {
@@ -516,7 +516,7 @@ static std::optional<DrmPlaneState> findBufferOnPlane(BackendOutput *output, Gra
 
 void DrmTest::testDirectScanout_data()
 {
-    BackendOutput *output = kwinApp()->outputBackend()->outputs().front();
+    BackendOutput *output = workspace()->backendOutputs().front();
 
     QTest::addColumn<double>("outputScale");
     QTest::addColumn<QSize>("bufferSize");
@@ -539,7 +539,7 @@ void DrmTest::testDirectScanout()
 {
     QVERIFY2(Test::linuxDmabuf(), "This test needs dmabuf support");
     uint32_t time = 0;
-    BackendOutput *output = kwinApp()->outputBackend()->outputs().front();
+    BackendOutput *output = workspace()->backendOutputs().front();
 
     QFETCH(double, outputScale);
     QFETCH(QSize, bufferSize);
@@ -625,7 +625,7 @@ void DrmTest::testOverlay()
 {
     QVERIFY2(Test::linuxDmabuf(), "This test needs dmabuf support");
     uint32_t time = 0;
-    BackendOutput *output = kwinApp()->outputBackend()->outputs().front();
+    BackendOutput *output = workspace()->backendOutputs().front();
 
     const auto layers = output->compatibleOutputLayers();
     if (layers.size() < 3) {
@@ -711,7 +711,7 @@ void DrmTest::testOverlay()
 void DrmTest::testDpms()
 {
     // the output should be enabled
-    BackendOutput *output = kwinApp()->outputBackend()->outputs().front();
+    BackendOutput *output = workspace()->backendOutputs().front();
     auto state = DrmOutputState::read(output);
     QVERIFY(state.has_value());
     QVERIFY(state->crtc.has_value());
