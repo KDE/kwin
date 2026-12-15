@@ -299,11 +299,12 @@ void SurfaceItemWayland::handleFramePainted(SceneView *view, LogicalOutput *outp
             frame->addFeedback(std::move(feedback), view && view->presentationIsZeroCopy(this) ? PresentationFeedbackFlag::ZeroCopy : PresentationFeedbackFlags{});
         }
     }
-    // TODO only call this once per refresh cycle
-    m_surface->clearFifoBarrier(output ? std::optional(std::chrono::nanoseconds(1'000'000'000'000) / output->refreshRate()) : std::nullopt);
     if (const auto timing = m_surface->requestedTimingOfNextCommit()) {
         scheduleFrame(timing);
     }
+    // TODO only call this once per refresh cycle
+    // NOTE that clearFifoBarrier can delete this item, and must be called last!
+    m_surface->clearFifoBarrier(output ? std::optional(std::chrono::nanoseconds(1'000'000'000'000) / output->refreshRate()) : std::nullopt);
 }
 
 #if KWIN_BUILD_X11
