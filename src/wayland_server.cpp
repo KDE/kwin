@@ -265,10 +265,21 @@ void WaylandServer::registerXdgGenericWindow(Window *window)
     qCDebug(KWIN_CORE) << "Received invalid xdg shell window:" << window->surface();
 }
 
-void WaylandServer::handleOutputAdded(BackendOutput *output)
+void WaylandServer::handleOutputsChanged()
 {
-    if (!output->isPlaceholder() && !output->isNonDesktop()) {
-        m_outputDeviceRegistry->offer(output);
+    const auto outputs = workspace()->backendOutputs();
+    auto oldOffered = m_outputDeviceRegistry->offered();
+    for (BackendOutput *output : outputs) {
+        if (output->isPlaceholder() || output->isNonDesktop() || workspace()->isNonPrimaryTileOutput(output)) {
+            continue;
+        }
+        const bool alreadyOffered = oldOffered.removeOne(output);
+        if (!alreadyOffered) {
+            m_outputDeviceRegistry->offer(output);
+        }
+    }
+    for (BackendOutput *removed : oldOffered) {
+        m_outputDeviceRegistry->withdraw(removed);
     }
 }
 
@@ -573,19 +584,16 @@ void WaylandServer::initWorkspace()
         });
     }
 
-    const auto availableOutputs = workspace()->backendOutputs();
-    for (BackendOutput *output : availableOutputs) {
-        handleOutputAdded(output);
-    }
-    connect(workspace(), &Workspace::backendOutputAdded, this, &WaylandServer::handleOutputAdded);
-    connect(workspace(), &Workspace::backendOutputRemoved, this, &WaylandServer::handleOutputRemoved);
-
     const auto outputs = workspace()->outputs();
     for (LogicalOutput *output : outputs) {
         handleOutputEnabled(output);
     }
     connect(workspace(), &Workspace::outputAdded, this, &WaylandServer::handleOutputEnabled);
     connect(workspace(), &Workspace::outputRemoved, this, &WaylandServer::handleOutputDisabled);
+
+    handleOutputsChanged();
+    connect(workspace(), &Workspace::outputsChanged, this, &WaylandServer::handleOutputsChanged);
+    connect(workspace(), &Workspace::backendOutputRemoved, this, &WaylandServer::handleOutputRemoved);
 
     if (kwinApp()->supportsLockScreen()) {
         initScreenLocker();

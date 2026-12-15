@@ -39,6 +39,8 @@ public:
     void offer(BackendOutput *output);
     void withdraw(BackendOutput *output);
 
+    QList<BackendOutput *> offered() const;
+
 private:
     std::unique_ptr<OutputDeviceRegistryV2Private> d;
 };

@@ -87,6 +87,11 @@ void OutputDeviceRegistryV2::withdraw(BackendOutput *output)
     d->outputDevices.erase(output);
 }
 
+QList<BackendOutput *> OutputDeviceRegistryV2::offered() const
+{
+    return d->outputDevices | std::views::keys | std::ranges::to<QList>();
+}
+
 static QtWaylandServer::kde_output_device_v2::transform kwinTransformToOutputDeviceTransform(OutputTransform transform)
 {
     return static_cast<QtWaylandServer::kde_output_device_v2::transform>(transform.kind());
