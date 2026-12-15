@@ -114,7 +114,7 @@ DrmPipelineLayer::~DrmPipelineLayer()
 std::optional<OutputLayerBeginFrameInfo> DrmPipelineLayer::beginFrame(OutputFrame *frame)
 {
     m_scanoutBuffer.reset();
-    const bool tearing = frame && (frame->presentationMode() == PresentationMode::Async || frame->presentationMode() == PresentationMode::AdaptiveAsync);
+    const bool tearing = frame && (frame->desiredPresentationMode() == PresentationMode::Async || frame->desiredPresentationMode() == PresentationMode::AdaptiveAsync);
     if (drmOutput()->shouldDisableNonPrimaryPlanes() && type() != OutputLayerType::Primary) {
         return std::nullopt;
     }

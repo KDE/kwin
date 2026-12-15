@@ -444,7 +444,7 @@ static bool prepareDirectScanout(RenderView *view, LogicalOutput *logicalOutput,
     if (!layer->earlyScanoutChecks()) {
         return false;
     }
-    const bool tearing = frame->presentationMode() == PresentationMode::Async || frame->presentationMode() == PresentationMode::AdaptiveAsync;
+    const bool tearing = frame->desiredPresentationMode() == PresentationMode::Async || frame->desiredPresentationMode() == PresentationMode::AdaptiveAsync;
     const auto formats = tearing ? layer->supportedAsyncDrmFormats() : layer->supportedDrmFormats();
     if (!formats.containsFormat(attrs->format, attrs->modifier) || !layer->importScanoutBuffer(candidate->buffer(), candidate->syncFd().duplicate(), frame)) {
         candidate->setScanoutHint(layer->scanoutDevice(), formats);
@@ -1041,6 +1041,9 @@ void Compositor::composite(RenderLoop *renderLoop)
                 state.brokenCursor = true;
             }
         }
+    }
+    if (result) {
+        renderLoop->setPresentationMode(frame->presentationMode());
     }
 
     scene->frame(primaryView, frame.get());

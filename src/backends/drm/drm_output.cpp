@@ -309,6 +309,13 @@ std::expected<void, OutputError> DrmOutput::testPresentation(const std::shared_p
         }
     }
     if (m_gpu->needsModeset()) {
+        // TODO allow AdaptiveSync once modesets support VRR
+        if (frame->presentationMode() != PresentationMode::VSync) {
+            return std::unexpected(OutputError{
+                .code = OutputErrorCode::NeedsModeset,
+                .message = QStringLiteral("Modesets currently require VSync presentation mode"),
+            });
+        }
         // modesets should be done with only the primary plane
         // as additional planes may mean we can't power all outputs
         if (nonPrimaryEnabled) {
@@ -330,8 +337,10 @@ std::expected<void, OutputError> DrmOutput::testPresentation(const std::shared_p
                 .message = QStringLiteral("Modesets need a primary plane that covers the whole output"),
             });
         }
+        m_pipeline->setPresentationMode(frame->presentationMode());
         return {};
     }
+    m_pipeline->setPresentationMode(frame->presentationMode());
     return m_pipeline->testPresent(frame);
 }
 
@@ -340,7 +349,6 @@ std::expected<void, OutputError> DrmOutput::present(const QList<OutputLayer *> &
     const bool needsModeset = m_gpu->needsModeset();
     std::expected<void, OutputError> ret;
     if (needsModeset) {
-        m_pipeline->setPresentationMode(PresentationMode::VSync);
         m_pipeline->setContentType(DrmConnector::DrmContentType::Graphics);
         m_pipeline->maybeModeset(frame);
     } else {
