@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 03:11+0000\n"
+"POT-Creation-Date: 2026-12-15 09:49+0000\n"
 "PO-Revision-Date: 2026-10-01 14:26+0300\n"
 "Last-Translator: Moo <<>>\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
@@ -2646,8 +2646,8 @@ msgstr "Nepavyko prisijungti prie PipeWire konteksto"
 
 #: plugins/screencast/screencastmanager.cpp:56
 #: plugins/screencast/screencastmanager.cpp:81
-#: plugins/screencast/screencastmanager.cpp:102
-#: plugins/screencast/screencastmanager.cpp:157
+#: plugins/screencast/screencastmanager.cpp:104
+#: plugins/screencast/screencastmanager.cpp:160
 #, kde-format
 msgid "Unsupported compositing type"
 msgstr "Nepalaikomas komponavimo tipas"
@@ -2657,13 +2657,13 @@ msgstr "Nepalaikomas komponavimo tipas"
 msgid "Could not find window id %1"
 msgstr "Nepavyko rasti lango id %1"
 
-#: plugins/screencast/screencastmanager.cpp:97
-#: plugins/screencast/screencastmanager.cpp:124
+#: plugins/screencast/screencastmanager.cpp:99
+#: plugins/screencast/screencastmanager.cpp:127
 #, kde-format
 msgid "Could not find output"
 msgstr "Nepavyko rasti išvesties"
 
-#: plugins/screencast/screencastmanager.cpp:162
+#: plugins/screencast/screencastmanager.cpp:165
 #, kde-format
 msgid "Invalid region"
 msgstr "Neteisinga sritis"

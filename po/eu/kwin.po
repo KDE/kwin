@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 03:11+0000\n"
+"POT-Creation-Date: 2026-12-15 09:49+0000\n"
 "PO-Revision-Date: 2026-10-04 12:17+0200\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -2649,8 +2649,8 @@ msgstr "«PipeWire» testuingurua konektatzea huts egin du"
 
 #: plugins/screencast/screencastmanager.cpp:56
 #: plugins/screencast/screencastmanager.cpp:81
-#: plugins/screencast/screencastmanager.cpp:102
-#: plugins/screencast/screencastmanager.cpp:157
+#: plugins/screencast/screencastmanager.cpp:104
+#: plugins/screencast/screencastmanager.cpp:160
 #, kde-format
 msgid "Unsupported compositing type"
 msgstr "Eukarririk ez duen konposizio modua"
@@ -2660,13 +2660,13 @@ msgstr "Eukarririk ez duen konposizio modua"
 msgid "Could not find window id %1"
 msgstr "Ezin izan du leiho IDa aurkitu: %1"
 
-#: plugins/screencast/screencastmanager.cpp:97
-#: plugins/screencast/screencastmanager.cpp:124
+#: plugins/screencast/screencastmanager.cpp:99
+#: plugins/screencast/screencastmanager.cpp:127
 #, kde-format
 msgid "Could not find output"
 msgstr "Ezin izan du irteera aurkitu"
 
-#: plugins/screencast/screencastmanager.cpp:162
+#: plugins/screencast/screencastmanager.cpp:165
 #, kde-format
 msgid "Invalid region"
 msgstr "Eskualde baliogabea"

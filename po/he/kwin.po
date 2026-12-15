@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 03:11+0000\n"
+"POT-Creation-Date: 2026-12-15 09:49+0000\n"
 "PO-Revision-Date: 2026-11-24 09:10+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
@@ -2632,8 +2632,8 @@ msgstr "התחברות להקשר PipeWire נכשלה"
 
 #: plugins/screencast/screencastmanager.cpp:56
 #: plugins/screencast/screencastmanager.cpp:81
-#: plugins/screencast/screencastmanager.cpp:102
-#: plugins/screencast/screencastmanager.cpp:157
+#: plugins/screencast/screencastmanager.cpp:104
+#: plugins/screencast/screencastmanager.cpp:160
 #, kde-format
 msgid "Unsupported compositing type"
 msgstr "סוג ניהול חלונאי לא ידוע"
@@ -2643,13 +2643,13 @@ msgstr "סוג ניהול חלונאי לא ידוע"
 msgid "Could not find window id %1"
 msgstr "לא ניתן למצוא את מזהה החלון %1"
 
-#: plugins/screencast/screencastmanager.cpp:97
-#: plugins/screencast/screencastmanager.cpp:124
+#: plugins/screencast/screencastmanager.cpp:99
+#: plugins/screencast/screencastmanager.cpp:127
 #, kde-format
 msgid "Could not find output"
 msgstr "לא ניתן למצוא פלט"
 
-#: plugins/screencast/screencastmanager.cpp:162
+#: plugins/screencast/screencastmanager.cpp:165
 #, kde-format
 msgid "Invalid region"
 msgstr "אזור שגוי"

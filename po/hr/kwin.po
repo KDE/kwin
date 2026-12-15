@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin 0\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 03:11+0000\n"
+"POT-Creation-Date: 2026-12-15 09:49+0000\n"
 "PO-Revision-Date: 2026-10-27 09:23+0100\n"
 "Last-Translator: Igor Dobrača <igor.dobraca@gmail.com>\n"
 "Language-Team: Croatian < kde-l10n-hr@kde.org>\n"
@@ -2645,8 +2645,8 @@ msgstr "Spajanje PipeWire konteksta nije uspjelo"
 
 #: plugins/screencast/screencastmanager.cpp:56
 #: plugins/screencast/screencastmanager.cpp:81
-#: plugins/screencast/screencastmanager.cpp:102
-#: plugins/screencast/screencastmanager.cpp:157
+#: plugins/screencast/screencastmanager.cpp:104
+#: plugins/screencast/screencastmanager.cpp:160
 #, fuzzy, kde-format
 #| msgid "Suspend Compositing"
 msgid "Unsupported compositing type"
@@ -2657,13 +2657,13 @@ msgstr "Zaustavi 3D efekte"
 msgid "Could not find window id %1"
 msgstr "Nije moguće pronaći id prozora %1"
 
-#: plugins/screencast/screencastmanager.cpp:97
-#: plugins/screencast/screencastmanager.cpp:124
+#: plugins/screencast/screencastmanager.cpp:99
+#: plugins/screencast/screencastmanager.cpp:127
 #, kde-format
 msgid "Could not find output"
 msgstr "Nije moguće pronaći izlaz"
 
-#: plugins/screencast/screencastmanager.cpp:162
+#: plugins/screencast/screencastmanager.cpp:165
 #, kde-format
 msgid "Invalid region"
 msgstr "Netočna regija"
