@@ -20,6 +20,7 @@
 #include "input.h"
 #include "killprompt.h"
 #include "placement.h"
+#include "sm.h"
 #include "tiles/tile.h"
 #include "virtualdesktops.h"
 #include "wayland/appmenu.h"
@@ -677,6 +678,19 @@ void XdgToplevelWindow::handleRoleCommit()
         handleStatesAcknowledged(configureEvent->states);
         commitTile(configureEvent->tile);
     }
+
+    // The title or app id may have arrived after the initial configure, but
+    // before the first buffer. Try again before exposing the window as mapped.
+    if (!readyForPainting() && !m_implicitSessionRestored && !m_shellSurface->session()) {
+        const auto sessionData = XdgToplevelSessionData::parse(workspace()->sessionManager()->takeWaylandWindowSession(m_shellSurface->appId(), m_shellSurface->title()));
+        if (sessionData) {
+            m_implicitSessionRestored = true;
+            applyInitialState(sessionData);
+            updateWindowRules(Rules::All);
+            configureDecoration();
+            updateColorScheme();
+        }
+    }
 }
 
 void XdgToplevelWindow::doMinimize()
@@ -1256,8 +1270,34 @@ void XdgToplevelWindow::initialize()
     std::optional<XdgToplevelSessionData> sessionData;
     if (m_shellSurface->session()) {
         sessionData = XdgToplevelSessionData::parse(m_shellSurface->session()->read());
+    } else {
+        // Use the identity available at the initial commit, so restored state can be
+        // included in the first configure. Explicit client sessions take precedence.
+        sessionData = XdgToplevelSessionData::parse(workspace()->sessionManager()->takeWaylandWindowSession(m_shellSurface->appId(), m_shellSurface->title()));
+        m_implicitSessionRestored = sessionData.has_value();
     }
 
+    applyInitialState(sessionData);
+
+    workspace()->rulebook()->discardUsed(this, false); // Remove Apply Now rules.
+    updateWindowRules(Rules::All);
+
+    if (sessionData && m_shellSurface->session()) {
+        m_shellSurface->session()->sendRestored();
+    }
+
+    configureDecoration();
+    scheduleConfigure();
+    updateColorScheme();
+    updateCapabilities();
+    updateIcon();
+    setupWindowManagementInterface();
+
+    m_isInitialized = true;
+}
+
+void XdgToplevelWindow::applyInitialState(const std::optional<XdgToplevelSessionData> &sessionData)
+{
     // Since we don't have a good way to track which processes got auto-started,
     // and we need some cutoff either way, consider every window opened before the
     // user started interacting with it as session restored (or auto-started, which
@@ -1291,22 +1331,6 @@ void XdgToplevelWindow::initialize()
     setShortcut(rules()->checkShortcut(initialShortcut(sessionData), true));
     setDecorationPolicy(rules()->checkDecorationPolicy(initialDecorationPolicy(sessionData), true));
     setExcludeFromCapture(rules()->checkExcludeFromCapture(initialExcludeFromCapture(sessionData), true));
-
-    workspace()->rulebook()->discardUsed(this, false); // Remove Apply Now rules.
-    updateWindowRules(Rules::All);
-
-    if (sessionData) {
-        m_shellSurface->session()->sendRestored();
-    }
-
-    configureDecoration();
-    scheduleConfigure();
-    updateColorScheme();
-    updateCapabilities();
-    updateIcon();
-    setupWindowManagementInterface();
-
-    m_isInitialized = true;
 }
 
 void XdgToplevelWindow::updateMaximizeMode(MaximizeMode maximizeMode)

@@ -213,6 +213,7 @@ private:
     void handleMaximumSizeChanged();
     void handleMinimumSizeChanged();
     void initialize();
+    void applyInitialState(const std::optional<XdgToplevelSessionData> &sessionData);
     void updateMaximizeMode(MaximizeMode maximizeMode);
     void updateFullScreenMode(bool set);
     void sendPing(PingReason reason);
@@ -262,6 +263,7 @@ private:
     bool m_isFullScreen = false;
     bool m_isRequestedFullScreen = false;
     bool m_isInitialized = false;
+    bool m_implicitSessionRestored = false;
     bool m_isTransient = false;
     bool m_isUnrestricted = false;
     QPointer<LogicalOutput> m_fullScreenRequestedOutput;

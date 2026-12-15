@@ -7,7 +7,9 @@
 
 #include "core/outputconfiguration.h"
 #include "pointer_input.h"
+#include "sm.h"
 #include "virtualdesktops.h"
+#include "wayland/xdgsession_v1.h"
 #include "wayland_server.h"
 #include "window.h"
 #include "workspace.h"
@@ -27,6 +29,8 @@ private Q_SLOTS:
     void init();
     void cleanup();
 
+    void restoreImplicitSession();
+    void saveImplicitSession();
     void addToplevelSession();
     void addMappedToplevelSession();
     void restoreToplevelSession();
@@ -64,6 +68,19 @@ void TestXdgSession::initTestCase()
     qRegisterMetaType<KWin::Window *>();
     qRegisterMetaType<KWayland::Client::Output *>();
 
+    // Install a previous logout snapshot before Workspace constructs SessionManager.
+    {
+        XdgSessionStorageV1 storage(QStringLiteral("kwin-implicit-session"), 5 * 1024 * 1024, 512);
+        XdgSessionDataV1 index(&storage, QStringLiteral("index"));
+        index.remove();
+        index.write(QStringLiteral("applications"), QStringList{QStringLiteral("org.kde.test.implicit")});
+        XdgSessionDataV1 data(&storage, QStringLiteral("app:org.kde.test.implicit"));
+        data.remove();
+        data.write(QStringLiteral("First"), QVariantList{QVariantHash{{QStringLiteral("keepAbove"), true}}, QVariantHash{{QStringLiteral("keepBelow"), true}}});
+        data.write(QStringLiteral("Second"), QVariantList{QVariantHash{{QStringLiteral("skipTaskbar"), true}}});
+        data.write(QStringLiteral("Late title"), QVariantList{QVariantHash{{QStringLiteral("keepAbove"), true}, {QStringLiteral("size"), QSizeF(240, 180)}}});
+    }
+
     QVERIFY(waylandServer()->init(qAppName()));
 
     kwinApp()->start();
@@ -75,6 +92,106 @@ void TestXdgSession::initTestCase()
     QCOMPARE(outputs.count(), 2);
     QCOMPARE(outputs[0]->geometry(), Rect(0, 0, 1280, 1024));
     QCOMPARE(outputs[1]->geometry(), Rect(1280, 0, 1280, 1024));
+}
+
+void TestXdgSession::restoreImplicitSession()
+{
+    std::unique_ptr<Test::XdgSessionV1> session(Test::createXdgSessionV1(Test::XdgSessionManagerV1::reason_launch));
+    QSignalSpy sessionCreatedSpy(session.get(), &Test::XdgSessionV1::created);
+    QVERIFY(sessionCreatedSpy.wait());
+
+    auto checkWindow = [&](const QString &appId, const QString &title, bool explicitSession, bool above, bool below, bool skipTaskbar) {
+        std::unique_ptr<KWayland::Client::Surface> surface(Test::createSurface());
+        std::unique_ptr<Test::XdgToplevel> toplevel(Test::createXdgToplevelSurface(surface.get(), Test::CreationSetup::CreateOnly));
+        toplevel->set_app_id(appId);
+        toplevel->set_title(title);
+        std::unique_ptr<Test::XdgToplevelSessionV1> toplevelSession;
+        if (explicitSession) {
+            toplevelSession = session->add(toplevel.get(), QStringLiteral("explicit"));
+        }
+        QSignalSpy configured(toplevel->xdgSurface(), &Test::XdgSurface::configureRequested);
+        surface->commit(KWayland::Client::Surface::CommitFlag::None);
+        QVERIFY(configured.wait());
+        toplevel->xdgSurface()->ack_configure(configured.first().at(0).toUInt());
+        Window *window = Test::renderAndWaitForShown(surface.get(), QSize(100, 50), Qt::blue);
+        QVERIFY(window);
+        QCOMPARE(window->keepAbove(), above);
+        QCOMPARE(window->keepBelow(), below);
+        QCOMPARE(window->skipTaskbar(), skipTaskbar);
+        toplevel.reset();
+        QVERIFY(Test::waitForWindowClosed(window));
+    };
+
+    const QString appId = QStringLiteral("org.kde.test.implicit");
+    checkWindow(appId, QStringLiteral("First"), true, false, false, false);
+    checkWindow(QStringLiteral("org.kde.test.other"), QStringLiteral("First"), false, false, false, false);
+    checkWindow(appId, QStringLiteral("Other"), false, false, false, false);
+    checkWindow(appId, QStringLiteral("Second"), false, false, false, true);
+    checkWindow(appId, QStringLiteral("First"), false, true, false, false);
+    checkWindow(appId, QStringLiteral("First"), false, false, true, false);
+    checkWindow(appId, QStringLiteral("First"), false, false, false, false);
+
+    // The title can arrive after the initial configure, before the first buffer.
+    std::unique_ptr<KWayland::Client::Surface> surface(Test::createSurface());
+    std::unique_ptr<Test::XdgToplevel> toplevel(Test::createXdgToplevelSurface(surface.get(), Test::CreationSetup::CreateOnly));
+    toplevel->set_app_id(appId);
+    QSignalSpy configured(toplevel->xdgSurface(), &Test::XdgSurface::configureRequested);
+    surface->commit(KWayland::Client::Surface::CommitFlag::None);
+    QVERIFY(configured.wait());
+    toplevel->set_title(QStringLiteral("Late title"));
+    toplevel->xdgSurface()->ack_configure(configured.first().at(0).toUInt());
+    Window *window = Test::renderAndWaitForShown(surface.get(), QSize(100, 50), Qt::blue);
+    QVERIFY(window);
+    QVERIFY(window->keepAbove());
+    QCOMPARE(window->moveResizeGeometry().size(), QSizeF(240, 180));
+    toplevel.reset();
+    QVERIFY(Test::waitForWindowClosed(window));
+}
+
+void TestXdgSession::saveImplicitSession()
+{
+    std::unique_ptr<KWayland::Client::Surface> surface(Test::createSurface());
+    std::unique_ptr<Test::XdgToplevel> toplevel(Test::createXdgToplevelSurface(surface.get(), Test::CreationSetup::CreateOnly));
+    toplevel->set_app_id(QStringLiteral("org.kde.test.saved"));
+    toplevel->set_title(QStringLiteral("Saved title"));
+    QSignalSpy configured(toplevel->xdgSurface(), &Test::XdgSurface::configureRequested);
+    surface->commit(KWayland::Client::Surface::CommitFlag::None);
+    QVERIFY(configured.wait());
+    toplevel->xdgSurface()->ack_configure(configured.first().at(0).toUInt());
+    Window *window = Test::renderAndWaitForShown(surface.get(), QSize(100, 50), Qt::blue);
+    QVERIFY(window);
+    window->setKeepAbove(true);
+
+    std::unique_ptr<KWayland::Client::Surface> secondSurface(Test::createSurface());
+    std::unique_ptr<Test::XdgToplevel> secondToplevel(Test::createXdgToplevelSurface(secondSurface.get(), Test::CreationSetup::CreateOnly));
+    secondToplevel->set_app_id(QStringLiteral("org.kde.test.saved"));
+    secondToplevel->set_title(QStringLiteral("Saved title"));
+    QSignalSpy secondConfigured(secondToplevel->xdgSurface(), &Test::XdgSurface::configureRequested);
+    secondSurface->commit(KWayland::Client::Surface::CommitFlag::None);
+    QVERIFY(secondConfigured.wait());
+    secondToplevel->xdgSurface()->ack_configure(secondConfigured.first().at(0).toUInt());
+    Window *secondWindow = Test::renderAndWaitForShown(secondSurface.get(), QSize(100, 50), Qt::blue);
+    QVERIFY(secondWindow);
+    secondWindow->setKeepBelow(true);
+
+    workspace()->sessionManager()->saveWaylandWindowSession();
+    XdgSessionStorageV1 storage(QStringLiteral("kwin-implicit-session"), 5 * 1024 * 1024, 512);
+    XdgSessionDataV1 index(&storage, QStringLiteral("index"));
+    QCOMPARE(index.read(QStringLiteral("applications")).toStringList(), QStringList{QStringLiteral("org.kde.test.saved")});
+    XdgSessionDataV1 data(&storage, QStringLiteral("app:org.kde.test.saved"));
+    const QVariantList saved = data.read(QStringLiteral("Saved title")).toList();
+    QCOMPARE(saved.size(), 2);
+    QCOMPARE(saved.first().toHash().value(QStringLiteral("keepAbove")).toBool(), true);
+    QCOMPARE(saved.last().toHash().value(QStringLiteral("keepBelow")).toBool(), true);
+    XdgSessionDataV1 oldData(&storage, QStringLiteral("app:org.kde.test.implicit"));
+    QVERIFY(oldData.isEmpty());
+
+    index.remove();
+    data.remove();
+    toplevel.reset();
+    QVERIFY(Test::waitForWindowClosed(window));
+    secondToplevel.reset();
+    QVERIFY(Test::waitForWindowClosed(secondWindow));
 }
 
 void TestXdgSession::init()

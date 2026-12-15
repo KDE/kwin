@@ -11,6 +11,8 @@
 #include "sm.h"
 
 #include "sessionadaptor.h"
+#include "wayland/surface.h"
+#include "wayland/xdgsession_v1.h"
 #include "workspace.h"
 #include "xdgshellwindow.h"
 
@@ -31,11 +33,77 @@ using namespace Qt::StringLiterals;
 namespace KWin
 {
 
+static const QString s_waylandSessionIndex = QStringLiteral("index");
+static const QString s_waylandSessionApps = QStringLiteral("applications");
+
+static QString waylandApplicationSessionId(const QString &appId)
+{
+    return QStringLiteral("app:") + appId;
+}
+
 SessionManager::SessionManager(QObject *parent)
     : QObject(parent)
+    , m_waylandSessionStorage(std::make_unique<XdgSessionStorageV1>(QStringLiteral("kwin-implicit-session"), 5 * 1024 * 1024, 512))
 {
+    XdgSessionDataV1 index(m_waylandSessionStorage.get(), s_waylandSessionIndex);
+    m_restoreAppIds = index.read(s_waylandSessionApps).toStringList();
     new SessionAdaptor(this);
     QDBusConnection::sessionBus().registerObject(QStringLiteral("/Session"), this);
+}
+
+SessionManager::~SessionManager() = default;
+
+void SessionManager::saveWaylandWindowSession()
+{
+    // Collect the entire snapshot before sending close requests, which can destroy windows.
+    QHash<QString, QHash<QString, QVariantList>> applications;
+    for (Window *window : workspace()->windows()) {
+        auto toplevel = qobject_cast<XdgToplevelWindow *>(window);
+        if (!toplevel || !toplevel->surface()->isMapped()) {
+            continue;
+        }
+        const QString appId = toplevel->shellSurface()->appId();
+        if (!appId.isEmpty()) {
+            applications[appId][toplevel->shellSurface()->title()].append(XdgToplevelSessionData::save(toplevel));
+        }
+    }
+
+    XdgSessionDataV1 index(m_waylandSessionStorage.get(), s_waylandSessionIndex);
+    const QStringList previousApps = index.read(s_waylandSessionApps).toStringList();
+    for (const QString &appId : previousApps) {
+        XdgSessionDataV1 data(m_waylandSessionStorage.get(), waylandApplicationSessionId(appId));
+        data.remove();
+    }
+    for (auto app = applications.cbegin(); app != applications.cend(); ++app) {
+        XdgSessionDataV1 data(m_waylandSessionStorage.get(), waylandApplicationSessionId(app.key()));
+        data.remove();
+        for (auto window = app->cbegin(); window != app->cend(); ++window) {
+            data.write(window.key(), window.value());
+        }
+    }
+    index.write(s_waylandSessionApps, applications.keys());
+    // This snapshot is for the next startup, not windows opened during logout.
+    m_restoreAppIds.clear();
+}
+
+QVariant SessionManager::takeWaylandWindowSession(const QString &appId, const QString &title)
+{
+    if (appId.isEmpty() || !m_restoreAppIds.contains(appId)) {
+        return {};
+    }
+
+    XdgSessionDataV1 data(m_waylandSessionStorage.get(), waylandApplicationSessionId(appId));
+    QVariantList windows = data.read(title).toList();
+    if (windows.isEmpty()) {
+        return {};
+    }
+    const QVariant result = windows.takeFirst();
+    if (windows.isEmpty()) {
+        data.remove(title);
+    } else {
+        data.write(title, windows);
+    }
+    return result;
 }
 
 bool SessionManager::closeWaylandWindows()
@@ -49,6 +117,8 @@ bool SessionManager::closeWaylandWindows()
 
     m_closingWindowsGuard = std::make_unique<QObject>();
     qCDebug(KWIN_CORE) << "Closing windows";
+
+    saveWaylandWindowSession();
 
     auto dbusMessage = message();
     setDelayedReply(true);

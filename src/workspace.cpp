@@ -119,6 +119,7 @@ Workspace::Workspace()
     , block_focus(0)
     , m_userActionsMenu(new UserActionsMenu(this))
     , m_x11SessionManager(new X11SessionManager(this))
+    , m_sessionManager(nullptr)
     , m_focusChain(std::make_unique<FocusChain>())
     , m_applicationMenu(std::make_unique<ApplicationMenu>())
     , m_placementTracker(std::make_unique<PlacementTracker>(this))
@@ -129,7 +130,7 @@ Workspace::Workspace()
 {
     _self = this;
 
-    new SessionManager(this);
+    m_sessionManager = new SessionManager(this);
 
 #if KWIN_BUILD_ACTIVITIES
     if (kwinApp()->usesKActivities()) {

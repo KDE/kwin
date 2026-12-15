@@ -98,6 +98,7 @@ class BrightnessDevice;
 class BackendOutput;
 class LightSensor;
 class Scripting;
+class SessionManager;
 
 class KWIN_EXPORT Workspace : public QObject
 {
@@ -216,6 +217,7 @@ public:
     }
 
     X11SessionManager *x11SessionManager() const;
+    SessionManager *sessionManager() const;
 
     /**
      * @returns the TileManager associated to a given output
@@ -736,6 +738,7 @@ private:
     std::unique_ptr<KillWindow> m_windowKiller;
 
     X11SessionManager *m_x11SessionManager;
+    SessionManager *m_sessionManager;
     std::unique_ptr<FocusChain> m_focusChain;
     std::unique_ptr<ApplicationMenu> m_applicationMenu;
     std::unique_ptr<Decoration::DecorationBridge> m_decorationBridge;
@@ -839,6 +842,11 @@ inline bool Workspace::wasUserInteraction() const
 inline X11SessionManager *Workspace::x11SessionManager() const
 {
     return m_x11SessionManager;
+}
+
+inline SessionManager *Workspace::sessionManager() const
+{
+    return m_sessionManager;
 }
 
 inline bool Workspace::showingDesktop() const

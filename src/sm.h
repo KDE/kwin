@@ -10,10 +10,13 @@
 
 #pragma once
 
+#include <kwin_export.h>
+
 #include <QDBusContext>
 #include <QObject>
 #include <QPointer>
 #include <QTimer>
+#include <QVariant>
 
 #include <memory>
 
@@ -23,6 +26,7 @@ namespace KWin
 {
 
 class XdgToplevelWindow;
+class XdgSessionStorageV1;
 
 class SessionManager : public QObject, public QDBusContext
 {
@@ -30,6 +34,10 @@ class SessionManager : public QObject, public QDBusContext
 
 public:
     SessionManager(QObject *parent);
+    ~SessionManager() override;
+
+    KWIN_EXPORT void saveWaylandWindowSession();
+    QVariant takeWaylandWindowSession(const QString &appId, const QString &title);
 
 public Q_SLOTS: // DBus API
     bool closeWaylandWindows();
@@ -43,6 +51,8 @@ private:
     QTimer m_logoutAnywayTimer;
     std::unique_ptr<QObject> m_closingWindowsGuard;
     QPointer<KNotification> m_cancelNotification;
+    std::unique_ptr<XdgSessionStorageV1> m_waylandSessionStorage;
+    QStringList m_restoreAppIds;
 };
 
 } // namespace KWin
