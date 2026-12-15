@@ -15,7 +15,6 @@
 // TODO: Make it compile also in testing environment
 #ifndef KWIN_BUILD_TESTING
 #include "core/output.h"
-#include "core/outputbackend.h"
 #include "main.h"
 #include "window.h"
 #include "workspace.h"

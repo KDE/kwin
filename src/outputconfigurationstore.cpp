@@ -9,7 +9,6 @@
 #include "outputconfigurationstore.h"
 #include "core/iccprofile.h"
 #include "core/inputdevice.h"
-#include "core/outputbackend.h"
 #include "core/outputconfiguration.h"
 #include "input.h"
 #include "input_event.h"

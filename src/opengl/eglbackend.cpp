@@ -13,7 +13,6 @@
 #include "core/drmdevice.h"
 #include "core/gpumanager.h"
 #include "core/graphicsbuffer.h"
-#include "core/outputbackend.h"
 #include "core/renderdevice.h"
 #include "main.h"
 #include "opengl/eglimagetexture.h"

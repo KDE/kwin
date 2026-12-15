@@ -10,7 +10,6 @@
 #include "core/drmdevice.h"
 #include "core/graphicsbuffer.h"
 #include "core/output.h"
-#include "core/outputbackend.h"
 #include "core/outputconfiguration.h"
 #include "outputconfigurationstore.h"
 #include "pointer_input.h"

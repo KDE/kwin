@@ -11,7 +11,6 @@
 #include "compositor.h"
 #include "core/backendoutput.h"
 #include "core/output.h"
-#include "core/outputbackend.h"
 #include "core/renderbackend.h"
 #include "outputscreencastsource.h"
 #include "pipewirecore.h"

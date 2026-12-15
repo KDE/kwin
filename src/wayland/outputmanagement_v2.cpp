@@ -6,7 +6,6 @@
 */
 #include "outputmanagement_v2.h"
 #include "core/iccprofile.h"
-#include "core/outputbackend.h"
 #include "core/outputconfiguration.h"
 #include "display.h"
 #include "main.h"

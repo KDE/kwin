@@ -15,7 +15,6 @@
 #include "core/backendoutput.h"
 #include "core/drmdevice.h"
 #include "core/gpumanager.h"
-#include "core/outputbackend.h"
 #include "core/renderdevice.h"
 #include "core/session.h"
 #include "idle_inhibition.h"

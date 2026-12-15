@@ -6,7 +6,6 @@
 
 #include "kwin_wayland_test.h"
 
-#include "core/outputbackend.h"
 #include "core/outputconfiguration.h"
 #include "pointer_input.h"
 #include "wayland_server.h"

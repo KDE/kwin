@@ -8,7 +8,6 @@
 
 #include "core/colorpipeline.h"
 #include "core/output.h"
-#include "core/outputbackend.h"
 #include "core/outputconfiguration.h"
 #include "effect/effecthandler.h"
 #include "outputconfigurationstore.h"

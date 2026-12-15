@@ -6,7 +6,6 @@
 
 #include "windowmodel.h"
 #include "core/output.h"
-#include "core/outputbackend.h"
 #include "virtualdesktops.h"
 #include "window.h"
 #include "workspace.h"

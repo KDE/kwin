@@ -10,7 +10,6 @@
 
 #include "eglplatformcontext.h"
 #include "compositor.h"
-#include "core/outputbackend.h"
 #include "core/syncobjtimeline.h"
 #include "internalwindow.h"
 #include "logging.h"

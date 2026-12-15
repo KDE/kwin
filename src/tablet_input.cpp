@@ -8,7 +8,6 @@
 */
 #include "tablet_input.h"
 #include "core/inputdevice.h"
-#include "core/outputbackend.h"
 #include "cursorsource.h"
 #include "decorations/decoratedwindow.h"
 #include "input_event.h"

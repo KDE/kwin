@@ -10,7 +10,6 @@
 #if KWIN_BUILD_ACTIVITIES
 #include "activities.h"
 #endif
-#include "core/outputbackend.h"
 #include "main.h"
 #include "scripting_logging.h"
 #include "virtualdesktops.h"

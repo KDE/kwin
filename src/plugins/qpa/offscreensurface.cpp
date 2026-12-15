@@ -8,7 +8,6 @@
 */
 
 #include "offscreensurface.h"
-#include "core/outputbackend.h"
 #include "opengl/egldisplay.h"
 
 #include <QOffscreenSurface>

@@ -10,7 +10,6 @@
 #include "backends/virtual/virtual_layer.h"
 #include "backends/virtual/virtual_output.h"
 #include "core/output.h"
-#include "core/outputbackend.h"
 #include "core/outputconfiguration.h"
 #include "core/session.h"
 #include "effect/effecthandler.h"

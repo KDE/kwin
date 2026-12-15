@@ -10,7 +10,6 @@
 
 #include "workspace_wrapper.h"
 #include "core/output.h"
-#include "core/outputbackend.h"
 #include "cursor.h"
 #include "effect/effecthandler.h"
 #include "outline.h"

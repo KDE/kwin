@@ -8,7 +8,6 @@
 */
 #include "dpmsinputeventfilter.h"
 #include "core/backendoutput.h"
-#include "core/outputbackend.h"
 #include "input_event.h"
 #include "main.h"
 #include "touch_input.h"

@@ -10,7 +10,6 @@
 #include "nightlightmanager.h"
 #include "3rdparty/colortemperature.h"
 #include "core/backendoutput.h"
-#include "core/outputbackend.h"
 #include "core/session.h"
 #include "main.h"
 #include "nightlightdbusinterface.h"
