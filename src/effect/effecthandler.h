@@ -689,7 +689,7 @@ public:
      * Returns the list of all the screens connected to the system.
      */
     QList<LogicalOutput *> screens() const;
-    LogicalOutput *screenAt(const QPoint &point) const;
+    LogicalOutput *screenAt(const QPointF &point) const;
     LogicalOutput *findScreen(const QString &name) const;
     LogicalOutput *findScreen(int screenId) const;
 
