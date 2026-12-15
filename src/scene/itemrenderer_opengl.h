@@ -98,6 +98,7 @@ public:
     void setLayerDebugging(bool enable) override;
     EglContext *context() const override;
     bool testRenderTargetImport(GraphicsBuffer *buffer) override;
+    void removeView(RenderView *view) override;
 
 private:
     QVector4D modulate(float opacity, float brightness) const;

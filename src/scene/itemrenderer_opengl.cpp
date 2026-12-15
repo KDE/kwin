@@ -771,4 +771,10 @@ bool ItemRendererOpenGL::testRenderTargetImport(GraphicsBuffer *buffer)
     return m_context->importDmaBufAsFbo(buffer) != nullptr;
 }
 
+void ItemRendererOpenGL::removeView(RenderView *view)
+{
+    std::ignore = m_context->makeCurrent();
+    m_shadowBuffers.erase(view);
+}
+
 } // namespace KWin

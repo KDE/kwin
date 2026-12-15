@@ -804,6 +804,9 @@ void Scene::addView(RenderView *view)
 
 void Scene::removeView(RenderView *view)
 {
+    if (auto render = renderer(view->renderDevice())) {
+        render->removeView(view);
+    }
     m_views.removeOne(view);
     m_sceneViews.removeOne(view);
     Q_EMIT viewRemoved(view);

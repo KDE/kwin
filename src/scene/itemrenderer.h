@@ -68,6 +68,7 @@ public:
 
     virtual void setLayerDebugging(bool enable);
     virtual bool testRenderTargetImport(GraphicsBuffer *buffer) = 0;
+    virtual void removeView(RenderView *view) = 0;
 
     RenderDevice *renderDevice() const;
     virtual EglContext *context() const;
