@@ -50,7 +50,8 @@ void KWin::BlendChanges::start(int delay)
 
     const QList<EffectWindow *> allWindows = effects->stackingOrder();
     for (auto window : allWindows) {
-        if (!window->isFullScreen()) {
+        // Wallpaper is likely gonna animate on its own anyway.
+        if (!window->isFullScreen() && !window->isWallpaper()) {
             redirect(window);
         }
     }
