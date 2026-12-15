@@ -66,16 +66,6 @@ BackendOutput *OutputBackend::findOutput(const QString &name) const
     return nullptr;
 }
 
-BackendOutput *OutputBackend::createVirtualOutput(const QString &name, const QString &description, const QSize &size, double scale)
-{
-    return nullptr;
-}
-
-void OutputBackend::removeVirtualOutput(BackendOutput *output)
-{
-    Q_ASSERT(!output);
-}
-
 QString OutputBackend::supportInformation() const
 {
     return QStringLiteral("Name: %1\n").arg(metaObject()->className());

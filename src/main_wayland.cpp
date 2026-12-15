@@ -152,8 +152,11 @@ void ApplicationWayland::performStartup()
     createOptions();
 
     createGpuManager();
-    if (!outputBackend()->initialize()) {
-        std::exit(1);
+    const auto &outputBackends = kwinApp()->outputBackends();
+    for (const auto &outputBackend : outputBackends) {
+        if (!outputBackend->initialize()) {
+            std::exit(1);
+        }
     }
 
     createInput();

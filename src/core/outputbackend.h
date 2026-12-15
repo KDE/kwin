@@ -56,9 +56,6 @@ public:
      */
     virtual QString supportInformation() const;
 
-    virtual BackendOutput *createVirtualOutput(const QString &name, const QString &description, const QSize &size, qreal scale);
-    virtual void removeVirtualOutput(BackendOutput *output);
-
     /**
      * Applies the output changes. Default implementation only sets values common between platforms
      */

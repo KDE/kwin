@@ -220,8 +220,14 @@ static RenderDevice *selectRenderDevice()
     if (devices.empty()) {
         return nullptr;
     }
-    const auto filterOutputs = [](RenderDevice *device) {
-        return workspace()->backendOutputs()
+    // NOTE that workspace may not be up yet at this point!
+    QList<BackendOutput *> availableOutputs;
+    const auto &outputBackends = kwinApp()->outputBackends();
+    for (const auto &outputBackend : outputBackends) {
+        availableOutputs += outputBackend->outputs();
+    }
+    const auto filterOutputs = [&](RenderDevice *device) {
+        return availableOutputs
             | std::views::filter([device](BackendOutput *output) {
             return output->scanoutDevice()
                 && GpuManager::self()->compatibleRenderDevice(&*output->scanoutDevice()) == device;
@@ -305,7 +311,10 @@ void Compositor::createRenderer()
         qCFatal(KWIN_CORE) << "Couldn't create a renderer. We are going to quit KWin now as it is broken";
     }
 
-    kwinApp()->outputBackend()->createOutputLayers(m_backend.get());
+    const auto &backends = kwinApp()->outputBackends();
+    for (const auto &outputBackend : backends) {
+        outputBackend->createOutputLayers(m_backend.get());
+    }
 }
 
 void Compositor::start()
@@ -371,7 +380,8 @@ void Compositor::stop()
         disconnect(device.get(), &RenderDevice::resetDetected, this, &Compositor::gpuResetDetected);
     }
 
-    kwinApp()->outputBackend()->destroyOutputLayers();
+    const auto &backends = kwinApp()->outputBackends();
+    std::ranges::for_each(backends, &OutputBackend::destroyOutputLayers);
     m_backend.reset();
 
     m_state = State::Off;

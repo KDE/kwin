@@ -237,9 +237,6 @@ public:
         return m_outputs;
     }
 
-    BackendOutput *createVirtualOutput(const QString &name, const QString &description, const QSize &size, double scale) override;
-    void removeVirtualOutput(BackendOutput *output) override;
-
     wl_buffer *importBuffer(GraphicsBuffer *graphicsBuffer);
 
     DrmDevice *drmDevice() const;

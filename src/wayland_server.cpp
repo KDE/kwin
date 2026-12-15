@@ -592,7 +592,7 @@ void WaylandServer::initWorkspace()
         initScreenLocker();
     }
 
-    if (auto backend = qobject_cast<DrmBackend *>(kwinApp()->outputBackend())) {
+    if (auto backend = kwinApp()->drmBackend()) {
         m_leaseManager = new DrmLeaseManagerV1(backend, m_display, m_display);
     }
 

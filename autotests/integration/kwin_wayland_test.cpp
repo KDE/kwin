@@ -203,8 +203,12 @@ void WaylandTestApplication::performStartup()
     createOptions();
 
     createGpuManager();
-    if (!outputBackend()->initialize()) {
-        std::exit(1);
+
+    const auto &outputBackends = kwinApp()->outputBackends();
+    for (const auto &outputBackend : outputBackends) {
+        if (!outputBackend->initialize()) {
+            std::exit(1);
+        }
     }
 
     // try creating the Wayland Backend
@@ -305,7 +309,6 @@ void Test::setOutputConfig(const QList<Rect> &geometries)
 
 void Test::setOutputConfig(const QList<OutputInfo> &infos)
 {
-    Q_ASSERT(qobject_cast<VirtualBackend *>(kwinApp()->outputBackend()));
     QList<VirtualBackend::OutputInfo> converted;
     std::transform(infos.begin(), infos.end(), std::back_inserter(converted), [](const auto &info) {
         return VirtualBackend::OutputInfo{
@@ -321,7 +324,7 @@ void Test::setOutputConfig(const QList<OutputInfo> &infos)
             .mstPath = info.mstPath,
         };
     });
-    static_cast<VirtualBackend *>(kwinApp()->outputBackend())->setVirtualOutputs(converted);
+    kwinApp()->virtualBackend()->setVirtualOutputs(converted);
 
     const auto outputs = workspace()->backendOutputs();
     OutputConfiguration config;

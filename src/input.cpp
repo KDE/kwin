@@ -3385,7 +3385,7 @@ bool InputRedirection::syncTabletWithMouse() const
 
 void InputRedirection::setupInputBackends()
 {
-    std::unique_ptr<InputBackend> inputBackend = kwinApp()->outputBackend()->createInputBackend();
+    std::unique_ptr<InputBackend> inputBackend = kwinApp()->outputBackends().front()->createInputBackend();
     if (inputBackend) {
         addInputBackend(std::move(inputBackend));
     }

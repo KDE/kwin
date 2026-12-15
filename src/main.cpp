@@ -15,6 +15,8 @@
 #include "atoms.h"
 #endif
 #include "a11ymanager.h"
+#include "backends/drm/drm_backend.h"
+#include "backends/virtual/virtual_backend.h"
 #include "compositor.h"
 #include "core/gpumanager.h"
 #include "core/outputbackend.h"
@@ -169,7 +171,7 @@ void Application::destroyAtoms()
 
 void Application::destroyPlatform()
 {
-    m_outputBackend.reset();
+    m_outputBackends.clear();
 }
 
 void Application::createAboutData()
@@ -494,8 +496,31 @@ void Application::setProcessStartupEnvironment(const QProcessEnvironment &enviro
 
 void Application::setOutputBackend(std::unique_ptr<OutputBackend> &&backend)
 {
-    Q_ASSERT(!m_outputBackend);
-    m_outputBackend = std::move(backend);
+    Q_ASSERT(m_outputBackends.empty());
+    m_outputBackends.push_back(std::move(backend));
+    if (auto backend = qobject_cast<VirtualBackend *>(m_outputBackends.front().get())) {
+        m_virtualBackend = backend;
+    } else {
+        m_outputBackends.push_back(std::make_unique<VirtualBackend>());
+        m_virtualBackend = static_cast<VirtualBackend *>(m_outputBackends.back().get());
+    }
+}
+
+VirtualBackend *Application::virtualBackend() const
+{
+    return m_virtualBackend;
+}
+
+DrmBackend *Application::drmBackend() const
+{
+    const auto it = std::ranges::find_if(m_outputBackends, [](const auto &backend) {
+        return qobject_cast<DrmBackend *>(backend.get());
+    });
+    if (it == m_outputBackends.end()) {
+        return nullptr;
+    } else {
+        return static_cast<DrmBackend *>(it->get());
+    }
 }
 
 void Application::setSession(std::unique_ptr<Session> &&session)

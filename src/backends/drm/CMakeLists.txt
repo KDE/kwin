@@ -16,8 +16,6 @@ target_sources(kwin PRIVATE
     drm_pipeline_legacy.cpp
     drm_plane.cpp
     drm_property.cpp
-    drm_virtual_layer.cpp
-    drm_virtual_output.cpp
 )
 
 target_link_libraries(kwin PRIVATE gbm::gbm PkgConfig::Libxcvt)

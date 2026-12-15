@@ -47,6 +47,8 @@ class Compositor;
 class Window;
 class WorkspaceScene;
 class GpuManager;
+class VirtualBackend;
+class DrmBackend;
 
 class X11EventFilterContainer : public QObject
 {
@@ -187,10 +189,12 @@ public:
     QProcessEnvironment processStartupEnvironment() const;
     void setProcessStartupEnvironment(const QProcessEnvironment &environment);
 
-    OutputBackend *outputBackend() const
+    const std::vector<std::unique_ptr<OutputBackend>> &outputBackends() const
     {
-        return m_outputBackend.get();
+        return m_outputBackends;
     }
+    VirtualBackend *virtualBackend() const;
+    DrmBackend *drmBackend() const;
     void setOutputBackend(std::unique_ptr<OutputBackend> &&backend);
 
     Session *session() const
@@ -338,7 +342,8 @@ private:
     bool m_useKActivities = true;
 #endif
     std::unique_ptr<Session> m_session;
-    std::unique_ptr<OutputBackend> m_outputBackend;
+    std::vector<std::unique_ptr<OutputBackend>> m_outputBackends;
+    VirtualBackend *m_virtualBackend = nullptr;
     bool m_terminating = false;
     std::optional<qreal> m_xwaylandScale;
     QProcessEnvironment m_processEnvironment;

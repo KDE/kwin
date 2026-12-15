@@ -1595,7 +1595,7 @@ void OutputChangesTest::testGeneratePartialConfigs()
     // instead of generating a completely new one
 
     // TODO change test API so it's possible to add outputs without also configuring them
-    const auto outputBackend = qobject_cast<VirtualBackend *>(kwinApp()->outputBackend());
+    const auto outputBackend = kwinApp()->virtualBackend();
     outputBackend->setVirtualOutputs({
         VirtualBackend::OutputInfo{
             .size = QSize(1920, 1080),
@@ -1888,7 +1888,7 @@ void OutputChangesTest::testSettingRestoration()
 
     QFETCH(QList<IdentificationData>, outputData);
 
-    const auto outputBackend = qobject_cast<VirtualBackend *>(kwinApp()->outputBackend());
+    const auto outputBackend = kwinApp()->virtualBackend();
     outputBackend->setVirtualOutputs(outputData | std::views::transform([](const IdentificationData &data) {
         return VirtualBackend::OutputInfo{
             .size = QSize(1280, 1024),
@@ -1975,7 +1975,7 @@ void OutputChangesTest::testSettingRestoration_initialParsingFailure()
     // this test checks that when libdisplay-info fails to parse an EDID
     // and gets fixed later, we still pick the same settings as before
 
-    const auto outputBackend = qobject_cast<VirtualBackend *>(kwinApp()->outputBackend());
+    const auto outputBackend = kwinApp()->virtualBackend();
 
     const auto edid = readEdid(QFINDTESTDATA("data/same serial number/edid.bin"));
 
@@ -2084,7 +2084,7 @@ void OutputChangesTest::testSettingRestoration_initialParsingFailure()
 
 void OutputChangesTest::testSettingRestoration_replacedMode()
 {
-    const auto outputBackend = qobject_cast<VirtualBackend *>(kwinApp()->outputBackend());
+    const auto outputBackend = kwinApp()->virtualBackend();
     outputBackend->setVirtualOutputs({
         VirtualBackend::OutputInfo{
             .size = QSize(1280, 1024),
@@ -2145,7 +2145,7 @@ void OutputChangesTest::testCursorRestoration()
         },
     });
 
-    BackendOutput *tmp = kwinApp()->outputBackend()->createVirtualOutput("DP-1", "", QSize(5120, 1440), 1.0);
+    BackendOutput *tmp = kwinApp()->virtualBackend()->createVirtualOutput("DP-1", "", QSize(5120, 1440), 1.0);
 
     auto outputs = workspace()->backendOutputs();
 
@@ -2158,12 +2158,12 @@ void OutputChangesTest::testCursorRestoration()
 
     // if an unrelated output is removed, the cursor should stay where it was
     // relative to the output it's on
-    kwinApp()->outputBackend()->removeVirtualOutput(tmp);
+    kwinApp()->virtualBackend()->removeVirtualOutput(tmp);
     outputs = workspace()->backendOutputs();
     QCOMPARE(input()->pointer()->pos(), outputs[0]->position() + QPoint(1500, 1000));
 
     // same when it's added back
-    tmp = kwinApp()->outputBackend()->createVirtualOutput("DP-1", "", QSize(5120, 1440), 1.0);
+    tmp = kwinApp()->virtualBackend()->createVirtualOutput("DP-1", "", QSize(5120, 1440), 1.0);
     outputs = workspace()->backendOutputs();
     QCOMPARE(input()->pointer()->pos(), outputs[0]->position() + QPoint(1500, 1000));
 }

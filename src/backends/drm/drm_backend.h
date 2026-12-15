@@ -28,7 +28,6 @@ class UdevDevice;
 class Cursor;
 class DrmAuthHandle;
 class DrmGpu;
-class DrmVirtualOutput;
 
 class KWIN_EXPORT DrmBackend : public OutputBackend
 {
@@ -44,10 +43,7 @@ public:
 
     QList<BackendOutput *> outputs() const override;
     Session *session() const override;
-
     QString supportInformation() const override;
-    BackendOutput *createVirtualOutput(const QString &name, const QString &description, const QSize &size, double scale) override;
-    void removeVirtualOutput(BackendOutput *output) override;
 
     DrmGpu *findGpu(dev_t deviceId) const;
     size_t gpuCount() const;
@@ -81,7 +77,6 @@ private:
     QStringList m_explicitGpus;
     QHash<QString, std::shared_ptr<DrmAuthHandle>> m_gpuAuthHandles;
     std::vector<std::unique_ptr<DrmGpu>> m_gpus;
-    QList<DrmVirtualOutput *> m_virtualOutputs;
 };
 
 }

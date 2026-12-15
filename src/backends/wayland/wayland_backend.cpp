@@ -624,21 +624,6 @@ QList<BackendOutput *> WaylandBackend::outputs() const
     return m_outputs | std::ranges::to<QList<BackendOutput *>>();
 }
 
-BackendOutput *WaylandBackend::createVirtualOutput(const QString &name, const QString &description, const QSize &size, double scale)
-{
-    const auto output = createOutput(name, size * scale, scale, false, {});
-    Q_EMIT outputsQueried();
-    return output;
-}
-
-void WaylandBackend::removeVirtualOutput(BackendOutput *output)
-{
-    WaylandOutput *waylandOutput = dynamic_cast<WaylandOutput *>(output);
-    if (waylandOutput) {
-        removeOutput(waylandOutput);
-    }
-}
-
 static wl_buffer *importShmBuffer(WaylandDisplay *display, const ShmAttributes *attributes)
 {
     wl_shm_format format;

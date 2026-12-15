@@ -7,6 +7,7 @@
 */
 
 #include "screencastmanager.h"
+#include "backends/virtual/virtual_backend.h"
 #include "compositor.h"
 #include "core/backendoutput.h"
 #include "core/output.h"
@@ -75,7 +76,7 @@ void ScreencastManager::streamVirtualOutput(ScreencastStreamV1Interface *wayland
                                             double scale,
                                             ScreencastV1Interface::CursorMode mode)
 {
-    auto backendOutput = kwinApp()->outputBackend()->createVirtualOutput(name, description, size, scale);
+    auto backendOutput = kwinApp()->virtualBackend()->createVirtualOutput(name, description, size, scale);
     auto logicalOutput = workspace()->findOutput(backendOutput);
 
     auto source = new OutputScreenCastSource(logicalOutput, getPid(waylandStream));
@@ -88,7 +89,7 @@ void ScreencastManager::streamVirtualOutput(ScreencastStreamV1Interface *wayland
     integrateStreams(waylandStream, stream);
 
     connect(waylandStream, &ScreencastStreamV1Interface::finished, backendOutput, [backendOutput] {
-        kwinApp()->outputBackend()->removeVirtualOutput(backendOutput);
+        kwinApp()->virtualBackend()->removeVirtualOutput(backendOutput);
     });
 }
 

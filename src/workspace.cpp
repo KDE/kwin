@@ -317,7 +317,10 @@ void Workspace::init()
     connect(m_orientationSensor.get(), &OrientationSensor::availableChanged, this, updateSensorAvailability);
 
     slotOutputBackendOutputsQueried();
-    connect(kwinApp()->outputBackend(), &OutputBackend::outputsQueried, this, &Workspace::slotOutputBackendOutputsQueried);
+    const auto &outputBackends = kwinApp()->outputBackends();
+    for (const auto &outputBackend : outputBackends) {
+        connect(outputBackend.get(), &OutputBackend::outputsQueried, this, &Workspace::slotOutputBackendOutputsQueried);
+    }
 
     reconfigureTimer.setSingleShot(true);
     m_rearrangeTimer.setSingleShot(true);
@@ -575,9 +578,14 @@ std::expected<void, OutputError> Workspace::applyOutputConfiguration(OutputConfi
             config.changeSet(output)->dpmsMode = BackendOutput::DpmsMode::On;
         }
     }
-    auto result = kwinApp()->outputBackend()->applyOutputChanges(config);
-    if (!result) {
-        return result;
+    std::expected<void, OutputError> result;
+    const auto &outputBackends = kwinApp()->outputBackends();
+    for (const auto &outputBackend : outputBackends) {
+        // TODO split applyOutputChanges into test and apply/revert functions
+        result = outputBackend->applyOutputChanges(config);
+        if (!result) {
+            return result;
+        }
     }
     updateOutputs();
     m_outputConfigStore->storeConfig(m_backendOutputs, m_lidSwitchTracker->isLidClosed());
@@ -1372,7 +1380,11 @@ static const int s_dpmsTimeout = environmentVariableIntValue("KWIN_DPMS_WORKAROU
 
 void Workspace::slotOutputBackendOutputsQueried()
 {
-    const auto availableOutputs = kwinApp()->outputBackend()->outputs();
+    QList<BackendOutput *> availableOutputs;
+    const auto &outputBackends = kwinApp()->outputBackends();
+    for (const auto &outputBackend : outputBackends) {
+        availableOutputs += outputBackend->outputs();
+    }
     const auto availableSet = availableOutputs | std::ranges::to<QSet>();
     const auto oldSet = m_backendOutputs | std::ranges::to<QSet>();
 
@@ -1970,9 +1982,12 @@ QString Workspace::supportInformation() const
         support.append(m_decorationBridge->supportInformation());
         support.append(QStringLiteral("\n"));
     }
-    support.append(QStringLiteral("Output backend\n"));
+    support.append(QStringLiteral("Output backends\n"));
     support.append(QStringLiteral("==============\n"));
-    support.append(kwinApp()->outputBackend()->supportInformation());
+    const auto &outputBackends = kwinApp()->outputBackends();
+    for (const auto &outputBackend : outputBackends) {
+        support.append(outputBackend->supportInformation());
+    }
     support.append(QStringLiteral("\n"));
 
     support.append(QStringLiteral("Environment variables\n"));
