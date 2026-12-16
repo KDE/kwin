@@ -15,7 +15,6 @@
 
 #include <QJsonValue>
 #include <QObject>
-#include <qqmlintegration.h>
 
 class QTimer;
 
@@ -36,9 +35,6 @@ class Window;
 class KWIN_EXPORT TileManager : public QObject
 {
     Q_OBJECT
-    QML_ANONYMOUS
-
-    Q_PROPERTY(KWin::Tile *rootTile READ rootTile NOTIFY rootTileChanged)
 
 public:
     explicit TileManager(LogicalOutput *parent = nullptr);
@@ -57,9 +53,6 @@ public:
 
     Tile *tileForWindow(Window *window, VirtualDesktop *desktop);
     void forgetWindow(Window *window, VirtualDesktop *desktop);
-
-Q_SIGNALS:
-    void rootTileChanged(KWin::Tile *rootTile);
 
 private:
     void readSettings(RootTile *rootTile);

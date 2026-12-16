@@ -15,7 +15,6 @@
 #include "outline.h"
 #include "scripting_logging.h"
 #include "tiles/tile.h"
-#include "tiles/tilemanager.h"
 #include "virtualdesktops.h"
 #include "window.h"
 #include "workspace.h"
@@ -494,24 +493,6 @@ void WorkspaceWrapper::sendClientToScreen(Window *client, LogicalOutput *output)
         return;
     }
     client->sendToOutput(output);
-}
-
-KWin::TileManager *WorkspaceWrapper::tilingForScreen(const QString &screenName) const
-{
-    qCWarning(KWIN_CORE) << "workspace.tilingForScreen() is deprecated: use workspace.rootTile() instead";
-
-    LogicalOutput *output = workspace()->findOutput(screenName);
-    if (output) {
-        return workspace()->tileManager(output);
-    }
-    return nullptr;
-}
-
-KWin::TileManager *WorkspaceWrapper::tilingForScreen(LogicalOutput *output) const
-{
-    qCWarning(KWIN_CORE) << "workspace.tilingForScreen() is deprecated: use workspace.rootTile() instead";
-
-    return workspace()->tileManager(output);
 }
 
 Tile *WorkspaceWrapper::rootTile(LogicalOutput *output, VirtualDesktop *desktop) const

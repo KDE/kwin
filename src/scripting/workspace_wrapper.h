@@ -26,7 +26,6 @@ namespace KWin
 
 // forward declarations
 class Tile;
-class TileManager;
 class Window;
 class LogicalOutput;
 class VirtualDesktop;
@@ -399,20 +398,6 @@ public:
      * \qmlmethod LogicalOutput Workspace::screenAt(point pos)
      */
     Q_INVOKABLE KWin::LogicalOutput *screenAt(const QPointF &pos) const;
-
-    /*!
-     * \qmlmethod TileManager Workspace::tilingForScreen(string screenName)
-     * \deprecated[6.3]
-     * Use rootTile()
-     */
-    Q_INVOKABLE KWin::TileManager *tilingForScreen(const QString &screenName) const;
-
-    /*!
-     * \qmlmethod TileManager Workspace::tilingForScreen(LogicalOutput output)
-     * \deprecated[6.3]
-     * Use rootTile()
-     */
-    Q_INVOKABLE KWin::TileManager *tilingForScreen(KWin::LogicalOutput *output) const;
 
     /*!
      * \qmlmethod Tile Workspace::rootTile(LogicalOutput output, VirtualDesktop desktop)
