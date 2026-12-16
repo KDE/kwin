@@ -57,9 +57,17 @@ public:
     virtual QString supportInformation() const;
 
     /**
-     * Applies the output changes. Default implementation only sets values common between platforms
+     * After this function is called, the changes must either be applied, or reverted.
      */
-    virtual std::expected<void, OutputError> applyOutputChanges(const OutputConfiguration &config);
+    virtual std::expected<void, OutputError> testOutputChanges(const OutputConfiguration &config);
+    /**
+     * Applies the output changes. NOTE that the changes must be tested first!
+     */
+    virtual void applyOutputChanges(const OutputConfiguration &config);
+    /**
+     * Reverts tested output changes
+     */
+    virtual void revertOutputChanges();
 
     virtual Session *session() const;
 

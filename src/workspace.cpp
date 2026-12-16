@@ -581,11 +581,14 @@ std::expected<void, OutputError> Workspace::applyOutputConfiguration(OutputConfi
     std::expected<void, OutputError> result;
     const auto &outputBackends = kwinApp()->outputBackends();
     for (const auto &outputBackend : outputBackends) {
-        // TODO split applyOutputChanges into test and apply/revert functions
-        result = outputBackend->applyOutputChanges(config);
+        result = outputBackend->testOutputChanges(config);
         if (!result) {
+            std::ranges::for_each(outputBackends, &OutputBackend::revertOutputChanges);
             return result;
         }
+    }
+    for (const auto &outputBackend : outputBackends) {
+        outputBackend->applyOutputChanges(config);
     }
     updateOutputs();
     m_outputConfigStore->storeConfig(m_backendOutputs, m_lidSwitchTracker->isLidClosed());

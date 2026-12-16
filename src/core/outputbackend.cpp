@@ -32,13 +32,21 @@ std::unique_ptr<InputBackend> OutputBackend::createInputBackend()
     return nullptr;
 }
 
-std::expected<void, OutputError> OutputBackend::applyOutputChanges(const OutputConfiguration &config)
+std::expected<void, OutputError> OutputBackend::testOutputChanges(const OutputConfiguration &config)
+{
+    return {};
+}
+
+void OutputBackend::applyOutputChanges(const OutputConfiguration &config)
 {
     const auto availableOutputs = outputs();
     for (BackendOutput *output : availableOutputs) {
         output->applyChanges(config);
     }
-    return {};
+}
+
+void OutputBackend::revertOutputChanges()
+{
 }
 
 BackendOutput *OutputBackend::findOutput(const QString &name) const

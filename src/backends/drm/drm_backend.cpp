@@ -358,9 +358,8 @@ size_t DrmBackend::gpuCount() const
     return m_gpus.size();
 }
 
-std::expected<void, OutputError> DrmBackend::applyOutputChanges(const OutputConfiguration &config)
+std::expected<void, OutputError> DrmBackend::testOutputChanges(const OutputConfiguration &config)
 {
-    QList<DrmOutput *> changed;
     for (const auto &gpu : m_gpus) {
         const auto outputs = gpu->drmOutputs();
         for (DrmOutput *output : outputs) {
@@ -369,26 +368,35 @@ std::expected<void, OutputError> DrmBackend::applyOutputChanges(const OutputConf
             }
             if (const auto changeset = config.constChangeSet(output)) {
                 output->queueChanges(changeset);
-                changed.push_back(output);
             }
         }
+    }
+    for (const auto &gpu : m_gpus) {
         const auto ret = gpu->testPendingConfiguration();
         if (!ret) {
-            for (DrmOutput *output : std::as_const(changed)) {
-                output->revertQueuedChanges();
-            }
             return ret;
         }
     }
-    for (DrmOutput *output : std::as_const(changed)) {
+    return {};
+}
+
+void DrmBackend::applyOutputChanges(const OutputConfiguration &config)
+{
+    for (BackendOutput *output : m_outputs) {
         if (const auto changeset = config.constChangeSet(output)) {
-            output->applyQueuedChanges(changeset);
+            static_cast<DrmOutput *>(output)->applyQueuedChanges(changeset);
         }
     }
     for (const auto &gpu : m_gpus) {
         gpu->releaseUnusedBuffers();
     }
-    return {};
+}
+
+void DrmBackend::revertOutputChanges()
+{
+    for (BackendOutput *output : m_outputs) {
+        static_cast<DrmOutput *>(output)->revertQueuedChanges();
+    }
 }
 
 void DrmBackend::createOutputLayers(RenderBackend *renderBackend)

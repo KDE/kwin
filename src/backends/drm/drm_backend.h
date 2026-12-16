@@ -45,6 +45,10 @@ public:
     Session *session() const override;
     QString supportInformation() const override;
 
+    std::expected<void, OutputError> testOutputChanges(const OutputConfiguration &config) override;
+    void applyOutputChanges(const OutputConfiguration &config) override;
+    void revertOutputChanges() override;
+
     DrmGpu *findGpu(dev_t deviceId) const;
     size_t gpuCount() const;
 
@@ -57,9 +61,6 @@ public:
 Q_SIGNALS:
     void gpuAdded(KWin::DrmGpu *gpu);
     void gpuRemoved(KWin::DrmGpu *gpu);
-
-protected:
-    std::expected<void, OutputError> applyOutputChanges(const OutputConfiguration &config) override;
 
 private:
     friend class DrmGpu;
