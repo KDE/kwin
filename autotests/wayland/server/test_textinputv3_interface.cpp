@@ -151,7 +151,7 @@ void TestTextInputV3Interface::initTestCase()
     m_seat->setHasKeyboard(true);
 
     m_serverCompositor = new CompositorInterface(&m_display, this);
-    new TextInputManagerV3Interface(&m_display);
+    new TextInputManagerV3Interface(&m_display, this);
 }
 
 void TestTextInputV3Interface::init()
@@ -246,7 +246,7 @@ void TestTextInputV3Interface::cleanup()
         m_thread = nullptr;
     }
     if (m_connection) {
-        m_connection->deleteLater();
+        delete m_connection;
         m_connection = nullptr;
     }
 }
