@@ -4,6 +4,7 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+#include "effect/effecthandler.h"
 #include "kwin_wayland_test.h"
 #include "utils/memorymap.h"
 #include "wayland_server.h"
@@ -42,6 +43,8 @@ void ScreenshotTest::initTestCase()
     const auto outputs = workspace()->outputs();
     QCOMPARE(outputs.count(), 1);
     QCOMPARE(outputs[0]->geometry(), Rect(0, 0, 1280, 1024));
+
+    effects->unloadAllEffects();
 }
 
 void ScreenshotTest::init()
