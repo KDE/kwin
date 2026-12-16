@@ -152,7 +152,7 @@ TestScreencastV1Interface::~TestScreencastV1Interface()
         delete m_thread;
         m_thread = nullptr;
     }
-    m_connection->deleteLater();
+    delete m_connection;
     m_connection = nullptr;
 
     delete m_display;
