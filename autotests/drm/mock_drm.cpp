@@ -1340,6 +1340,7 @@ void drmModeFreeConnector(drmModeConnectorPtr ptr)
             delete[] ptr->encoders;
             delete[] ptr->props;
             delete[] ptr->prop_values;
+            delete[] ptr->modes;
             delete ptr;
             return;
         }
