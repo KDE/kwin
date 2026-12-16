@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:16+0000\n"
+"POT-Creation-Date: 2026-12-16 01:05+0000\n"
 "PO-Revision-Date: 2026-10-05 21:52+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -1831,7 +1831,7 @@ msgstr "잠금 단추"
 msgid "Dwell Color"
 msgstr "머무르기 색상"
 
-#: plugins/eis/eisinputcapturemanager.cpp:140
+#: plugins/eis/eisinputcapturemanager.cpp:141
 #, kde-format
 msgctxt "@action shortcut"
 msgid "Disable Active Input Capture"
@@ -3094,22 +3094,22 @@ msgstr ""
 msgid "Custom"
 msgstr "사용자 정의"
 
-#: plugins/zoom/zoom.cpp:88
+#: plugins/zoom/zoom.cpp:90
 #, kde-format
 msgid "Move Zoomed Area to Left"
 msgstr "크기 조정된 영역을 왼쪽으로 이동"
 
-#: plugins/zoom/zoom.cpp:95
+#: plugins/zoom/zoom.cpp:97
 #, kde-format
 msgid "Move Zoomed Area to Right"
 msgstr "크기 조정된 영역을 오른쪽으로 이동"
 
-#: plugins/zoom/zoom.cpp:104
+#: plugins/zoom/zoom.cpp:106
 #, kde-format
 msgid "Move Zoomed Area Upwards"
 msgstr "크기 조정된 영역을 위로 이동"
 
-#: plugins/zoom/zoom.cpp:111
+#: plugins/zoom/zoom.cpp:113
 #, kde-format
 msgid "Move Zoomed Area Downwards"
 msgstr "크기 조정된 영역을 아래로 이동"
@@ -4295,7 +4295,7 @@ msgstr "아래쪽 바탕 화면으로 전환"
 msgid "Switch to Desktop %1"
 msgstr "바탕 화면 %1(으)로 전환"
 
-#: wayland/outputmanagement_v2.cpp:521
+#: wayland/outputmanagement_v2.cpp:519
 #, kde-format
 msgid ""
 "Setting custom modes with too old kde-output-management-v2 protocol versions "
@@ -4304,97 +4304,97 @@ msgstr ""
 "너무 오래된 kde-output-management-v2 프로토콜 버전에서 사용자 정의 모드 설정"
 "은 지원되지 않음"
 
-#: wayland/outputmanagement_v2.cpp:575
+#: wayland/outputmanagement_v2.cpp:573
 #, kde-format
 msgid "abm level is larger than the maximum (4): %1"
 msgstr "abm 수준이 최댓값(4)보다 높음: %1"
 
-#: wayland/outputmanagement_v2.cpp:673
+#: wayland/outputmanagement_v2.cpp:661
 #, kde-format
 msgid "One of the relevant outputs is no longer available"
 msgstr "하나 이상의 출력을 사용할 수 없음"
 
-#: wayland/outputmanagement_v2.cpp:691
+#: wayland/outputmanagement_v2.cpp:679
 #, kde-format
 msgid "Disabling all outputs through configuration changes is not allowed"
 msgstr "설정 변경으로 모든 출력 비활성화는 허용되지 않음"
 
-#: wayland/outputmanagement_v2.cpp:701
+#: wayland/outputmanagement_v2.cpp:689
 #, kde-format
 msgid "%1 cannot mirror itself"
 msgstr "%1이(가) 자기 자신을 복제할 수 없음"
 
-#: wayland/outputmanagement_v2.cpp:708
+#: wayland/outputmanagement_v2.cpp:696
 #, kde-format
 msgid "Cannot add a custom mode with an empty size"
 msgstr "크기가 비어 있는 사용자 정의 모드를 추가할 수 없음"
 
-#: wayland/outputmanagement_v2.cpp:712
+#: wayland/outputmanagement_v2.cpp:700
 #, kde-format
 msgid "Cannot add a custom mode with a refresh rate of zero Hz"
 msgstr "화면 주사율이 0 Hz인 사용자 정의 모드를 추가할 수 없음"
 
-#: wayland/outputmanagement_v2.cpp:723
+#: wayland/outputmanagement_v2.cpp:711
 #, kde-format
 msgid "Position of output %1 is way too negative (%2, %3)"
 msgstr "출력 %1의 위치가 너무 낮음(%2, %3)"
 
-#: wayland/outputmanagement_v2.cpp:726
+#: wayland/outputmanagement_v2.cpp:714
 #, kde-format
 msgid "Position of enabled output %1 is negative (%2, %3)"
 msgstr "활성화된 출력 %1의 위치가 너무 낮음(%2, %3)"
 
-#: wayland/outputmanagement_v2.cpp:730
+#: wayland/outputmanagement_v2.cpp:718
 #, kde-format
 msgid "Position of output %1 is way too large (%2, %3)"
 msgstr "출력 %1의 위치가 너무 큼(%2, %3)"
 
-#: wayland/outputmanagement_v2.cpp:744
+#: wayland/outputmanagement_v2.cpp:732
 #, kde-format
 msgid "The session is not active"
 msgstr "세션이 활성화되어 있지 않음"
 
-#: wayland/outputmanagement_v2.cpp:747
+#: wayland/outputmanagement_v2.cpp:735
 #, kde-format
 msgid "More displays are enabled than are supported by the graphics card."
 msgstr "그래픽 카드에서 지원하는 것보다 더 많은 디스플레이가 활성화되었습니다."
 
-#: wayland/outputmanagement_v2.cpp:750
+#: wayland/outputmanagement_v2.cpp:738
 #, fuzzy, kde-format
 #| msgid "The driver rejected the output configuration: %s"
 msgid "The driver rejected the output configuration: %1"
 msgstr "드라이버에서 출력 설정을 거부함: %s"
 
-#: window.cpp:3185
+#: window.cpp:3189
 #, kde-format
 msgctxt "Application is not responding, appended to window title"
 msgid "(Not Responding)"
 msgstr "(응답 없음)"
 
-#: workspace.cpp:1399
+#: workspace.cpp:1395
 #, kde-format
 msgid "Built-in Screen"
 msgstr "내장 화면"
 
-#: workspace.cpp:1412
+#: workspace.cpp:1408
 #, kde-format
 msgctxt "Display label: manufacturer + model name + connector name"
 msgid "%1 %2 %3"
 msgstr "%1 %2 %3"
 
-#: workspace.cpp:1422
+#: workspace.cpp:1418
 #, kde-format
 msgctxt "Display label: manufacturer + model name + serial number"
 msgid "%1 %2 %3"
 msgstr "%1 %2 %3"
 
-#: workspace.cpp:1425
+#: workspace.cpp:1421
 #, kde-format
 msgctxt "Display label: manufacturer + model name"
 msgid "%1 %2"
 msgstr "%1 %2"
 
-#: workspace.cpp:1905
+#: workspace.cpp:1901
 #, kde-format
 msgctxt "Introductory text shown in the support information."
 msgid ""

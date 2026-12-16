@@ -24,7 +24,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:16+0000\n"
+"POT-Creation-Date: 2026-12-16 01:05+0000\n"
 "PO-Revision-Date: 2026-11-02 10:03+0100\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
@@ -1891,7 +1891,7 @@ msgstr "Verrouiller le bouton"
 msgid "Dwell Color"
 msgstr "Couleur de maintien"
 
-#: plugins/eis/eisinputcapturemanager.cpp:140
+#: plugins/eis/eisinputcapturemanager.cpp:141
 #, kde-format
 msgctxt "@action shortcut"
 msgid "Disable Active Input Capture"
@@ -3185,22 +3185,22 @@ msgstr ""
 msgid "Custom"
 msgstr "Personnalisé"
 
-#: plugins/zoom/zoom.cpp:88
+#: plugins/zoom/zoom.cpp:90
 #, kde-format
 msgid "Move Zoomed Area to Left"
 msgstr "Déplacer la zone de zoom vers la gauche"
 
-#: plugins/zoom/zoom.cpp:95
+#: plugins/zoom/zoom.cpp:97
 #, kde-format
 msgid "Move Zoomed Area to Right"
 msgstr "Déplacer la zone de zoom vers la droite"
 
-#: plugins/zoom/zoom.cpp:104
+#: plugins/zoom/zoom.cpp:106
 #, kde-format
 msgid "Move Zoomed Area Upwards"
 msgstr "Déplacer la zone de zoom vers le haut"
 
-#: plugins/zoom/zoom.cpp:111
+#: plugins/zoom/zoom.cpp:113
 #, kde-format
 msgid "Move Zoomed Area Downwards"
 msgstr "Déplacer la zone de zoom vers le bas"
@@ -4392,7 +4392,7 @@ msgstr "Passer au bureau du dessous"
 msgid "Switch to Desktop %1"
 msgstr "Passer au bureau %1"
 
-#: wayland/outputmanagement_v2.cpp:521
+#: wayland/outputmanagement_v2.cpp:519
 #, kde-format
 msgid ""
 "Setting custom modes with too old kde-output-management-v2 protocol versions "
@@ -4401,101 +4401,101 @@ msgstr ""
 "La définition de modes personnalisés avec des versions trop anciennes du "
 "protocole « kde-output-management-v2 »  est non prise en charge."
 
-#: wayland/outputmanagement_v2.cpp:575
+#: wayland/outputmanagement_v2.cpp:573
 #, kde-format
 msgid "abm level is larger than the maximum (4): %1"
 msgstr "Le niveau « abm » est supérieur au maximum (4) : %1"
 
-#: wayland/outputmanagement_v2.cpp:673
+#: wayland/outputmanagement_v2.cpp:661
 #, kde-format
 msgid "One of the relevant outputs is no longer available"
 msgstr "L'une des sorties pertinentes n'est plus disponible."
 
-#: wayland/outputmanagement_v2.cpp:691
+#: wayland/outputmanagement_v2.cpp:679
 #, kde-format
 msgid "Disabling all outputs through configuration changes is not allowed"
 msgstr ""
 "La désactivation de toutes les sorties grâce à des modifications de "
 "configuration n'est pas autorisée."
 
-#: wayland/outputmanagement_v2.cpp:701
+#: wayland/outputmanagement_v2.cpp:689
 #, kde-format
 msgid "%1 cannot mirror itself"
 msgstr "Il est impossible à %1 de se répliquer en miroir "
 
-#: wayland/outputmanagement_v2.cpp:708
+#: wayland/outputmanagement_v2.cpp:696
 #, kde-format
 msgid "Cannot add a custom mode with an empty size"
 msgstr "Impossible d'ajouter un mode personnalisé avec une taille vide"
 
-#: wayland/outputmanagement_v2.cpp:712
+#: wayland/outputmanagement_v2.cpp:700
 #, kde-format
 msgid "Cannot add a custom mode with a refresh rate of zero Hz"
 msgstr ""
 "Impossible d'ajouter un mode personnalisé avec une fréquence de "
 "rafraichissement de 0 Hz"
 
-#: wayland/outputmanagement_v2.cpp:723
+#: wayland/outputmanagement_v2.cpp:711
 #, kde-format
 msgid "Position of output %1 is way too negative (%2, %3)"
 msgstr "La position de la sortie %1 est bien trop en négatif (%2, %3)"
 
-#: wayland/outputmanagement_v2.cpp:726
+#: wayland/outputmanagement_v2.cpp:714
 #, kde-format
 msgid "Position of enabled output %1 is negative (%2, %3)"
 msgstr "La position de la sortie activée %1 est négative (%2, %3)"
 
-#: wayland/outputmanagement_v2.cpp:730
+#: wayland/outputmanagement_v2.cpp:718
 #, kde-format
 msgid "Position of output %1 is way too large (%2, %3)"
 msgstr "La position de la sortie %1 est bien trop grande (%2, %3)"
 
-#: wayland/outputmanagement_v2.cpp:744
+#: wayland/outputmanagement_v2.cpp:732
 #, kde-format
 msgid "The session is not active"
 msgstr "La session est inactive."
 
-#: wayland/outputmanagement_v2.cpp:747
+#: wayland/outputmanagement_v2.cpp:735
 #, kde-format
 msgid "More displays are enabled than are supported by the graphics card."
 msgstr ""
 "Le nombre d'écrans activés dépasse ce que la carte graphique prend en charge."
 
-#: wayland/outputmanagement_v2.cpp:750
+#: wayland/outputmanagement_v2.cpp:738
 #, kde-format
 msgid "The driver rejected the output configuration: %1"
 msgstr "Le pilote a rejeté la configuration de sortie : %1"
 
-#: window.cpp:3185
+#: window.cpp:3189
 #, kde-format
 msgctxt "Application is not responding, appended to window title"
 msgid "(Not Responding)"
 msgstr "(Ne répond plus)"
 
-#: workspace.cpp:1399
+#: workspace.cpp:1395
 #, kde-format
 msgid "Built-in Screen"
 msgstr "Écran intégré"
 
-#: workspace.cpp:1412
+#: workspace.cpp:1408
 #, kde-format
 msgctxt "Display label: manufacturer + model name + connector name"
 msgid "%1 %2 %3"
 msgstr "%1 %2 %3"
 
-#: workspace.cpp:1422
+#: workspace.cpp:1418
 #, kde-format
 msgctxt "Display label: manufacturer + model name + serial number"
 msgid "%1 %2 %3"
 msgstr "%1 %2 %3"
 
-#: workspace.cpp:1425
+#: workspace.cpp:1421
 #, kde-format
 msgctxt "Display label: manufacturer + model name"
 msgid "%1 %2"
 msgstr "%1 %2"
 
-#: workspace.cpp:1905
+#: workspace.cpp:1901
 #, kde-format
 msgctxt "Introductory text shown in the support information."
 msgid ""

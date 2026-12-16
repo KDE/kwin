@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:16+0000\n"
+"POT-Creation-Date: 2026-12-16 01:05+0000\n"
 "PO-Revision-Date: 2026-11-24 09:10+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
@@ -1843,7 +1843,7 @@ msgstr "נעילת כפתור"
 msgid "Dwell Color"
 msgstr "צבע שהיה"
 
-#: plugins/eis/eisinputcapturemanager.cpp:140
+#: plugins/eis/eisinputcapturemanager.cpp:141
 #, kde-format
 msgctxt "@action shortcut"
 msgid "Disable Active Input Capture"
@@ -3113,22 +3113,22 @@ msgstr "ניטרוגליצרין"
 msgid "Custom"
 msgstr "מותאם אישית"
 
-#: plugins/zoom/zoom.cpp:88
+#: plugins/zoom/zoom.cpp:90
 #, kde-format
 msgid "Move Zoomed Area to Left"
 msgstr "העברת האזור עם התקריב לשמאל"
 
-#: plugins/zoom/zoom.cpp:95
+#: plugins/zoom/zoom.cpp:97
 #, kde-format
 msgid "Move Zoomed Area to Right"
 msgstr "העברת האזור עם התקריב לימין"
 
-#: plugins/zoom/zoom.cpp:104
+#: plugins/zoom/zoom.cpp:106
 #, kde-format
 msgid "Move Zoomed Area Upwards"
 msgstr "העברת האזור בתקריב למעלה"
 
-#: plugins/zoom/zoom.cpp:111
+#: plugins/zoom/zoom.cpp:113
 #, kde-format
 msgid "Move Zoomed Area Downwards"
 msgstr "העברת האזור בתקריב למטה"
@@ -4314,7 +4314,7 @@ msgstr "מעבר שולחן עבודה אחד למטה"
 msgid "Switch to Desktop %1"
 msgstr "מעבר לשולחן עבודה %1"
 
-#: wayland/outputmanagement_v2.cpp:521
+#: wayland/outputmanagement_v2.cpp:519
 #, kde-format
 msgid ""
 "Setting custom modes with too old kde-output-management-v2 protocol versions "
@@ -4323,96 +4323,96 @@ msgstr ""
 "הגדרת מצבים מותאמים אישית עם גרסאות ישנות מדי של פרוטוקול kde-output-"
 "management-v2 אינה נתמכת"
 
-#: wayland/outputmanagement_v2.cpp:575
+#: wayland/outputmanagement_v2.cpp:573
 #, kde-format
 msgid "abm level is larger than the maximum (4): %1"
 msgstr "רמת ה־abm (אפנון תאורה אחורית מסתגלת) גדולה מהערך המרבי (4): %1"
 
-#: wayland/outputmanagement_v2.cpp:673
+#: wayland/outputmanagement_v2.cpp:661
 #, kde-format
 msgid "One of the relevant outputs is no longer available"
 msgstr "אחד מצגי הפלט התואמים לא זמין עוד"
 
-#: wayland/outputmanagement_v2.cpp:691
+#: wayland/outputmanagement_v2.cpp:679
 #, kde-format
 msgid "Disabling all outputs through configuration changes is not allowed"
 msgstr "השבתת כל צדי הפלט דרך שינויי הגדרות אסורה"
 
-#: wayland/outputmanagement_v2.cpp:701
+#: wayland/outputmanagement_v2.cpp:689
 #, kde-format
 msgid "%1 cannot mirror itself"
 msgstr "%1 לא יכול להיות שיקוף של עצמו"
 
-#: wayland/outputmanagement_v2.cpp:708
+#: wayland/outputmanagement_v2.cpp:696
 #, kde-format
 msgid "Cannot add a custom mode with an empty size"
 msgstr "לא ניתן להוסיף מצב מותאם אישית בגודל ריק"
 
-#: wayland/outputmanagement_v2.cpp:712
+#: wayland/outputmanagement_v2.cpp:700
 #, kde-format
 msgid "Cannot add a custom mode with a refresh rate of zero Hz"
 msgstr "לא ניתן להוסיף מצב מותאם אישית עם קצב ריענון של אפס הרץ"
 
-#: wayland/outputmanagement_v2.cpp:723
+#: wayland/outputmanagement_v2.cpp:711
 #, kde-format
 msgid "Position of output %1 is way too negative (%2, %3)"
 msgstr "המקום של הפלט %1 הוא שלילי מדי (%2, %3)"
 
-#: wayland/outputmanagement_v2.cpp:726
+#: wayland/outputmanagement_v2.cpp:714
 #, kde-format
 msgid "Position of enabled output %1 is negative (%2, %3)"
 msgstr "המקום של הפלט %1 שהופעל הוא שלילי (%2, %3)"
 
-#: wayland/outputmanagement_v2.cpp:730
+#: wayland/outputmanagement_v2.cpp:718
 #, kde-format
 msgid "Position of output %1 is way too large (%2, %3)"
 msgstr "המקום של הפלט %1 הוא גדול מדי (%2, %3)"
 
-#: wayland/outputmanagement_v2.cpp:744
+#: wayland/outputmanagement_v2.cpp:732
 #, kde-format
 msgid "The session is not active"
 msgstr "ההפעלה לא פעילה."
 
-#: wayland/outputmanagement_v2.cpp:747
+#: wayland/outputmanagement_v2.cpp:735
 #, kde-format
 msgid "More displays are enabled than are supported by the graphics card."
 msgstr "יש יותר תצוגות פעילות מהכמות שהכרטיס הגרפי תומך."
 
-#: wayland/outputmanagement_v2.cpp:750
+#: wayland/outputmanagement_v2.cpp:738
 #, kde-format
 msgid "The driver rejected the output configuration: %1"
 msgstr "מנהל ההתקן דחה את הגדרות הפלט: %1"
 
-#: window.cpp:3185
+#: window.cpp:3189
 #, kde-format
 msgctxt "Application is not responding, appended to window title"
 msgid "(Not Responding)"
 msgstr "(לא מגיב)"
 
-#: workspace.cpp:1399
+#: workspace.cpp:1395
 #, kde-format
 msgid "Built-in Screen"
 msgstr "מסך מובנה"
 
-#: workspace.cpp:1412
+#: workspace.cpp:1408
 #, kde-format
 msgctxt "Display label: manufacturer + model name + connector name"
 msgid "%1 %2 %3"
 msgstr "%1 %2 %3"
 
-#: workspace.cpp:1422
+#: workspace.cpp:1418
 #, kde-format
 msgctxt "Display label: manufacturer + model name + serial number"
 msgid "%1 %2 %3"
 msgstr "%1 %2 %3"
 
-#: workspace.cpp:1425
+#: workspace.cpp:1421
 #, kde-format
 msgctxt "Display label: manufacturer + model name"
 msgid "%1 %2"
 msgstr "%1 %2"
 
-#: workspace.cpp:1905
+#: workspace.cpp:1901
 #, kde-format
 msgctxt "Introductory text shown in the support information."
 msgid ""
