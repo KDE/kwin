@@ -44,7 +44,7 @@ void ExternalEffectsTest::initTestCase()
     }
     plugins.writeEntry(QStringLiteral("externaleffectEnabled"), true);
     plugins.writeEntry(QStringLiteral("highlightwindowEnabled"), true);
-    config->sync();
+    config->syncNow();
     kwinApp()->setConfig(config);
 
     kwinApp()->start();

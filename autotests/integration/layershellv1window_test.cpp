@@ -756,7 +756,7 @@ void LayerShellV1WindowTest::testScreenEdge()
 {
     auto config = kwinApp()->config();
     config->group(QStringLiteral("Windows")).writeEntry("ElectricBorderDelay", 75);
-    config->sync();
+    config->syncNow();
     workspace()->slotReconfigure();
 
     // Create a layer shell surface.

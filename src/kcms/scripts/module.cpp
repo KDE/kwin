@@ -133,10 +133,10 @@ void Module::save()
                 // Clean up kwinrc
                 KConfigGroup kwinConfig(KSharedConfig::openConfig("kwinrc", KConfig::SimpleConfig), QStringLiteral("Plugins"));
                 kwinConfig.deleteEntry(info.pluginId() + QStringLiteral("Enabled"));
-                kwinConfig.sync();
+                kwinConfig.syncNow();
                 KConfigGroup scriptGroup(KSharedConfig::openConfig("kwinrc", KConfig::SimpleConfig), QStringLiteral("Script-") + info.pluginId());
                 scriptGroup.deleteGroup();
-                scriptGroup.sync();
+                scriptGroup.syncNow();
 
                 load(); // Make sure to reload the KCM to deleted entries to disappear
             }

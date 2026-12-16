@@ -498,7 +498,7 @@ void Device::writeEntry(const ConfigKey &key, const T &value)
     auto it = s_configData.find(key);
     Q_ASSERT(it != s_configData.end());
     m_config.writeEntry(it.value()->key.constData(), value);
-    m_config.sync();
+    m_config.syncLater();
 }
 
 void Device::loadConfiguration()

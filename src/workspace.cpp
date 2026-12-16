@@ -522,7 +522,7 @@ Workspace::~Workspace()
     }
 
     m_rulebook.reset();
-    kwinApp()->config()->sync();
+    kwinApp()->config()->syncNow();
 
     m_placement.reset();
     delete m_windowKeysDialog;

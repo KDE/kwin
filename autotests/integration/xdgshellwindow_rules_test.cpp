@@ -308,7 +308,7 @@ void TestXdgShellWindowRules::setWindowRule(const QString &property, const T &va
     group.writeEntry("wmclass", "org.kde.foo");
     group.writeEntry("wmclasscomplete", false);
     group.writeEntry("wmclassmatch", int(Rules::ExactMatch));
-    group.sync();
+    group.syncNow();
 
     workspace()->slotReconfigure();
 }
@@ -3316,7 +3316,7 @@ void TestXdgShellWindowRules::testMatchTransientParent()
     group.writeEntry("wmclassmatch", int(Rules::ExactMatch));
     group.writeEntry("hastransientparent", hasTransientParent);
     group.writeEntry("hastransientparentmatch", int(Rules::ExactBoolMatch));
-    group.sync();
+    group.syncNow();
 
     workspace()->slotReconfigure();
 

@@ -340,7 +340,7 @@ void Application::applyXwaylandScale()
     } else {
         xwaylandGroup.deleteEntry("Scale", KConfig::Notify);
     }
-    xwaylandGroup.sync();
+    xwaylandGroup.syncLater();
 }
 
 #if KWIN_BUILD_X11

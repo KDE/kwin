@@ -359,7 +359,7 @@ void TileManager::saveSettings()
         tileGroup.writeEntry("tiles", doc.toJson(QJsonDocument::Compact));
         tileGroup.writeEntry("padding", rootTile->padding());
     }
-    cg.sync(); // FIXME: less frequent?
+    cg.syncLater(); // FIXME: less frequent?
 }
 
 } // namespace KWin

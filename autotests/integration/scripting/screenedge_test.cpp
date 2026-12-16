@@ -62,7 +62,7 @@ void ScreenEdgeTest::initTestCase()
     config->group(QStringLiteral("Windows")).writeEntry("ElectricBorderPushbackPixels", 0);
     config->group(QStringLiteral("TabBox")).writeEntry("TouchBorderActivate", int(ElectricNone));
 
-    config->sync();
+    config->syncNow();
     kwinApp()->setConfig(config);
 
     kwinApp()->start();
@@ -123,7 +123,7 @@ void ScreenEdgeTest::testEdge()
     auto config = kwinApp()->config();
     QFETCH(KWin::ElectricBorder, edge);
     config->group(QLatin1StringView("Script-") + scriptToLoad).writeEntry("Edge", int(edge));
-    config->sync();
+    config->syncNow();
 
     QVERIFY(!workspace()->scripting()->isScriptLoaded(scriptToLoad));
     const int id = workspace()->scripting()->loadScript(scriptToLoad);
@@ -170,7 +170,7 @@ void ScreenEdgeTest::testTouchEdge()
     auto config = kwinApp()->config();
     QFETCH(KWin::ElectricBorder, edge);
     config->group(QLatin1StringView("Script-") + scriptToLoad).writeEntry("Edge", int(edge));
-    config->sync();
+    config->syncNow();
 
     QVERIFY(!workspace()->scripting()->isScriptLoaded(scriptToLoad));
     const int id = workspace()->scripting()->loadScript(scriptToLoad);
@@ -212,7 +212,7 @@ void ScreenEdgeTest::testEdgeUnregister()
     auto s = workspace()->scripting()->findScript(scriptToLoad);
     auto configGroup = s->config();
     configGroup.writeEntry("Edge", int(KWin::ElectricLeft));
-    configGroup.sync();
+    configGroup.syncNow();
     const QPoint triggerPos = QPoint(0, 512);
 
     QSignalSpy runningChangedSpy(s, &AbstractScript::runningChanged);

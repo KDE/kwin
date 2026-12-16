@@ -76,11 +76,11 @@ WaylandTestApplication::WaylandTestApplication(int &argc, char **argv, bool runO
     auto config = KSharedConfig::openConfig(QString(), KConfig::SimpleConfig);
     KConfigGroup windowsGroup = config->group(QStringLiteral("Windows"));
     windowsGroup.writeEntry("Placement", Placement::policyToString(PlacementSmart));
-    windowsGroup.sync();
+    windowsGroup.syncNow();
     KConfigGroup edgeBarrierGroup = config->group(QStringLiteral("EdgeBarrier"));
     edgeBarrierGroup.writeEntry("EdgeBarrier", 0);
     edgeBarrierGroup.writeEntry("CornerBarrier", false);
-    edgeBarrierGroup.sync();
+    edgeBarrierGroup.syncNow();
     setConfig(config);
 
     const auto ownPath = libraryPaths().last();

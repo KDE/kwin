@@ -527,7 +527,7 @@ void EffectsModel::save()
         }
     }
 
-    kwinConfig.sync();
+    kwinConfig.syncLater();
 }
 
 void EffectsModel::defaults(const QModelIndex &index)

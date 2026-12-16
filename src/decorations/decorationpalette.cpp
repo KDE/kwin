@@ -125,7 +125,7 @@ QPalette DecorationPalette::palette() const
 
 void DecorationPalette::update()
 {
-    m_colorSchemeConfig->sync();
+    m_colorSchemeConfig->syncNow();
     m_palette = KColorScheme::createApplicationPalette(m_colorSchemeConfig);
 
     if (KColorScheme::isColorSetSupported(m_colorSchemeConfig, KColorScheme::Header)) {

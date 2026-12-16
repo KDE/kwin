@@ -79,7 +79,7 @@ void ScreenEdgesTest::initTestCase()
         plugins.writeEntry(name + QStringLiteral("Enabled"), false);
     }
 
-    config->sync();
+    config->syncNow();
     kwinApp()->setConfig(config);
 
     kwinApp()->start();
@@ -122,7 +122,7 @@ void ScreenEdgesTest::testTouchCallback()
     group.writeEntry("Left", "none");
     group.writeEntry("Bottom", "none");
     group.writeEntry("Right", "none");
-    config->sync();
+    config->syncNow();
 
     auto s = workspace()->screenEdges();
     s->setConfig(config);
@@ -218,7 +218,7 @@ void ScreenEdgesTest::testPushBack()
     QFETCH(int, pushback);
     auto config = KSharedConfig::openConfig(QString(), KConfig::SimpleConfig);
     config->group(QStringLiteral("Windows")).writeEntry("ElectricBorderPushbackPixels", pushback);
-    config->sync();
+    config->syncNow();
 
     auto s = workspace()->screenEdges();
     s->setConfig(config);

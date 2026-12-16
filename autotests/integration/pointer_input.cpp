@@ -148,7 +148,7 @@ void PointerInputTest::init()
     auto group = kwinApp()->config()->group(QStringLiteral("EdgeBarrier"));
     group.writeEntry("EdgeBarrier", 0);
     group.writeEntry("CornerBarrier", false);
-    group.sync();
+    group.syncNow();
     Workspace::self()->slotReconfigure();
     workspace()->setActiveOutput(QPoint(640, 512));
     input()->pointer()->warp(QPoint(640, 512));
@@ -342,7 +342,7 @@ void PointerInputTest::testUpdateFocusOnDecorationDestroy()
     // Enable the borderless maximized windows option.
     auto group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("BorderlessMaximizedWindows", true);
-    group.sync();
+    group.syncNow();
     Workspace::self()->slotReconfigure();
     QCOMPARE(options->borderlessMaximizedWindows(), true);
 
@@ -473,7 +473,7 @@ void PointerInputTest::testModifierClickUnrestrictedMove()
     group.writeEntry("CommandAll1", "Move");
     group.writeEntry("CommandAll2", "Move");
     group.writeEntry("CommandAll3", "Move");
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
     QCOMPARE(options->commandAllModifier(), modKey == QStringLiteral("Alt") ? Qt::AltModifier : Qt::MetaModifier);
     QCOMPARE(options->commandAll1(), Options::MouseUnrestrictedMove);
@@ -539,7 +539,7 @@ void PointerInputTest::testModifierClickUnrestrictedFullscreenMove()
     group.writeEntry("CommandAll1", "Move");
     group.writeEntry("CommandAll2", "Move");
     group.writeEntry("CommandAll3", "Move");
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
     QCOMPARE(options->commandAllModifier(), Qt::MetaModifier);
     QCOMPARE(options->commandAll1(), Options::MouseUnrestrictedMove);
@@ -592,7 +592,7 @@ void PointerInputTest::testModifierClickUnrestrictedMoveGlobalShortcutsDisabled(
     group.writeEntry("CommandAll1", "Move");
     group.writeEntry("CommandAll2", "Move");
     group.writeEntry("CommandAll3", "Move");
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
     QCOMPARE(options->commandAllModifier(), Qt::MetaModifier);
     QCOMPARE(options->commandAll1(), Options::MouseUnrestrictedMove);
@@ -666,7 +666,7 @@ void PointerInputTest::testModifierScrollOpacity()
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("MouseBindings"));
     group.writeEntry("CommandAllKey", modKey);
     group.writeEntry("CommandAllWheel", "change opacity");
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     // create a window
@@ -723,7 +723,7 @@ void PointerInputTest::testModifierScrollOpacityGlobalShortcutsDisabled()
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("MouseBindings"));
     group.writeEntry("CommandAllKey", "Meta");
     group.writeEntry("CommandAllWheel", "change opacity");
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     // create a window
@@ -770,7 +770,7 @@ void PointerInputTest::testScrollAction()
     // first modify the config for this run
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("MouseBindings"));
     group.writeEntry("CommandWindowWheel", "activate and scroll");
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
     // create two windows
     QSignalSpy windowAddedSpy(workspace(), &Workspace::windowAdded);
@@ -823,7 +823,7 @@ void PointerInputTest::testFocusFollowsMouse()
     group.writeEntry("AutoRaiseInterval", 20);
     group.writeEntry("DelayFocusInterval", 200);
     group.writeEntry("FocusPolicy", "FocusFollowsMouse");
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
     // verify the settings
     QCOMPARE(options->focusPolicy(), Options::FocusFollowsMouse);
@@ -905,12 +905,12 @@ void PointerInputTest::testMouseActionInactiveWindow()
     // first modify the config for this run - disable FocusFollowsMouse
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("FocusPolicy", "ClickToFocus");
-    group.sync();
+    group.syncNow();
     group = kwinApp()->config()->group(QStringLiteral("MouseBindings"));
     group.writeEntry("CommandWindow1", "Activate, raise and pass click");
     group.writeEntry("CommandWindow2", "Activate, raise and pass click");
     group.writeEntry("CommandWindow3", "Activate, raise and pass click");
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     // create two windows
@@ -993,7 +993,7 @@ void PointerInputTest::testMouseActionActiveWindow()
     QFETCH(bool, clickRaise);
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("ClickRaise", clickRaise);
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
     QCOMPARE(options->isClickRaise(), clickRaise);
 
@@ -1613,7 +1613,7 @@ void PointerInputTest::testEdgeBarrier()
     group.writeEntry("EdgeBarrier", 25);
     QFETCH(bool, cornerBarrier);
     group.writeEntry("CornerBarrier", cornerBarrier);
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     QFETCH(QList<QPoint>, movements);
@@ -1648,7 +1648,7 @@ void PointerInputTest::testResizeCursor()
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("MouseBindings"));
     group.writeEntry("CommandAllKey", "Meta");
     group.writeEntry("CommandAll3", "Resize");
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
     QCOMPARE(options->commandAllModifier(), Qt::MetaModifier);
     QCOMPARE(options->commandAll3(), Options::MouseUnrestrictedResize);
@@ -1734,7 +1734,7 @@ void PointerInputTest::testMoveCursor()
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("MouseBindings"));
     group.writeEntry("CommandAllKey", "Meta");
     group.writeEntry("CommandAll1", "Move");
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
     QCOMPARE(options->commandAllModifier(), Qt::MetaModifier);
     QCOMPARE(options->commandAll1(), Options::MouseUnrestrictedMove);
@@ -1967,7 +1967,7 @@ void PointerInputTest::testTabletCursorSync()
     auto cfg = kwinApp()->inputConfig();
     KConfigGroup tabletGroup = cfg->group(QStringLiteral("Tablet"));
     tabletGroup.writeEntry(QStringLiteral("SyncWithMouse"), true, KConfig::Notify);
-    cfg->sync();
+    cfg->syncNow();
 
     // create pointer and signal spy for enter and leave signals
     auto pointer = Test::kwinSeat()->getPointer();
@@ -2014,7 +2014,7 @@ void PointerInputTest::testTabletCursorSyncRelative()
     auto cfg = kwinApp()->inputConfig();
     KConfigGroup tabletGroup = cfg->group(QStringLiteral("Tablet"));
     tabletGroup.writeEntry(QStringLiteral("SyncWithMouse"), true, KConfig::Notify);
-    cfg->sync();
+    cfg->syncNow();
 
     // create pointer and signal spy for enter and leave signals
     auto pointer = Test::kwinSeat()->getPointer();

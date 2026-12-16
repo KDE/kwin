@@ -39,7 +39,7 @@ void DontCrashAuroraeDestroyDecoTest::initTestCase()
 
     KSharedConfig::Ptr config = KSharedConfig::openConfig(QString(), KConfig::SimpleConfig);
     config->group(QStringLiteral("org.kde.kdecoration2")).writeEntry("library", "org.kde.kwin.aurorae");
-    config->sync();
+    config->syncNow();
     kwinApp()->setConfig(config);
 
     kwinApp()->start();
@@ -69,7 +69,7 @@ void DontCrashAuroraeDestroyDecoTest::testBorderlessMaximizedWindows()
     // first adjust the config
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("BorderlessMaximizedWindows", true);
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
     QCOMPARE(options->borderlessMaximizedWindows(), true);
 

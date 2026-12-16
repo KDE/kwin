@@ -44,7 +44,7 @@ void GenericSceneOpenGLTest::initTestCase()
         plugins.writeEntry(name + QStringLiteral("Enabled"), false);
     }
 
-    config->sync();
+    config->syncNow();
     kwinApp()->setConfig(config);
 
     qputenv("XCURSOR_THEME", QByteArrayLiteral("breeze_cursors"));

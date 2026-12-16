@@ -254,7 +254,7 @@ void PlasmaSurfaceTest::testOSDPlacementPositions()
 
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("OnScreenDisplayPosition", position);
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     std::unique_ptr<KWayland::Client::Surface> surface(Test::createSurface());

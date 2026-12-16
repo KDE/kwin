@@ -76,7 +76,7 @@ void ScreensTest::cleanup()
     // Wipe the screens config clean.
     auto config = kwinApp()->config();
     purge(config.data());
-    config->sync();
+    config->syncNow();
     workspace()->slotReconfigure();
 
     // Reset the screen layout of the test environment.
@@ -103,7 +103,7 @@ void ScreensTest::testActiveOutputFollowsMouse()
     auto edgeBarrierGroup = kwinApp()->config()->group(QStringLiteral("EdgeBarrier"));
     edgeBarrierGroup.writeEntry("EdgeBarrier", 0);
     edgeBarrierGroup.writeEntry("CornerBarrier", false);
-    edgeBarrierGroup.sync();
+    edgeBarrierGroup.syncNow();
     workspace()->slotReconfigure();
 
     QFETCH(QList<Rect>, geometries);
@@ -137,7 +137,7 @@ void ScreensTest::testCurrentPoint()
     // Disable "active screen follows mouse"
     auto group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("ActiveMouseScreen", false);
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     QFETCH(QPoint, cursorPos);

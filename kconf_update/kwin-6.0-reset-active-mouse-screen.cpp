@@ -22,5 +22,5 @@ int main()
 
     windows.deleteEntry(QStringLiteral("ActiveMouseScreen"));
 
-    return windows.sync() ? EXIT_SUCCESS : EXIT_FAILURE;
+    return windows.syncNow() ? EXIT_SUCCESS : EXIT_FAILURE;
 }

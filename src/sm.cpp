@@ -144,7 +144,7 @@ void SessionManager::storeSession(const QString &sessionName, SMSavePhase phase)
         cg.writeEntry("count", count);
         cg.writeEntry("active", m_sessionActiveClient);
     }
-    config->sync(); // it previously did some "revert to defaults" stuff for phase1 I think
+    config->syncLater(); // it previously did some "revert to defaults" stuff for phase1 I think
 }
 
 #if KWIN_BUILD_X11

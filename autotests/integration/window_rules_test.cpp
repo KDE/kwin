@@ -133,7 +133,7 @@ void WindowRuleTest::testWindowClassChange()
     group.writeEntry("wmclass", "org.kde.foo");
     group.writeEntry("wmclasscomplete", false);
     group.writeEntry("wmclassmatch", 1);
-    group.sync();
+    group.syncNow();
 
     workspace()->rulebook()->setConfig(config);
     workspace()->slotReconfigure();

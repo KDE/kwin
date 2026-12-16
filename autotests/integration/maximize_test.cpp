@@ -77,7 +77,7 @@ void TestMaximized::cleanup()
     // adjust config
     auto group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("BorderlessMaximizedWindows", false);
-    group.sync();
+    group.syncNow();
     Workspace::self()->slotReconfigure();
     QCOMPARE(options->borderlessMaximizedWindows(), false);
 }
@@ -154,7 +154,7 @@ void TestMaximized::testInitiallyMaximizedBorderless()
     // adjust config
     auto group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("BorderlessMaximizedWindows", true);
-    group.sync();
+    group.syncNow();
     Workspace::self()->slotReconfigure();
     QCOMPARE(options->borderlessMaximizedWindows(), true);
 
@@ -204,7 +204,7 @@ void TestMaximized::testBorderlessMaximizedWindow()
     // Enable the borderless maximized windows option.
     auto group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("BorderlessMaximizedWindows", true);
-    group.sync();
+    group.syncNow();
     Workspace::self()->slotReconfigure();
     QCOMPARE(options->borderlessMaximizedWindows(), true);
 

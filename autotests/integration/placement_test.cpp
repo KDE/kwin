@@ -104,7 +104,7 @@ void TestPlacement::setPlacementPolicy(PlacementPolicy policy)
 {
     auto group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("Placement", Placement::policyToString(policy));
-    group.sync();
+    group.syncNow();
     Workspace::self()->slotReconfigure();
 }
 
@@ -251,7 +251,7 @@ void TestPlacement::testPlaceCentered()
 
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("Placement", Placement::policyToString(PlacementCentered));
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     std::unique_ptr<KWayland::Client::Surface> surface(Test::createSurface());
@@ -270,7 +270,7 @@ void TestPlacement::testPlaceUnderMouse()
 
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("Placement", Placement::policyToString(PlacementUnderMouse));
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     KWin::input()->pointer()->warp(QPoint(200, 300));
@@ -292,7 +292,7 @@ void TestPlacement::testPlaceZeroCornered()
 
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("Placement", Placement::policyToString(PlacementZeroCornered));
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     std::unique_ptr<KWayland::Client::Surface> surface1(Test::createSurface());
@@ -330,7 +330,7 @@ void TestPlacement::testPlaceRandom()
 
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("Placement", Placement::policyToString(PlacementRandom));
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     std::unique_ptr<KWayland::Client::Surface> surface1(Test::createSurface());
@@ -401,7 +401,7 @@ void TestPlacement::testCascadeIfCovering()
 
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("Placement", Placement::policyToString(PlacementCentered));
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     // window should be in center
@@ -443,7 +443,7 @@ void TestPlacement::testCascadeIfCoveringIgnoreNonCovering()
 
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("Placement", Placement::policyToString(PlacementCentered));
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     std::unique_ptr<KWayland::Client::Surface> surface1(Test::createSurface());
@@ -472,7 +472,7 @@ void TestPlacement::testCascadeIfCoveringIgnoreOutOfArea()
 
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("Placement", Placement::policyToString(PlacementCentered));
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     std::unique_ptr<KWayland::Client::Surface> surface1(Test::createSurface());
@@ -501,7 +501,7 @@ void TestPlacement::testCascadeIfCoveringIgnoreAlreadyCovered()
 
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("Placement", Placement::policyToString(PlacementCentered));
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     std::unique_ptr<KWayland::Client::Surface> surface1(Test::createSurface());

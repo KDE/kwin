@@ -62,7 +62,7 @@ void TestPointerConstraints::initTestCase()
     KSharedConfig::Ptr config = KSharedConfig::openConfig(QString(), KConfig::SimpleConfig);
     KConfigGroup group = config->group(QStringLiteral("OnScreenNotification"));
     group.writeEntry(QStringLiteral("QmlPath"), QString("/does/not/exist.qml"));
-    group.sync();
+    group.syncNow();
 
     kwinApp()->setConfig(config);
 
@@ -173,7 +173,7 @@ void TestPointerConstraints::testConfinedPointer()
     group.writeEntry("CommandAll2", "Move");
     group.writeEntry("CommandAll3", "Move");
     group.writeEntry("CommandAllWheel", "change opacity");
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
     QCOMPARE(options->commandAllModifier(), Qt::MetaModifier);
     QCOMPARE(options->commandAll1(), Options::MouseUnrestrictedMove);

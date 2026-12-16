@@ -42,13 +42,13 @@ void StickyKeysTest::initTestCase()
     KConfig kaccessConfig("kaccessrc");
     kaccessConfig.group(QStringLiteral("Keyboard")).writeEntry("StickyKeys", true);
     kaccessConfig.group(QStringLiteral("Keyboard")).writeEntry("StickyKeysAutoOff", true);
-    kaccessConfig.sync();
+    kaccessConfig.syncNow();
 
     // Use a keyboard layout where right alt triggers Mod5/AltGr
     KConfig kxkbrc("kxkbrc");
     kxkbrc.group(QStringLiteral("Layout")).writeEntry("LayoutList", "us");
     kxkbrc.group(QStringLiteral("Layout")).writeEntry("VariantList", "altgr-intl");
-    kxkbrc.sync();
+    kxkbrc.syncNow();
 
     qRegisterMetaType<KWin::Window *>();
     QVERIFY(waylandServer()->init(qAppName()));
@@ -157,7 +157,7 @@ void StickyKeysTest::testLock()
 
     KConfig kaccessConfig("kaccessrc");
     kaccessConfig.group(QStringLiteral("Keyboard")).writeEntry("StickyKeysLatch", true);
-    kaccessConfig.sync();
+    kaccessConfig.syncNow();
 
     // reload the plugin to pick up the new config
     kwinApp()->pluginManager()->unloadPlugin("StickyKeysPlugin");

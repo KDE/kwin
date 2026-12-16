@@ -42,7 +42,7 @@ void BounceKeysTest::initTestCase()
     KConfig kaccessConfig("kaccessrc");
     kaccessConfig.group(QStringLiteral("Keyboard")).writeEntry("BounceKeys", true);
     kaccessConfig.group(QStringLiteral("Keyboard")).writeEntry("BounceKeysDelay", 200);
-    kaccessConfig.sync();
+    kaccessConfig.syncNow();
 
     qRegisterMetaType<KWin::Window *>();
     QVERIFY(waylandServer()->init(qAppName()));

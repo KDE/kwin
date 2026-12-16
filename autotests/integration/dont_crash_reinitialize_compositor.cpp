@@ -48,7 +48,7 @@ void DontCrashReinitializeCompositorTest::initTestCase()
     for (const QString &name : builtinNames) {
         plugins.writeEntry(name + QStringLiteral("Enabled"), false);
     }
-    config->sync();
+    config->syncNow();
     kwinApp()->setConfig(config);
 
     qputenv("KWIN_EFFECTS_FORCE_ANIMATIONS", QByteArrayLiteral("1"));

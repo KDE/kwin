@@ -479,7 +479,7 @@ void InternalWindowTest::testModifierClickUnrestrictedMove()
     group.writeEntry("CommandAll1", "Move");
     group.writeEntry("CommandAll2", "Move");
     group.writeEntry("CommandAll3", "Move");
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
     QCOMPARE(options->commandAllModifier(), Qt::MetaModifier);
     QCOMPARE(options->commandAll1(), Options::MouseUnrestrictedMove);
@@ -518,7 +518,7 @@ void InternalWindowTest::testModifierScroll()
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("MouseBindings"));
     group.writeEntry("CommandAllKey", "Meta");
     group.writeEntry("CommandAllWheel", "change opacity");
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     // move cursor on window

@@ -122,7 +122,7 @@ void DecorationInputTest::initTestCase()
     config->group(QStringLiteral("MouseBindings")).writeEntry("CommandTitlebarWheel", QStringLiteral("above/below"));
     config->group(QStringLiteral("Windows")).writeEntry("TitlebarDoubleClickCommand", QStringLiteral("OnAllDesktops"));
     config->group(QStringLiteral("Desktops")).writeEntry("Number", 2);
-    config->sync();
+    config->syncNow();
 
     kwinApp()->setConfig(config);
 
@@ -207,7 +207,7 @@ void KWin::DecorationInputTest::testDoubleClickOnAllDesktops()
 {
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("TitlebarDoubleClickCommand", QStringLiteral("OnAllDesktops"));
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     const auto [window, surface, shellSurface, decoration] = showWindow();
@@ -238,7 +238,7 @@ void DecorationInputTest::testDoubleClickClose()
     // this test verifies that no crash occurs when double click is configured to close action
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("TitlebarDoubleClickCommand", QStringLiteral("Close"));
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     auto [window, surface, shellSurface, decoration] = showWindow();
@@ -268,7 +268,7 @@ void KWin::DecorationInputTest::testDoubleTap()
 {
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("TitlebarDoubleClickCommand", QStringLiteral("OnAllDesktops"));
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     const auto [window, surface, shellSurface, decoration] = showWindow();
@@ -472,7 +472,7 @@ void DecorationInputTest::testResizeOutsideWindow()
 
     // first adjust config
     kwinApp()->config()->group(QStringLiteral("org.kde.kdecoration2")).writeEntry("BorderSize", QStringLiteral("None"));
-    kwinApp()->config()->sync();
+    kwinApp()->config()->syncNow();
     workspace()->slotReconfigure();
 
     // now create window
@@ -562,7 +562,7 @@ void DecorationInputTest::testModifierClickUnrestrictedMove()
     group.writeEntry("CommandAll1", "Move");
     group.writeEntry("CommandAll2", "Move");
     group.writeEntry("CommandAll3", "Move");
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
     QCOMPARE(options->commandAllModifier(), modKey == QStringLiteral("Alt") ? Qt::AltModifier : Qt::MetaModifier);
     QCOMPARE(options->commandAll1(), Options::MouseUnrestrictedMove);
@@ -629,7 +629,7 @@ void DecorationInputTest::testModifierScrollOpacity()
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("MouseBindings"));
     group.writeEntry("CommandAllKey", modKey);
     group.writeEntry("CommandAllWheel", "change opacity");
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     const auto [window, surface, shellSurface, decoration] = showWindow();

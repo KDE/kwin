@@ -94,11 +94,11 @@ void KeyboardLayoutTest::resetLayouts()
     } else {
         layoutGroup.deleteEntry("SwitchMode", KConfig::Notify);
     }
-    layoutGroup.sync();
+    layoutGroup.syncNow();
     reconfigureLayouts();
 
     layoutGroup.writeEntry("SwitchMode", policy, KConfig::Notify);
-    layoutGroup.sync();
+    layoutGroup.syncNow();
     reconfigureLayouts();
 
     callSession(QStringLiteral("loadSession"));
@@ -133,7 +133,7 @@ void KeyboardLayoutTest::initTestCase()
 
     layoutGroup = kwinApp()->kxkbConfig()->group(QStringLiteral("Layout"));
     layoutGroup.deleteGroup();
-    layoutGroup.sync();
+    layoutGroup.syncNow();
 
     kwinApp()->start();
 
@@ -173,7 +173,7 @@ void KeyboardLayoutTest::testReconfigure()
     // create a new keymap
     KConfigGroup layoutGroup = kwinApp()->kxkbConfig()->group(QStringLiteral("Layout"));
     layoutGroup.writeEntry("LayoutList", QStringLiteral("de,us"), KConfig::Notify);
-    layoutGroup.sync();
+    layoutGroup.syncNow();
     reconfigureLayouts();
 
     // now we should have two layouts
@@ -196,7 +196,7 @@ void KeyboardLayoutTest::testChangeLayoutThroughDBus()
         bad,
     };
     layoutGroup.writeEntry("LayoutList", QStringLiteral("de,us,de(neo)"), KConfig::Notify);
-    layoutGroup.sync();
+    layoutGroup.syncNow();
     reconfigureLayouts();
     // now we should have three layouts
     auto xkb = input()->keyboard()->xkb();
@@ -260,7 +260,7 @@ void KeyboardLayoutTest::testPerLayoutShortcut()
     // this test verifies that per-layout global shortcuts are working correctly.
     // first configure layouts
     layoutGroup.writeEntry("LayoutList", QStringLiteral("us,de,de(neo)"), KConfig::Notify);
-    layoutGroup.sync();
+    layoutGroup.syncNow();
 
     // and create the global shortcuts
     const QString componentName = QStringLiteral("KDE Keyboard Layout Switcher");
@@ -307,7 +307,7 @@ void KeyboardLayoutTest::testVirtualDesktopPolicy()
 {
     layoutGroup.writeEntry("LayoutList", QStringLiteral("us,de,de(neo)"), KConfig::Notify);
     layoutGroup.writeEntry("SwitchMode", QStringLiteral("Desktop"), KConfig::Notify);
-    layoutGroup.sync();
+    layoutGroup.syncNow();
 
     reconfigureLayouts();
     auto xkb = input()->keyboard()->xkb();
@@ -374,7 +374,7 @@ void KeyboardLayoutTest::testVirtualDesktopPolicyWithPerOutputDesktops()
 {
     layoutGroup.writeEntry("LayoutList", QStringLiteral("us,de(neo),de"), KConfig::Notify);
     layoutGroup.writeEntry("SwitchMode", QStringLiteral("Desktop"), KConfig::Notify);
-    layoutGroup.sync();
+    layoutGroup.syncNow();
 
     reconfigureLayouts();
     auto xkb = input()->keyboard()->xkb();
@@ -434,7 +434,7 @@ void KeyboardLayoutTest::testWindowPolicy()
     };
     layoutGroup.writeEntry("LayoutList", QStringLiteral("us,de,de(neo)"), KConfig::Notify);
     layoutGroup.writeEntry("SwitchMode", QStringLiteral("Window"), KConfig::Notify);
-    layoutGroup.sync();
+    layoutGroup.syncNow();
     reconfigureLayouts();
     auto xkb = input()->keyboard()->xkb();
     QCOMPARE(xkb->numberOfLayouts(), 3u);
@@ -480,7 +480,7 @@ void KeyboardLayoutTest::testApplicationPolicy()
     };
     layoutGroup.writeEntry("LayoutList", QStringLiteral("us,de,de(neo)"), KConfig::Notify);
     layoutGroup.writeEntry("SwitchMode", QStringLiteral("WinClass"), KConfig::Notify);
-    layoutGroup.sync();
+    layoutGroup.syncNow();
     reconfigureLayouts();
     auto xkb = input()->keyboard()->xkb();
     QCOMPARE(xkb->numberOfLayouts(), 3u);
@@ -577,7 +577,7 @@ void KeyboardLayoutTest::testNumLock()
 {
     qputenv("KWIN_FORCE_NUM_LOCK_EVALUATION", "1");
     layoutGroup.writeEntry("LayoutList", QStringLiteral("us"), KConfig::Notify);
-    layoutGroup.sync();
+    layoutGroup.syncNow();
     reconfigureLayouts();
 
     auto xkb = input()->keyboard()->xkb();
@@ -599,7 +599,7 @@ void KeyboardLayoutTest::testNumLock()
     // let's reconfigure to enable through config
     auto group = kwinApp()->inputConfig()->group(QStringLiteral("Keyboard"));
     group.writeEntry("NumLock", 0, KConfig::Notify);
-    group.sync();
+    group.syncNow();
     xkb->reconfigure();
     xkb->flushKeymap();
     // now it should be on
@@ -616,7 +616,7 @@ void KeyboardLayoutTest::testNumLock()
 
     // now reconfigure to disable on load
     group.writeEntry("NumLock", 1, KConfig::Notify);
-    group.sync();
+    group.syncNow();
     xkb->reconfigure();
     xkb->flushKeymap();
     QVERIFY(!xkb->leds().testFlag(LED::NumLock));

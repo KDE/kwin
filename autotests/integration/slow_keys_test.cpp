@@ -37,7 +37,7 @@ void SlowKeysTest::initTestCase()
     KConfig kaccessConfig("kaccessrc");
     kaccessConfig.group(QStringLiteral("Keyboard")).writeEntry("SlowKeys", true);
     kaccessConfig.group(QStringLiteral("Keyboard")).writeEntry("SlowKeysDelay", 500);
-    kaccessConfig.sync();
+    kaccessConfig.syncNow();
 
     qRegisterMetaType<Window *>();
     QVERIFY(waylandServer()->init(qAppName()));

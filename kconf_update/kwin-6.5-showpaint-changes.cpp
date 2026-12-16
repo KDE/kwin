@@ -36,7 +36,7 @@ int main(int argc, char **argv)
 
     if (pluginsGroup.exists() && pluginsGroup.hasKey(QStringLiteral("showpaintEnabled"))) {
         pluginsGroup.deleteEntry(QStringLiteral("showpaintEnabled"));
-        pluginsGroup.sync();
+        pluginsGroup.syncNow();
     }
 
     QDBusMessage reloadMessage =

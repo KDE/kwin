@@ -33,7 +33,7 @@ int main()
     }
 
     if (needsSync) {
-        return windows.sync() ? EXIT_SUCCESS : EXIT_FAILURE;
+        return windows.syncNow() ? EXIT_SUCCESS : EXIT_FAILURE;
     } else {
         return EXIT_SUCCESS;
     }

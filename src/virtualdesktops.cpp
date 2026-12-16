@@ -754,7 +754,7 @@ void VirtualDesktopManager::save()
     group.writeEntry("Rows", m_rows);
 
     // Save to disk
-    group.sync();
+    group.syncLater();
 }
 
 QString VirtualDesktopManager::defaultName(int desktop) const

@@ -277,7 +277,7 @@ void TouchInputTest::testUpdateFocusOnDecorationDestroy()
     // Enable the borderless maximized windows option.
     auto group = kwinApp()->config()->group(QStringLiteral("Windows"));
     group.writeEntry("BorderlessMaximizedWindows", true);
-    group.sync();
+    group.syncNow();
     Workspace::self()->slotReconfigure();
     QCOMPARE(options->borderlessMaximizedWindows(), true);
 

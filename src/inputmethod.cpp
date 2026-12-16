@@ -485,7 +485,7 @@ void InputMethod::setMode(VirtualKeyboardVisibility newMode)
     // save value into config
     auto group = kwinApp()->config()->group(QStringLiteral("Wayland"));
     group.writeEntry("VirtualKeyboardMode", static_cast<int>(m_virtualKeyboardVisibility));
-    kwinApp()->config()->sync();
+    kwinApp()->config()->syncLater();
 }
 
 void InputMethod::keysymReceived(quint32 serial, quint32 time, quint32 sym, KeyboardKeyState state, quint32 modifiers)

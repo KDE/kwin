@@ -49,7 +49,7 @@ void TabBoxTest::initTestCase()
 
     KSharedConfigPtr c = KSharedConfig::openConfig(QString(), KConfig::SimpleConfig);
     c->group(QStringLiteral("TabBox")).writeEntry("ShowTabBox", false);
-    c->sync();
+    c->syncNow();
     kwinApp()->setConfig(c);
     qputenv("KWIN_XKB_DEFAULT_KEYMAP", "1");
 
@@ -503,7 +503,7 @@ void TabBoxTest::testActiveClientOutsideModel()
     // within windows on the same screen.
     KConfigGroup group = kwinApp()->config()->group(QStringLiteral("TabBox"));
     group.writeEntry("MultiScreenMode", "1");
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     // Create a window on the left output
@@ -566,7 +566,7 @@ void TabBoxTest::testActiveClientOutsideModel()
     // Now reconfigure MultiScreenMode such that alt+tab will only switch
     // between windows on the other screen
     group.writeEntry("MultiScreenMode", 2);
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 
     // Activate and focus l1 to switch to the left output
@@ -605,7 +605,7 @@ void TabBoxTest::testActiveClientOutsideModel()
 
     // restore the MultiScreenMode so that it doesn't leak into other tests
     group.writeEntry("MultiScreenMode", "0");
-    group.sync();
+    group.syncNow();
     workspace()->slotReconfigure();
 }
 

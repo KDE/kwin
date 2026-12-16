@@ -34,7 +34,7 @@ void MouseKeysTest::initTestCase()
 {
     KConfig kaccessConfig("kaccessrc");
     kaccessConfig.group(QStringLiteral("Mouse")).writeEntry("MouseKeys", true);
-    kaccessConfig.sync();
+    kaccessConfig.syncNow();
 
     qRegisterMetaType<KWin::Window *>();
     QVERIFY(waylandServer()->init(qAppName()));

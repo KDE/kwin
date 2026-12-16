@@ -52,7 +52,7 @@ void KeymapCreationFailureTest::initTestCase()
     layoutGroup.writeEntry("LayoutList", QStringLiteral("no"));
     layoutGroup.writeEntry("Model", "no");
     layoutGroup.writeEntry("Options", "no");
-    layoutGroup.sync();
+    layoutGroup.syncNow();
 
     kwinApp()->start();
     Test::setOutputConfig({

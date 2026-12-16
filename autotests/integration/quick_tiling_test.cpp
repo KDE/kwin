@@ -134,7 +134,7 @@ void QuickTilingTest::initTestCase()
     KSharedConfig::Ptr config = KSharedConfig::openConfig(QString(), KConfig::SimpleConfig);
     KConfigGroup group = config->group(QStringLiteral("Outline"));
     group.writeEntry(QStringLiteral("QmlPath"), QString("/does/not/exist.qml"));
-    group.sync();
+    group.syncNow();
 
     kwinApp()->setConfig(config);
 
