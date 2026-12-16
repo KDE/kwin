@@ -180,7 +180,7 @@ Item {
                 }
             }
             model: KWinComponents.WindowFilterModel {
-                activity: KWinComponents.Workspace.currentActivity
+                activity: container.effect.selectedIds.length > 0 ? undefined : KWinComponents.Workspace.currentActivity
                 desktop: {
                     switch (container.effect.mode) {
                         case WindowView.ModeCurrentDesktop:
