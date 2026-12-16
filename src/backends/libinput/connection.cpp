@@ -647,6 +647,10 @@ void Connection::applyScreenToDevice(Device *device)
         return;
     }
 
+    if (!workspace()) {
+        return;
+    }
+
     BackendOutput *deviceOutput = nullptr;
     const QList<BackendOutput *> outputs = workspace()->backendOutputs();
     if (outputs.isEmpty()) {
