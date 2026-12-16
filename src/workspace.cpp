@@ -1543,7 +1543,14 @@ void Workspace::updateOutputs()
     const auto added = outputsSet - oldOutputsSet;
     for (LogicalOutput *output : added) {
         output->backendOutput()->ref();
-        m_tileManagers[output] = std::make_unique<TileManager>(output);
+
+        auto &tileManager = m_tileManagers[output];
+        tileManager = std::make_unique<TileManager>(output);
+        const auto virtualDesktops = VirtualDesktopManager::self()->desktops();
+        for (VirtualDesktop *desktop : virtualDesktops) {
+            tileManager->addDesktop(desktop);
+        }
+
         Q_EMIT outputAdded(output);
     }
 
@@ -1657,6 +1664,9 @@ void Workspace::assignBrightnessDevices(OutputConfiguration &outputConfig)
 
 void Workspace::slotDesktopAdded(VirtualDesktop *desktop)
 {
+    for (auto &[output, manager] : m_tileManagers) {
+        manager->addDesktop(desktop);
+    }
     m_focusChain->addDesktop(desktop);
     rearrange();
 }
@@ -1710,6 +1720,8 @@ void Workspace::slotDesktopRemoved(VirtualDesktop *desktop)
 
         QuickRootTile *quickRootTile = manager->quickRootTile(desktop);
         quickRootTile->visitDescendants(evacuateTiledWindows);
+
+        manager->removeDesktop(desktop);
     }
 
     rearrange();

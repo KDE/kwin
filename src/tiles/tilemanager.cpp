@@ -66,27 +66,6 @@ TileManager::TileManager(LogicalOutput *parent)
     m_saveTimer->setInterval(2000);
     connect(m_saveTimer.get(), &QTimer::timeout, this, &TileManager::saveSettings);
 
-    auto addDesktop = [this](VirtualDesktop *desk) {
-        RootTile *rootTile = new RootTile(this, desk);
-        m_rootTiles[desk] = rootTile;
-        m_quickRootTiles[desk] = new QuickRootTile(this, desk);
-
-        connect(rootTile, &Tile::paddingChanged, m_saveTimer.get(), static_cast<void (QTimer::*)()>(&QTimer::start));
-        connect(rootTile, &Tile::layoutModified, m_saveTimer.get(), static_cast<void (QTimer::*)()>(&QTimer::start));
-
-        readSettings(rootTile);
-    };
-
-    for (VirtualDesktop *desk : VirtualDesktopManager::self()->desktops()) {
-        addDesktop(desk);
-    }
-
-    connect(VirtualDesktopManager::self(), &VirtualDesktopManager::desktopAdded, this, addDesktop);
-    connect(VirtualDesktopManager::self(), &VirtualDesktopManager::desktopRemoved,
-            this, [this](VirtualDesktop *desk) {
-        delete m_rootTiles.take(desk);
-        delete m_quickRootTiles.take(desk);
-    });
     connect(VirtualDesktopManager::self(), &VirtualDesktopManager::currentChanged,
             this, [this](VirtualDesktop *oldDesk, VirtualDesktop *newDesk, LogicalOutput *output) {
         if (output != m_output) {
@@ -94,6 +73,24 @@ TileManager::TileManager(LogicalOutput *parent)
         }
         Q_EMIT rootTileChanged(rootTile());
     });
+}
+
+void TileManager::addDesktop(VirtualDesktop *desktop)
+{
+    RootTile *rootTile = new RootTile(this, desktop);
+    m_rootTiles[desktop] = rootTile;
+    m_quickRootTiles[desktop] = new QuickRootTile(this, desktop);
+
+    connect(rootTile, &Tile::paddingChanged, m_saveTimer.get(), static_cast<void (QTimer::*)()>(&QTimer::start));
+    connect(rootTile, &Tile::layoutModified, m_saveTimer.get(), static_cast<void (QTimer::*)()>(&QTimer::start));
+
+    readSettings(rootTile);
+}
+
+void TileManager::removeDesktop(VirtualDesktop *desktop)
+{
+    delete m_rootTiles.take(desktop);
+    delete m_quickRootTiles.take(desktop);
 }
 
 LogicalOutput *TileManager::output() const
