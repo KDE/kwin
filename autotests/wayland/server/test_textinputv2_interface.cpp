@@ -80,7 +80,7 @@ void TestTextInputV2Interface::initTestCase()
     m_seat->setHasKeyboard(true);
 
     m_serverCompositor = new CompositorInterface(&m_display, this);
-    new TextInputManagerV2Interface(&m_display);
+    new TextInputManagerV2Interface(&m_display, this);
 }
 
 void TestTextInputV2Interface::init()
