@@ -126,10 +126,12 @@ void Item::addChild(Item *item)
 void Item::removeChild(Item *item)
 {
     Q_ASSERT(m_childItems.contains(item));
-    scheduleRepaint(item->transform().mapRect(item->boundingRect()).translated(item->position()));
+    const RectF repaintRect = item->transform().mapRect(item->boundingRect()).translated(item->position());
 
     m_childItems.removeOne(item);
     markSortedChildItemsDirty();
+
+    scheduleRepaint(repaintRect);
 
     updateBoundingRect();
 
