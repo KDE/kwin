@@ -532,9 +532,15 @@ Workspace::~Workspace()
     }
     m_tileManagers.clear();
 
-    for (LogicalOutput *output : std::as_const(m_outputs)) {
+    const auto outputs = std::exchange(m_outputs, {});
+    for (LogicalOutput *output : outputs) {
         Q_EMIT outputRemoved(output);
         output->backendOutput()->unref();
+        output->unref();
+    }
+    const auto backendOutputs = std::exchange(m_backendOutputs, {});
+    for (BackendOutput *output : backendOutputs) {
+        Q_EMIT backendOutputRemoved(output);
         output->unref();
     }
 
