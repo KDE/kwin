@@ -17,12 +17,6 @@
         <entry key="ElectricBorderMaximize" type="Bool">
             <default>true</default>
         </entry>
-        <entry key="ElectricBorderTiling" type="Bool">
-            <default>true</default>
-        </entry>
-        <entry key="ElectricBorderCornerRatio" type="Double">
-            <default>0.25</default>
-        </entry>
         <entry name="ElectricBorderAllScreenCorner" type="Bool">
             <default>true</default>
         </entry>
