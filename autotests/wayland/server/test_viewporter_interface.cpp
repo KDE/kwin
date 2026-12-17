@@ -64,7 +64,7 @@ void TestViewporterInterface::initTestCase()
     QVERIFY(m_display.isRunning());
 
     m_display.createShm();
-    new ViewporterInterface(&m_display);
+    new ViewporterInterface(&m_display, this);
 
     m_serverCompositor = new CompositorInterface(&m_display, this);
 
@@ -85,26 +85,26 @@ void TestViewporterInterface::initTestCase()
     m_queue->setup(m_connection);
     QVERIFY(m_queue->isValid());
 
-    auto registry = new KWayland::Client::Registry(this);
-    connect(registry, &KWayland::Client::Registry::interfaceAnnounced, this, [this, registry](const QByteArray &interface, quint32 id, quint32 version) {
+    auto registry = std::make_unique<KWayland::Client::Registry>();
+    connect(registry.get(), &KWayland::Client::Registry::interfaceAnnounced, this, [this, &registry](const QByteArray &interface, quint32 id, quint32 version) {
         if (interface == QByteArrayLiteral("wp_viewporter")) {
             m_viewporter = new Viewporter();
             m_viewporter->init(*registry, id, version);
         }
     });
-    QSignalSpy allAnnouncedSpy(registry, &KWayland::Client::Registry::interfaceAnnounced);
-    QSignalSpy compositorSpy(registry, &KWayland::Client::Registry::compositorAnnounced);
-    QSignalSpy shmSpy(registry, &KWayland::Client::Registry::shmAnnounced);
+    QSignalSpy allAnnouncedSpy(registry.get(), &KWayland::Client::Registry::interfaceAnnounced);
+    QSignalSpy compositorSpy(registry.get(), &KWayland::Client::Registry::compositorAnnounced);
+    QSignalSpy shmSpy(registry.get(), &KWayland::Client::Registry::shmAnnounced);
     registry->setEventQueue(m_queue);
     registry->create(m_connection->display());
     QVERIFY(registry->isValid());
     registry->setup();
     QVERIFY(allAnnouncedSpy.wait());
 
-    m_clientCompositor = registry->createCompositor(compositorSpy.first().first().value<quint32>(), compositorSpy.first().last().value<quint32>(), this);
+    m_clientCompositor = registry->createCompositor(compositorSpy.first().first().value<quint32>(), compositorSpy.first().last().value<quint32>());
     QVERIFY(m_clientCompositor->isValid());
 
-    m_shm = registry->createShmPool(shmSpy.first().first().value<quint32>(), shmSpy.first().last().value<quint32>(), this);
+    m_shm = registry->createShmPool(shmSpy.first().first().value<quint32>(), shmSpy.first().last().value<quint32>());
     QVERIFY(m_shm->isValid());
 }
 
@@ -118,6 +118,9 @@ TestViewporterInterface::~TestViewporterInterface()
         delete m_shm;
         m_shm = nullptr;
     }
+
+    delete m_clientCompositor;
+
     if (m_queue) {
         delete m_queue;
         m_queue = nullptr;
@@ -128,7 +131,7 @@ TestViewporterInterface::~TestViewporterInterface()
         delete m_thread;
         m_thread = nullptr;
     }
-    m_connection->deleteLater();
+    delete m_connection;
     m_connection = nullptr;
     KWin::GpuManager::s_self.reset();
 }
