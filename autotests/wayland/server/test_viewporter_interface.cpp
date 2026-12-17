@@ -72,7 +72,7 @@ void TestViewporterInterface::initTestCase()
     QSignalSpy connectedSpy(m_connection, &KWayland::Client::ConnectionThread::connected);
     m_connection->setSocketName(qAppName());
 
-    m_thread = new QThread(this);
+    m_thread = new QThread;
     m_connection->moveToThread(m_thread);
     m_thread->start();
 
@@ -80,7 +80,7 @@ void TestViewporterInterface::initTestCase()
     QVERIFY(connectedSpy.wait());
     QVERIFY(!m_connection->connections().isEmpty());
 
-    m_queue = new KWayland::Client::EventQueue(this);
+    m_queue = new KWayland::Client::EventQueue;
     QVERIFY(!m_queue->isValid());
     m_queue->setup(m_connection);
     QVERIFY(m_queue->isValid());
@@ -128,7 +128,7 @@ void TestViewporterInterface::testCropScale()
 {
     // Create a test surface.
     QSignalSpy serverSurfaceCreatedSpy(m_serverCompositor, &CompositorInterface::surfaceCreated);
-    std::unique_ptr<KWayland::Client::Surface> clientSurface(m_clientCompositor->createSurface(this));
+    std::unique_ptr<KWayland::Client::Surface> clientSurface(m_clientCompositor->createSurface());
     QVERIFY(serverSurfaceCreatedSpy.wait());
     SurfaceInterface *serverSurface = serverSurfaceCreatedSpy.first().first().value<SurfaceInterface *>();
     QVERIFY(serverSurface);
