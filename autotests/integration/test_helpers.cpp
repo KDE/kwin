@@ -725,6 +725,8 @@ Connection::~Connection()
     xdgDecorationManagerV1 = nullptr;
     delete textInputManager;
     textInputManager = nullptr;
+    delete textInputManagerV3;
+    textInputManagerV3 = nullptr;
     delete inputPanelV1;
     inputPanelV1 = nullptr;
     delete layerShellV1;
