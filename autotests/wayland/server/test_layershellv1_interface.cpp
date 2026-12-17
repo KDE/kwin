@@ -131,7 +131,7 @@ void TestLayerShellV1Interface::initTestCase()
     QSignalSpy connectedSpy(m_connection, &KWayland::Client::ConnectionThread::connected);
     m_connection->setSocketName(qAppName());
 
-    m_thread = new QThread(this);
+    m_thread = new QThread;
     m_connection->moveToThread(m_thread);
     m_thread->start();
 
@@ -139,13 +139,13 @@ void TestLayerShellV1Interface::initTestCase()
     QVERIFY(connectedSpy.wait());
     QVERIFY(!m_connection->connections().isEmpty());
 
-    m_queue = new KWayland::Client::EventQueue(this);
+    m_queue = new KWayland::Client::EventQueue;
     QVERIFY(!m_queue->isValid());
     m_queue->setup(m_connection);
     QVERIFY(m_queue->isValid());
 
-    auto registry = new KWayland::Client::Registry(this);
-    connect(registry, &KWayland::Client::Registry::interfaceAnnounced, this, [this, registry](const QByteArray &interface, quint32 id, quint32 version) {
+    auto registry = std::make_unique<KWayland::Client::Registry>();
+    connect(registry.get(), &KWayland::Client::Registry::interfaceAnnounced, this, [this, &registry](const QByteArray &interface, quint32 id, quint32 version) {
         if (interface == QByteArrayLiteral("zwlr_layer_shell_v1")) {
             m_clientLayerShell = new LayerShellV1();
             m_clientLayerShell->init(*registry, id, version);
@@ -155,48 +155,37 @@ void TestLayerShellV1Interface::initTestCase()
             m_clientXdgShell->init(*registry, id, version);
         }
     });
-    QSignalSpy allAnnouncedSpy(registry, &KWayland::Client::Registry::interfaceAnnounced);
-    QSignalSpy compositorSpy(registry, &KWayland::Client::Registry::compositorAnnounced);
-    QSignalSpy shmSpy(registry, &KWayland::Client::Registry::shmAnnounced);
+    QSignalSpy allAnnouncedSpy(registry.get(), &KWayland::Client::Registry::interfaceAnnounced);
+    QSignalSpy compositorSpy(registry.get(), &KWayland::Client::Registry::compositorAnnounced);
+    QSignalSpy shmSpy(registry.get(), &KWayland::Client::Registry::shmAnnounced);
     registry->setEventQueue(m_queue);
     registry->create(m_connection->display());
     QVERIFY(registry->isValid());
     registry->setup();
     QVERIFY(allAnnouncedSpy.wait());
 
-    m_clientCompositor = registry->createCompositor(compositorSpy.first().first().value<quint32>(), compositorSpy.first().last().value<quint32>(), this);
+    m_clientCompositor = registry->createCompositor(compositorSpy.first().first().value<quint32>(), compositorSpy.first().last().value<quint32>());
     QVERIFY(m_clientCompositor->isValid());
 }
 
 TestLayerShellV1Interface::~TestLayerShellV1Interface()
 {
-    if (m_clientXdgShell) {
-        delete m_clientXdgShell;
-        m_clientXdgShell = nullptr;
-    }
-    if (m_clientLayerShell) {
-        delete m_clientLayerShell;
-        m_clientLayerShell = nullptr;
-    }
-    if (m_queue) {
-        delete m_queue;
-        m_queue = nullptr;
-    }
-    if (m_thread) {
-        m_thread->quit();
-        m_thread->wait();
-        delete m_thread;
-        m_thread = nullptr;
-    }
-    m_connection->deleteLater();
-    m_connection = nullptr;
+    delete m_clientCompositor;
+    delete m_clientXdgShell;
+    delete m_clientLayerShell;
+    delete m_queue;
+    m_thread->quit();
+    m_thread->wait();
+    delete m_thread;
+
+    delete m_connection;
 }
 
 void TestLayerShellV1Interface::testDesiredSize()
 {
     // Create a test wl_surface object.
     QSignalSpy serverSurfaceCreatedSpy(m_serverCompositor, &CompositorInterface::surfaceCreated);
-    std::unique_ptr<KWayland::Client::Surface> clientSurface(m_clientCompositor->createSurface(this));
+    std::unique_ptr<KWayland::Client::Surface> clientSurface(m_clientCompositor->createSurface());
     QVERIFY(serverSurfaceCreatedSpy.wait());
     SurfaceInterface *serverSurface = serverSurfaceCreatedSpy.first().first().value<SurfaceInterface *>();
     QVERIFY(serverSurface);
@@ -222,7 +211,7 @@ void TestLayerShellV1Interface::testScope()
 {
     // Create a test wl_surface object.
     QSignalSpy serverSurfaceCreatedSpy(m_serverCompositor, &CompositorInterface::surfaceCreated);
-    std::unique_ptr<KWayland::Client::Surface> clientSurface(m_clientCompositor->createSurface(this));
+    std::unique_ptr<KWayland::Client::Surface> clientSurface(m_clientCompositor->createSurface());
     QVERIFY(serverSurfaceCreatedSpy.wait());
     SurfaceInterface *serverSurface = serverSurfaceCreatedSpy.first().first().value<SurfaceInterface *>();
     QVERIFY(serverSurface);
@@ -254,7 +243,7 @@ void TestLayerShellV1Interface::testAnchor()
 {
     // Create a test wl_surface object.
     QSignalSpy serverSurfaceCreatedSpy(m_serverCompositor, &CompositorInterface::surfaceCreated);
-    std::unique_ptr<KWayland::Client::Surface> clientSurface(m_clientCompositor->createSurface(this));
+    std::unique_ptr<KWayland::Client::Surface> clientSurface(m_clientCompositor->createSurface());
     QVERIFY(serverSurfaceCreatedSpy.wait());
     SurfaceInterface *serverSurface = serverSurfaceCreatedSpy.first().first().value<SurfaceInterface *>();
     QVERIFY(serverSurface);
@@ -284,7 +273,7 @@ void TestLayerShellV1Interface::testMargins()
 {
     // Create a test wl_surface object.
     QSignalSpy serverSurfaceCreatedSpy(m_serverCompositor, &CompositorInterface::surfaceCreated);
-    std::unique_ptr<KWayland::Client::Surface> clientSurface(m_clientCompositor->createSurface(this));
+    std::unique_ptr<KWayland::Client::Surface> clientSurface(m_clientCompositor->createSurface());
     QVERIFY(serverSurfaceCreatedSpy.wait());
     SurfaceInterface *serverSurface = serverSurfaceCreatedSpy.first().first().value<SurfaceInterface *>();
     QVERIFY(serverSurface);
@@ -311,7 +300,7 @@ void TestLayerShellV1Interface::testExclusiveZone()
 {
     // Create a test wl_surface object.
     QSignalSpy serverSurfaceCreatedSpy(m_serverCompositor, &CompositorInterface::surfaceCreated);
-    std::unique_ptr<KWayland::Client::Surface> clientSurface(m_clientCompositor->createSurface(this));
+    std::unique_ptr<KWayland::Client::Surface> clientSurface(m_clientCompositor->createSurface());
     QVERIFY(serverSurfaceCreatedSpy.wait());
     SurfaceInterface *serverSurface = serverSurfaceCreatedSpy.first().first().value<SurfaceInterface *>();
     QVERIFY(serverSurface);
@@ -372,7 +361,7 @@ void TestLayerShellV1Interface::testExclusiveEdge()
 {
     // Create a test wl_surface object.
     QSignalSpy serverSurfaceCreatedSpy(m_serverCompositor, &CompositorInterface::surfaceCreated);
-    std::unique_ptr<KWayland::Client::Surface> clientSurface(m_clientCompositor->createSurface(this));
+    std::unique_ptr<KWayland::Client::Surface> clientSurface(m_clientCompositor->createSurface());
     QVERIFY(serverSurfaceCreatedSpy.wait());
     SurfaceInterface *serverSurface = serverSurfaceCreatedSpy.first().first().value<SurfaceInterface *>();
     QVERIFY(serverSurface);
@@ -414,7 +403,7 @@ void TestLayerShellV1Interface::testLayer()
 {
     // Create a test wl_surface object.
     QSignalSpy serverSurfaceCreatedSpy(m_serverCompositor, &CompositorInterface::surfaceCreated);
-    std::unique_ptr<KWayland::Client::Surface> clientSurface(m_clientCompositor->createSurface(this));
+    std::unique_ptr<KWayland::Client::Surface> clientSurface(m_clientCompositor->createSurface());
     QVERIFY(serverSurfaceCreatedSpy.wait());
     SurfaceInterface *serverSurface = serverSurfaceCreatedSpy.first().first().value<SurfaceInterface *>();
     QVERIFY(serverSurface);
@@ -444,7 +433,7 @@ void TestLayerShellV1Interface::testPopup()
 {
     // Create a test wl_surface object for the panel.
     QSignalSpy serverPanelSurfaceCreatedSpy(m_serverCompositor, &CompositorInterface::surfaceCreated);
-    std::unique_ptr<KWayland::Client::Surface> clientPanelSurface(m_clientCompositor->createSurface(this));
+    std::unique_ptr<KWayland::Client::Surface> clientPanelSurface(m_clientCompositor->createSurface());
     QVERIFY(serverPanelSurfaceCreatedSpy.wait());
     SurfaceInterface *serverPanelSurface = serverPanelSurfaceCreatedSpy.last().first().value<SurfaceInterface *>();
     QVERIFY(serverPanelSurface);
@@ -459,7 +448,7 @@ void TestLayerShellV1Interface::testPopup()
     QVERIFY(serverPanelShellSurface);
 
     // Create a wl_surface object for the popup.
-    std::unique_ptr<KWayland::Client::Surface> clientPopupSurface(m_clientCompositor->createSurface(this));
+    std::unique_ptr<KWayland::Client::Surface> clientPopupSurface(m_clientCompositor->createSurface());
     QVERIFY(serverPanelSurfaceCreatedSpy.wait());
     SurfaceInterface *serverPopupSurface = serverPanelSurfaceCreatedSpy.last().first().value<SurfaceInterface *>();
     QVERIFY(serverPopupSurface);
