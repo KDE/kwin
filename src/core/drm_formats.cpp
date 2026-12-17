@@ -7,6 +7,7 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 #include "drm_formats.h"
+#include "vulkan/vulkan_texture.h"
 
 #include <QDebug>
 
@@ -131,6 +132,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                             .bitsPerPixel = 24,
                             .openglFormat = GL_RGB8,
                             .vulkanFormat = VK_FORMAT_R8G8B8_UNORM,
+                            .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                             .floatingPoint = false,
                             .yuv = false,
                             .qimageFormat = QImage::Format_RGB888,
@@ -142,6 +144,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                             .bitsPerPixel = 24,
                             .openglFormat = GL_RGB8,
                             .vulkanFormat = VK_FORMAT_B8G8R8_UNORM,
+                            .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                             .floatingPoint = false,
                             .yuv = false,
                             .qimageFormat = QImage::Format_BGR888,
@@ -155,6 +158,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 32,
                               .openglFormat = GL_RGBA8,
                               .vulkanFormat = VK_FORMAT_B8G8R8A8_UNORM,
+                              .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                               .qimageFormat = QImage::Format_RGB32,
@@ -166,6 +170,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 32,
                               .openglFormat = GL_RGBA8,
                               .vulkanFormat = VK_FORMAT_R8G8B8A8_UNORM,
+                              .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                               .qimageFormat = QImage::Format_RGBX8888,
@@ -177,6 +182,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 32,
                               .openglFormat = GL_RGBA8,
                               .vulkanFormat = VK_FORMAT_UNDEFINED,
+                              .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -187,6 +193,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 32,
                               .openglFormat = GL_RGBA8,
                               .vulkanFormat = VK_FORMAT_UNDEFINED,
+                              .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -197,6 +204,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 32,
                               .openglFormat = GL_RGBA8,
                               .vulkanFormat = VK_FORMAT_B8G8R8A8_UNORM,
+                              .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                               .qimageFormat = QImage::Format_ARGB32_Premultiplied,
@@ -208,6 +216,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 32,
                               .openglFormat = GL_RGBA8,
                               .vulkanFormat = VK_FORMAT_R8G8B8A8_UNORM,
+                              .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                               .qimageFormat = QImage::Format_RGBA8888_Premultiplied,
@@ -219,6 +228,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 32,
                               .openglFormat = GL_RGBA8,
                               .vulkanFormat = VK_FORMAT_UNDEFINED,
+                              .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -229,6 +239,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 32,
                               .openglFormat = GL_RGBA8,
                               .vulkanFormat = VK_FORMAT_UNDEFINED,
+                              .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -241,6 +252,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                                  .vulkanFormat = VK_FORMAT_A2R10G10B10_UNORM_PACK32,
 #endif
+                                 .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                                  .floatingPoint = false,
                                  .yuv = false,
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
@@ -256,6 +268,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                                  .vulkanFormat = VK_FORMAT_A2B10G10R10_UNORM_PACK32,
 #endif
+                                 .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                                  .floatingPoint = false,
                                  .yuv = false,
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
@@ -269,6 +282,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                                  .bitsPerPixel = 32,
                                  .openglFormat = GL_RGB10_A2,
                                  .vulkanFormat = VK_FORMAT_UNDEFINED,
+                                 .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                                  .floatingPoint = false,
                                  .yuv = false,
                              }},
@@ -279,6 +293,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                                  .bitsPerPixel = 32,
                                  .openglFormat = GL_RGB10_A2,
                                  .vulkanFormat = VK_FORMAT_UNDEFINED,
+                                 .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                                  .floatingPoint = false,
                                  .yuv = false,
                              }},
@@ -291,6 +306,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                                  .vulkanFormat = VK_FORMAT_A2R10G10B10_UNORM_PACK32,
 #endif
+                                 .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                                  .floatingPoint = false,
                                  .yuv = false,
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
@@ -306,6 +322,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                                  .vulkanFormat = VK_FORMAT_A2B10G10R10_UNORM_PACK32,
 #endif
+                                 .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                                  .floatingPoint = false,
                                  .yuv = false,
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
@@ -319,6 +336,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                                  .bitsPerPixel = 32,
                                  .openglFormat = GL_RGB10_A2,
                                  .vulkanFormat = VK_FORMAT_UNDEFINED,
+                                 .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                                  .floatingPoint = false,
                                  .yuv = false,
                              }},
@@ -329,6 +347,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                                  .bitsPerPixel = 32,
                                  .openglFormat = GL_RGB10_A2,
                                  .vulkanFormat = VK_FORMAT_UNDEFINED,
+                                 .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                                  .floatingPoint = false,
                                  .yuv = false,
                              }},
@@ -341,6 +360,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                                   .bitsPerPixel = 64,
                                   .openglFormat = GL_RGBA16,
                                   .vulkanFormat = VK_FORMAT_UNDEFINED,
+                                  .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                                   .floatingPoint = false,
                                   .yuv = false,
                               }},
@@ -353,6 +373,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                                   .vulkanFormat = VK_FORMAT_R16G16B16A16_UNORM,
 #endif
+                                  .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                                   .floatingPoint = false,
                                   .yuv = false,
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
@@ -366,6 +387,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                                   .bitsPerPixel = 64,
                                   .openglFormat = GL_RGBA16,
                                   .vulkanFormat = VK_FORMAT_UNDEFINED,
+                                  .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                                   .floatingPoint = false,
                                   .yuv = false,
                               }},
@@ -378,6 +400,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                                   .vulkanFormat = VK_FORMAT_R16G16B16A16_UNORM,
 #endif
+                                  .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                                   .floatingPoint = false,
                                   .yuv = false,
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
@@ -391,6 +414,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                                    .bitsPerPixel = 64,
                                    .openglFormat = GL_RGBA16F,
                                    .vulkanFormat = VK_FORMAT_UNDEFINED,
+                                   .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                                    .floatingPoint = true,
                                    .yuv = false,
                                }},
@@ -403,6 +427,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                                    .vulkanFormat = VK_FORMAT_R16G16B16A16_SFLOAT,
 #endif
+                                   .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                                    .floatingPoint = true,
                                    .yuv = false,
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
@@ -417,6 +442,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                                    .bitsPerPixel = 64,
                                    .openglFormat = GL_RGBA16F,
                                    .vulkanFormat = VK_FORMAT_UNDEFINED,
+                                   .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                                    .floatingPoint = true,
                                    .yuv = false,
                                }},
@@ -429,6 +455,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                                    .vulkanFormat = VK_FORMAT_R16G16B16A16_SFLOAT,
 #endif
+                                   .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                                    .floatingPoint = true,
                                    .yuv = false,
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
@@ -444,6 +471,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 16,
                               .openglFormat = GL_RGBA4,
                               .vulkanFormat = VK_FORMAT_UNDEFINED,
+                              .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -454,6 +482,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 16,
                               .openglFormat = GL_RGBA4,
                               .vulkanFormat = VK_FORMAT_UNDEFINED,
+                              .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -464,6 +493,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 16,
                               .openglFormat = GL_RGBA4,
                               .vulkanFormat = VK_FORMAT_UNDEFINED,
+                              .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -474,6 +504,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 16,
                               .openglFormat = GL_RGBA4,
                               .vulkanFormat = VK_FORMAT_UNDEFINED,
+                              .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -484,6 +515,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 16,
                               .openglFormat = GL_RGBA4,
                               .vulkanFormat = VK_FORMAT_UNDEFINED,
+                              .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -494,6 +526,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 16,
                               .openglFormat = GL_RGBA4,
                               .vulkanFormat = VK_FORMAT_UNDEFINED,
+                              .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -506,6 +539,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                               .vulkanFormat = VK_FORMAT_R4G4B4A4_UNORM_PACK16,
 #endif
+                              .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -518,6 +552,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                               .vulkanFormat = VK_FORMAT_B4G4R4A4_UNORM_PACK16,
 #endif
+                              .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -528,6 +563,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 16,
                               .openglFormat = GL_RGB5_A1,
                               .vulkanFormat = VK_FORMAT_UNDEFINED,
+                              .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -538,6 +574,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 16,
                               .openglFormat = GL_RGB5_A1,
                               .vulkanFormat = VK_FORMAT_UNDEFINED,
+                              .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -548,6 +585,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 16,
                               .openglFormat = GL_RGB5_A1,
                               .vulkanFormat = VK_FORMAT_UNDEFINED,
+                              .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -558,6 +596,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 16,
                               .openglFormat = GL_RGB5_A1,
                               .vulkanFormat = VK_FORMAT_UNDEFINED,
+                              .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -570,6 +609,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                               .vulkanFormat = VK_FORMAT_A1R5G5B5_UNORM_PACK16,
 #endif
+                              .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -582,6 +622,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                               .vulkanFormat = VK_FORMAT_A1B5G5R5_UNORM_PACK16,
 #endif
+                              .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -594,6 +635,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                               .vulkanFormat = VK_FORMAT_R5G5B5A1_UNORM_PACK16,
 #endif
+                              .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -606,6 +648,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                               .vulkanFormat = VK_FORMAT_B5G5R5A1_UNORM_PACK16,
 #endif
+                              .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                               .floatingPoint = false,
                               .yuv = false,
                           }},
@@ -618,6 +661,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                             .vulkanFormat = VK_FORMAT_R5G6B5_UNORM_PACK16,
 #endif
+                            .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                             .floatingPoint = false,
                             .yuv = false,
                         }},
@@ -630,6 +674,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                             .vulkanFormat = VK_FORMAT_B5G6R5_UNORM_PACK16,
 #endif
+                            .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                             .floatingPoint = false,
                             .yuv = false,
                         }},
@@ -642,6 +687,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                                .bitsPerPixel = 48,
                                .openglFormat = GL_RGB16,
                                .vulkanFormat = VK_FORMAT_UNDEFINED,
+                               .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                                .floatingPoint = false,
                                .yuv = false,
                            }},
@@ -654,6 +700,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                                .vulkanFormat = VK_FORMAT_R16G16B16_UNORM,
 #endif
+                               .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                                .floatingPoint = false,
                                .yuv = false,
                            }},
@@ -666,6 +713,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                           .bitsPerPixel = 24,
                           .openglFormat = GL_RGBA8,
                           .vulkanFormat = VK_FORMAT_G8_B8R8_2PLANE_420_UNORM,
+                          .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                           .floatingPoint = false,
                           .yuv = true,
                       }},
@@ -676,6 +724,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                           .bitsPerPixel = 24,
                           .openglFormat = GL_RGBA8,
                           .vulkanFormat = VK_FORMAT_UNDEFINED,
+                          .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                           .floatingPoint = false,
                           .yuv = true,
                       }},
@@ -686,6 +735,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                           .bitsPerPixel = 24,
                           .openglFormat = GL_RGBA8,
                           .vulkanFormat = VK_FORMAT_G8_B8R8_2PLANE_422_UNORM,
+                          .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                           .floatingPoint = false,
                           .yuv = true,
                       }},
@@ -696,6 +746,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                           .bitsPerPixel = 24,
                           .openglFormat = GL_RGBA8,
                           .vulkanFormat = VK_FORMAT_UNDEFINED,
+                          .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                           .floatingPoint = false,
                           .yuv = true,
                       }},
@@ -706,6 +757,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                           .bitsPerPixel = 24,
                           .openglFormat = GL_RGBA8,
                           .vulkanFormat = VK_FORMAT_G8_B8R8_2PLANE_444_UNORM,
+                          .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                           .floatingPoint = false,
                           .yuv = true,
                       }},
@@ -716,6 +768,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                           .bitsPerPixel = 24,
                           .openglFormat = GL_RGBA8,
                           .vulkanFormat = VK_FORMAT_UNDEFINED,
+                          .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                           .floatingPoint = false,
                           .yuv = true,
                       }},
@@ -726,6 +779,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                           .bitsPerPixel = 80,
                           .openglFormat = GL_RGBA16,
                           .vulkanFormat = VK_FORMAT_UNDEFINED,
+                          .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                           .floatingPoint = false,
                           .yuv = true,
                       }},
@@ -736,6 +790,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                           .bitsPerPixel = 80,
                           .openglFormat = GL_RGBA16,
                           .vulkanFormat = VK_FORMAT_UNDEFINED,
+                          .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                           .floatingPoint = false,
                           .yuv = true,
                       }},
@@ -746,6 +801,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                           .bitsPerPixel = 80,
                           .openglFormat = GL_RGBA16,
                           .vulkanFormat = VK_FORMAT_UNDEFINED,
+                          .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                           .floatingPoint = false,
                           .yuv = true,
                       }},
@@ -758,6 +814,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
                           .vulkanFormat = VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16,
 #endif
+                          .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                           .floatingPoint = false,
                           .yuv = true,
                       }},
@@ -768,6 +825,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                           .bitsPerPixel = 32,
                           .openglFormat = GL_RGBA8,
                           .vulkanFormat = VK_FORMAT_UNDEFINED,
+                          .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                           .floatingPoint = false,
                           .yuv = true,
                       }},
@@ -778,6 +836,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                           .bitsPerPixel = 32,
                           .openglFormat = GL_RGBA8,
                           .vulkanFormat = VK_FORMAT_UNDEFINED,
+                          .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                           .floatingPoint = false,
                           .yuv = true,
                       }},
@@ -788,6 +847,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                           .bitsPerPixel = 32,
                           .openglFormat = GL_RGBA8,
                           .vulkanFormat = VK_FORMAT_UNDEFINED,
+                          .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                           .floatingPoint = false,
                           .yuv = true,
                       }},
@@ -798,6 +858,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                           .bitsPerPixel = 32,
                           .openglFormat = GL_RGBA8,
                           .vulkanFormat = VK_FORMAT_UNDEFINED,
+                          .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                           .floatingPoint = false,
                           .yuv = true,
                       }},
@@ -808,6 +869,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                           .bitsPerPixel = 32,
                           .openglFormat = GL_RGBA8,
                           .vulkanFormat = VK_FORMAT_UNDEFINED,
+                          .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                           .floatingPoint = false,
                           .yuv = true,
                       }},
@@ -818,6 +880,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 32,
                               .openglFormat = GL_RGBA8,
                               .vulkanFormat = VK_FORMAT_UNDEFINED,
+                              .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                               .floatingPoint = false,
                               .yuv = true,
                           }},
@@ -828,6 +891,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 32,
                               .openglFormat = GL_RGBA8,
                               .vulkanFormat = VK_FORMAT_UNDEFINED,
+                              .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                               .floatingPoint = false,
                               .yuv = true,
                               .qimageFormat = QImage::Format_RGB32,
@@ -839,6 +903,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                               .bitsPerPixel = 32,
                               .openglFormat = GL_RGBA8,
                               .vulkanFormat = VK_FORMAT_UNDEFINED,
+                              .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                               .floatingPoint = false,
                               .yuv = true,
                           }},
@@ -849,6 +914,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                             .bitsPerPixel = 24,
                             .openglFormat = GL_RGBA8,
                             .vulkanFormat = VK_FORMAT_UNDEFINED,
+                            .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                             .floatingPoint = false,
                             .yuv = true,
                         }},
@@ -859,6 +925,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                                .bitsPerPixel = 30,
                                .openglFormat = GL_RGBA16,
                                .vulkanFormat = VK_FORMAT_UNDEFINED,
+                               .vulkanSwizzles = VulkanTexture::s_identitySwizzle,
                                .floatingPoint = false,
                                .yuv = true,
                            }},
@@ -870,6 +937,7 @@ const std::unordered_map<uint32_t, FormatInfo> FormatInfo::s_knownFormats = {
                                  .bitsPerPixel = 32,
                                  .openglFormat = GL_RGBA16,
                                  .vulkanFormat = VK_FORMAT_UNDEFINED,
+                                 .vulkanSwizzles = VulkanTexture::s_opaqueSwizzle,
                                  .floatingPoint = false,
                                  .yuv = true,
                              }},

@@ -10,49 +10,57 @@
 #include "vulkan_descriptor.h"
 #include "vulkan_device.h"
 #include "vulkan_logging.h"
+#include "vulkan_shader.h"
 
 #include <utility>
 
 namespace KWin
 {
 
-std::optional<vk::Format> VulkanTexture::qImageToVulkanFormat(QImage::Format format)
+std::optional<std::pair<vk::Format, vk::ComponentMapping>> VulkanTexture::qImageToVulkanFormat(QImage::Format format)
 {
     // TODO support the rest of the formats using swizzles?
     switch (format) {
     case QImage::Format_Alpha8:
     case QImage::Format_Grayscale8:
-        return vk::Format::eR8Unorm;
+        return std::make_pair(vk::Format::eR8Unorm, s_identitySwizzle);
     case QImage::Format_Grayscale16:
-        return vk::Format::eR16Unorm;
+        return std::make_pair(vk::Format::eR16Unorm, s_identitySwizzle);
     case QImage::Format_RGB16:
-        return vk::Format::eR5G6B5UnormPack16;
+        return std::make_pair(vk::Format::eR5G6B5UnormPack16, s_identitySwizzle);
     case QImage::Format_RGB555:
-        return vk::Format::eA1R5G5B5UnormPack16;
+        return std::make_pair(vk::Format::eA1R5G5B5UnormPack16, s_identitySwizzle);
     case QImage::Format_RGB888:
-        return vk::Format::eR8G8B8Unorm;
+        return std::make_pair(vk::Format::eR8G8B8Unorm, s_identitySwizzle);
     case QImage::Format_RGB444:
+        return std::make_pair(vk::Format::eR4G4B4A4UnormPack16, s_opaqueSwizzle);
     case QImage::Format_ARGB4444_Premultiplied:
-        return vk::Format::eR4G4B4A4UnormPack16;
+        return std::make_pair(vk::Format::eR4G4B4A4UnormPack16, s_identitySwizzle);
     case QImage::Format_RGBX8888:
+        return std::make_pair(vk::Format::eR8G8B8A8Unorm, s_opaqueSwizzle);
     case QImage::Format_RGBA8888_Premultiplied:
-        return vk::Format::eR8G8B8A8Unorm;
+        return std::make_pair(vk::Format::eR8G8B8A8Unorm, s_identitySwizzle);
     case QImage::Format_RGB32:
+        return std::make_pair(vk::Format::eB8G8R8A8Unorm, s_opaqueSwizzle);
     case QImage::Format_ARGB32:
     case QImage::Format_ARGB32_Premultiplied:
-        return vk::Format::eB8G8R8A8Unorm;
+        return std::make_pair(vk::Format::eB8G8R8A8Unorm, s_identitySwizzle);
     case QImage::Format_BGR30:
+        return std::make_pair(vk::Format::eA2B10G10R10UnormPack32, s_opaqueSwizzle);
     case QImage::Format_A2BGR30_Premultiplied:
-        return vk::Format::eA2B10G10R10UnormPack32;
+        return std::make_pair(vk::Format::eA2B10G10R10UnormPack32, s_identitySwizzle);
     case QImage::Format_RGBX64:
+        return std::make_pair(vk::Format::eR16G16B16A16Unorm, s_opaqueSwizzle);
     case QImage::Format_RGBA64_Premultiplied:
-        return vk::Format::eR16G16B16A16Unorm;
+        return std::make_pair(vk::Format::eR16G16B16A16Unorm, s_identitySwizzle);
     case QImage::Format_RGBX16FPx4:
+        return std::make_pair(vk::Format::eR16G16B16A16Sfloat, s_opaqueSwizzle);
     case QImage::Format_RGBA16FPx4_Premultiplied:
-        return vk::Format::eR16G16B16A16Sfloat;
+        return std::make_pair(vk::Format::eR16G16B16A16Sfloat, s_identitySwizzle);
     case QImage::Format_RGBX32FPx4:
+        return std::make_pair(vk::Format::eR32G32B32A32Sfloat, s_opaqueSwizzle);
     case QImage::Format_RGBA32FPx4_Premultiplied:
-        return vk::Format::eR32G32B32A32Sfloat;
+        return std::make_pair(vk::Format::eR32G32B32A32Sfloat, s_identitySwizzle);
     default:
         return std::nullopt;
     }
@@ -83,7 +91,8 @@ std::optional<QImage::Format> VulkanTexture::vulkanToQImageFormat(vk::Format for
 
 VulkanTexture::VulkanTexture(VulkanDevice *device, vk::Format format, vk::raii::Image &&image,
                              vk::raii::ImageView &&view, vk::raii::Sampler &&sampler,
-                             std::vector<vk::raii::DeviceMemory> &&memory, const QSize &size)
+                             std::vector<vk::raii::DeviceMemory> &&memory, const QSize &size,
+                             vk::ComponentMapping swizzles)
     : m_device(device)
     , m_format(format)
     , m_memory(std::move(memory))
@@ -91,6 +100,7 @@ VulkanTexture::VulkanTexture(VulkanDevice *device, vk::Format format, vk::raii::
     , m_view(std::move(view))
     , m_sampler(std::move(sampler))
     , m_size(size)
+    , m_swizzles(swizzles)
 {
 }
 
@@ -106,6 +116,11 @@ VulkanDevice *VulkanTexture::device() const
 QSize VulkanTexture::size() const
 {
     return m_size;
+}
+
+const vk::ComponentMapping &VulkanTexture::swizzles() const
+{
+    return m_swizzles;
 }
 
 const vk::raii::Image &VulkanTexture::handle() const
@@ -128,16 +143,55 @@ vk::Format VulkanTexture::format() const
     return m_format;
 }
 
-bool VulkanTexture::downloadTo(QImage &target, FileDescriptor &&sync) const
+std::optional<std::vector<VulkanDescriptor>> VulkanTexture::copyTo(VulkanTexture *other,
+                                                                   vk::raii::CommandBuffer &commandBuffer) const
 {
-    if (qImageToVulkanFormat(target.format()) != m_format) {
+    VulkanShader *shader = m_device->findShader(QStringLiteral(":/copy_image2image.spv"));
+    if (!shader) {
+        return std::nullopt;
+    }
+
+    commandBuffer.bindShadersEXT(vk::ShaderStageFlagBits::eCompute, *shader->handle());
+
+    auto inDescriptor = VulkanDescriptor::allocate(m_device, shader->descriptorSetLayouts()[1],
+                                                   vk::DescriptorType::eCombinedImageSampler, 1);
+    auto outDescriptor = VulkanDescriptor::allocate(m_device, shader->descriptorSetLayouts()[0],
+                                                    vk::DescriptorType::eStorageImage, 1);
+    if (!inDescriptor || !outDescriptor) {
+        return std::nullopt;
+    }
+    inDescriptor->write(this);
+    outDescriptor->write(other);
+
+    commandBuffer.bindDescriptorSets(vk::PipelineBindPoint::eCompute, *shader->pipelineLayout(), 0,
+                                     {*outDescriptor->set(), *inDescriptor->set()}, {});
+    commandBuffer.dispatch(std::ceil(other->size().width() / 16.0), std::ceil(other->size().height() / 16.0), 1);
+
+    std::vector<VulkanDescriptor> ret;
+    ret.push_back(std::move(*inDescriptor));
+    ret.push_back(std::move(*outDescriptor));
+    return ret;
+}
+
+bool VulkanTexture::supportsDownload(QImage &target) const
+{
+    const auto opt = qImageToVulkanFormat(target.format());
+    if (!opt) {
         return false;
     }
+    return m_device->storageVkFormats().contains(opt->first);
+}
+
+bool VulkanTexture::downloadTo(QImage &target, FileDescriptor &&sync) const
+{
+    const auto opt = qImageToVulkanFormat(target.format());
+    if (!opt) {
+        return false;
+    }
+    const auto &[format, swizzle] = *opt;
 
     const uint32_t bytesPerPixel = target.depth() / 8;
     const vk::DeviceSize bufferSize = m_size.width() * m_size.height() * bytesPerPixel;
-
-    m_device->waitIdle();
 
     vk::BufferCreateInfo bufferInfo{
         vk::BufferCreateFlags(),
@@ -156,6 +210,36 @@ bool VulkanTexture::downloadTo(QImage &target, FileDescriptor &&sync) const
 
     auto commandBuffer = m_device->graphicsQueue()->createCommandBuffer();
     commandBuffer.begin(vk::CommandBufferBeginInfo{vk::CommandBufferUsageFlagBits::eOneTimeSubmit});
+
+    std::unique_ptr<VulkanTexture> intermediary;
+    std::vector<VulkanDescriptor> descriptors;
+    if (format != m_format || swizzle != s_identitySwizzle) {
+        // TODO cache this intermediary texture for repeated downloads?
+        intermediary = VulkanTexture::allocate(m_device, format, m_size,
+                                               vk::ImageUsageFlagBits::eTransferSrc | vk::ImageUsageFlagBits::eStorage,
+                                               s_identitySwizzle);
+        if (!intermediary) {
+            return false;
+        }
+        auto opt = copyTo(intermediary.get(), commandBuffer);
+        if (!opt) {
+            return false;
+        }
+        descriptors = std::move(*opt);
+
+        vk::ImageMemoryBarrier toTransferSrc{
+            vk::AccessFlags{},
+            vk::AccessFlagBits::eTransferRead,
+            vk::ImageLayout::eGeneral,
+            vk::ImageLayout::eGeneral,
+            vk::QueueFamilyIgnored,
+            vk::QueueFamilyIgnored,
+            *intermediary->m_image,
+            vk::ImageSubresourceRange{vk::ImageAspectFlagBits::eColor, 0, 1, 0, 1},
+        };
+        commandBuffer.pipelineBarrier(vk::PipelineStageFlagBits::eComputeShader, vk::PipelineStageFlagBits::eTransfer, {}, {}, {}, toTransferSrc);
+    }
+
     vk::BufferImageCopy2 copyRegion{
         0,
         uint32_t(m_size.width()),
@@ -170,7 +254,7 @@ bool VulkanTexture::downloadTo(QImage &target, FileDescriptor &&sync) const
         vk::Extent3D(m_size.width(), m_size.height(), 1),
     };
     commandBuffer.copyImageToBuffer2(vk::CopyImageToBufferInfo2{
-        *m_image,
+        intermediary ? *intermediary->handle() : *m_image,
         vk::ImageLayout::eGeneral,
         *stagingBuffer,
         copyRegion,
@@ -209,9 +293,14 @@ QImage VulkanTexture::download() const
 
 bool VulkanTexture::update(const QImage &img, const Region &region, const QPoint &offset)
 {
-    if (img.size() != m_size || qImageToVulkanFormat(img.format()) != m_format) {
+    if (img.size() != m_size) {
         return false;
     }
+    const auto opt = qImageToVulkanFormat(img.format());
+    if (!opt || opt->first != m_format) {
+        return false;
+    }
+
     // FIXME this is terrible. Instead, pass the command buffer in as
     // an argument, and leave synchronization up to the caller?
     m_device->waitIdle();
@@ -272,7 +361,9 @@ bool VulkanTexture::update(const QImage &img)
     return update(img, Region(0, 0, img.width(), img.height()));
 }
 
-std::unique_ptr<VulkanTexture> VulkanTexture::allocate(VulkanDevice *device, vk::Format format, const QSize &size, vk::ImageUsageFlags usage)
+std::unique_ptr<VulkanTexture> VulkanTexture::allocate(VulkanDevice *device, vk::Format format,
+                                                       const QSize &size, vk::ImageUsageFlags usage,
+                                                       vk::ComponentMapping swizzles)
 {
     vk::ImageCreateInfo info{
         vk::ImageCreateFlags(),
@@ -323,7 +414,7 @@ std::unique_ptr<VulkanTexture> VulkanTexture::allocate(VulkanDevice *device, vk:
 
     vk::raii::ImageView view{nullptr};
     if (usage & (vk::ImageUsageFlagBits::eSampled | vk::ImageUsageFlagBits::eStorage)) {
-        view = createView(device, image, format);
+        view = createView(device, image, format, swizzles);
         if (!*view) {
             return nullptr;
         }
@@ -344,11 +435,12 @@ std::unique_ptr<VulkanTexture> VulkanTexture::allocate(VulkanDevice *device, vk:
 
 std::unique_ptr<VulkanTexture> VulkanTexture::upload(VulkanDevice *device, const QImage &image, vk::ImageUsageFlags usage)
 {
-    const auto format = qImageToVulkanFormat(image.format());
-    if (!format) {
+    const auto opt = qImageToVulkanFormat(image.format());
+    if (!opt) {
         return nullptr;
     }
-    auto ret = allocate(device, *format, image.size(), usage);
+    const auto &[format, swizzle] = *opt;
+    auto ret = allocate(device, format, image.size(), usage);
     if (!ret) {
         return nullptr;
     }
@@ -383,14 +475,15 @@ vk::raii::Sampler VulkanTexture::createSampler(VulkanDevice *device)
     return std::move(sampler);
 }
 
-vk::raii::ImageView VulkanTexture::createView(VulkanDevice *device, vk::Image image, vk::Format format)
+vk::raii::ImageView VulkanTexture::createView(VulkanDevice *device, vk::Image image, vk::Format format,
+                                              vk::ComponentMapping swizzles)
 {
     vk::ImageViewCreateInfo viewInfo{
         vk::ImageViewCreateFlags{},
         image,
         vk::ImageViewType::e2D,
         format,
-        vk::ComponentMapping{},
+        swizzles,
         vk::ImageSubresourceRange{
             vk::ImageAspectFlagBits::eColor,
             0,

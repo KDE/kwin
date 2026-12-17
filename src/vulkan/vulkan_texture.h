@@ -24,16 +24,27 @@ class VulkanDescriptor;
 class KWIN_EXPORT VulkanTexture
 {
 public:
-    static std::optional<vk::Format> qImageToVulkanFormat(QImage::Format format);
+    static constexpr auto s_identitySwizzle = vk::ComponentMapping{};
+    static constexpr auto s_opaqueSwizzle = vk::ComponentMapping{
+        vk::ComponentSwizzle::eR,
+        vk::ComponentSwizzle::eG,
+        vk::ComponentSwizzle::eB,
+        vk::ComponentSwizzle::eOne,
+    };
+
+    static std::optional<std::pair<vk::Format, vk::ComponentMapping>> qImageToVulkanFormat(QImage::Format format);
     static std::optional<QImage::Format> vulkanToQImageFormat(vk::Format format);
-    static std::unique_ptr<VulkanTexture> allocate(VulkanDevice *device, vk::Format format, const QSize &size, vk::ImageUsageFlags usage);
+    static std::unique_ptr<VulkanTexture> allocate(VulkanDevice *device, vk::Format format, const QSize &size, vk::ImageUsageFlags usage,
+                                                   vk::ComponentMapping swizzles = s_identitySwizzle);
     static std::unique_ptr<VulkanTexture> upload(VulkanDevice *device, const QImage &image, vk::ImageUsageFlags usage);
     static vk::raii::Sampler createSampler(VulkanDevice *device);
-    static vk::raii::ImageView createView(VulkanDevice *device, vk::Image image, vk::Format format);
+    static vk::raii::ImageView createView(VulkanDevice *device, vk::Image image, vk::Format format,
+                                          vk::ComponentMapping swizzles = s_identitySwizzle);
 
     explicit VulkanTexture(VulkanDevice *device, vk::Format format, vk::raii::Image &&image,
                            vk::raii::ImageView &&view, vk::raii::Sampler &&sampler,
-                           std::vector<vk::raii::DeviceMemory> &&memory, const QSize &size);
+                           std::vector<vk::raii::DeviceMemory> &&memory, const QSize &size,
+                           vk::ComponentMapping swizzles = s_identitySwizzle);
     VulkanTexture(VulkanTexture &&other) = delete;
     VulkanTexture(const VulkanTexture &) = delete;
     ~VulkanTexture();
@@ -49,6 +60,7 @@ public:
      */
     bool update(const QImage &img);
 
+    bool supportsDownload(QImage &target) const;
     bool downloadTo(QImage &target, FileDescriptor &&sync) const;
     QImage download() const;
 
@@ -57,8 +69,11 @@ public:
     const vk::raii::Sampler &sampler() const;
     vk::Format format() const;
     QSize size() const;
+    const vk::ComponentMapping &swizzles() const;
 
 private:
+    std::optional<std::vector<VulkanDescriptor>> copyTo(VulkanTexture *other, vk::raii::CommandBuffer &commandBuffer) const;
+
     VulkanDevice *m_device;
     vk::Format m_format;
     std::vector<vk::raii::DeviceMemory> m_memory;
@@ -66,6 +81,7 @@ private:
     vk::raii::ImageView m_view;
     vk::raii::Sampler m_sampler;
     QSize m_size;
+    vk::ComponentMapping m_swizzles;
 };
 
 }

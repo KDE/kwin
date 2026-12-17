@@ -560,14 +560,14 @@ static std::optional<GLenum> closestGLType(QImage::Format format)
 
 bool RenderDevice::download(GraphicsBuffer *source, FileDescriptor &&sync, QImage &target)
 {
-    if (m_vulkanDevice
-        && m_vulkanDevice->sampleFormats().containsFormat(source->format(), source->modifier())
-        && VulkanTexture::qImageToVulkanFormat(target.format()) == vk::Format(FormatInfo::get(source->format())->vulkanFormat)) {
+    if (m_vulkanDevice && m_vulkanDevice->sampleFormats().containsFormat(source->format(), source->modifier())) {
         const auto texture = m_vulkanDevice->importBuffer(source, VulkanDevice::s_imageSampleFlags);
         if (!texture) {
             return false;
         }
-        return texture->downloadTo(target, std::move(sync));
+        if (texture->supportsDownload(target)) {
+            return texture->downloadTo(target, std::move(sync));
+        }
     }
     const auto glFormat = closestGLType(target.format());
     if (!glFormat) {

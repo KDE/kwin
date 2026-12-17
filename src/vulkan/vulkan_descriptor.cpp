@@ -25,7 +25,7 @@ const vk::raii::DescriptorSet &VulkanDescriptor::set() const
     return m_set;
 }
 
-void VulkanDescriptor::write(VulkanTexture *texture)
+void VulkanDescriptor::write(const VulkanTexture *texture)
 {
     vk::DescriptorImageInfo info;
     if (m_type == vk::DescriptorType::eSampler || m_type == vk::DescriptorType::eCombinedImageSampler) {
