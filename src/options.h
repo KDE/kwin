@@ -187,6 +187,7 @@ class KWIN_EXPORT Options : public QObject
     Q_PROPERTY(int pictureInPictureMargin READ pictureInPictureMargin WRITE setPictureInPictureMargin NOTIFY pictureInPictureMarginChanged)
     Q_PROPERTY(OnScreenDisplayPosition onScreenDisplayPosition READ onScreenDisplayPosition WRITE setOnScreenDisplayPosition NOTIFY onScreenDisplayPositionChanged)
     Q_PROPERTY(bool overlayVirtualKeyboardOnWindows READ overlayVirtualKeyboardOnWindows WRITE setOverlayVirtualKeyboardOnWindows NOTIFY overlayVirtualKeyboardOnWindowsChanged)
+    Q_PROPERTY(bool interactiveTileSplitting READ interactiveTileSplitting WRITE setInteractiveTileSplitting NOTIFY interactiveTileSplittingChanged)
 
 public:
     explicit Options(QObject *parent);
@@ -663,6 +664,9 @@ public:
     OnScreenDisplayPosition onScreenDisplayPosition() const;
     void setOnScreenDisplayPosition(OnScreenDisplayPosition position);
 
+    bool interactiveTileSplitting() const;
+    void setInteractiveTileSplitting(bool set);
+
     // setters
     void setFocusPolicy(FocusPolicy focusPolicy);
     void setXwaylandMaxCrashCount(int maxCrashCount);
@@ -895,6 +899,7 @@ Q_SIGNALS:
     void pictureInPictureMarginChanged();
     void onScreenDisplayPositionChanged();
     void overlayVirtualKeyboardOnWindowsChanged();
+    void interactiveTileSplittingChanged();
 
 private:
     void setElectricBorders(int borders);
@@ -962,6 +967,7 @@ private:
     bool m_interactiveWindowMoveEnabled = true;
     bool m_overlayVirtualKeyboardOnWindows = false;
     bool m_doubleClickBorderToMaximize = true;
+    bool m_interactiveTileSplitting = true;
 
     Qt::Corner m_pictureInPictureHomeCorner = Qt::BottomRightCorner;
     int m_pictureInPictureMargin = 20;
