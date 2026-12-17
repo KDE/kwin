@@ -63,6 +63,8 @@ public:
 
     const FormatModifierMap &sampleFormats() const;
     const FormatModifierMap &storageFormats() const;
+    const std::unordered_set<vk::Format> &sampleVkFormats() const;
+    const std::unordered_set<vk::Format> &storageVkFormats() const;
     uint32_t ycbcrSamplerDescriptorCount(vk::Format format) const;
 
     const vk::raii::Device &logicalDevice() const;
@@ -107,6 +109,9 @@ public:
     bool loadYuvShader(const QString &path, std::vector<vk::DescriptorSetLayoutBinding> &&descriptorSetLayouts, vk::Format format);
     VulkanShader *findShader(const QString &path, vk::Format format, YUVMatrixCoefficients coefficients, EncodingRange range);
 
+    bool loadShader(const QString &path, std::vector<vk::DescriptorSetLayoutBinding> &&descriptorSetLayouts);
+    VulkanShader *findShader(const QString &path);
+
 Q_SIGNALS:
     /**
      * This signal is emitted when the associated Vulkan device has been
@@ -119,7 +124,8 @@ Q_SIGNALS:
 
 private:
     void getQueues();
-    void queryFormats(FormatModifierMap &ret, vk::ImageUsageFlags flags);
+    void loadShaders();
+    void queryFormats(FormatModifierMap &ret, std::unordered_set<vk::Format> &vkRet, vk::ImageUsageFlags flags);
     std::optional<uint32_t> findMemoryType(uint32_t typeBits, vk::MemoryPropertyFlags memoryPropertyFlags) const;
     std::shared_ptr<VulkanTexture> importDmabuf(const DmaBufAttributes *attributes, vk::ImageUsageFlags usage,
                                                 YUVMatrixCoefficients coefficients, EncodingRange range);
@@ -142,6 +148,8 @@ private:
     vk::raii::Device m_logical;
     FormatModifierMap m_sampleFormats;
     FormatModifierMap m_storageFormats;
+    std::unordered_set<vk::Format> m_sampleVkFormats;
+    std::unordered_set<vk::Format> m_storageVkFormats;
     std::unordered_map<vk::Format, uint32_t> m_yuvSamplerCount;
     std::vector<vk::QueueFamilyProperties> m_queueProperties;
     vk::PhysicalDeviceMemoryProperties m_memoryProperties;

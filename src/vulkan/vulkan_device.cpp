@@ -32,10 +32,11 @@ VulkanDevice::VulkanDevice(vk::raii::PhysicalDevice physicalDevice, vk::raii::De
     , m_minImportedHostPointerAlignment(minImportedHostPointerAlignment)
     , m_name(physicalDevice.getProperties().deviceName.data())
 {
-    queryFormats(m_sampleFormats, s_imageSampleFlags);
-    queryFormats(m_storageFormats, s_imageStorageFlags);
+    queryFormats(m_sampleFormats, m_sampleVkFormats, s_imageSampleFlags);
+    queryFormats(m_storageFormats, m_storageVkFormats, s_imageStorageFlags);
     m_memoryProperties = physicalDevice.getMemoryProperties();
     getQueues();
+    loadShaders();
 }
 
 VulkanDevice::~VulkanDevice()
@@ -79,6 +80,16 @@ void VulkanDevice::getQueues()
     });
     Q_ASSERT(it != m_queueProperties.end());
     m_graphicsQueue = VulkanQueue::create(this, std::distance(m_queueProperties.begin(), it));
+}
+
+void VulkanDevice::loadShaders()
+{
+    // pre-load commonly used shaders, so we don't have to copy+paste their layouts everywhere
+    std::vector descriptorLayouts{
+        vk::DescriptorSetLayoutBinding(0, vk::DescriptorType::eStorageImage, 1, vk::ShaderStageFlagBits::eCompute),
+        vk::DescriptorSetLayoutBinding(0, vk::DescriptorType::eCombinedImageSampler, 1, vk::ShaderStageFlagBits::eCompute),
+    };
+    loadShader(QStringLiteral(":/copy_image2image.spv"), std::move(descriptorLayouts));
 }
 
 std::shared_ptr<VulkanTexture> VulkanDevice::importBuffer(GraphicsBuffer *buffer, vk::ImageUsageFlags usage,
@@ -271,7 +282,7 @@ std::shared_ptr<VulkanTexture> VulkanDevice::importDmabuf(const DmaBufAttributes
             image,
             vk::ImageViewType::e2D,
             format,
-            vk::ComponentMapping{},
+            info->vulkanSwizzles,
             vk::ImageSubresourceRange{
                 vk::ImageAspectFlagBits::eColor,
                 0,
@@ -434,7 +445,7 @@ std::shared_ptr<VulkanBuffer> VulkanDevice::importHostPointerAsBuffer(const Host
     return std::make_shared<VulkanBuffer>(std::move(buffer), std::move(memory), attributes->sizeInBytes);
 }
 
-void VulkanDevice::queryFormats(FormatModifierMap &ret, vk::ImageUsageFlags flags)
+void VulkanDevice::queryFormats(FormatModifierMap &ret, std::unordered_set<vk::Format> &vkRet, vk::ImageUsageFlags flags)
 {
     for (const auto &[drmFormat, info] : FormatInfo::s_knownFormats) {
         if (info.vulkanFormat == VK_FORMAT_UNDEFINED) {
@@ -502,6 +513,7 @@ void VulkanDevice::queryFormats(FormatModifierMap &ret, vk::ImageUsageFlags flag
                 continue;
             }
 
+            vkRet.insert(vk::Format(info.vulkanFormat));
             ret[drmFormat].insert(props.drmFormatModifier);
 
             if (info.yuv) {
@@ -549,6 +561,16 @@ const FormatModifierMap &VulkanDevice::sampleFormats() const
 const FormatModifierMap &VulkanDevice::storageFormats() const
 {
     return m_storageFormats;
+}
+
+const std::unordered_set<vk::Format> &VulkanDevice::sampleVkFormats() const
+{
+    return m_sampleVkFormats;
+}
+
+const std::unordered_set<vk::Format> &VulkanDevice::storageVkFormats() const
+{
+    return m_storageVkFormats;
 }
 
 uint32_t VulkanDevice::ycbcrSamplerDescriptorCount(vk::Format format) const
@@ -794,6 +816,34 @@ bool VulkanDevice::loadYuvShader(const QString &path, std::vector<vk::Descriptor
         }
     }
     return true;
+}
+
+bool VulkanDevice::loadShader(const QString &path, std::vector<vk::DescriptorSetLayoutBinding> &&descriptorSetLayouts)
+{
+    const SamplerKey samplerKey{vk::Format::eUndefined, YUVMatrixCoefficients::Identity, EncodingRange::Full};
+    const ShaderKey shaderKey{path, samplerKey};
+
+    const auto it = m_shaders.find(shaderKey);
+    if (it != m_shaders.end()) {
+        return it->second.get();
+    }
+
+    // if loading the shader fails, we don't want to try again
+    auto &ret = m_shaders[shaderKey];
+
+    QFile file(path);
+    if (!file.open(QFile::OpenModeFlag::ReadOnly)) {
+        qCWarning(KWIN_VULKAN, "Couldn't open shader file %s", qPrintable(path));
+        return false;
+    }
+
+    ret = VulkanShader::compile(this, file.readAll(), descriptorSetLayouts);
+    return ret.get();
+}
+
+VulkanShader *VulkanDevice::findShader(const QString &path)
+{
+    return findShader(path, vk::Format::eUndefined, YUVMatrixCoefficients::Identity, EncodingRange::Full);
 }
 
 VulkanShader *VulkanDevice::findShader(const QString &path,

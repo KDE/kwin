@@ -25,7 +25,7 @@ public:
 
     const vk::raii::DescriptorSet &set() const;
 
-    void write(VulkanTexture *texture);
+    void write(const VulkanTexture *texture);
 
     static std::optional<VulkanDescriptor> allocate(VulkanDevice *device, const vk::raii::DescriptorSetLayout &layout,
                                                     vk::DescriptorType type, uint32_t descriptorCount,
