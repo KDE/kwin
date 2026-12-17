@@ -110,29 +110,17 @@ void TestViewporterInterface::initTestCase()
 
 TestViewporterInterface::~TestViewporterInterface()
 {
-    if (m_viewporter) {
-        delete m_viewporter;
-        m_viewporter = nullptr;
-    }
-    if (m_shm) {
-        delete m_shm;
-        m_shm = nullptr;
-    }
-
+    delete m_viewporter;
+    delete m_shm;
     delete m_clientCompositor;
+    delete m_queue;
 
-    if (m_queue) {
-        delete m_queue;
-        m_queue = nullptr;
-    }
-    if (m_thread) {
-        m_thread->quit();
-        m_thread->wait();
-        delete m_thread;
-        m_thread = nullptr;
-    }
+    m_thread->quit();
+    m_thread->wait();
+    delete m_thread;
+
     delete m_connection;
-    m_connection = nullptr;
+
     KWin::GpuManager::s_self.reset();
 }
 
