@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 01:05+0000\n"
+"POT-Creation-Date: 2026-12-17 01:02+0000\n"
 "PO-Revision-Date: 2024-04-22 15:58\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -863,218 +863,218 @@ msgctxt "@label"
 msgid "Effects"
 msgstr "效果"
 
-#: debug_console.cpp:976
+#: debug_console.cpp:973
 #, kde-format
 msgid "No Mouse Buttons"
 msgstr "无鼠标按钮"
 
-#: debug_console.cpp:980
+#: debug_console.cpp:977
 #, kde-format
 msgctxt "Mouse Button"
 msgid "left"
 msgstr "左键"
 
-#: debug_console.cpp:983
+#: debug_console.cpp:980
 #, kde-format
 msgctxt "Mouse Button"
 msgid "right"
 msgstr "右键"
 
-#: debug_console.cpp:986
+#: debug_console.cpp:983
 #, kde-format
 msgctxt "Mouse Button"
 msgid "middle"
 msgstr "中键"
 
-#: debug_console.cpp:989
+#: debug_console.cpp:986
 #, kde-format
 msgctxt "Mouse Button"
 msgid "back"
 msgstr "后退键"
 
-#: debug_console.cpp:992
+#: debug_console.cpp:989
 #, kde-format
 msgctxt "Mouse Button"
 msgid "forward"
 msgstr "前进键"
 
-#: debug_console.cpp:995
+#: debug_console.cpp:992
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 1"
 msgstr "额外按钮 1"
 
-#: debug_console.cpp:998
+#: debug_console.cpp:995
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 2"
 msgstr "额外按钮 2"
 
-#: debug_console.cpp:1001
+#: debug_console.cpp:998
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 3"
 msgstr "额外按钮 3"
 
-#: debug_console.cpp:1004
+#: debug_console.cpp:1001
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 4"
 msgstr "额外按钮 4"
 
-#: debug_console.cpp:1007
+#: debug_console.cpp:1004
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 5"
 msgstr "额外按钮 5"
 
-#: debug_console.cpp:1010
+#: debug_console.cpp:1007
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 6"
 msgstr "额外按钮 6"
 
-#: debug_console.cpp:1013
+#: debug_console.cpp:1010
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 7"
 msgstr "额外按钮 7"
 
-#: debug_console.cpp:1016
+#: debug_console.cpp:1013
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 8"
 msgstr "额外按钮 8"
 
-#: debug_console.cpp:1019
+#: debug_console.cpp:1016
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 9"
 msgstr "额外按钮 9"
 
-#: debug_console.cpp:1022
+#: debug_console.cpp:1019
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 10"
 msgstr "额外按钮 10"
 
-#: debug_console.cpp:1025
+#: debug_console.cpp:1022
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 11"
 msgstr "额外按钮 11"
 
-#: debug_console.cpp:1028
+#: debug_console.cpp:1025
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 12"
 msgstr "额外按钮 12"
 
-#: debug_console.cpp:1031
+#: debug_console.cpp:1028
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 13"
 msgstr "额外按钮 13"
 
-#: debug_console.cpp:1034
+#: debug_console.cpp:1031
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 14"
 msgstr "额外按钮 14"
 
-#: debug_console.cpp:1037
+#: debug_console.cpp:1034
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 15"
 msgstr "额外按钮 15"
 
-#: debug_console.cpp:1040
+#: debug_console.cpp:1037
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 16"
 msgstr "额外按钮 16"
 
-#: debug_console.cpp:1043
+#: debug_console.cpp:1040
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 17"
 msgstr "额外按钮 17"
 
-#: debug_console.cpp:1046
+#: debug_console.cpp:1043
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 18"
 msgstr "额外按钮 18"
 
-#: debug_console.cpp:1049
+#: debug_console.cpp:1046
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 19"
 msgstr "额外按钮 19"
 
-#: debug_console.cpp:1052
+#: debug_console.cpp:1049
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 20"
 msgstr "额外按钮 20"
 
-#: debug_console.cpp:1055
+#: debug_console.cpp:1052
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 21"
 msgstr "额外按钮 21"
 
-#: debug_console.cpp:1058
+#: debug_console.cpp:1055
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 22"
 msgstr "额外按钮 22"
 
-#: debug_console.cpp:1061
+#: debug_console.cpp:1058
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 23"
 msgstr "额外按钮 23"
 
-#: debug_console.cpp:1064
+#: debug_console.cpp:1061
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 24"
 msgstr "额外按钮 24"
 
-#: debug_console.cpp:1067
+#: debug_console.cpp:1064
 #, kde-format
 msgctxt "Mouse Button"
 msgid "task"
 msgstr "任务"
 
-#: debug_console.cpp:1456
+#: debug_console.cpp:1453
 #, kde-format
 msgid "X11 Windows"
 msgstr "X11 窗口"
 
-#: debug_console.cpp:1458
+#: debug_console.cpp:1455
 #, kde-format
 msgid "X11 Unmanaged Windows"
 msgstr "X11 不受管理窗口"
 
-#: debug_console.cpp:1460
+#: debug_console.cpp:1457
 #, kde-format
 msgid "Wayland Windows"
 msgstr "Wayland 窗口"
 
-#: debug_console.cpp:1462
+#: debug_console.cpp:1459
 #, kde-format
 msgid "Internal Windows"
 msgstr "内部窗口"
 
-#: debug_console.cpp:1819
+#: debug_console.cpp:1816
 #, kde-format
 msgctxt "@action:button unload an effect"
 msgid "Unload"
 msgstr "卸载"
 
-#: debug_console.cpp:1823
+#: debug_console.cpp:1820
 #, kde-format
 msgctxt "@action:button load an effect"
 msgid "Load"
@@ -1491,7 +1491,7 @@ msgstr ""
 "选取要强制关闭的窗口，按鼠标左键或 Enter 键关闭。\n"
 "按 Esc 键或者鼠标右键取消。"
 
-#: main.cpp:178 plugins/mouseclick/mouseclick_config.cpp:40
+#: main.cpp:180 plugins/mouseclick/mouseclick_config.cpp:40
 #: plugins/mousemark/mousemark_config.cpp:43
 #: plugins/thumbnailaside/thumbnailaside_config.cpp:46
 #: plugins/tileseditor/kcm/tileseditoreffectkcm.cpp:31
@@ -1501,114 +1501,114 @@ msgstr ""
 msgid "KWin"
 msgstr "KWin"
 
-#: main.cpp:180 main.cpp:198
+#: main.cpp:182 main.cpp:200
 #, kde-format
 msgid "KDE window manager"
 msgstr "KDE 窗口管理器"
 
-#: main.cpp:182
+#: main.cpp:184
 #, kde-format
 msgid "(c) 1999-2019, The KDE Developers"
 msgstr "(c) 1999-2019, The KDE Developers"
 
-#: main.cpp:184
+#: main.cpp:186
 #, kde-format
 msgid "Matthias Ettrich"
 msgstr "Matthias Ettrich"
 
-#: main.cpp:185
+#: main.cpp:187
 #, kde-format
 msgid "Cristian Tibirna"
 msgstr "Cristian Tibirna"
 
-#: main.cpp:186
+#: main.cpp:188
 #, kde-format
 msgid "Daniel M. Duley"
 msgstr "Daniel M. Duley"
 
-#: main.cpp:187
+#: main.cpp:189
 #, kde-format
 msgid "Luboš Luňák"
 msgstr "Luboš Luňák"
 
-#: main.cpp:188
+#: main.cpp:190
 #, kde-format
 msgid "Martin Flöser"
 msgstr "Martin Flöser"
 
-#: main.cpp:189
+#: main.cpp:191
 #, kde-format
 msgid "David Edmundson"
 msgstr "David Edmundson"
 
-#: main.cpp:190
+#: main.cpp:192
 #, kde-format
 msgid "Roman Gilg"
 msgstr "Roman Gilg"
 
-#: main.cpp:191
+#: main.cpp:193
 #, kde-format
 msgid "Vlad Zahorodnii"
 msgstr "Vlad Zahorodnii"
 
-#: main.cpp:192
+#: main.cpp:194
 #, kde-format
 msgid "Xaver Hugl"
 msgstr "Xaver Hugl"
 
-#: main_wayland.cpp:359
+#: main_wayland.cpp:362
 #, kde-format
 msgid "Start a rootless Xwayland server."
 msgstr "启动无 root 权限的 Xwayland 服务器。"
 
-#: main_wayland.cpp:362
+#: main_wayland.cpp:365
 #, kde-format
 msgid ""
 "Name of the Wayland socket to listen on. If not set \"wayland-0\" is used."
 msgstr "要监听的 Wayland 套接字名称。如果未设置，则使用“wayland-0”。"
 
-#: main_wayland.cpp:366
+#: main_wayland.cpp:369
 #, kde-format
 msgid "The X11 Display to use in windowed mode on platform X11."
 msgstr "X11 平台上窗口模式要使用的 X11 显示器。"
 
-#: main_wayland.cpp:370
+#: main_wayland.cpp:373
 #, kde-format
 msgid "The Wayland Display to use in windowed mode on platform Wayland."
 msgstr "Wayland 平台上窗口模式要使用的 Wayland 显示器。"
 
-#: main_wayland.cpp:372
+#: main_wayland.cpp:375
 #, kde-format
 msgid "Render to a virtual framebuffer."
 msgstr "渲染到虚拟帧缓冲区。"
 
-#: main_wayland.cpp:374
+#: main_wayland.cpp:377
 #, kde-format
 msgid "The width for windowed mode. Default width is 1024."
 msgstr "窗口模式的宽度。默认宽度为 1024。"
 
-#: main_wayland.cpp:378
+#: main_wayland.cpp:381
 #, kde-format
 msgid "The height for windowed mode. Default height is 768."
 msgstr "窗口模式的高度。默认高度为 768。"
 
-#: main_wayland.cpp:383
+#: main_wayland.cpp:386
 #, kde-format
 msgid "Whether or not to make windowed mode fullscreen"
 msgstr "是否将窗口模式全屏显示"
 
-#: main_wayland.cpp:387
+#: main_wayland.cpp:390
 #, kde-format
 msgid "The scale for windowed mode. Default value is 1."
 msgstr "窗口模式下的缩放倍数。默认值是 1。"
 
-#: main_wayland.cpp:392
+#: main_wayland.cpp:395
 #, kde-format
 msgid ""
 "The number of windows to open as outputs in windowed mode. Default value is 1"
 msgstr "在窗口模式中作为输出打开的窗口数量。默认值为 1。"
 
-#: main_wayland.cpp:397
+#: main_wayland.cpp:400
 #, kde-format
 msgid ""
 "Wayland socket to use for incoming connections. This can be combined with --"
@@ -1616,80 +1616,80 @@ msgid ""
 msgstr ""
 "用于传入连接的 Wayland 套接字。此套接字可以与 --socket 合并命名该套接字"
 
-#: main_wayland.cpp:401
+#: main_wayland.cpp:404
 #, kde-format
 msgid ""
 "XWayland socket to use for Xwayland's incoming connections. This can be set "
 "multiple times"
 msgstr "用于 Xwayland 传入连接的 XWayland 套接字。此套接字可被多次设置"
 
-#: main_wayland.cpp:405
+#: main_wayland.cpp:408
 #, kde-format
 msgid "Name of the xwayland display that has been pre-set up"
 msgstr "预设置的 xwayland 显示器名称"
 
-#: main_wayland.cpp:409
+#: main_wayland.cpp:412
 #, kde-format
 msgid "XWayland socket to use for Xwayland's init connections"
 msgstr "用于 XWayland 初始化连接的 XWayland 套接字。"
 
-#: main_wayland.cpp:413
+#: main_wayland.cpp:416
 #, kde-format
 msgid "Name of the xwayland init display that has been pre-set up"
 msgstr "预设置的 xwayland 初始化显示器名称"
 
-#: main_wayland.cpp:417
+#: main_wayland.cpp:420
 #, kde-format
 msgid "Name of the xauthority file "
 msgstr "xauthority 文件名称 "
 
-#: main_wayland.cpp:421
+#: main_wayland.cpp:424
 #, kde-format
 msgid "Exits this instance so it can be restarted by kwin_wayland_wrapper."
 msgstr "退出这个实例以便让 kwin_wayland_wrapper 将其重新启动。"
 
-#: main_wayland.cpp:423
+#: main_wayland.cpp:426
 #, kde-format
 msgid "Render through drm node."
 msgstr "通过 drm 节点渲染。"
 
-#: main_wayland.cpp:424
+#: main_wayland.cpp:427
 #, kde-format
 msgid ""
 "Extract locale information from locale1 rather than the user's configuration"
 msgstr "从 locale1 提取本地化信息，而不从用户配置中提取。"
 
-#: main_wayland.cpp:453
+#: main_wayland.cpp:456
 #, kde-format
 msgid "Input method that KWin starts."
 msgstr "KWin 启动的输入法。"
 
-#: main_wayland.cpp:459
+#: main_wayland.cpp:462
 #, kde-format
 msgid "Starts the session in locked mode."
 msgstr "在锁定模式下启动会话。"
 
-#: main_wayland.cpp:464
+#: main_wayland.cpp:467
 #, kde-format
 msgid "Starts the session without lock screen support."
 msgstr "在没有锁屏支持的状态下启动会话。"
 
-#: main_wayland.cpp:468
+#: main_wayland.cpp:471
 #, kde-format
 msgid "Starts the session without global shortcuts support."
 msgstr "在没有全局快捷键支持的情况状态下启动会话。"
 
-#: main_wayland.cpp:472
+#: main_wayland.cpp:475
 #, kde-format
 msgid "Disable KActivities integration."
 msgstr "禁用 KActivities 集成。"
 
-#: main_wayland.cpp:476
+#: main_wayland.cpp:479
 #, kde-format
 msgid "Exit after the session application, which is started by KWin, closed."
 msgstr "在会话应用程序 (由 KWin 启动) 关闭后退出。"
 
-#: main_wayland.cpp:481
+#: main_wayland.cpp:484
 #, kde-format
 msgid "Applications to start once Wayland and Xwayland server are started"
 msgstr "Wayland 和 Xwayland 服务器启动后立即启动的应用程序"
@@ -1736,7 +1736,7 @@ msgstr "饱和度："
 msgid "None"
 msgstr "无"
 
-#: plugins/colorpicker/colorpicker.cpp:152
+#: plugins/colorpicker/colorpicker.cpp:147
 #, kde-format
 msgid ""
 "Select a position for color picking with left click or enter.\n"
@@ -2733,7 +2733,7 @@ msgid ""
 "keypresses."
 msgstr "AltGr 键已锁定，它将在后续按下所有按键时始终保持激活状态。"
 
-#: plugins/thumbnailaside/thumbnailaside.cpp:31
+#: plugins/thumbnailaside/thumbnailaside.cpp:32
 #: plugins/thumbnailaside/thumbnailaside_config.cpp:51
 #, kde-format
 msgid "Toggle Thumbnail for Current Window"
@@ -3086,22 +3086,22 @@ msgstr "硝酸甘油"
 msgid "Custom"
 msgstr "自定义"
 
-#: plugins/zoom/zoom.cpp:90
+#: plugins/zoom/zoom.cpp:91
 #, kde-format
 msgid "Move Zoomed Area to Left"
 msgstr "将缩放区域向左移动"
 
-#: plugins/zoom/zoom.cpp:97
+#: plugins/zoom/zoom.cpp:98
 #, kde-format
 msgid "Move Zoomed Area to Right"
 msgstr "将缩放区域向右移动"
 
-#: plugins/zoom/zoom.cpp:106
+#: plugins/zoom/zoom.cpp:107
 #, kde-format
 msgid "Move Zoomed Area Upwards"
 msgstr "将缩放区域向上移动"
 
-#: plugins/zoom/zoom.cpp:113
+#: plugins/zoom/zoom.cpp:114
 #, kde-format
 msgid "Move Zoomed Area Downwards"
 msgstr "将缩放区域向下移动"
@@ -3728,17 +3728,17 @@ msgstr ""
 "窗口切换器安装异常，资源缺失。\n"
 "请联系本机系统发行版的维护机构。"
 
-#: tablet_input.cpp:119
+#: tablet_input.cpp:118
 #, kde-format
 msgid "Move the tablet to the next output"
 msgstr "移动数位板到下一个输出设备"
 
-#: tablet_input.cpp:199
+#: tablet_input.cpp:198
 #, kde-format
 msgid "Tablet moved to %1"
 msgstr "数位板已经移动到 %1"
 
-#: tablet_input.cpp:199
+#: tablet_input.cpp:198
 #, kde-format
 msgid "Tablets switched outputs"
 msgstr "数位板已切换输出设备"
@@ -4287,69 +4287,69 @@ msgstr "切换到下方桌面"
 msgid "Switch to Desktop %1"
 msgstr "切换到桌面 %1"
 
-#: wayland/outputmanagement_v2.cpp:519
+#: wayland/outputmanagement_v2.cpp:518
 #, kde-format
 msgid ""
 "Setting custom modes with too old kde-output-management-v2 protocol versions "
 "is unsupported"
 msgstr "不支持使用过时的 kde-output-management-v2 协议版本设置自定义模式"
 
-#: wayland/outputmanagement_v2.cpp:573
+#: wayland/outputmanagement_v2.cpp:572
 #, kde-format
 msgid "abm level is larger than the maximum (4): %1"
 msgstr "ABM 级别大于最大值 (4)：%1"
 
-#: wayland/outputmanagement_v2.cpp:661
+#: wayland/outputmanagement_v2.cpp:660
 #, kde-format
 msgid "One of the relevant outputs is no longer available"
 msgstr "其中一个相关的输出已不再可用"
 
-#: wayland/outputmanagement_v2.cpp:679
+#: wayland/outputmanagement_v2.cpp:678
 #, kde-format
 msgid "Disabling all outputs through configuration changes is not allowed"
 msgstr "不允许通过配置更改禁用所有输出"
 
-#: wayland/outputmanagement_v2.cpp:689
+#: wayland/outputmanagement_v2.cpp:688
 #, kde-format
 msgid "%1 cannot mirror itself"
 msgstr "%1 不能镜像自己"
 
-#: wayland/outputmanagement_v2.cpp:696
+#: wayland/outputmanagement_v2.cpp:695
 #, kde-format
 msgid "Cannot add a custom mode with an empty size"
 msgstr "无法添加一个大小为空的自定义模式"
 
-#: wayland/outputmanagement_v2.cpp:700
+#: wayland/outputmanagement_v2.cpp:699
 #, kde-format
 msgid "Cannot add a custom mode with a refresh rate of zero Hz"
 msgstr "无法添加一个刷新率为零的自定义模式"
 
-#: wayland/outputmanagement_v2.cpp:711
+#: wayland/outputmanagement_v2.cpp:710
 #, kde-format
 msgid "Position of output %1 is way too negative (%2, %3)"
 msgstr "输出 %1 的位置负值偏移过大 (%2, %3)"
 
-#: wayland/outputmanagement_v2.cpp:714
+#: wayland/outputmanagement_v2.cpp:713
 #, kde-format
 msgid "Position of enabled output %1 is negative (%2, %3)"
 msgstr "启用的输出 %1 的位置是负值 (%2, %3)"
 
-#: wayland/outputmanagement_v2.cpp:718
+#: wayland/outputmanagement_v2.cpp:717
 #, kde-format
 msgid "Position of output %1 is way too large (%2, %3)"
 msgstr "输出 %1 的位置太大 (%2, %3)"
 
-#: wayland/outputmanagement_v2.cpp:732
+#: wayland/outputmanagement_v2.cpp:731
 #, kde-format
 msgid "The session is not active"
 msgstr "会话不在活动状态"
 
-#: wayland/outputmanagement_v2.cpp:735
+#: wayland/outputmanagement_v2.cpp:734
 #, kde-format
 msgid "More displays are enabled than are supported by the graphics card."
 msgstr "启用的显示器数量超出显卡支持的上限。"
 
-#: wayland/outputmanagement_v2.cpp:738
+#: wayland/outputmanagement_v2.cpp:737
 #, kde-format
 msgid "The driver rejected the output configuration: %1"
 msgstr "驱动程序拒绝了输出配置：%1"
@@ -4360,30 +4360,30 @@ msgctxt "Application is not responding, appended to window title"
 msgid "(Not Responding)"
 msgstr "(没有响应)"
 
-#: workspace.cpp:1395
+#: workspace.cpp:1432
 #, kde-format
 msgid "Built-in Screen"
 msgstr "自带屏幕"
 
-#: workspace.cpp:1408
+#: workspace.cpp:1445
 #, kde-format
 msgctxt "Display label: manufacturer + model name + connector name"
 msgid "%1 %2 %3"
 msgstr "%1 %2 %3"
 
-#: workspace.cpp:1418
+#: workspace.cpp:1455
 #, kde-format
 msgctxt "Display label: manufacturer + model name + serial number"
 msgid "%1 %2 %3"
 msgstr "%1 %2 %3"
 
-#: workspace.cpp:1421
+#: workspace.cpp:1458
 #, kde-format
 msgctxt "Display label: manufacturer + model name"
 msgid "%1 %2"
 msgstr "%1 %2"
 
-#: workspace.cpp:1901
+#: workspace.cpp:1940
 #, kde-format
 msgctxt "Introductory text shown in the support information."
 msgid ""

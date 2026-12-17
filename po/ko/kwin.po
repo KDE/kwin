@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 01:05+0000\n"
+"POT-Creation-Date: 2026-12-17 01:02+0000\n"
 "PO-Revision-Date: 2026-10-05 21:52+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -866,218 +866,218 @@ msgctxt "@label"
 msgid "Effects"
 msgstr "효과"
 
-#: debug_console.cpp:976
+#: debug_console.cpp:973
 #, kde-format
 msgid "No Mouse Buttons"
 msgstr "마우스 단추 없음"
 
-#: debug_console.cpp:980
+#: debug_console.cpp:977
 #, kde-format
 msgctxt "Mouse Button"
 msgid "left"
 msgstr "왼쪽"
 
-#: debug_console.cpp:983
+#: debug_console.cpp:980
 #, kde-format
 msgctxt "Mouse Button"
 msgid "right"
 msgstr "오른쪽"
 
-#: debug_console.cpp:986
+#: debug_console.cpp:983
 #, kde-format
 msgctxt "Mouse Button"
 msgid "middle"
 msgstr "가운데"
 
-#: debug_console.cpp:989
+#: debug_console.cpp:986
 #, kde-format
 msgctxt "Mouse Button"
 msgid "back"
 msgstr "뒤로"
 
-#: debug_console.cpp:992
+#: debug_console.cpp:989
 #, kde-format
 msgctxt "Mouse Button"
 msgid "forward"
 msgstr "앞으로"
 
-#: debug_console.cpp:995
+#: debug_console.cpp:992
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 1"
 msgstr "추가 1"
 
-#: debug_console.cpp:998
+#: debug_console.cpp:995
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 2"
 msgstr "추가 2"
 
-#: debug_console.cpp:1001
+#: debug_console.cpp:998
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 3"
 msgstr "추가 3"
 
-#: debug_console.cpp:1004
+#: debug_console.cpp:1001
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 4"
 msgstr "추가 4"
 
-#: debug_console.cpp:1007
+#: debug_console.cpp:1004
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 5"
 msgstr "추가 5"
 
-#: debug_console.cpp:1010
+#: debug_console.cpp:1007
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 6"
 msgstr "추가 6"
 
-#: debug_console.cpp:1013
+#: debug_console.cpp:1010
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 7"
 msgstr "추가 7"
 
-#: debug_console.cpp:1016
+#: debug_console.cpp:1013
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 8"
 msgstr "추가 8"
 
-#: debug_console.cpp:1019
+#: debug_console.cpp:1016
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 9"
 msgstr "추가 9"
 
-#: debug_console.cpp:1022
+#: debug_console.cpp:1019
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 10"
 msgstr "추가 10"
 
-#: debug_console.cpp:1025
+#: debug_console.cpp:1022
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 11"
 msgstr "추가 11"
 
-#: debug_console.cpp:1028
+#: debug_console.cpp:1025
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 12"
 msgstr "추가 12"
 
-#: debug_console.cpp:1031
+#: debug_console.cpp:1028
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 13"
 msgstr "추가 13"
 
-#: debug_console.cpp:1034
+#: debug_console.cpp:1031
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 14"
 msgstr "추가 14"
 
-#: debug_console.cpp:1037
+#: debug_console.cpp:1034
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 15"
 msgstr "추가 15"
 
-#: debug_console.cpp:1040
+#: debug_console.cpp:1037
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 16"
 msgstr "추가 16"
 
-#: debug_console.cpp:1043
+#: debug_console.cpp:1040
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 17"
 msgstr "추가 17"
 
-#: debug_console.cpp:1046
+#: debug_console.cpp:1043
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 18"
 msgstr "추가 18"
 
-#: debug_console.cpp:1049
+#: debug_console.cpp:1046
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 19"
 msgstr "추가 19"
 
-#: debug_console.cpp:1052
+#: debug_console.cpp:1049
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 20"
 msgstr "추가 20"
 
-#: debug_console.cpp:1055
+#: debug_console.cpp:1052
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 21"
 msgstr "추가 21"
 
-#: debug_console.cpp:1058
+#: debug_console.cpp:1055
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 22"
 msgstr "추가 22"
 
-#: debug_console.cpp:1061
+#: debug_console.cpp:1058
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 23"
 msgstr "추가 23"
 
-#: debug_console.cpp:1064
+#: debug_console.cpp:1061
 #, kde-format
 msgctxt "Mouse Button"
 msgid "extra 24"
 msgstr "추가 24"
 
-#: debug_console.cpp:1067
+#: debug_console.cpp:1064
 #, kde-format
 msgctxt "Mouse Button"
 msgid "task"
 msgstr "작업"
 
-#: debug_console.cpp:1456
+#: debug_console.cpp:1453
 #, kde-format
 msgid "X11 Windows"
 msgstr "X11 창"
 
-#: debug_console.cpp:1458
+#: debug_console.cpp:1455
 #, kde-format
 msgid "X11 Unmanaged Windows"
 msgstr "X11 관리되지 않는 창"
 
-#: debug_console.cpp:1460
+#: debug_console.cpp:1457
 #, kde-format
 msgid "Wayland Windows"
 msgstr "Wayland 창"
 
-#: debug_console.cpp:1462
+#: debug_console.cpp:1459
 #, kde-format
 msgid "Internal Windows"
 msgstr "내부 창"
 
-#: debug_console.cpp:1819
+#: debug_console.cpp:1816
 #, kde-format
 msgctxt "@action:button unload an effect"
 msgid "Unload"
 msgstr "로드 해제"
 
-#: debug_console.cpp:1823
+#: debug_console.cpp:1820
 #, kde-format
 msgctxt "@action:button load an effect"
 msgid "Load"
@@ -1496,7 +1496,7 @@ msgstr ""
 "왼쪽 단추를 누르거나 Enter 키를 눌러서 강제로 닫을 창을 선택합니다.\n"
 "Esc 키나 오른쪽 단추를 클릭하면 취소합니다."
 
-#: main.cpp:178 plugins/mouseclick/mouseclick_config.cpp:40
+#: main.cpp:180 plugins/mouseclick/mouseclick_config.cpp:40
 #: plugins/mousemark/mousemark_config.cpp:43
 #: plugins/thumbnailaside/thumbnailaside_config.cpp:46
 #: plugins/tileseditor/kcm/tileseditoreffectkcm.cpp:31
@@ -1506,115 +1506,115 @@ msgstr ""
 msgid "KWin"
 msgstr "KWin"
 
-#: main.cpp:180 main.cpp:198
+#: main.cpp:182 main.cpp:200
 #, kde-format
 msgid "KDE window manager"
 msgstr "KDE 창 관리자"
 
-#: main.cpp:182
+#: main.cpp:184
 #, kde-format
 msgid "(c) 1999-2019, The KDE Developers"
 msgstr "(c) 1999-2019, The KDE Developers"
 
-#: main.cpp:184
+#: main.cpp:186
 #, kde-format
 msgid "Matthias Ettrich"
 msgstr "Matthias Ettrich"
 
-#: main.cpp:185
+#: main.cpp:187
 #, kde-format
 msgid "Cristian Tibirna"
 msgstr "Cristian Tibirna"
 
-#: main.cpp:186
+#: main.cpp:188
 #, kde-format
 msgid "Daniel M. Duley"
 msgstr "Daniel M. Duley"
 
-#: main.cpp:187
+#: main.cpp:189
 #, kde-format
 msgid "Luboš Luňák"
 msgstr "Luboš Luňák"
 
-#: main.cpp:188
+#: main.cpp:190
 #, kde-format
 msgid "Martin Flöser"
 msgstr "Martin Flöser"
 
-#: main.cpp:189
+#: main.cpp:191
 #, kde-format
 msgid "David Edmundson"
 msgstr "David Edmundson"
 
-#: main.cpp:190
+#: main.cpp:192
 #, kde-format
 msgid "Roman Gilg"
 msgstr "Roman Gilg"
 
-#: main.cpp:191
+#: main.cpp:193
 #, kde-format
 msgid "Vlad Zahorodnii"
 msgstr "Vlad Zahorodnii"
 
-#: main.cpp:192
+#: main.cpp:194
 #, kde-format
 msgid "Xaver Hugl"
 msgstr "Xaver Hugl"
 
-#: main_wayland.cpp:359
+#: main_wayland.cpp:362
 #, kde-format
 msgid "Start a rootless Xwayland server."
 msgstr "루트 창이 없는 Xwayland 서버를 시작합니다."
 
-#: main_wayland.cpp:362
+#: main_wayland.cpp:365
 #, kde-format
 msgid ""
 "Name of the Wayland socket to listen on. If not set \"wayland-0\" is used."
 msgstr ""
 "들을 Wayland 소켓을 지정합니다. 설정하지 않으면 \"wayland-0\"을 사용합니다."
 
-#: main_wayland.cpp:366
+#: main_wayland.cpp:369
 #, kde-format
 msgid "The X11 Display to use in windowed mode on platform X11."
 msgstr "X11 플랫폼의 창 모드에서 사용할 X11 디스플레이입니다."
 
-#: main_wayland.cpp:370
+#: main_wayland.cpp:373
 #, kde-format
 msgid "The Wayland Display to use in windowed mode on platform Wayland."
 msgstr "Wayland 플랫폼의 창 모드에서 사용할 Wayland 디스플레이입니다."
 
-#: main_wayland.cpp:372
+#: main_wayland.cpp:375
 #, kde-format
 msgid "Render to a virtual framebuffer."
 msgstr "가상 프레임버퍼에 렌더링합니다."
 
-#: main_wayland.cpp:374
+#: main_wayland.cpp:377
 #, kde-format
 msgid "The width for windowed mode. Default width is 1024."
 msgstr "창 모드의 폭입니다. 기본 폭은 1024입니다."
 
-#: main_wayland.cpp:378
+#: main_wayland.cpp:381
 #, kde-format
 msgid "The height for windowed mode. Default height is 768."
 msgstr "창 모드의 높이입니다. 기본 높이는 768입니다."
 
-#: main_wayland.cpp:383
+#: main_wayland.cpp:386
 #, kde-format
 msgid "Whether or not to make windowed mode fullscreen"
 msgstr "창 모드를 전체 화면으로 전환할지 여부"
 
-#: main_wayland.cpp:387
+#: main_wayland.cpp:390
 #, kde-format
 msgid "The scale for windowed mode. Default value is 1."
 msgstr "창 모드의 크기 조정 비율입니다. 기본값은 1입니다."
 
-#: main_wayland.cpp:392
+#: main_wayland.cpp:395
 #, kde-format
 msgid ""
 "The number of windows to open as outputs in windowed mode. Default value is 1"
 msgstr "창 모드에서 출력으로 열 창 개수입니다. 기본값은 1입니다."
 
-#: main_wayland.cpp:397
+#: main_wayland.cpp:400
 #, kde-format
 msgid ""
 "Wayland socket to use for incoming connections. This can be combined with --"
@@ -1623,81 +1623,81 @@ msgstr ""
 "들어오는 연결에 사용할 Wayland 소켓입니다. --socket 옵션을 사용하여 이름을 지"
 "정할 수도 있습니다."
 
-#: main_wayland.cpp:401
+#: main_wayland.cpp:404
 #, kde-format
 msgid ""
 "XWayland socket to use for Xwayland's incoming connections. This can be set "
 "multiple times"
 msgstr "들어오는 연결에 사용할 XWayland 소켓입니다. 여러 번 지정할 수 있습니다"
 
-#: main_wayland.cpp:405
+#: main_wayland.cpp:408
 #, kde-format
 msgid "Name of the xwayland display that has been pre-set up"
 msgstr "사전에 설정된 XWayland 디스플레이 이름"
 
-#: main_wayland.cpp:409
+#: main_wayland.cpp:412
 #, kde-format
 msgid "XWayland socket to use for Xwayland's init connections"
 msgstr "XWayland의 초기 연결에 사용할 XWayland 소켓"
 
-#: main_wayland.cpp:413
+#: main_wayland.cpp:416
 #, kde-format
 msgid "Name of the xwayland init display that has been pre-set up"
 msgstr "사전에 설정된 XWayland 초기 디스플레이 이름"
 
-#: main_wayland.cpp:417
+#: main_wayland.cpp:420
 #, kde-format
 msgid "Name of the xauthority file "
 msgstr "xauthority 파일의 이름"
 
-#: main_wayland.cpp:421
+#: main_wayland.cpp:424
 #, kde-format
 msgid "Exits this instance so it can be restarted by kwin_wayland_wrapper."
 msgstr ""
 "kwin_wayland_wrapper에서 다시 시작할 수 있도록 이 인스턴스를 종료합니다."
 
-#: main_wayland.cpp:423
+#: main_wayland.cpp:426
 #, kde-format
 msgid "Render through drm node."
 msgstr "DRM 노드로 렌더링합니다."
 
-#: main_wayland.cpp:424
+#: main_wayland.cpp:427
 #, kde-format
 msgid ""
 "Extract locale information from locale1 rather than the user's configuration"
 msgstr "사용자 설정 대신 locale1에서 로캘 정보 추출"
 
-#: main_wayland.cpp:453
+#: main_wayland.cpp:456
 #, kde-format
 msgid "Input method that KWin starts."
 msgstr "KWin에서 불러오는 입력기입니다."
 
-#: main_wayland.cpp:459
+#: main_wayland.cpp:462
 #, kde-format
 msgid "Starts the session in locked mode."
 msgstr "세션을 잠긴 상태로 시작합니다."
 
-#: main_wayland.cpp:464
+#: main_wayland.cpp:467
 #, kde-format
 msgid "Starts the session without lock screen support."
 msgstr "잠금 화면 지원 없이 세션을 시작합니다."
 
-#: main_wayland.cpp:468
+#: main_wayland.cpp:471
 #, kde-format
 msgid "Starts the session without global shortcuts support."
 msgstr "전역 단축키 지원 없이 세션을 시작합니다."
 
-#: main_wayland.cpp:472
+#: main_wayland.cpp:475
 #, kde-format
 msgid "Disable KActivities integration."
 msgstr "KActivities 통합을 사용하지 않습니다."
 
-#: main_wayland.cpp:476
+#: main_wayland.cpp:479
 #, kde-format
 msgid "Exit after the session application, which is started by KWin, closed."
 msgstr "KWin에서 시작한 세션 앱이 끝난 후에 닫습니다."
 
-#: main_wayland.cpp:481
+#: main_wayland.cpp:484
 #, kde-format
 msgid "Applications to start once Wayland and Xwayland server are started"
 msgstr "Wayland 및 Xwayland 서버가 시작되었을 때 시작할 앱"
@@ -1744,7 +1744,7 @@ msgstr "채도:"
 msgid "None"
 msgstr "없음"
 
-#: plugins/colorpicker/colorpicker.cpp:152
+#: plugins/colorpicker/colorpicker.cpp:147
 #, kde-format
 msgid ""
 "Select a position for color picking with left click or enter.\n"
@@ -2740,7 +2740,7 @@ msgid ""
 "keypresses."
 msgstr "AltGr 키가 잠겨 있으며 다음 키가 눌릴 때 같이 눌립니다."
 
-#: plugins/thumbnailaside/thumbnailaside.cpp:31
+#: plugins/thumbnailaside/thumbnailaside.cpp:32
 #: plugins/thumbnailaside/thumbnailaside_config.cpp:51
 #, kde-format
 msgid "Toggle Thumbnail for Current Window"
@@ -3094,22 +3094,22 @@ msgstr ""
 msgid "Custom"
 msgstr "사용자 정의"
 
-#: plugins/zoom/zoom.cpp:90
+#: plugins/zoom/zoom.cpp:91
 #, kde-format
 msgid "Move Zoomed Area to Left"
 msgstr "크기 조정된 영역을 왼쪽으로 이동"
 
-#: plugins/zoom/zoom.cpp:97
+#: plugins/zoom/zoom.cpp:98
 #, kde-format
 msgid "Move Zoomed Area to Right"
 msgstr "크기 조정된 영역을 오른쪽으로 이동"
 
-#: plugins/zoom/zoom.cpp:106
+#: plugins/zoom/zoom.cpp:107
 #, kde-format
 msgid "Move Zoomed Area Upwards"
 msgstr "크기 조정된 영역을 위로 이동"
 
-#: plugins/zoom/zoom.cpp:113
+#: plugins/zoom/zoom.cpp:114
 #, kde-format
 msgid "Move Zoomed Area Downwards"
 msgstr "크기 조정된 영역을 아래로 이동"
@@ -3736,17 +3736,17 @@ msgstr ""
 "창 전환기 설치 상태가 올바르지 않습니다. 리소스가 없습니다.\n"
 "배포판 관리자에게 문의하십시오."
 
-#: tablet_input.cpp:119
+#: tablet_input.cpp:118
 #, kde-format
 msgid "Move the tablet to the next output"
 msgstr "다음 출력으로 태블릿 이동"
 
-#: tablet_input.cpp:199
+#: tablet_input.cpp:198
 #, kde-format
 msgid "Tablet moved to %1"
 msgstr "%1(으)로 태블릿 이동됨"
 
-#: tablet_input.cpp:199
+#: tablet_input.cpp:198
 #, kde-format
 msgid "Tablets switched outputs"
 msgstr "태블릿에서 출력 변경됨"
@@ -4295,7 +4295,7 @@ msgstr "아래쪽 바탕 화면으로 전환"
 msgid "Switch to Desktop %1"
 msgstr "바탕 화면 %1(으)로 전환"
 
-#: wayland/outputmanagement_v2.cpp:519
+#: wayland/outputmanagement_v2.cpp:518
 #, kde-format
 msgid ""
 "Setting custom modes with too old kde-output-management-v2 protocol versions "
@@ -4304,62 +4304,62 @@ msgstr ""
 "너무 오래된 kde-output-management-v2 프로토콜 버전에서 사용자 정의 모드 설정"
 "은 지원되지 않음"
 
-#: wayland/outputmanagement_v2.cpp:573
+#: wayland/outputmanagement_v2.cpp:572
 #, kde-format
 msgid "abm level is larger than the maximum (4): %1"
 msgstr "abm 수준이 최댓값(4)보다 높음: %1"
 
-#: wayland/outputmanagement_v2.cpp:661
+#: wayland/outputmanagement_v2.cpp:660
 #, kde-format
 msgid "One of the relevant outputs is no longer available"
 msgstr "하나 이상의 출력을 사용할 수 없음"
 
-#: wayland/outputmanagement_v2.cpp:679
+#: wayland/outputmanagement_v2.cpp:678
 #, kde-format
 msgid "Disabling all outputs through configuration changes is not allowed"
 msgstr "설정 변경으로 모든 출력 비활성화는 허용되지 않음"
 
-#: wayland/outputmanagement_v2.cpp:689
+#: wayland/outputmanagement_v2.cpp:688
 #, kde-format
 msgid "%1 cannot mirror itself"
 msgstr "%1이(가) 자기 자신을 복제할 수 없음"
 
-#: wayland/outputmanagement_v2.cpp:696
+#: wayland/outputmanagement_v2.cpp:695
 #, kde-format
 msgid "Cannot add a custom mode with an empty size"
 msgstr "크기가 비어 있는 사용자 정의 모드를 추가할 수 없음"
 
-#: wayland/outputmanagement_v2.cpp:700
+#: wayland/outputmanagement_v2.cpp:699
 #, kde-format
 msgid "Cannot add a custom mode with a refresh rate of zero Hz"
 msgstr "화면 주사율이 0 Hz인 사용자 정의 모드를 추가할 수 없음"
 
-#: wayland/outputmanagement_v2.cpp:711
+#: wayland/outputmanagement_v2.cpp:710
 #, kde-format
 msgid "Position of output %1 is way too negative (%2, %3)"
 msgstr "출력 %1의 위치가 너무 낮음(%2, %3)"
 
-#: wayland/outputmanagement_v2.cpp:714
+#: wayland/outputmanagement_v2.cpp:713
 #, kde-format
 msgid "Position of enabled output %1 is negative (%2, %3)"
 msgstr "활성화된 출력 %1의 위치가 너무 낮음(%2, %3)"
 
-#: wayland/outputmanagement_v2.cpp:718
+#: wayland/outputmanagement_v2.cpp:717
 #, kde-format
 msgid "Position of output %1 is way too large (%2, %3)"
 msgstr "출력 %1의 위치가 너무 큼(%2, %3)"
 
-#: wayland/outputmanagement_v2.cpp:732
+#: wayland/outputmanagement_v2.cpp:731
 #, kde-format
 msgid "The session is not active"
 msgstr "세션이 활성화되어 있지 않음"
 
-#: wayland/outputmanagement_v2.cpp:735
+#: wayland/outputmanagement_v2.cpp:734
 #, kde-format
 msgid "More displays are enabled than are supported by the graphics card."
 msgstr "그래픽 카드에서 지원하는 것보다 더 많은 디스플레이가 활성화되었습니다."
 
-#: wayland/outputmanagement_v2.cpp:738
+#: wayland/outputmanagement_v2.cpp:737
 #, fuzzy, kde-format
 #| msgid "The driver rejected the output configuration: %s"
 msgid "The driver rejected the output configuration: %1"
@@ -4371,30 +4371,30 @@ msgctxt "Application is not responding, appended to window title"
 msgid "(Not Responding)"
 msgstr "(응답 없음)"
 
-#: workspace.cpp:1395
+#: workspace.cpp:1432
 #, kde-format
 msgid "Built-in Screen"
 msgstr "내장 화면"
 
-#: workspace.cpp:1408
+#: workspace.cpp:1445
 #, kde-format
 msgctxt "Display label: manufacturer + model name + connector name"
 msgid "%1 %2 %3"
 msgstr "%1 %2 %3"
 
-#: workspace.cpp:1418
+#: workspace.cpp:1455
 #, kde-format
 msgctxt "Display label: manufacturer + model name + serial number"
 msgid "%1 %2 %3"
 msgstr "%1 %2 %3"
 
-#: workspace.cpp:1421
+#: workspace.cpp:1458
 #, kde-format
 msgctxt "Display label: manufacturer + model name"
 msgid "%1 %2"
 msgstr "%1 %2"
 
-#: workspace.cpp:1901
+#: workspace.cpp:1940
 #, kde-format
 msgctxt "Introductory text shown in the support information."
 msgid ""
