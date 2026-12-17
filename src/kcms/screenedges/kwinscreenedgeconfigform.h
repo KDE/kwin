@@ -33,15 +33,6 @@ public:
     void setRemainActiveOnFullscreen(bool remainActive);
     bool remainActiveOnFullscreen() const;
 
-    // value is between 0. and 1.
-    void setElectricBorderCornerRatio(double value);
-    void setDefaultElectricBorderCornerRatio(double value);
-
-    // return value between 0. and 1.
-    double electricBorderCornerRatio() const;
-
-    void setElectricBorderCornerRatioEnabled(bool enable);
-
     void reload() override;
     void setDefaults() override;
 
@@ -60,10 +51,6 @@ private Q_SLOTS:
 
 private:
     bool m_remainActiveOnFullscreen = false;
-
-    // electricBorderCornerRatio value between 0. and 1.
-    double m_referenceCornerRatio = 0.;
-    double m_defaultCornerRatio = 0.;
 
     bool m_defaultIndicatorVisible = false;
 

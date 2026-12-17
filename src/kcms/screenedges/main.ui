@@ -79,80 +79,20 @@
       </widget>
      </item>
      <item row="1" column="0">
-      <widget class="QLabel" name="quickTileLabel">
-       <property name="text">
-        <string>&amp;Tile:</string>
-       </property>
-       <property name="buddy">
-        <cstring>kcfg_ElectricBorderTiling</cstring>
-       </property>
-      </widget>
-     </item>
-     <item row="1" column="1">
-      <widget class="QCheckBox" name="kcfg_ElectricBorderTiling">
-       <property name="text">
-        <string>Windows dragged to left or right edge</string>
-       </property>
-      </widget>
-     </item>
-     <item row="2" column="0">
       <widget class="QLabel" name="label">
        <property name="text">
         <string>Behavior:</string>
        </property>
       </widget>
      </item>
-     <item row="2" column="1">
+     <item row="1" column="1">
       <widget class="QCheckBox" name="remainActiveOnFullscreen">
        <property name="text">
         <string>Remain active when windows are fullscreen</string>
        </property>
       </widget>
      </item>
-     <item row="3" column="0">
-      <widget class="QLabel" name="electricBorderCornerRatioLabel">
-       <property name="text">
-        <string>Trigger &amp;quarter tiling in:</string>
-       </property>
-       <property name="buddy">
-        <cstring>electricBorderCornerRatioSpin</cstring>
-       </property>
-      </widget>
-     </item>
-     <item row="3" column="1">
-      <layout class="QHBoxLayout" name="horizontalLayout">
-       <item>
-        <widget class="QSpinBox" name="electricBorderCornerRatioSpin">
-         <property name="enabled">
-          <bool>false</bool>
-         </property>
-         <property name="suffix">
-          <string>%</string>
-         </property>
-         <property name="prefix">
-          <string>Outer </string>
-         </property>
-         <property name="minimum">
-          <number>1</number>
-         </property>
-         <property name="maximum">
-          <number>49</number>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QLabel" name="label_1">
-         <property name="enabled">
-          <bool>false</bool>
-         </property>
-         <property name="text">
-          <string>of the screen</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </item>
-     <item row="4" column="1">
+     <item row="2" column="1">
       <spacer name="verticalSpacer_1">
        <property name="orientation">
         <enum>Qt::Vertical</enum>
@@ -168,7 +108,7 @@
        </property>
       </spacer>
      </item>
-     <item row="5" column="0">
+     <item row="3" column="0">
       <widget class="QLabel" name="desktopSwitchLabel">
        <property name="toolTip">
         <string>Change desktop when the mouse pointer is pushed against the edge of the screen</string>
@@ -181,7 +121,7 @@
        </property>
       </widget>
      </item>
-     <item row="5" column="1">
+     <item row="3" column="1">
       <widget class="QComboBox" name="kcfg_ElectricBorders">
        <item>
         <property name="text">
@@ -200,7 +140,7 @@
        </item>
       </widget>
      </item>
-     <item row="6" column="0">
+     <item row="4" column="0">
       <widget class="QLabel" name="activationDelayLabel">
        <property name="toolTip">
         <string>Amount of time required for the mouse pointer to be pushed against the edge of the screen before the action is triggered</string>
@@ -213,7 +153,7 @@
        </property>
       </widget>
      </item>
-     <item row="6" column="1">
+     <item row="4" column="1">
       <widget class="QSpinBox" name="kcfg_ElectricBorderDelay">
        <property name="suffix">
         <string> ms</string>
@@ -229,7 +169,7 @@
        </property>
       </widget>
      </item>
-     <item row="7" column="0">
+     <item row="5" column="0">
       <widget class="QLabel" name="triggerCooldownLabel">
        <property name="enabled">
         <bool>true</bool>
@@ -245,7 +185,7 @@
        </property>
       </widget>
      </item>
-     <item row="7" column="1">
+     <item row="5" column="1">
       <widget class="QSpinBox" name="kcfg_ElectricBorderCooldown">
        <property name="enabled">
         <bool>true</bool>
@@ -264,7 +204,7 @@
        </property>
       </widget>
      </item>
-     <item row="8" column="0">
+     <item row="6" column="0">
       <widget class="QLabel" name="CornerBarrierLabel">
        <property name="text">
         <string>&amp;Corner barrier:</string>
@@ -274,7 +214,7 @@
        </property>
       </widget>
      </item>
-     <item row="8" column="1">
+     <item row="6" column="1">
       <widget class="QCheckBox" name="kcfg_CornerBarrier">
        <property name="whatsThis">
         <string>Here you can enable or disable the virtual corner barrier between screens. The barrier prevents the pointer from moving to another screen when it is already touching a screen corner. This makes it easier to trigger user interface elements like maximized windows' close buttons when using multiple screens.</string>
@@ -284,7 +224,7 @@
        </property>
       </widget>
      </item>
-     <item row="9" column="0">
+     <item row="7" column="0">
       <widget class="QLabel" name="EdgeBarrierLabel">
        <property name="text">
         <string>&amp;Edge barrier:</string>
@@ -294,7 +234,7 @@
        </property>
       </widget>
      </item>
-     <item row="9" column="1">
+     <item row="7" column="1">
       <widget class="QSpinBox" name="kcfg_EdgeBarrier">
        <property name="whatsThis">
         <string>Here you can set size of the edge barrier between different screens. The barrier adds additional distance you have to move your pointer before it crosses the edge onto the other screen. This makes it easier to access user interface elements like Plasma Panels that are located on an edge between screens.</string>
@@ -348,54 +288,5 @@
   </customwidget>
  </customwidgets>
  <resources/>
- <connections>
-  <connection>
-   <sender>kcfg_ElectricBorderTiling</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>label_1</receiver>
-   <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>20</x>
-     <y>20</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>20</x>
-     <y>20</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>kcfg_ElectricBorderTiling</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>electricBorderCornerRatioSpin</receiver>
-   <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>20</x>
-     <y>20</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>20</x>
-     <y>20</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>kcfg_ElectricBorderTiling</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>electricBorderCornerRatioLabel</receiver>
-   <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>20</x>
-     <y>20</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>20</x>
-     <y>20</y>
-    </hint>
-   </hints>
-  </connection>
- </connections>
+ <connections/>
 </ui>

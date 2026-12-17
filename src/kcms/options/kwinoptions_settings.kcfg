@@ -6,6 +6,16 @@
    <kcfgfile name="kwinrc"/>
 
    <group name="Windows">
+    <entry name="ElectricBorderTiling" type="Bool">
+        <default>true</default>
+    </entry>
+
+    <entry name="ElectricBorderCornerRatio" type="Double">
+        <default>0.25</default>
+        <min>0.0</min>
+        <max>1.0</max>
+    </entry>
+
     <entry key="BorderSnapZone" type="Int">
         <default>10</default>
         <min>0</min>
