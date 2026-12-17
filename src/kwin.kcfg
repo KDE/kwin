@@ -192,6 +192,9 @@
             <min>0.0</min>
             <max>1.0</max>
         </entry>
+        <entry name="InteractiveTileSplitting" type="Bool">
+            <default>true</default>
+        </entry>
         <entry name="TitlebarDoubleClickCommand" type="String">
             <default>Maximize</default>
         </entry>

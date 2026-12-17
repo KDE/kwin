@@ -659,6 +659,19 @@ void Options::setOverlayVirtualKeyboardOnWindows(bool overlay)
     }
 }
 
+bool Options::interactiveTileSplitting() const
+{
+    return m_interactiveTileSplitting;
+}
+
+void Options::setInteractiveTileSplitting(bool set)
+{
+    if (m_interactiveTileSplitting != set) {
+        m_interactiveTileSplitting = set;
+        Q_EMIT interactiveTileSplittingChanged();
+    }
+}
+
 void Options::reparseConfiguration()
 {
     m_settings->config()->reparseConfiguration();
@@ -742,6 +755,7 @@ void Options::syncFromKcfgc()
     setPictureInPictureHomeCorner(m_settings->pictureInPictureHomeCorner());
     setPictureInPictureMargin(m_settings->pictureInPictureMargin());
     setOnScreenDisplayPosition(m_settings->onScreenDisplayPosition());
+    setInteractiveTileSplitting(m_settings->interactiveTileSplitting());
 }
 
 // restricted should be true for operations that the user may not be able to repeat

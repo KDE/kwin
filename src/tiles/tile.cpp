@@ -1382,7 +1382,7 @@ std::optional<InteractiveTileOperation> RootTile::interactiveTile(const Window *
         return std::nullopt;
     }
 
-    if (tile->windows().isEmpty()) {
+    if (tile->windows().isEmpty() || !options->interactiveTileSplitting()) {
         return TileOperation {
             .tile = tile,
         };

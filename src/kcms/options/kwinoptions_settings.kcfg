@@ -16,6 +16,10 @@
         <max>1.0</max>
     </entry>
 
+    <entry name="InteractiveTileSplitting" type="Bool">
+        <default>true</default>
+    </entry>
+
     <entry key="BorderSnapZone" type="Int">
         <default>10</default>
         <min>0</min>

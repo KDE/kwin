@@ -15,6 +15,7 @@ import org.kde.plasma.kcm.kwinoptions
 
 Kirigami.Form {
     Kirigami.FormGroup {
+        title: i18ndc("kcmkwm", "@title:group", "Quick tiling")
         Kirigami.FormEntry {
             contentItem: QQC2.CheckBox {
                 Kirigami.FormData.label: i18nd("kcmkwm", "&Quick tile:")
@@ -54,6 +55,25 @@ Kirigami.Form {
                     configObject: kcm.kwinSettings
                     settingName: "ElectricBorderCornerRatio"
                     extraEnabledConditions: kcm.kwinSettings.electricBorderTiling
+                }
+            }
+        }
+    }
+
+    Kirigami.FormGroup {
+        title: i18ndc("kcmkwm", "@title:group", "Custom tiling")
+        Kirigami.FormEntry {
+            subtitle: xi18nc("@info", "Hold <shortcut>Shift</shortcut> while moving the window.")
+            contentItem: QQC2.CheckBox {
+                Kirigami.FormData.label: i18nd("kcmkwm", "&Split tile hints:")
+                text: i18nd("kcmkwm", "Show while moving a window")
+
+                checked: kcm.kwinSettings.interactiveTileSplitting
+                onCheckedChanged: kcm.kwinSettings.interactiveTileSplitting = checked
+
+                KCM.SettingStateBinding {
+                    configObject: kcm.kwinSettings
+                    settingName: "InteractiveTileSplitting"
                 }
             }
         }
