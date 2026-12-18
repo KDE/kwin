@@ -12,6 +12,7 @@
 
 #include "compositor.h"
 #include "core/gpumanager.h"
+#include "core/pixelgrid.h"
 #include "core/rendertarget.h"
 #include "core/renderviewport.h"
 #include "effect/effecthandler.h"
@@ -594,11 +595,12 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
         blurShape.translate(data.xTranslation(), data.yTranslation());
     }
 
-    blurShape.translate(w->pos());
+    // Snapped like the item renderer snaps the window, so the blur covers the same pixels.
+    blurShape.translate(snapToPixels(w->pos(), viewport.scale()));
 
     const Rect backgroundRect = blurShape.boundingRect().rounded();
     const Rect scaledBackgroundRect = backgroundRect.scaled(viewport.scale()).rounded();
-    const Rect deviceBackgroundRect = viewport.mapToDeviceCoordinates(backgroundRect).rounded();
+    const QPoint deviceBackgroundOrigin = scaledBackgroundRect.topLeft() - viewport.scaledRenderRect().topLeft() + viewport.renderOffset();
     const auto opacity = w->opacity() * data.opacity();
 
     // Get the effective shape that will be actually blurred. It's possible that all of it will be clipped.
@@ -606,9 +608,9 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
     effectiveShape.reserve(blurShape.rects().size());
     if (deviceRegion != Region::infinite()) {
         for (const Rect &clipRect : deviceRegion.rects()) {
-            const RectF deviceClipRect = clipRect.translated(-deviceBackgroundRect.topLeft());
+            const RectF deviceClipRect = clipRect.translated(-deviceBackgroundOrigin);
             for (const RectF &shapeRect : blurShape.rects()) {
-                const RectF deviceShapeRect = shapeRect.translated(-backgroundRect.topLeft()).scaled(viewport.scale()).rounded();
+                const RectF deviceShapeRect = shapeRect.scaled(viewport.scale()).rounded().translated(-scaledBackgroundRect.topLeft());
                 if (const RectF intersected = deviceClipRect.intersected(deviceShapeRect); !intersected.isEmpty()) {
                     effectiveShape.append(intersected);
                 }
@@ -616,7 +618,7 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
         }
     } else {
         for (const RectF &rect : blurShape.rects()) {
-            effectiveShape.append(rect.translated(-backgroundRect.topLeft()).scaled(viewport.scale()).rounded());
+            effectiveShape.append(rect.scaled(viewport.scale()).rounded().translated(-scaledBackgroundRect.topLeft()));
         }
     }
     if (effectiveShape.isEmpty()) {
