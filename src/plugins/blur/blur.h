@@ -64,7 +64,6 @@ public:
     bool drawWindow(RenderDevice *device, const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const Region &deviceRegion, WindowPaintData &data) override;
 
     bool provides(Feature feature) override;
-    bool isActive() const override;
 
     int requestedEffectChainPosition() const override
     {

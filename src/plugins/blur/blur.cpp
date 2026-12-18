@@ -931,11 +931,6 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
     vbo->unbindArrays();
 }
 
-bool BlurEffect::isActive() const
-{
-    return !effects->isScreenLocked();
-}
-
 bool BlurEffect::blocksDirectScanout() const
 {
     return false;
