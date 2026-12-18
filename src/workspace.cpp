@@ -176,9 +176,7 @@ Workspace::Workspace()
         // NOTE that we can't directly jump to "Off" here, as we need
         // to delay sleep until the screens are actually turned off.
         m_dpms = DpmsState::TurningOff;
-        // See kscreen.kcfg
-        const auto animationTime = std::chrono::milliseconds(KSharedConfig::openConfig()->group(QStringLiteral("Effect-Kscreen")).readEntry("Duration", 250));
-        Q_EMIT dpmsStateChanged(animationTime);
+        Q_EMIT dpmsStateChanged(dpmsAnimationTime());
         // applyOutputConfiguration sets the correct value
         OutputConfiguration cfg;
         const auto result = applyOutputConfiguration(cfg);
@@ -621,8 +619,7 @@ void Workspace::requestDpmsState(DpmsState state)
     }
     m_dpms = state;
 
-    // See kscreen.kcfg
-    const auto animationTime = std::chrono::milliseconds(KSharedConfig::openConfig()->group(QStringLiteral("Effect-Kscreen")).readEntry("Duration", 250));
+    const auto animationTime = dpmsAnimationTime();
 
     // the config can be empty, it gets adjusted in applyOutputConfiguration
     OutputConfiguration cfg;
@@ -663,14 +660,21 @@ void Workspace::maybeUpdateDpmsState()
     }
     m_dpms = DpmsState::Off;
     m_sleepInhibitor.reset();
-    // See kscreen.kcfg
-    const auto animationTime = std::chrono::milliseconds(KSharedConfig::openConfig()->group(QStringLiteral("Effect-Kscreen")).readEntry("Duration", 250));
-    Q_EMIT dpmsStateChanged(animationTime);
+    Q_EMIT dpmsStateChanged(dpmsAnimationTime());
 }
 
 Workspace::DpmsState Workspace::dpmsState() const
 {
     return m_dpms;
+}
+
+std::chrono::milliseconds Workspace::dpmsAnimationTime()
+{
+    // See kscreen.kcfg
+    const int duration = KSharedConfig::openConfig()->group(QStringLiteral("Effect-Kscreen")).readEntry("Duration", 250);
+    // scale like in Effect::animationTime()
+    const int actualTime = duration * options->animationTimeFactor();
+    return std::chrono::milliseconds(std::max(actualTime, 1));
 }
 
 bool Workspace::isScreenCaptureActive() const

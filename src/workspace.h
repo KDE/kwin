@@ -650,6 +650,7 @@ private:
     void assignBrightnessDevices(OutputConfiguration &outputConfig);
     void updateOutputOrder();
     void maybeUpdateDpmsState();
+    std::chrono::milliseconds dpmsAnimationTime();
 
     bool breaksShowingDesktop(Window *window) const;
 
