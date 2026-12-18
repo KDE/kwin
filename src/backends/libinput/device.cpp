@@ -940,17 +940,22 @@ void Device::setOutputName(const QString &name)
         return;
     }
     m_outputName = name;
-    const auto outputs = workspace()->backendOutputs();
-    const auto it = std::ranges::find_if(outputs, [&name](BackendOutput *output) {
-        return output->name() == name && workspace()->findOutput(output) != nullptr;
-    });
-    if (it == outputs.end()) {
-        setOutput(nullptr);
-        m_outputUuid.clear();
-    } else {
-        auto *output = *it;
+    BackendOutput *output = nullptr;
+    if (workspace()) {
+        const auto outputs = workspace()->backendOutputs();
+        const auto it = std::ranges::find_if(outputs, [&name](BackendOutput *output) {
+            return output->name() == name && workspace()->findOutput(output) != nullptr;
+        });
+        if (it != outputs.end()) {
+            output = *it;
+        }
+    }
+    if (output) {
         setOutput(output);
         m_outputUuid = output->uuid();
+    } else {
+        setOutput(nullptr);
+        m_outputUuid.clear();
     }
     writeEntry(ConfigKey::OutputUuid, m_outputUuid);
     Q_EMIT outputNameChanged();
@@ -976,17 +981,22 @@ void Device::setOutputUuid(const QString &uuid)
         return;
     }
     m_outputUuid = uuid;
-    const auto outputs = workspace()->backendOutputs();
-    const auto it = std::ranges::find_if(outputs, [&uuid](BackendOutput *output) {
-        return output->uuid() == uuid && workspace()->findOutput(output) != nullptr;
-    });
-    if (it == outputs.end()) {
-        setOutput(nullptr);
-        m_outputName.clear();
-    } else {
-        auto *output = *it;
+    BackendOutput *output = nullptr;
+    if (workspace()) {
+        const auto outputs = workspace()->backendOutputs();
+        const auto it = std::ranges::find_if(outputs, [&uuid](BackendOutput *output) {
+            return output->uuid() == uuid && workspace()->findOutput(output) != nullptr;
+        });
+        if (it != outputs.end()) {
+            output = *it;
+        }
+    }
+    if (output) {
         setOutput(output);
         m_outputName = output->name();
+    } else {
+        setOutput(nullptr);
+        m_outputName.clear();
     }
     Q_EMIT outputNameChanged();
     writeEntry(ConfigKey::OutputUuid, uuid);
