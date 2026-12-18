@@ -242,6 +242,7 @@ WindowThumbnailItem::WindowThumbnailItem(QQuickItem *parent)
 WindowThumbnailItem::~WindowThumbnailItem()
 {
     if (m_provider) {
+        m_provider->setTexture(nullptr);
         if (window()) {
             window()->scheduleRenderJob(new ThumbnailTextureProviderCleanupJob(m_provider),
                                         QQuickWindow::AfterSynchronizingStage);
@@ -254,6 +255,7 @@ WindowThumbnailItem::~WindowThumbnailItem()
 void WindowThumbnailItem::releaseResources()
 {
     if (m_provider) {
+        m_provider->setTexture(nullptr);
         window()->scheduleRenderJob(new ThumbnailTextureProviderCleanupJob(m_provider),
                                     QQuickWindow::AfterSynchronizingStage);
         m_provider = nullptr;
@@ -301,10 +303,13 @@ void WindowThumbnailItem::releaseOpenGlResources()
 
 void WindowThumbnailItem::updateSource()
 {
-    if (useGlThumbnails() && window() && m_client) {
+    if (useGlThumbnails() && window() && m_client && m_active) {
         m_source = WindowThumbnailSource::getOrCreate(window(), m_client);
         connect(m_source.get(), &WindowThumbnailSource::changed, this, &WindowThumbnailItem::update);
     } else {
+        if (m_provider) {
+            m_provider->setTexture(nullptr);
+        }
         m_source.reset();
     }
 }
@@ -312,7 +317,8 @@ void WindowThumbnailItem::updateSource()
 QSGNode *WindowThumbnailItem::updatePaintNode(QSGNode *oldNode, QQuickItem::UpdatePaintNodeData *)
 {
     if (!m_source) {
-        return oldNode;
+        delete oldNode;
+        return nullptr;
     }
 
     auto opt = m_source->acquire();
@@ -330,7 +336,8 @@ QSGNode *WindowThumbnailItem::updatePaintNode(QSGNode *oldNode, QQuickItem::Upda
 
     auto texture = EglContext::currentContext()->importDmaBufAsTexture(buffer.get());
     if (!texture) {
-        return oldNode;
+        delete oldNode;
+        return nullptr;
     }
 
     FileDescriptor sync;
@@ -402,6 +409,22 @@ void WindowThumbnailItem::setClient(Window *client)
     updateSource();
     updateImplicitSize();
     Q_EMIT clientChanged();
+}
+
+bool WindowThumbnailItem::isActive() const
+{
+    return m_active;
+}
+
+void WindowThumbnailItem::setActive(bool active)
+{
+    if (m_active == active) {
+        return;
+    }
+    m_active = active;
+    updateSource();
+    update();
+    Q_EMIT activeChanged();
 }
 
 void WindowThumbnailItem::updateImplicitSize()
