@@ -8,13 +8,14 @@
 # Viesturs Zarins <viesturs.zarins@mii.lu.lv>, 2007, 2008.
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
 # Einars Sprugis <einars8@gmail.com>, 2011.
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kcmkwinrules\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-10-15 00:47+0000\n"
-"PO-Revision-Date: 2026-11-23 11:35+0200\n"
-"Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:15+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -72,7 +73,7 @@ msgstr "Atbilsme"
 #: optionsmodel.cpp:210
 #, kde-format
 msgid "Apply initially"
-msgstr "Pielietot sākotnēji"
+msgstr "Lietot sākotnēji"
 
 #: optionsmodel.cpp:211
 #, kde-format
@@ -87,7 +88,7 @@ msgstr ""
 #: optionsmodel.cpp:214
 #, kde-format
 msgid "Apply now"
-msgstr "Pielietot tagad"
+msgstr "Lietot tagad"
 
 #: optionsmodel.cpp:215
 #, kde-format
@@ -176,9 +177,9 @@ msgid ""
 "types."
 msgstr ""
 "Jūs norādījāt, ka loga klase nav svarīga.\n"
-"Tas nozīmē, ka šie iestatījumi, iespējams, tiks pielietoti arī citām "
+"Tas nozīmē, ka šie iestatījumi, iespējams, tiks lietoti arī citām "
 "programmām. Ja tiešām vēlaties šādu vispārīgu iestatījumu, vēlams, lai jūs "
-"norādītu vismaz logu tipus, lai izvairītos no tā pielietošanas speciāliem "
+"norādītu vismaz logu tipus, lai izvairītos no tā lietošanas speciāliem "
 "logiem."
 
 #: rulesmodel.cpp:254
@@ -338,13 +339,13 @@ msgid ""
 "<interface>Fullscreen</interface> states.<nl/><nl/>Note that the position "
 "can also be used to map to a different <interface>Screen</interface>"
 msgstr ""
-"Atsevišķas programmas var iestatīt savu ģeometriju, pārrakstot logu "
-"pārvaldnieka iestatījumus. Šīs īpašības iestatīšana pārraksta to novietojuma "
+"Atsevišķas programmas var iestatīt savu ģeometriju, pārdefinējot logu "
+"pārvaldnieka iestatījumus. Šīs īpašības iestatīšana pārdefinē to novietojuma "
 "pieprasījumus.<nl/><nl/>Tas ietekmē <interface>Izmēru</interface> un "
 "<interface>Novietojumu</interface>, bet ne <interface>Maksimizēšanas</"
 "interface> vai <interface>Pilnekrāna</interface> stāvokļus.<nl/><nl/"
 ">Ievērojiet, ka novietojums var tikt izmantots, lai logu novietotu citā "
-"<interface>Ekrānā</interface>."
+"<interface>Ekrānā</interface>"
 
 #: rulesmodel.cpp:555
 #, kde-format
@@ -476,15 +477,15 @@ msgstr ""
 "nolaupīšanas novēršanas līmenī:<nl/><list><item><emphasis strong='true'>Nav:"
 "</emphasis> Logs pacelsies un pārņems fokusu.</item><item><emphasis "
 "strong='true'>Zems:</emphasis> Tiks izmantota fokusa nolaupīšanas novēršana, "
-"tomēr situācijās, kuras „KWin“ uzskatīs par divdomīgām, logam tiks ļauts "
-"pacelties un pārņemt fokusu.</item><item><emphasis strong='true'>Normāls:</"
-"emphasis> Tiks izmantota fokusa nolaupīšanas novēršana, tomēr situācijās, "
-"kuras „KWin“ uzskatīs par divdomīgām, logam <emphasis>netiks</emphasis> "
+"tomēr situācijās, kuras „KWin“ uzskatīs par neviennozīmīgām, logam tiks "
 "ļauts pacelties un pārņemt fokusu.</item><item><emphasis "
-"strong='true'>Augsts:</emphasis> Logam būs ļauts pacelties un pārņemt fokusu "
-"tikai gadījumos, ja tas pieder programmai, kurai attiecīgajā brīdī ir fokuss."
-"</item><item><emphasis strong='true'>Ekstrēms:</emphasis> Logam nekad nebūs "
-"ļauts pacelties un pārņemt fokusu.</item></list>"
+"strong='true'>Parasts:</emphasis> Tiks izmantota fokusa nolaupīšanas "
+"novēršana, tomēr situācijās, kuras „KWin“ uzskatīs par neviennozīmīgām, "
+"logam <emphasis>netiks</emphasis> ļauts pacelties un pārņemt fokusu.</"
+"item><item><emphasis strong='true'>Augsts:</emphasis> Logam būs ļauts "
+"pacelties un pārņemt fokusu tikai gadījumos, ja tas pieder programmai, kurai "
+"attiecīgajā brīdī ir fokuss.</item><item><emphasis strong='true'>Ekstrēms:</"
+"emphasis> Logam nekad nebūs ļauts pacelties un pārņemt fokusu.</item></list>"
 
 #: rulesmodel.cpp:650
 #, kde-format
@@ -515,7 +516,7 @@ msgid ""
 "item></list>"
 msgstr ""
 "Šī īpašība kontrolē fokusa aizsardzības līmeni pašreizējam aktīvajam logam. "
-"Tā ir izmantojama, lai pārrakstītu fokusa nolaupīšanas novēršanu, kas "
+"Tā ir izmantojama, lai pārdefinētu fokusa nolaupīšanas novēršanu, kas "
 "attiecas uz jauniem logiem, kas ir atvērti bez jūsu tiešas darbības.<nl/><nl/"
 ">Te ir norādīts, kas notiek ar jauniem logiem, kuri tiek atvērti bez jūsu "
 "tiešas darbības katrā fokusa aizsardzības līmenī, kad logam ar aktīvu šo "
@@ -523,15 +524,16 @@ msgstr ""
 "No jauna atvērtie logi vienmēr paceļas un pārņem fokusu.</"
 "item><item><emphasis strong='true'>Zema:</emphasis> Fokusa nolaupīšanas "
 "novēršana tiks piemērota no jauna atvērtiem logiem, bet gadījumos, kurus "
-"„KWin“ uzskata par divdomīgiem, logam tiks ļauts pacelties un pārņemt fokusu."
-"</item><item><emphasis strong='true'>Normāls:</emphasis> Fokusa nolaupīšanas "
-"novēršana tiks piemērota no jauna atvērtiem logiem, bet gadījumos, kurus "
-"„KWin“ uzskata par divdomīgiem, logam <emphasis>netiks</emphasis> ļauts "
-"pacelties un pārņemt fokusu.</item><item><emphasis strong='true'>Augsts:</"
-"emphasis> No jauna atvērtiem logiem būs ļauts pacelties un pārņemt fokusu "
-"tikai tad, ja tie pieder tai pašai programmai, kas attiecīgajā brīdī atrodas "
-"fokusā.</item><item><emphasis strong='true'>Ekstrēms:</emphasis> No jauna "
-"atvērtiem logiem nekad nebūs ļauts pacelties un pārņemt fokusu.</item></list>"
+"„KWin“ uzskata par neviennozīmīgiem, logam tiks ļauts pacelties un pārņemt "
+"fokusu.</item><item><emphasis strong='true'>Normāls:</emphasis> Fokusa "
+"nolaupīšanas novēršana tiks piemērota no jauna atvērtiem logiem, bet "
+"gadījumos, kurus „KWin“ uzskata par neviennozīmīgiem, logam "
+"<emphasis>netiks</emphasis> ļauts pacelties un pārņemt fokusu.</"
+"item><item><emphasis strong='true'>Augsts:</emphasis> No jauna atvērtiem "
+"logiem būs ļauts pacelties un pārņemt fokusu tikai tad, ja tie pieder tai "
+"pašai programmai, kas attiecīgajā brīdī atrodas fokusā.</"
+"item><item><emphasis strong='true'>Ekstrēms:</emphasis> No jauna atvērtiem "
+"logiem nekad nebūs ļauts pacelties un pārņemt fokusu.</item></list>"
 
 #: rulesmodel.cpp:678
 #, kde-format
@@ -624,7 +626,7 @@ msgstr "Visi logu tipi"
 #: rulesmodel.cpp:811
 #, kde-format
 msgid "Normal window"
-msgstr "Normāls logs"
+msgstr "Parasts logs"
 
 #: rulesmodel.cpp:812
 #, kde-format
@@ -752,7 +754,7 @@ msgstr "Zema"
 #: rulesmodel.cpp:892 rulesmodel.cpp:921
 #, kde-format
 msgid "Normal"
-msgstr "Normāla"
+msgstr "Parasta"
 
 #: rulesmodel.cpp:893
 #, kde-format
@@ -945,7 +947,7 @@ msgid ""
 "window properties that will be affected by the rule"
 msgstr ""
 "Spiediet uz <interface>Pievienot īpašību...</interface> pogas, lai "
-"pievienotu loga īpašības, kuras ietekmēs šis noteikums."
+"pievienotu loga īpašības, kuras ietekmēs šis noteikums"
 
 #: ui/RulesEditor.qml:88
 #, kde-format

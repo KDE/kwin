@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 09:52+0000\n"
-"PO-Revision-Date: 2026-10-21 10:04+0200\n"
+"PO-Revision-Date: 2026-12-16 21:24+0100\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
 "Language: fr\n"
@@ -12,16 +12,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.1\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: ui/main.qml:28
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info:usagetip"
-#| msgid ""
-#| "Legacy X11 apps with global shortcuts and other features accessed while "
-#| "running in the background need to be able to listen for keystrokes all "
-#| "the time.<nl/><nl/>If you use any of these apps, you can choose your "
-#| "preferred balance of security and compatibility here."
+#, kde-kuit-format
 msgctxt "@info:usagetip"
 msgid ""
 "Legacy X11 apps with global shortcuts and other features accessed while "
@@ -31,10 +25,11 @@ msgid ""
 "compatibility here."
 msgstr ""
 "Les anciennes applications sous X11 ayant des raccourcis globaux et d'autres "
-"fonctionnalités accessibles avec exécution en arrière-plan doivent pouvoir "
-"écouter les frappes de touche en permanence. <nl/><nl/>Si vous utilisez "
-"l'une de ces applications, vous pouvez sélectionner ici votre compromis "
-"préféré entre sécurité et compatibilité."
+"fonctionnalités accessibles lors d'une exécution en arrière-plan doivent "
+"pouvoir capturer les frappes de touche en permanence. De plus, elle ne "
+"prennent souvent pas en charge la mise à l’échelle de l’écran.<nl/><nl/>Si "
+"vous utilisez l'une de ces applications, vous pouvez sélectionner ici votre "
+"compromis préféré entre sécurité et compatibilité."
 
 #: ui/main.qml:49
 #, kde-format
@@ -233,13 +228,13 @@ msgstr ""
 #, kde-format
 msgctxt "@title:group screen scaling/high-dpi"
 msgid "Scaling:"
-msgstr ""
+msgstr "Mise à l'échelle :"
 
 #: ui/main.qml:213
 #, kde-format
 msgctxt "The apps themselves should scale to fit the displays"
 msgid "Apply scaling themselves"
-msgstr ""
+msgstr "Appliquer la mise à l'échelle par eux-même"
 
 #: ui/main.qml:223
 #, kde-format
@@ -248,12 +243,15 @@ msgid ""
 "Legacy Applications that support scaling will use it and look crisp, however "
 "those that don’t will not be scaled at all"
 msgstr ""
+"Les applications anciennes prenant en charge la mise à l’échelle "
+"l’utiliseront et auront une apparence nette. Cependant, celles qui ne le "
+"feront pas ne seront pas du tout mises à l’échelle."
 
 #: ui/main.qml:228
 #, kde-format
 msgctxt "The system will perform the x11 apps scaling"
 msgid "Scaled by the system"
-msgstr ""
+msgstr "Mis à l'échelle par le système"
 
 #: ui/main.qml:238
 #, kde-format
@@ -262,6 +260,8 @@ msgid ""
 "All legacy applications will be scaled by the system to the correct size, "
 "however they will always look slightly blurry"
 msgstr ""
+"Toutes les applications anciennes seront mises à l'échelle par le système à "
+"la bonne taille. Cependant, elles sembleront toujours légèrement floues."
 
 #: ui/main.qml:266
 #, kde-format

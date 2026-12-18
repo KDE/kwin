@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:03+0000\n"
-"PO-Revision-Date: 2026-04-15 17:16+0200\n"
+"PO-Revision-Date: 2026-12-16 21:38+0100\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
 "Language: fr\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Accelerator-Marker: &\n"
 "X-Environment: kde\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 26.08.3\n"
 "X-Text-Markup: kde4\n"
 
 #, kde-format
@@ -110,14 +110,13 @@ msgstr "Ligne %1"
 #, kde-format
 msgctxt "@title:group"
 msgid "Behavior:"
-msgstr ""
+msgstr "Comportement :"
 
 #: ui/main.qml:211
-#, fuzzy, kde-format
-#| msgid "Navigation wraps around"
+#, kde-format
 msgctxt "@label"
 msgid "Navigation wraps around"
-msgstr "Navigation circulaire entre les bureaux"
+msgstr "La navigation est faite de façon cyclique."
 
 #: ui/main.qml:224
 #, kde-kuit-format
@@ -126,34 +125,32 @@ msgid ""
 "Switching past the last desktop in a row or column wraps around to the first "
 "one in that row or column."
 msgstr ""
+"Le basculement vers le dernier bureau d'une ligne ou d'une colonne se "
+"poursuit vers le premier élément de cette ligne ou colonne."
 
 #: ui/main.qml:232
-#, fuzzy, kde-format
-#| msgid "Switch desktops independently for each screen"
+#, kde-format
 msgctxt "@label"
 msgid "Switch desktops independently for each screen"
-msgstr "Basculer de bureaux indépendamment pour chaque écran"
+msgstr "Basculer entre bureaux de façon indépendante pour chaque écran"
 
 #: ui/main.qml:246
-#, fuzzy, kde-format
-#| msgid "Switching"
+#, kde-format
 msgctxt "@title:group"
 msgid "When switching:"
-msgstr "Changement de bureau"
+msgstr "Lors du basculement :"
 
 #: ui/main.qml:250
-#, fuzzy, kde-format
-#| msgid "No Animation"
+#, kde-format
 msgctxt "@label"
 msgid "Show animation"
-msgstr "Aucune animation"
+msgstr "Afficher une animation"
 
 #: ui/main.qml:292
-#, fuzzy, kde-format
-#| msgid "Show on-screen display when switching:"
+#, kde-format
 msgctxt "@label"
 msgid "Show on-screen display"
-msgstr "Affichage sur l'écran (OSD) indiquant le changement de bureau :"
+msgstr "Affichage en incrustation vidéo (OSD)"
 
 #: ui/main.qml:310
 #, kde-format
@@ -161,8 +158,7 @@ msgid "%1 ms"
 msgstr "%1 ms"
 
 #: ui/main.qml:330
-#, fuzzy, kde-format
-#| msgid "Show desktop layout indicators"
+#, kde-format
 msgctxt "@label"
 msgid "Show desktop layout indicators"
 msgstr "Afficher les indicateurs de disposition des bureaux"

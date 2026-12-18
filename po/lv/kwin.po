@@ -8,13 +8,14 @@
 # Maris Nartiss <maris.kde@gmail.com>, 2006, 2007, 2008, 2024.
 # Viesturs Zarins <viesturs.zarins@mii.lu.lv>, 2007, 2008, 2009.
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:02+0000\n"
-"PO-Revision-Date: 2026-11-23 14:00+0200\n"
-"Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
+"POT-Creation-Date: 2026-12-18 01:07+0000\n"
+"PO-Revision-Date: 2026-12-16 10:15+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -1145,7 +1146,7 @@ msgstr "OpenGL (ES) draivera informācija"
 #: debug_console.ui:121
 #, kde-format
 msgid "Vendor:"
-msgstr "Piegādātājs:"
+msgstr "Ražotājs:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: debug_console.ui:128
@@ -2150,7 +2151,7 @@ msgstr "pilnekrāna režīms"
 #, kde-format
 msgctxt "Note this is a KRunner keyword"
 msgid "shade"
-msgstr "aizritināt"
+msgstr "uzrullēt"
 
 #: plugins/krunner-integration/windowsrunnerinterface.cpp:65
 #, kde-format
@@ -2217,7 +2218,7 @@ msgstr "Iesl./izsl. uz %1 palaistā loga pilnekrānu"
 #: plugins/krunner-integration/windowsrunnerinterface.cpp:310
 #, kde-format
 msgid "(Un)shade running window on %1"
-msgstr "Aizritināt (atritināt) uz %1 atvērto logu"
+msgstr "Uzrullēt (atrullēt) uz %1 atvērto logu"
 
 #: plugins/krunner-integration/windowsrunnerinterface.cpp:313
 #, kde-format
@@ -2299,7 +2300,7 @@ msgstr "Peles labā taustiņa krāsa:"
 #: plugins/mouseclick/mouseclick_config.ui:91
 #, kde-format
 msgid "Advanced Settings"
-msgstr "Paplašinātie iestatījumi"
+msgstr "Papildu iestatījumi"
 
 #. i18n: ectx: property (title), widget (QGroupBox, rings)
 #: plugins/mouseclick/mouseclick_config.ui:97
@@ -2883,7 +2884,7 @@ msgstr "Caurspīdīgums"
 #: plugins/translucency/package/contents/ui/config.ui:20
 #, kde-format
 msgid "General Translucency Settings"
-msgstr "Pamata caurspīdīguma iestatījumi"
+msgstr "Vispārīgie caurspīdīguma iestatījumi"
 
 #. i18n: ectx: property (text), widget (QLabel, comboboxpopup_label)
 #: plugins/translucency/package/contents/ui/config.ui:64
@@ -3048,7 +3049,7 @@ msgstr "Filtrēt logus…"
 #: plugins/wobblywindows/wobblywindows_config.ui:20
 #, kde-format
 msgid "Advanced"
-msgstr "Paplašināti"
+msgstr "Papildu"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #: plugins/wobblywindows/wobblywindows_config.ui:26
@@ -4060,42 +4061,42 @@ msgstr "Samazināt logu vertikāli"
 #: useractions.cpp:890
 #, kde-format
 msgid "Quick Tile Window to the Left"
-msgstr "Ātri flīzēt logu pie kreisās malas"
+msgstr "Ātri izklāt logu pie kreisās malas"
 
 #: useractions.cpp:892
 #, kde-format
 msgid "Quick Tile Window to the Right"
-msgstr "Ātri flīzēt logu pie labās malas"
+msgstr "Ātri izklāt logu pie labās malas"
 
 #: useractions.cpp:894
 #, kde-format
 msgid "Quick Tile Window to the Top"
-msgstr "Ātri flīzēt logu pie augšējās malas"
+msgstr "Ātri izklāt logu pie augšējās malas"
 
 #: useractions.cpp:896
 #, kde-format
 msgid "Quick Tile Window to the Bottom"
-msgstr "Ātri flīzēt logu pie apakšējās malas"
+msgstr "Ātri izklāt logu pie apakšējās malas"
 
 #: useractions.cpp:898
 #, kde-format
 msgid "Quick Tile Window to the Top Left"
-msgstr "Ātri flīzēt logu kreisajā augšējā stūrī"
+msgstr "Ātri izklāt logu kreisajā augšējā stūrī"
 
 #: useractions.cpp:900
 #, kde-format
 msgid "Quick Tile Window to the Bottom Left"
-msgstr "Ātri flīzēt logu kreisajā apakšējā stūrī"
+msgstr "Ātri izklāt logu kreisajā apakšējā stūrī"
 
 #: useractions.cpp:902
 #, kde-format
 msgid "Quick Tile Window to the Top Right"
-msgstr "Ātri flīzēt logu labajā augšējā stūrī"
+msgstr "Ātri izklāt logu labajā augšējā stūrī"
 
 #: useractions.cpp:904
 #, kde-format
 msgid "Quick Tile Window to the Bottom Right"
-msgstr "Ātri flīzēt logu labajā apakšējā stūrī"
+msgstr "Ātri izklāt logu labajā apakšējā stūrī"
 
 #: useractions.cpp:906
 #, kde-format
@@ -4135,22 +4136,22 @@ msgstr "Paturēt logu visās darbvirsmās"
 #: useractions.cpp:927
 #, kde-format
 msgid "Custom Quick Tile Window to the Left"
-msgstr "Pielāgota ātrā logu flīzēšana kreisajā pusē"
+msgstr "Pielāgota ātrā logu izklāšana kreisajā pusē"
 
 #: useractions.cpp:929
 #, kde-format
 msgid "Custom Quick Tile Window to the Right"
-msgstr "Pielāgota ātrā logu flīzēšana labajā pusē"
+msgstr "Pielāgota ātrā logu izklāšana labajā pusē"
 
 #: useractions.cpp:931
 #, kde-format
 msgid "Custom Quick Tile Window to the Top"
-msgstr "Pielāgota ātrā logu flīzēšana augšpusē"
+msgstr "Pielāgota ātrā logu izklāšana augšpusē"
 
 #: useractions.cpp:933
 #, kde-format
 msgid "Custom Quick Tile Window to the Bottom"
-msgstr "Pielāgota ātrā logu flīzēšana apakšpusē"
+msgstr "Pielāgota ātrā logu izklāšana apakšpusē"
 
 #: useractions.cpp:944
 #, kde-format
@@ -4406,30 +4407,30 @@ msgctxt "Application is not responding, appended to window title"
 msgid "(Not Responding)"
 msgstr "(Nereaģē)"
 
-#: workspace.cpp:1432
+#: workspace.cpp:1438
 #, kde-format
 msgid "Built-in Screen"
 msgstr "Iebūvētais ekrāns"
 
-#: workspace.cpp:1445
+#: workspace.cpp:1451
 #, kde-format
 msgctxt "Display label: manufacturer + model name + connector name"
 msgid "%1 %2 %3"
 msgstr "%1 %2 %3"
 
-#: workspace.cpp:1455
+#: workspace.cpp:1461
 #, kde-format
 msgctxt "Display label: manufacturer + model name + serial number"
 msgid "%1 %2 %3"
 msgstr "%1 %2 %3"
 
-#: workspace.cpp:1458
+#: workspace.cpp:1464
 #, kde-format
 msgctxt "Display label: manufacturer + model name"
 msgid "%1 %2"
 msgstr "%1 %2"
 
-#: workspace.cpp:1940
+#: workspace.cpp:1946
 #, kde-format
 msgctxt "Introductory text shown in the support information."
 msgid ""

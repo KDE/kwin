@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: kcm_kwindesktop\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:03+0000\n"
-"PO-Revision-Date: 2026-12-15 10:43+0200\n"
+"PO-Revision-Date: 2026-12-17 09:10+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
 "Language: he\n"
@@ -115,8 +115,7 @@ msgid "Behavior:"
 msgstr "התנהגות:"
 
 #: ui/main.qml:211
-#, fuzzy, kde-format
-#| msgid "Navigation wraps around"
+#, kde-format
 msgctxt "@label"
 msgid "Navigation wraps around"
 msgstr "ניווט חוזר להתחלה אחרי הסוף"
@@ -128,34 +127,32 @@ msgid ""
 "Switching past the last desktop in a row or column wraps around to the first "
 "one in that row or column."
 msgstr ""
+"החלפה מעבר לשולחן העבודה האחרון בשורה או בעמודה מחזירה לפריט הראשון באותה "
+"שורה או עמודה."
 
 #: ui/main.qml:232
-#, fuzzy, kde-format
-#| msgid "Switch desktops independently for each screen"
+#, kde-format
 msgctxt "@label"
 msgid "Switch desktops independently for each screen"
 msgstr "להחליף שולחנות עבודה עצמאית בכל מסך"
 
 #: ui/main.qml:246
-#, fuzzy, kde-format
-#| msgid "Switching"
+#, kde-format
 msgctxt "@title:group"
 msgid "When switching:"
-msgstr "מעבר"
+msgstr "בעת החלפה:"
 
 #: ui/main.qml:250
-#, fuzzy, kde-format
-#| msgid "No Animation"
+#, kde-format
 msgctxt "@label"
 msgid "Show animation"
-msgstr "ללא אנימיציה"
+msgstr "להציג הנפשה"
 
 #: ui/main.qml:292
-#, fuzzy, kde-format
-#| msgid "Show on-screen display when switching:"
+#, kde-format
 msgctxt "@label"
 msgid "Show on-screen display"
-msgstr "הצגת תצוגה על המסך בעת מעבר:"
+msgstr "להציג תצוגה על המסך (OSD)"
 
 #: ui/main.qml:310
 #, kde-format
@@ -163,11 +160,10 @@ msgid "%1 ms"
 msgstr "%1 מ״ש"
 
 #: ui/main.qml:330
-#, fuzzy, kde-format
-#| msgid "Show desktop layout indicators"
+#, kde-format
 msgctxt "@label"
 msgid "Show desktop layout indicators"
-msgstr "הצגת מחווני פריסת שולחן העבודה"
+msgstr "להציג מחווני פריסת שולחנות עבודה"
 
 #~ msgid "Options:"
 #~ msgstr "אפשרויות:"
