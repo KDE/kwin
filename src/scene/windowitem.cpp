@@ -163,7 +163,7 @@ bool WindowItem::computeVisibility() const
         return false;
     }
     if (waylandServer()->isScreenLocked()) {
-        return m_window->isLockScreen() || m_window->isInputMethod() || m_window->isLockScreenOverlay();
+        return m_window->isLockScreen() || m_window->isLockScreenWallpaper() || m_window->isInputMethod() || m_window->isLockScreenOverlay();
     }
     // The window must remain visible during interactive/move resize, even if it's dragged to a desktop where it can't be due to window rules etc.
     if (m_window->isInteractiveResize() || m_window->isInteractiveMove()) {

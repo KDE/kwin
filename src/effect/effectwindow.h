@@ -322,6 +322,13 @@ class KWIN_EXPORT EffectWindow : public QObject
     Q_PROPERTY(bool lockScreen READ isLockScreen CONSTANT)
 
     /**
+     * Whether this EffectWindow represents the wallpaper on the lockscreen.
+     *
+     * @since 6.9
+     */
+    Q_PROPERTY(bool lockScreenWallpaper READ isLockScreenWallpaper CONSTANT)
+
+    /**
      * Whether the window is an applet popup.
      *
      * An applet popup is created by an applet to show its
@@ -649,6 +656,11 @@ public:
      * @since 5.22
      */
     bool isLockScreen() const;
+
+    /**
+     * @since 6.9
+     */
+    bool isLockScreenWallpaper() const;
 
     /**
      * @since 5.18

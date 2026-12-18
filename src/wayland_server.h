@@ -190,6 +190,7 @@ public:
     ClientConnection *xWaylandConnection() const;
     ClientConnection *inputMethodConnection() const;
     ClientConnection *screenLockerClientConnection() const;
+    ClientConnection *screenLockerWallpaperClientConnection() const;
 
     /**
      * Struct containing information for a created Wayland connection through a
@@ -237,6 +238,7 @@ Q_SIGNALS:
 
 private:
     int createScreenLockerConnection();
+    int createScreenLockerWallpaperConnection();
     void initScreenLocker();
     void registerXdgGenericWindow(Window *window);
     void registerXdgToplevelWindow(XdgToplevelWindow *window);
@@ -270,6 +272,7 @@ private:
     InputMethodV1Interface *m_inputMethod = nullptr;
     QPointer<ClientConnection> m_inputMethodServerConnection;
     QPointer<ClientConnection> m_screenLockerClientConnection;
+    QPointer<ClientConnection> m_screenLockerWallpaperClientConnection;
     XdgForeignV2Interface *m_XdgForeign = nullptr;
     XdgActivationV1Integration *m_xdgActivationIntegration = nullptr;
 #if KWIN_BUILD_X11

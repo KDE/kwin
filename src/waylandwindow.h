@@ -23,6 +23,7 @@ public:
     pid_t pid() const override;
     bool isClient() const override;
     bool isLockScreen() const override;
+    bool isLockScreenWallpaper() const override;
     bool isLocalhost() const override;
     RectF resizeWithChecks(const RectF &geometry, const QSizeF &size) const override;
     void killWindow() override;
@@ -50,6 +51,7 @@ private:
     QString m_captionNormal;
     QString m_captionSuffix;
     bool m_isScreenLocker = false;
+    bool m_isScreenLockerWallpaper = false;
     const pid_t m_pid;
 };
 
