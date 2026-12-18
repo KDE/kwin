@@ -286,11 +286,14 @@ void SurfaceItemWayland::handleFramePainted(SceneView *view, LogicalOutput *outp
     if (!m_surface) {
         return;
     }
-    // TODO also only send frame callbacks on the primary view.
-    // Right now this is needed because offscreen windows of some
-    // applications don't react to configure events without this.
-    m_surface->frameRendered(timestamp.count());
-    if (view != primaryView()) {
+    const auto primary = primaryView();
+    if (!primary || view == primary) {
+        // some apps don't react to configure events unless they get frame
+        // callbacks, so we need to send frame callbacks even if the item is
+        // on no view at all, or windows can get stuck off-screen
+        m_surface->frameRendered(timestamp.count());
+    }
+    if (view != primary) {
         return;
     }
     if (frame) {
