@@ -21,6 +21,13 @@ namespace KWin
 DesktopBackgroundItem::DesktopBackgroundItem(QQuickItem *parent)
     : WindowThumbnailItem(parent)
 {
+    const auto handleWindowChanged = [this](Window *window) {
+        if (window->isDesktop()) {
+            updateWindow();
+        }
+    };
+    connect(workspace(), &Workspace::windowAdded, this, handleWindowChanged);
+    connect(workspace(), &Workspace::windowRemoved, this, handleWindowChanged);
 }
 
 void DesktopBackgroundItem::componentComplete()
