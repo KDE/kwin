@@ -45,6 +45,9 @@ public:
         m_view = std::make_unique<QuickSceneView>(m_effect, m_screen);
         m_view->setAutomaticRepaint(false);
         m_view->setRootItem(qobject_cast<QQuickItem *>(object));
+        if (!m_effect->isRunning()) {
+            m_view->setVisible(false);
+        }
     }
 
     void statusChanged(QQmlIncubator::Status status) override
@@ -326,6 +329,18 @@ void QuickSceneEffect::setDelegate(QQmlComponent *delegate)
                 }
             };
             QMetaObject::invokeMethod(this, reloadViews, Qt::QueuedConnection);
+        } else if (d->viewCachingEnabled && delegate) {
+            auto createCachedViews = [this, delegate]() {
+                if (isRunning() || d->delegate != delegate || !delegate->isReady()) {
+                    return;
+                }
+                cacheViews();
+            };
+            if (delegate->isLoading()) {
+                connect(delegate, &QQmlComponent::statusChanged, this, createCachedViews);
+            } else {
+                createCachedViews();
+            }
         }
         Q_EMIT delegateChanged();
     }
@@ -428,6 +443,29 @@ bool QuickSceneEffect::isViewCachingEnabled() const
 void QuickSceneEffect::setViewCachingEnabled(bool enabled)
 {
     d->viewCachingEnabled = enabled;
+}
+
+void QuickSceneEffect::cacheViews()
+{
+    const QList<LogicalOutput *> screens = effects->screens();
+    const QSet<LogicalOutput *> currentScreens(screens.begin(), screens.end());
+
+    // Remove cached views for screens that no longer exist
+    for (auto it = d->views.begin(); it != d->views.end();) {
+        if (!currentScreens.contains(it->first)) {
+            d->contexts.erase(it->first);
+            it = d->views.erase(it);
+        } else {
+            ++it;
+        }
+    }
+
+    // Create views for screens that don't have one yet
+    for (LogicalOutput *screen : screens) {
+        if (!d->views.contains(screen)) {
+            addScreen(screen);
+        }
+    }
 }
 
 void QuickSceneEffect::prePaintScreen(ScreenPrePaintData &data)
@@ -568,28 +606,10 @@ void QuickSceneEffect::startInternal()
     qApp->installEventFilter(this);
 
     if (d->viewCachingEnabled && !d->views.empty()) {
-        const QList<LogicalOutput *> screens = effects->screens();
-        const QSet<LogicalOutput *> currentScreens(screens.begin(), screens.end());
-
-        // Remove cached views for screens that no longer exist
-        for (auto it = d->views.begin(); it != d->views.end();) {
-            if (!currentScreens.contains(it->first)) {
-                d->contexts.erase(it->first);
-                it = d->views.erase(it);
-            } else {
-                ++it;
-            }
-        }
-
-        // Reactivate existing cached views and create new ones for new screens
-        for (LogicalOutput *screen : screens) {
-            auto it = d->views.find(screen);
-            if (it != d->views.end()) {
-                it->second->setVisible(true);
-                it->second->scheduleRepaint();
-            } else {
-                addScreen(screen);
-            }
+        cacheViews();
+        for (const auto &[screen, view] : d->views) {
+            view->setVisible(true);
+            view->scheduleRepaint();
         }
     } else {
         // If view caching isn't enabled, create for each screen

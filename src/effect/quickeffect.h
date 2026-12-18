@@ -357,6 +357,7 @@ private:
 
     void addScreen(LogicalOutput *screen);
     void removeScreen(LogicalOutput *screen);
+    void cacheViews();
     void startInternal();
     void stopInternal();
     void clearCachedViews();
