@@ -174,6 +174,7 @@ ExpoCell {
             KWinComponents.WindowThumbnail {
                 anchors.fill: parent
                 wId: thumb.window.internalId
+                active: thumb.windowHeap.visible
                 visible: !thumbPlaceholder.active
             }
 

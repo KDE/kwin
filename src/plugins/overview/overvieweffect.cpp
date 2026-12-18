@@ -133,6 +133,8 @@ OverviewEffect::OverviewEffect()
         }
     });
 
+    setViewCachingEnabled(true);
+
     auto cycleAction = new QAction(this);
     connect(cycleAction, &QAction::triggered, this, &OverviewEffect::cycle);
     cycleAction->setObjectName(QStringLiteral("Cycle Overview"));

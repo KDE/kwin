@@ -299,6 +299,13 @@ void ExpoCell::updateContentItemGeometry()
 ExpoLayout::ExpoLayout(QQuickItem *parent)
     : QQuickItem(parent)
 {
+    connect(this, &QQuickItem::visibleChanged, this, [this]() {
+        if (isVisible()) {
+            polish();
+        } else {
+            setReady(false);
+        }
+    });
 }
 
 ExpoLayout::PlacementMode ExpoLayout::placementMode() const
@@ -320,10 +327,10 @@ bool ExpoLayout::isReady() const
     return m_ready;
 }
 
-void ExpoLayout::setReady()
+void ExpoLayout::setReady(bool ready)
 {
-    if (!m_ready) {
-        m_ready = true;
+    if (m_ready != ready) {
+        m_ready = ready;
         Q_EMIT readyChanged();
     }
 }
@@ -373,7 +380,7 @@ static void moveToFit(RectF &rect, const RectF &area)
 void ExpoLayout::updatePolish()
 {
     if (m_cells.isEmpty()) {
-        setReady();
+        setReady(true);
         return;
     }
 
@@ -421,7 +428,7 @@ void ExpoLayout::updatePolish()
             cell->setSize(rect.size());
         }
     }
-    setReady();
+    setReady(true);
 }
 
 ExpoLayer::ExpoLayer(qreal maxWidth, const QList<RectF> &windowSizes, const QList<size_t> &windowIds, size_t startPos, size_t endPos)

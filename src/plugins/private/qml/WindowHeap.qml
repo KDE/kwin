@@ -144,6 +144,7 @@ FocusScope {
         Instantiator {
             id: windowsInstantiator
 
+            active: true
             asynchronous: true
 
             delegate: WindowHeapDelegate {
