@@ -34,6 +34,7 @@ Q_DECLARE_FLAGS(WaylandGeometryTypes, WaylandGeometryType)
 
 WaylandWindow::WaylandWindow(SurfaceInterface *surface)
     : m_isScreenLocker(surface->client() == waylandServer()->screenLockerClientConnection())
+    , m_isScreenLockerWallpaper(surface->client() == waylandServer()->screenLockerWallpaperClientConnection())
     , m_pid(surface->client()->processId())
 {
     setSurface(surface);
@@ -76,6 +77,11 @@ bool WaylandWindow::isClient() const
 bool WaylandWindow::isLockScreen() const
 {
     return m_isScreenLocker;
+}
+
+bool WaylandWindow::isLockScreenWallpaper() const
+{
+    return m_isScreenLockerWallpaper;
 }
 
 bool WaylandWindow::isLocalhost() const

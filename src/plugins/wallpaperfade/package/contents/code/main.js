@@ -53,7 +53,7 @@ class WallpaperFadeEffect {
             delete window.wallpaperFadeOutAnimation;
         }
 
-        if (!window.desktopWindow && !window.wallpaper) {
+        if (!window.desktopWindow && !window.wallpaper && !window.lockScreenWallpaper) {
             return;
         }
 
@@ -61,7 +61,7 @@ class WallpaperFadeEffect {
             return;
         }
 
-        if (window.desktopWindow) {
+        if (window.desktopWindow || window.lockScreenWallpaper) {
             // Fade in the desktop.
             window.wallpaperFadeInAnimation = animate({
                 window: window,
@@ -114,7 +114,7 @@ class WallpaperFadeEffect {
             delete window.wallpaperFadeOutAnimation;
         }
 
-        if (!window.desktopWindow && !window.wallpaper) {
+        if (!window.desktopWindow && !window.wallpaper && !window.lockScreenWallpaper) {
             return;
         }
 
@@ -138,7 +138,7 @@ class WallpaperFadeEffect {
             return;
         }
 
-        if (window.desktopWindow) {
+        if (window.desktopWindow || window.lockScreenWallpaper) {
             // Fade out the desktop.
             window.wallpaperFadeOutAnimation = animate({
                 window,

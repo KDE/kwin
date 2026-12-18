@@ -207,6 +207,11 @@ ClientConnection *WaylandServer::screenLockerClientConnection() const
     return m_screenLockerClientConnection;
 }
 
+ClientConnection *WaylandServer::screenLockerWallpaperClientConnection() const
+{
+    return m_screenLockerWallpaperClientConnection;
+}
+
 void WaylandServer::registerWindow(Window *window)
 {
     if (window->readyForPainting()) {
@@ -622,11 +627,22 @@ void WaylandServer::initScreenLocker()
             delete m_screenLockerClientConnection;
             m_screenLockerClientConnection = nullptr;
         }
+        if (m_screenLockerWallpaperClientConnection) {
+            m_screenLockerWallpaperClientConnection->destroy();
+            delete m_screenLockerWallpaperClientConnection;
+            m_screenLockerWallpaperClientConnection = nullptr;
+        }
         int clientFd = createScreenLockerConnection();
         if (clientFd < 0) {
             return;
         }
         ScreenLocker::KSldApp::self()->setWaylandFd(clientFd);
+
+        const int wallpaperFd = createScreenLockerWallpaperConnection();
+        if (wallpaperFd < 0) {
+            qCWarning(KWIN_CORE) << "Could not create lockscreen wallpaper connection";
+        }
+        ScreenLocker::KSldApp::self()->setWaylandWallpaperFd(wallpaperFd);
     });
 
     connect(ScreenLocker::KSldApp::self(), &ScreenLocker::KSldApp::unlocked, this, [this]() {
@@ -635,8 +651,14 @@ void WaylandServer::initScreenLocker()
             delete m_screenLockerClientConnection;
             m_screenLockerClientConnection = nullptr;
         }
+        if (m_screenLockerWallpaperClientConnection) {
+            m_screenLockerWallpaperClientConnection->destroy();
+            delete m_screenLockerWallpaperClientConnection;
+            m_screenLockerWallpaperClientConnection = nullptr;
+        }
 
         ScreenLocker::KSldApp::self()->setWaylandFd(-1);
+        ScreenLocker::KSldApp::self()->setWaylandWallpaperFd(-1);
     });
 
     connect(screenLockerApp, &ScreenLocker::KSldApp::lockStateChanged, this, &WaylandServer::lockStateChanged);
@@ -675,6 +697,16 @@ int WaylandServer::createScreenLockerConnection()
         return -1;
     }
     m_screenLockerClientConnection = socket.connection;
+    return socket.fd;
+}
+
+int WaylandServer::createScreenLockerWallpaperConnection()
+{
+    const auto socket = createConnection();
+    if (!socket.connection) {
+        return -1;
+    }
+    m_screenLockerWallpaperClientConnection = socket.connection;
     return socket.fd;
 }
 

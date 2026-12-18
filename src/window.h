@@ -994,6 +994,7 @@ public:
     bool isDNDIcon() const;
 
     virtual bool isLockScreen() const;
+    virtual bool isLockScreenWallpaper() const;
     virtual bool isInputMethod() const;
     virtual bool isOutline() const;
     virtual bool isInternal() const;
@@ -2274,6 +2275,11 @@ inline bool Window::isDNDIcon() const
 }
 
 inline bool Window::isLockScreen() const
+{
+    return false;
+}
+
+inline bool Window::isLockScreenWallpaper() const
 {
     return false;
 }
