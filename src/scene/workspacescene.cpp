@@ -316,6 +316,8 @@ static std::optional<bool> findOverlayCandidates(SceneView *view, Item *item, ss
     opacity *= item->opacity();
     if (opacity < 1.0) {
         // TODO make the compositor handle this
+        occupied += mapToDevice(view, item, item->boundingRect());
+        needsCompositedScene = true;
         return std::nullopt;
     }
     maybePushCorners(item, corners);
