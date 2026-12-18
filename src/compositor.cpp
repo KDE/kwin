@@ -84,7 +84,10 @@ Compositor::Compositor(QObject *workspace)
     FTraceLogger::create();
 
     connect(GpuManager::self(), &GpuManager::renderDeviceAdded, this, &Compositor::reinitialize);
-    connect(GpuManager::self(), &GpuManager::renderDeviceRemoved, this, &Compositor::reinitialize);
+    connect(GpuManager::self(), &GpuManager::renderDeviceRemoved, this, [this](RenderDevice *removed) {
+        reinitialize();
+        kwinApp()->scene()->detachRenderer(removed);
+    });
 
     m_resetTimer->setSingleShot(true);
     m_resetTimer->setInterval(0);
