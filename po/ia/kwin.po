@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 01:07+0000\n"
+"POT-Creation-Date: 2026-12-19 01:02+0000\n"
 "PO-Revision-Date: 2026-09-14 17:24+0200\n"
 "Last-Translator: giovanni <g.sora@tiscali.it>\n"
 "Language-Team: Interlingua <kde-i18n-doc@kde.org>\n"
@@ -2565,60 +2565,60 @@ msgstr "Adde Scriptorio Virtual"
 msgid "Virtual Desktop limit reached"
 msgstr "Limite de scriptorio virtual attingite"
 
-#: plugins/overview/Main.qml:433
+#: plugins/overview/Main.qml:434
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "Necun altere scriptorio virtual a monstrar"
 
-#: plugins/overview/Main.qml:439
+#: plugins/overview/Main.qml:440
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "Adde Scriptorio Virtual"
 
-#: plugins/overview/Main.qml:446
+#: plugins/overview/Main.qml:447
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "Configurar Scriptorios virtual..."
 
-#: plugins/overview/Main.qml:797
+#: plugins/overview/Main.qml:818
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching windows"
 msgstr "Nulle correspondentia de fenestras"
 
-#: plugins/overview/overvieweffect.cpp:139
+#: plugins/overview/overvieweffect.cpp:143
 #, kde-format
 msgctxt "@action Grid View and Overview are the name of KWin effects"
 msgid "Cycle through Overview and Grid View"
 msgstr "Cyclar per vista de insimul e vista de Grillia"
 
-#: plugins/overview/overvieweffect.cpp:145
+#: plugins/overview/overvieweffect.cpp:149
 #, kde-format
 msgctxt "@action Grid View and Overview are the name of KWin effects"
 msgid "Cycle through Grid View and Overview"
 msgstr "Cyclar per vista de Grillia e vista de Insimul"
 
-#: plugins/overview/overvieweffect.cpp:152
+#: plugins/overview/overvieweffect.cpp:156
 #, kde-format
 msgctxt "@action Overview is the name of a Kwin effect"
 msgid "Toggle Overview"
 msgstr "Commuta Vista de insimul"
 
-#: plugins/overview/overvieweffect.cpp:158
+#: plugins/overview/overvieweffect.cpp:162
 #, kde-format
 msgctxt "@action Grid view is the name of a Kwin effect"
 msgid "Toggle Grid View"
 msgstr "Commuta Vista de Grillia"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:241
+#: plugins/private/qml/WindowHeapDelegate.qml:242
 #, kde-format
 msgid "Drag Down To Close"
 msgstr "Trahe a basso pro clauder"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:385
+#: plugins/private/qml/WindowHeapDelegate.qml:386
 #, kde-format
 msgctxt "@info:tooltip as in: 'close this window'"
 msgid "Close window"

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin 0\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 01:07+0000\n"
+"POT-Creation-Date: 2026-12-19 01:02+0000\n"
 "PO-Revision-Date: 2026-10-27 09:23+0100\n"
 "Last-Translator: Igor Dobrača <igor.dobraca@gmail.com>\n"
 "Language-Team: Croatian < kde-l10n-hr@kde.org>\n"
@@ -2551,60 +2551,60 @@ msgstr "Dodaj virtualnu radnu površinu"
 msgid "Virtual Desktop limit reached"
 msgstr "Dosegnuto je ograničenje broja radnih površina"
 
-#: plugins/overview/Main.qml:433
+#: plugins/overview/Main.qml:434
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "Nema drugih virtualnih radnih površina za prikaz"
 
-#: plugins/overview/Main.qml:439
+#: plugins/overview/Main.qml:440
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "Dodaj virtualnu radnu površinu"
 
-#: plugins/overview/Main.qml:446
+#: plugins/overview/Main.qml:447
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "Podesi virtualne radne površine"
 
-#: plugins/overview/Main.qml:797
+#: plugins/overview/Main.qml:818
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching windows"
 msgstr "Nema prozora koji se podudaraju"
 
-#: plugins/overview/overvieweffect.cpp:139
+#: plugins/overview/overvieweffect.cpp:143
 #, kde-format
 msgctxt "@action Grid View and Overview are the name of KWin effects"
 msgid "Cycle through Overview and Grid View"
 msgstr "Mijenjaj između pregleda i prikaza virtualnih radnih površina"
 
-#: plugins/overview/overvieweffect.cpp:145
+#: plugins/overview/overvieweffect.cpp:149
 #, kde-format
 msgctxt "@action Grid View and Overview are the name of KWin effects"
 msgid "Cycle through Grid View and Overview"
 msgstr "Mijenjaj između prikaza virtualnih radnih površina i pregleda"
 
-#: plugins/overview/overvieweffect.cpp:152
+#: plugins/overview/overvieweffect.cpp:156
 #, kde-format
 msgctxt "@action Overview is the name of a Kwin effect"
 msgid "Toggle Overview"
 msgstr "Omogući/onemogući pregled"
 
-#: plugins/overview/overvieweffect.cpp:158
+#: plugins/overview/overvieweffect.cpp:162
 #, kde-format
 msgctxt "@action Grid view is the name of a Kwin effect"
 msgid "Toggle Grid View"
 msgstr "Omogući/onemogući prikaz virtualnih radnih površina"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:241
+#: plugins/private/qml/WindowHeapDelegate.qml:242
 #, kde-format
 msgid "Drag Down To Close"
 msgstr "Povucite dolje za zatvaranje"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:385
+#: plugins/private/qml/WindowHeapDelegate.qml:386
 #, kde-format
 msgctxt "@info:tooltip as in: 'close this window'"
 msgid "Close window"

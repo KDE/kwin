@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 01:07+0000\n"
+"POT-Creation-Date: 2026-12-19 01:02+0000\n"
 "PO-Revision-Date: 2026-04-13 13:13+0100\n"
 "Last-Translator: Sergiu Bivol <sergiu@cip.md>\n"
 "Language-Team: Romanian <kde-i18n-ro@kde.org>\n"
@@ -2558,60 +2558,60 @@ msgstr "Adaugă birou virtual"
 msgid "Virtual Desktop limit reached"
 msgstr "A fost atinsă limita de birouri virtuale"
 
-#: plugins/overview/Main.qml:433
+#: plugins/overview/Main.qml:434
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "Nu mai sunt birouri virtuale de arătat"
 
-#: plugins/overview/Main.qml:439
+#: plugins/overview/Main.qml:440
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "Adaugă birou virtual"
 
-#: plugins/overview/Main.qml:446
+#: plugins/overview/Main.qml:447
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "Configurează birouri virtuale…"
 
-#: plugins/overview/Main.qml:797
+#: plugins/overview/Main.qml:818
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching windows"
 msgstr "Nicio fereastră potrivită"
 
-#: plugins/overview/overvieweffect.cpp:139
+#: plugins/overview/overvieweffect.cpp:143
 #, kde-format
 msgctxt "@action Grid View and Overview are the name of KWin effects"
 msgid "Cycle through Overview and Grid View"
 msgstr "Ciclează printre prezentarea generală și grilă"
 
-#: plugins/overview/overvieweffect.cpp:145
+#: plugins/overview/overvieweffect.cpp:149
 #, kde-format
 msgctxt "@action Grid View and Overview are the name of KWin effects"
 msgid "Cycle through Grid View and Overview"
 msgstr "Ciclează printre vizualizarea în grilă și prezentarea generală"
 
-#: plugins/overview/overvieweffect.cpp:152
+#: plugins/overview/overvieweffect.cpp:156
 #, kde-format
 msgctxt "@action Overview is the name of a Kwin effect"
 msgid "Toggle Overview"
 msgstr "Comută sumarul"
 
-#: plugins/overview/overvieweffect.cpp:158
+#: plugins/overview/overvieweffect.cpp:162
 #, kde-format
 msgctxt "@action Grid view is the name of a Kwin effect"
 msgid "Toggle Grid View"
 msgstr "Comută vizualizarea în grilă"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:241
+#: plugins/private/qml/WindowHeapDelegate.qml:242
 #, kde-format
 msgid "Drag Down To Close"
 msgstr "Trageți în jos pentru a închide"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:385
+#: plugins/private/qml/WindowHeapDelegate.qml:386
 #, kde-format
 msgctxt "@info:tooltip as in: 'close this window'"
 msgid "Close window"

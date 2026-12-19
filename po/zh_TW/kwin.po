@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 01:07+0000\n"
+"POT-Creation-Date: 2026-12-19 01:02+0000\n"
 "PO-Revision-Date: 2026-11-19 22:54+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -2541,60 +2541,60 @@ msgstr "新增虛擬桌面"
 msgid "Virtual Desktop limit reached"
 msgstr "已達虛擬桌面限制"
 
-#: plugins/overview/Main.qml:433
+#: plugins/overview/Main.qml:434
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "沒有其他虛擬桌面可供顯示"
 
-#: plugins/overview/Main.qml:439
+#: plugins/overview/Main.qml:440
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "新增虛擬桌面"
 
-#: plugins/overview/Main.qml:446
+#: plugins/overview/Main.qml:447
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "設定虛擬桌面…"
 
-#: plugins/overview/Main.qml:797
+#: plugins/overview/Main.qml:818
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching windows"
 msgstr "沒有相符的視窗"
 
-#: plugins/overview/overvieweffect.cpp:139
+#: plugins/overview/overvieweffect.cpp:143
 #, kde-format
 msgctxt "@action Grid View and Overview are the name of KWin effects"
 msgid "Cycle through Overview and Grid View"
 msgstr "循環切換總覽及格線檢視"
 
-#: plugins/overview/overvieweffect.cpp:145
+#: plugins/overview/overvieweffect.cpp:149
 #, kde-format
 msgctxt "@action Grid View and Overview are the name of KWin effects"
 msgid "Cycle through Grid View and Overview"
 msgstr "循環切換格線檢視及總覽"
 
-#: plugins/overview/overvieweffect.cpp:152
+#: plugins/overview/overvieweffect.cpp:156
 #, kde-format
 msgctxt "@action Overview is the name of a Kwin effect"
 msgid "Toggle Overview"
 msgstr "切換總覽"
 
-#: plugins/overview/overvieweffect.cpp:158
+#: plugins/overview/overvieweffect.cpp:162
 #, kde-format
 msgctxt "@action Grid view is the name of a Kwin effect"
 msgid "Toggle Grid View"
 msgstr "切換格線檢視"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:241
+#: plugins/private/qml/WindowHeapDelegate.qml:242
 #, kde-format
 msgid "Drag Down To Close"
 msgstr "下拉關閉"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:385
+#: plugins/private/qml/WindowHeapDelegate.qml:386
 #, kde-format
 msgctxt "@info:tooltip as in: 'close this window'"
 msgid "Close window"
