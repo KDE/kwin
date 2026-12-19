@@ -65,13 +65,13 @@ static const auto s_dmabufV6Env = environmentVariableBoolValue("KWIN_ALLOW_DMABU
 
 void EglBackend::updateDmabufTranches(RenderDevice *main)
 {
-    auto filterFormats = [this](RenderDevice *device, VulkanDevice *vkDevice, std::optional<uint32_t> bpc) {
+    auto filterFormats = [this](RenderDevice *device, std::optional<uint32_t> bpc) {
         FormatModifierMap set;
         auto allFormats = device->eglDisplay()->allSupportedDrmFormats();
         auto nonExternalOnly = device->eglDisplay()->nonExternalOnlySupportedDrmFormats();
-        if (vkDevice && !vkDevice->isSoftwareRenderer()) {
-            allFormats = allFormats.intersected(vkDevice->sampleFormats());
-            nonExternalOnly = nonExternalOnly.intersected(vkDevice->sampleFormats());
+        if (device->vulkanDevice() && !device->vulkanDevice()->isSoftwareRenderer()) {
+            allFormats = allFormats.intersected(device->vulkanDevice()->sampleFormats());
+            nonExternalOnly = nonExternalOnly.intersected(device->vulkanDevice()->sampleFormats());
         }
         for (auto it = allFormats.constBegin(); it != allFormats.constEnd(); it++) {
             const auto info = FormatInfo::get(it.key());
@@ -113,17 +113,17 @@ void EglBackend::updateDmabufTranches(RenderDevice *main)
     m_tranches.append({
         .device = main->deviceId(),
         .flags = LinuxDmaBufV1Feedback::TrancheFlag::Sampling,
-        .formatTable = filterFormats(main, nullptr, 10),
+        .formatTable = filterFormats(main, 10),
     });
     m_tranches.append({
         .device = main->deviceId(),
         .flags = LinuxDmaBufV1Feedback::TrancheFlag::Sampling,
-        .formatTable = filterFormats(main, nullptr, 8),
+        .formatTable = filterFormats(main, 8),
     });
     m_tranches.append({
         .device = main->deviceId(),
         .flags = LinuxDmaBufV1Feedback::TrancheFlag::Sampling,
-        .formatTable = filterFormats(main, nullptr, std::nullopt),
+        .formatTable = filterFormats(main, std::nullopt),
     });
 
     // Other GPUs come afterwards, in no particular order.
@@ -139,17 +139,17 @@ void EglBackend::updateDmabufTranches(RenderDevice *main)
         m_tranches.append({
             .device = device->deviceId(),
             .flags = LinuxDmaBufV1Feedback::TrancheFlag::Sampling,
-            .formatTable = filterFormats(device.get(), device->vulkanDevice(), 10),
+            .formatTable = filterFormats(device.get(), 10),
         });
         m_tranches.append({
             .device = device->deviceId(),
             .flags = LinuxDmaBufV1Feedback::TrancheFlag::Sampling,
-            .formatTable = filterFormats(device.get(), device->vulkanDevice(), 8),
+            .formatTable = filterFormats(device.get(), 8),
         });
         m_tranches.push_back({
             .device = device->deviceId(),
             .flags = LinuxDmaBufV1Feedback::TrancheFlag::Sampling,
-            .formatTable = filterFormats(device.get(), device->vulkanDevice(), std::nullopt),
+            .formatTable = filterFormats(device.get(), std::nullopt),
         });
     }
 
