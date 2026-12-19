@@ -226,6 +226,8 @@ bool ZoomEffect::updateZoomParameters(SceneView *view)
     }
 
     const QSizeF screenSize = effects->virtualScreenSize();
+    const QRect geometry = view->logicalOutput()->geometry();
+    const QRectF geometryF = QRectF(geometry.topLeft(), geometry.size());
 
     QPointF trackPoint = m_cursorPoint;
 
@@ -250,7 +252,7 @@ bool ZoomEffect::updateZoomParameters(SceneView *view)
     case MouseTrackingProportional:
         m_translation = -trackPoint * (m_zoom - 1.0);
         m_prevPoint = m_cursorPoint;
-        zoomThisScreen |= view->viewport().contains(trackPoint);
+        zoomThisScreen |= geometryF.contains(trackPoint);
         break;
     case MouseTrackingCentered:
         m_prevPoint = m_cursorPoint;
@@ -258,7 +260,7 @@ bool ZoomEffect::updateZoomParameters(SceneView *view)
             std::min<float>(0, std::max(screenSize.width() - screenSize.width() * m_zoom, screenSize.width() / 2 - trackPoint.x() * m_zoom)),
             std::min<float>(0, std::max(screenSize.height() - screenSize.height() * m_zoom, screenSize.height() / 2 - trackPoint.y() * m_zoom)),
         };
-        zoomThisScreen |= view->viewport().contains(trackPoint);
+        zoomThisScreen |= geometryF.contains(trackPoint);
         break;
     case MouseTrackingCenteredStrict:
         m_prevPoint = m_cursorPoint;
@@ -266,14 +268,14 @@ bool ZoomEffect::updateZoomParameters(SceneView *view)
             screenSize.width() / 2 - trackPoint.x() * m_zoom,
             screenSize.height() / 2 - trackPoint.y() * m_zoom,
         };
-        zoomThisScreen |= view->viewport().contains(trackPoint);
+        zoomThisScreen |= geometryF.contains(trackPoint);
         break;
     case MouseTrackingDisabled:
         m_translation = QPointF{
             std::min<float>(0, std::max(screenSize.width() - screenSize.width() * m_zoom, screenSize.width() / 2 - m_prevPoint.x() * m_zoom)),
             std::min<float>(0, std::max(screenSize.height() - screenSize.height() * m_zoom, screenSize.height() / 2 - m_prevPoint.y() * m_zoom)),
         };
-        zoomThisScreen |= view->viewport().contains(m_prevPoint);
+        zoomThisScreen |= geometryF.contains(m_prevPoint);
         break;
     case MouseTrackingPush: {
         if (m_zoom != m_prevZoom && m_zoom > 1.0) {
@@ -321,14 +323,14 @@ bool ZoomEffect::updateZoomParameters(SceneView *view)
             m_prevPoint.setY(m_prevPoint.y() + m_yMove);
         }
         m_translation = -m_prevPoint * (m_zoom - 1.0);
-        zoomThisScreen |= view->viewport().contains(trackPoint);
+        zoomThisScreen |= geometryF.contains(trackPoint);
         break;
     }
     }
 
     if (zoomThisScreen && !m_zoomAllScreens) {
-        const QPointF topLeft = view->viewport().topLeft() * (1.0 - m_zoom);
-        const QPointF bottomRight = view->viewport().bottomRight() * (1.0 - m_zoom);
+        const QPointF topLeft = geometry.topLeft() * (1.0 - m_zoom);
+        const QPointF bottomRight = geometry.bottomRight() * (1.0 - m_zoom);
         const QPointF minTranslation{
             std::min(topLeft.x(), bottomRight.x()),
             std::min(topLeft.y(), bottomRight.y()),
