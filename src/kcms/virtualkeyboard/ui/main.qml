@@ -69,5 +69,17 @@ KCM.GridViewKCM {
         onDoubleClicked: {
             kcm.save();
         }
+
+        Component {
+            id: actionComponent
+            Kirigami.Action {
+                onTriggered: kcm.model.invokeDesktopAction(model.desktopFileName, objectName)
+            }
+        }
+        actions: model.desktopActions.map((a) => actionComponent.createObject(this, {
+            "objectName": a.name,
+            "text": a.text,
+            "icon.name": a.icon,
+        }))
     }
 }
