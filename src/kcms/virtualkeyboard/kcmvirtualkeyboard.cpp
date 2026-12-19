@@ -13,8 +13,11 @@
 #include <KApplicationTrader>
 #include <KConfigGroup>
 #include <KDesktopFile>
+#include <KIO/ApplicationLauncherJob>
+#include <KIO/JobUiDelegateFactory>
 #include <KLocalizedString>
 #include <KPluginFactory>
+#include <KServiceAction>
 
 #include <virtualkeyboarddata.h>
 #include <virtualkeyboardsettings.h>
@@ -69,6 +72,7 @@ QHash<int, QByteArray> VirtualKeyboardsModel::roleNames() const
 {
     QHash<int, QByteArray> ret = QAbstractListModel::roleNames();
     ret.insert(DesktopFileNameRole, "desktopFileName");
+    ret.insert(DesktopActionsRole, "desktopActions");
     return ret;
 }
 
@@ -77,6 +81,20 @@ QVariant VirtualKeyboardsModel::data(const QModelIndex &index, int role) const
     if (!index.isValid() || index.parent().isValid() || index.row() > m_services.count()) {
         return {};
     }
+
+    auto asVariantMaps = [this](const QList<KServiceAction> &actions) -> QVariantList {
+        QVariantList result;
+        result.reserve(actions.size());
+
+        for (const KServiceAction &ksa : actions) {
+            result.emplace_back(QVariantMap{
+                {"name", ksa.name()},
+                {"text", ksa.text()},
+                {"icon", ksa.icon()},
+            });
+        }
+        return result;
+    };
 
     const KService::Ptr service = m_services[index.row()];
     switch (role) {
@@ -88,6 +106,8 @@ QVariant VirtualKeyboardsModel::data(const QModelIndex &index, int role) const
         return service ? service->comment() : i18n("Do not use any virtual keyboard");
     case DesktopFileNameRole:
         return service ? QStandardPaths::locate(QStandardPaths::ApplicationsLocation, service->desktopEntryName() + QLatin1StringView(".desktop")) : QString();
+    case DesktopActionsRole:
+        return service ? asVariantMaps(service->actions()) : QVariantList{};
     }
     return {};
 }
@@ -106,6 +126,27 @@ int VirtualKeyboardsModel::inputMethodIndex(const QString &desktopFile) const
         ++i;
     }
     return -1;
+}
+
+void VirtualKeyboardsModel::invokeDesktopAction(const QString &desktopFile, const QString &actionName)
+{
+    if (desktopFile.isEmpty() || actionName.isEmpty()) {
+        return;
+    }
+
+    for (const auto &service : m_services) {
+        if (service && desktopFile.endsWith(service->desktopEntryName() + QLatin1StringView(".desktop"))) {
+            const auto actions = service->actions();
+            for (const KServiceAction &action : actions) {
+                if (action.name() == actionName) {
+                    auto *configureJob = new KIO::ApplicationLauncherJob(action);
+                    configureJob->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoHandlingEnabled, nullptr));
+                    configureJob->start();
+                    return;
+                }
+            }
+        }
+    }
 }
 
 int VirtualKeyboardsModel::rowCount(const QModelIndex &parent) const

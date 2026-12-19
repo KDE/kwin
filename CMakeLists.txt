@@ -112,6 +112,7 @@ if(KWIN_BUILD_KCMS)
     find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS
         Declarative
         KCMUtils
+        KIO
         NewStuff
         Service
         XmlGui

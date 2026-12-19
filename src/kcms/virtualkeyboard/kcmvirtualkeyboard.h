@@ -24,6 +24,7 @@ class VirtualKeyboardsModel : public QAbstractListModel
 public:
     enum Roles {
         DesktopFileNameRole = Qt::UserRole + 1,
+        DesktopActionsRole,
     };
     Q_ENUM(Roles)
 
@@ -34,6 +35,7 @@ public:
     QHash<int, QByteArray> roleNames() const override;
 
     Q_SCRIPTABLE int inputMethodIndex(const QString &desktopFile) const;
+    Q_SCRIPTABLE void invokeDesktopAction(const QString &desktopFile, const QString &actionName);
 
 private:
     KService::List m_services;
