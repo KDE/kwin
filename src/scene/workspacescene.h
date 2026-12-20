@@ -38,8 +38,8 @@ public:
     Item *overlayItem() const;
     Item *cursorItem() const;
 
-    void attachRenderer(RenderDevice *device, ItemRenderer *renderer) override;
-    void detachRenderer(RenderDevice *device) override;
+    void clearRenderers() override;
+    void addRenderer(RenderDevice *device, ItemRenderer *renderer) override;
 
     /**
      * @returns a minimal list of items that will yield the correct visual

@@ -125,19 +125,21 @@ WorkspaceScene::~WorkspaceScene()
 {
 }
 
-void WorkspaceScene::attachRenderer(RenderDevice *device, ItemRenderer *renderer)
+void WorkspaceScene::clearRenderers()
+{
+    for (const auto &[device, renderer] : m_renderers) {
+        releaseResources(device, m_containerItem.get());
+        releaseResources(device, m_overlayItem.get());
+        releaseResources(device, m_cursorItem.get());
+    }
+
+    m_renderers.clear();
+}
+
+void WorkspaceScene::addRenderer(RenderDevice *device, ItemRenderer *renderer)
 {
     m_renderers[device] = renderer;
     renderer->setLayerDebugging(m_layerDebugging);
-}
-
-void WorkspaceScene::detachRenderer(RenderDevice *device)
-{
-    releaseResources(device, m_containerItem.get());
-    releaseResources(device, m_overlayItem.get());
-    releaseResources(device, m_cursorItem.get());
-
-    m_renderers.erase(device);
 }
 
 void WorkspaceScene::createDndIconItem()

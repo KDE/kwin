@@ -84,10 +84,7 @@ Compositor::Compositor(QObject *workspace)
     FTraceLogger::create();
 
     connect(GpuManager::self(), &GpuManager::renderDeviceAdded, this, &Compositor::reinitialize);
-    connect(GpuManager::self(), &GpuManager::renderDeviceRemoved, this, [this](RenderDevice *removed) {
-        reinitialize();
-        kwinApp()->scene()->detachRenderer(removed);
-    });
+    connect(GpuManager::self(), &GpuManager::renderDeviceRemoved, this, &Compositor::reinitialize);
 
     m_resetTimer->setSingleShot(true);
     m_resetTimer->setInterval(0);
@@ -319,7 +316,7 @@ void Compositor::start()
         if (!renderer) {
             continue;
         }
-        kwinApp()->scene()->attachRenderer(device.get(), renderer);
+        kwinApp()->scene()->addRenderer(device.get(), renderer);
         connect(device.get(), &RenderDevice::resetDetected, this, &Compositor::gpuResetDetected);
     }
 
@@ -358,9 +355,10 @@ void Compositor::stop()
         removeOutput(output);
     }
 
+    kwinApp()->scene()->clearRenderers();
+
     const auto &devices = GpuManager::self()->renderDevices();
     for (const auto &device : devices) {
-        kwinApp()->scene()->detachRenderer(device.get());
         disconnect(device.get(), &RenderDevice::resetDetected, this, &Compositor::gpuResetDetected);
     }
 

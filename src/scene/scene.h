@@ -260,8 +260,8 @@ public:
     ~Scene() override;
 
     ItemRenderer *renderer(RenderDevice *device) const;
-    virtual void attachRenderer(RenderDevice *device, ItemRenderer *renderer) = 0;
-    virtual void detachRenderer(RenderDevice *device) = 0;
+    virtual void clearRenderers() = 0;
+    virtual void addRenderer(RenderDevice *device, ItemRenderer *renderer) = 0;
 
     void addLogicalRepaint(const Region &logicalRegion);
     void addLogicalRepaint(RenderView *view, const Region &logicalRegion);
