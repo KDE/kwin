@@ -98,7 +98,7 @@ msgid ""
 "Least secure; all X11 apps will be able to see any text you type into any "
 "application"
 msgstr ""
-"Le moins sécurisé:; toutes les applications sous X11 seront en mesure de "
+"Le moins sécurisé : toutes les applications sous X11 seront en mesure de "
 "voir n'importe quel texte que vous saisissez dans n'importe quelle "
 "application"
 
