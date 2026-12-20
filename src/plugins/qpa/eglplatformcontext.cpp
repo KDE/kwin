@@ -222,3 +222,5 @@ void EGLPlatformContext::invalidateContext()
 
 } // namespace QPA
 } // namespace KWin
+
+#include "moc_eglplatformcontext.cpp"

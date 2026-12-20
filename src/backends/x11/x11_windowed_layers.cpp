@@ -147,3 +147,5 @@ void X11WindowedCursorLayer::releaseBuffers()
 }
 
 }
+
+#include "moc_x11_windowed_layers.cpp"

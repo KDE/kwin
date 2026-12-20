@@ -64,3 +64,5 @@ void CommitTimingSurfaceV1::wp_commit_timer_v1_set_timestamp(Resource *resource,
 }
 
 }
+
+#include "moc_commit_timing_v1.cpp"

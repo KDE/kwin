@@ -205,3 +205,5 @@ bool Clipboard::ownsMode(QClipboard::Mode mode) const
 }
 
 }
+
+#include "moc_clipboard.cpp"

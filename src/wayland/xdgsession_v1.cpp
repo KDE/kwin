@@ -496,3 +496,5 @@ void XdgSessionDataV1::rename(const QString &oldToplevelId, const QString &newTo
 }
 
 } // namespace KWin
+
+#include "moc_xdgsession_v1.cpp"

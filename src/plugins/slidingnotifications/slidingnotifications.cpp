@@ -597,3 +597,5 @@ void SlidingNotificationsEffect::onWindowFrameGeometryChanged(EffectWindow *wind
 }
 
 }
+
+#include "moc_slidingnotifications.cpp"

@@ -33,3 +33,5 @@ void XdgToplevelTagManagerV1::xdg_toplevel_tag_manager_v1_set_toplevel_descripti
 }
 
 }
+
+#include "moc_xdgtopleveltag_v1.cpp"

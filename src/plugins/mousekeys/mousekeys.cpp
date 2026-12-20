@@ -258,3 +258,5 @@ bool MouseKeysFilter::keyboardKey(KWin::KeyboardKeyEvent *event)
 
     return false;
 }
+
+#include "moc_mousekeys.cpp"

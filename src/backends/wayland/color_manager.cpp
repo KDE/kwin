@@ -333,3 +333,5 @@ const std::shared_ptr<ColorDescription> &ColorSurfaceFeedback::preferredColor() 
 
 }
 }
+
+#include "moc_color_manager.cpp"

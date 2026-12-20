@@ -254,3 +254,5 @@ void XXPipV1Window::doFinishInteractiveMoveResize()
 }
 
 } // namespace KWin
+
+#include "moc_xxpipv1window.cpp"

@@ -99,3 +99,5 @@ void XdgToplevel::onToplevelDecorationConfigure(void *data, zxdg_toplevel_decora
 }
 
 }
+
+#include "moc_xdg_toplevel.cpp"

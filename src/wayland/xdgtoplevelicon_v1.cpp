@@ -150,3 +150,5 @@ XdgToplevelIconManagerV1Interface::XdgToplevelIconManagerV1Interface(Display *di
 XdgToplevelIconManagerV1Interface::~XdgToplevelIconManagerV1Interface() = default;
 
 }
+
+#include "moc_xdgtoplevelicon_v1.cpp"

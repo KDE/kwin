@@ -132,3 +132,5 @@ void ExternalBrightnessDeviceV1::kde_external_brightness_device_v1_commit(Resour
 }
 
 }
+
+#include "moc_externalbrightness_v1.cpp"

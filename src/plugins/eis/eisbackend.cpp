@@ -218,3 +218,5 @@ eis_device *EisBackend::createText(eis_seat *seat)
 }
 
 }
+
+#include "moc_eisbackend.cpp"

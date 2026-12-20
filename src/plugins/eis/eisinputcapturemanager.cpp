@@ -231,3 +231,5 @@ EisInputCapture *EisInputCaptureManager::activeCapture()
 }
 
 }
+
+#include "moc_eisinputcapturemanager.cpp"

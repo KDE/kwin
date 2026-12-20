@@ -280,3 +280,5 @@ void SecurityContext::onCloseFdActivated()
 } // namespace KWin
 
 #include "moc_display.cpp"
+
+#include "moc_display_p.cpp"

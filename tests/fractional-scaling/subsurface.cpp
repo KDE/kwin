@@ -31,3 +31,5 @@ void SubSurface::setPosition(const QPoint &position)
 }
 
 }
+
+#include "moc_subsurface.cpp"

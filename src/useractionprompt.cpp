@@ -126,3 +126,5 @@ void UserActionPrompt::onProcessFinished(int exitCode, QProcess::ExitStatus stat
 }
 
 } // namespace KWin
+
+#include "moc_useractionprompt.cpp"

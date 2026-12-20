@@ -57,3 +57,5 @@ QDataStream &operator>>(QDataStream &stream, KWin::RectF &rect)
     rect.setCoords(left, top, right, bottom);
     return stream;
 }
+
+#include "moc_rect.cpp"

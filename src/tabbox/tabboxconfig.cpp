@@ -211,3 +211,5 @@ void TabBoxConfig::setLayoutName(const QString &name)
 
 } // namespace TabBox
 } // namespace KWin
+
+#include "moc_tabboxconfig.cpp"

@@ -200,3 +200,5 @@ void CursorShapeDeviceV1Interface::wp_cursor_shape_device_v1_set_shape(Resource 
 }
 
 } // namespace KWin
+
+#include "moc_cursorshape_v1.cpp"

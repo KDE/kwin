@@ -58,3 +58,5 @@ QImage *Buffer::image()
 }
 
 }
+
+#include "moc_buffer.cpp"

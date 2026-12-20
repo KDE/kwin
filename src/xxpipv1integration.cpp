@@ -41,3 +41,5 @@ void XXPipV1Integration::createPipV1Window(XXPipV1Interface *pip)
 }
 
 } // namespace KWin
+
+#include "moc_xxpipv1integration.cpp"

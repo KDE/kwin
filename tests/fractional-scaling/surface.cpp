@@ -130,3 +130,5 @@ void Surface::onFractionalScaleV2ScaleFactor(void *data, xx_fractional_scale_v2 
 }
 
 }
+
+#include "moc_surface.cpp"

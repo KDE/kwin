@@ -140,3 +140,5 @@ XdgToplevelInterface *XdgDialogV1Interface::toplevel() const
 }
 
 }
+
+#include "moc_xdgdialog_v1.cpp"

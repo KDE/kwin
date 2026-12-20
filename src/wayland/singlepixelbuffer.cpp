@@ -116,3 +116,5 @@ SinglePixelClientBuffer *SinglePixelClientBuffer::get(wl_resource *resource)
 }
 
 }
+
+#include "moc_singlepixelbuffer.cpp"

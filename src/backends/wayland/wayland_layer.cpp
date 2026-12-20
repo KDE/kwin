@@ -293,3 +293,5 @@ void WaylandCursorLayer::releaseBuffers()
 
 }
 }
+
+#include "moc_wayland_layer.cpp"

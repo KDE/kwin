@@ -49,3 +49,5 @@ FixesInterface::~FixesInterface()
 }
 
 } // namespace KWin
+
+#include "moc_fixes.cpp"

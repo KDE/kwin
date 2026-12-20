@@ -15,3 +15,5 @@ RootItem::RootItem(Scene *scene)
 }
 
 } // namespace KWin
+
+#include "moc_rootitem.cpp"

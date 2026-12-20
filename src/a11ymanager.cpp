@@ -247,3 +247,5 @@ const QDBusArgument &operator<<(QDBusArgument &arg, const A11yManager::KeyStroke
 }
 
 }
+
+#include "moc_a11ymanager.cpp"

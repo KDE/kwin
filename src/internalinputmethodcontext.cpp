@@ -212,3 +212,5 @@ int InternalInputMethodContext::indexFromWayland(const QString &text, int length
 }
 
 } // namespace
+
+#include "moc_internalinputmethodcontext.cpp"

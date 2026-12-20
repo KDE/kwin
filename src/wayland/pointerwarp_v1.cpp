@@ -33,3 +33,5 @@ void PointerWarpV1::wp_pointer_warp_v1_warp_pointer(Resource *resource, ::wl_res
 }
 
 }
+
+#include "moc_pointerwarp_v1.cpp"

@@ -145,3 +145,5 @@ void SecurityContextV1Interface::wp_security_context_v1_destroy_resource(Resourc
 }
 
 }
+
+#include "moc_securitycontext_v1.cpp"

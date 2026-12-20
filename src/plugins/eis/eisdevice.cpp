@@ -162,3 +162,5 @@ void EisDevice::sendKeySym(xkb_keysym_t keySym, KeyboardKeyState keyState)
 }
 
 }
+
+#include "moc_eisdevice.cpp"

@@ -101,3 +101,5 @@ void PresentationTimeFeedback::presented(OutputFrame *frame, std::chrono::nanose
 }
 
 }
+
+#include "moc_presentationtime.cpp"

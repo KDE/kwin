@@ -601,3 +601,5 @@ bool RenderDevice::isCompatibleAsImage(GraphicsBuffer *buffer) const
 }
 
 }
+
+#include "moc_renderdevice.cpp"

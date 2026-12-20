@@ -60,3 +60,5 @@ void XdgSystemBellV1Interface::remove()
 }
 
 }
+
+#include "moc_xdgsystembell_v1.cpp"

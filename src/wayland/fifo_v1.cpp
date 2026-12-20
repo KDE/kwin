@@ -67,3 +67,5 @@ void FifoV1Surface::wp_fifo_v1_wait_barrier(Resource *resource)
 }
 
 }
+
+#include "moc_fifo_v1.cpp"

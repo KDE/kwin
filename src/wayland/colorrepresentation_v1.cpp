@@ -137,3 +137,5 @@ bool ColorRepresentationSurfaceV1::maybeEmitProtocolErrors()
 }
 
 }
+
+#include "moc_colorrepresentation_v1.cpp"

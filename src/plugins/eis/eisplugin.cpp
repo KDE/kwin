@@ -21,3 +21,5 @@ EisPlugin::EisPlugin()
 EisPlugin::~EisPlugin()
 {
 }
+
+#include "moc_eisplugin.cpp"

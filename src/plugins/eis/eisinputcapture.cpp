@@ -327,3 +327,5 @@ void EisInputCapture::handleEvents()
 }
 
 }
+
+#include "moc_eisinputcapture.cpp"

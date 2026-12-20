@@ -107,3 +107,5 @@ void ExtBackgroundEffectSurfaceV1::ext_background_effect_surface_v1_set_blur_reg
 }
 
 }
+
+#include "moc_backgroundeffect_v1.cpp"

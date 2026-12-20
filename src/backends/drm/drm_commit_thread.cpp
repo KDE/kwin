@@ -418,3 +418,5 @@ void DrmCommitThread::handlePing()
 }
 
 }
+
+#include "moc_drm_commit_thread.cpp"
