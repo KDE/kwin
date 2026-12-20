@@ -602,6 +602,18 @@ void TilesTest::shortcuts()
     auto topCenterTile = centerTile->childTiles()[0];
     auto bottomCenterTile = centerTile->childTiles()[1];
 
+    auto rightDisplay = workspace()->outputs()[1];
+    auto rightDisplayRootTile = workspace()->rootTile(rightDisplay); // has a Simple layout, created in TilesTest::createSimpleLayout()
+    QVERIFY(rightDisplay);
+    QVERIFY(rightDisplayRootTile);
+    QCOMPARE(rightDisplayRootTile->childCount(), 2);
+    // Second display's tile layout
+    // | | |
+    // | | |
+    // | | |
+    auto rightDisplayLeftTile = rightDisplayRootTile->childTiles()[0];
+    auto rightDisplayRightTile = rightDisplayRootTile->childTiles()[1];
+
     // Create a window, don't tile yet
     std::unique_ptr<KWayland::Client::Surface> rootSurface(Test::createSurface());
     std::unique_ptr<Test::XdgToplevel> root(Test::createXdgToplevelSurface(rootSurface.get()));
@@ -634,13 +646,37 @@ void TilesTest::shortcuts()
     QVERIFY(!topCenterTile->windows().contains(window));
     QVERIFY(rightTile->windows().contains(window));
 
-    // Right doesn't do anything now
-    // | | |w|
-    // | |-|w|
-    // | | |w|
+    // Moves to second display
+    // | | | |      |w| |
+    // | |-| |      |w| |
+    // | | | |      |w| |
     window->handleCustomQuickTileShortcut(QuickTileFlag::Right);
+    QCOMPARE(window->requestedTile(), rightDisplayLeftTile);
+    QVERIFY(!rightTile->windows().contains(window));
+    QVERIFY(rightDisplayLeftTile->windows().contains(window));
+
+    // | | | |      | |w|
+    // | |-| |      | |w|
+    // | | | |      | |w|
+    window->handleCustomQuickTileShortcut(QuickTileFlag::Right);
+    QCOMPARE(window->requestedTile(), rightDisplayRightTile);
+    QVERIFY(!rightDisplayLeftTile->windows().contains(window));
+    QVERIFY(rightDisplayRightTile->windows().contains(window));
+
+    // | | | |      |w| |
+    // | |-| |      |w| |
+    // | | | |      |w| |
+    window->handleCustomQuickTileShortcut(QuickTileFlag::Left);
+    QCOMPARE(window->requestedTile(), rightDisplayLeftTile);
+    QVERIFY(!rightDisplayRightTile->windows().contains(window));
+    QVERIFY(rightDisplayLeftTile->windows().contains(window));
+
+    // | | |w|      | | |
+    // | |-|w|      | | |
+    // | | |w|      | | |
+    window->handleCustomQuickTileShortcut(QuickTileFlag::Left);
     QCOMPARE(window->requestedTile(), rightTile);
-    QVERIFY(!topCenterTile->windows().contains(window));
+    QVERIFY(!rightDisplayLeftTile->windows().contains(window));
     QVERIFY(rightTile->windows().contains(window));
 
     // | |w| |

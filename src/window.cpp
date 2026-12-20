@@ -3731,8 +3731,10 @@ void Window::handleCustomQuickTileShortcut(QuickTileMode mode)
     if (mode == QuickTileFlag::None) {
         return;
     }
+    auto windowCenter = moveResizeGeometry().center();
+    LogicalOutput *currentOutput = workspace()->outputAt(windowCenter);
     // if window is not tiled already, set it to nearest one
-    Tile *tileAtPoint = workspace()->rootTile(workspace()->outputAt(moveResizeGeometry().center()))->pick(moveResizeGeometry().center());
+    Tile *tileAtPoint = workspace()->rootTile(currentOutput)->pick(windowCenter);
     if (!tileAtPoint) {
         return;
     }
@@ -3742,21 +3744,38 @@ void Window::handleCustomQuickTileShortcut(QuickTileMode mode)
     }
     // Get the next tile that is not a layout tile from the edge
     Qt::Edge edge;
+    // tileDirection will be needed if window needs to cross displays
+    Workspace::Direction tileDirection;
     if (mode & QuickTileFlag::Left) {
         edge = Qt::LeftEdge;
+        tileDirection = Workspace::DirectionWest;
     }
     if (mode & QuickTileFlag::Right) {
         edge = Qt::RightEdge;
+        tileDirection = Workspace::DirectionEast;
     }
     if (mode & QuickTileFlag::Top) {
         edge = Qt::TopEdge;
+        tileDirection = Workspace::DirectionNorth;
     }
     if (mode & QuickTileFlag::Bottom) {
         edge = Qt::BottomEdge;
+        tileDirection = Workspace::DirectionSouth;
     }
     Tile *next = tileAtPoint->nextNonLayoutTileAt(edge);
-    if (next) {
+    if (next && next != tileAtPoint) {
         next->manage(this);
+        return;
+    }
+    // If the code got here, it's either at the edge, or there IS no tile
+    LogicalOutput *nextOutput = workspace()->findOutput(currentOutput, tileDirection);
+    if (!nextOutput || nextOutput == currentOutput) {
+        return;
+    }
+    auto nextTileManager = workspace()->tileManager(nextOutput);
+    auto nextTile = nextTileManager->bestTileForPosition(windowCenter.x(), windowCenter.y());
+    if (nextTile) {
+        nextTile->manage(this);
     }
 }
 
