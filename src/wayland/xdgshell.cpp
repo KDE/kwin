@@ -411,6 +411,16 @@ void XdgToplevelInterfacePrivate::xdg_toplevel_set_parent(Resource *resource, ::
     if (parentXdgToplevel == parent) {
         return;
     }
+
+    XdgToplevelInterface *head = parent;
+    while (head) {
+        if (head == q) {
+            wl_resource_post_error(resource->handle, error_invalid_parent, "toplevel cycle detected");
+            return;
+        }
+        head = parent->parentXdgToplevel();
+    }
+
     parentXdgToplevel = parent;
     Q_EMIT q->parentXdgToplevelChanged();
 }
