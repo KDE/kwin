@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-15 09:49+0000\n"
-"PO-Revision-Date: 2026-12-03 21:02+0300\n"
+"PO-Revision-Date: 2026-12-18 17:24+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -1670,7 +1670,7 @@ msgstr "xauthority dosyasının adı "
 #, kde-format
 msgid "Exits this instance so it can be restarted by kwin_wayland_wrapper."
 msgstr ""
-"Bu örnekten çıkar; böylece kwin_wayland_wrapper tarafından yeniden "
+"Bu örnekten çıkış yapar; böylece kwin_wayland_wrapper tarafından yeniden "
 "başlatılabilir."
 
 #: main_wayland.cpp:413
