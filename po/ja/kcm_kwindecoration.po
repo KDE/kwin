@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcmkwindecoration\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-06 19:34+0000\n"
+"POT-Creation-Date: 2026-12-20 14:58+0000\n"
 "PO-Revision-Date: 2026-10-17 20:53+0900\n"
 "Last-Translator: Mint <5602mint@gmail.com>\n"
 "Language-Team: Japanese <kde-jp@kde.org>\n"
@@ -125,7 +125,7 @@ msgstr ""
 "%1 を KWin Aurorae テーマ \"%2\" に解決し、それを現在のテーマ として設定しま"
 "す。"
 
-#: kwin-applywindowdecoration.cpp:73
+#: kwin-applywindowdecoration.cpp:72
 #, kde-format
 msgid ""
 "You attempted to pass a file path, but this could not be resolved to a "
@@ -134,13 +134,13 @@ msgstr ""
 "ファイルパスが指定されましたが、解決できませんでした。設定するテーマがないた"
 "め、中止します"
 
-#: kwin-applywindowdecoration.cpp:79
+#: kwin-applywindowdecoration.cpp:78
 #, kde-format
 msgid ""
 "The requested theme \"%1\" is already set as the window decoration theme."
 msgstr "指定されたテーマ \"%1\" は既にウィンドウ装飾テーマに設定されています。"
 
-#: kwin-applywindowdecoration.cpp:101
+#: kwin-applywindowdecoration.cpp:100
 #, fuzzy, kde-format
 #| msgid ""
 #| "Successfully applied the cursor theme %1 to your current Plasma session"
@@ -148,7 +148,7 @@ msgid ""
 "Successfully applied the pointer theme %1 to your current Plasma session"
 msgstr "現在の Plasma セッションにカーソルテーマ %1 を適用しました。"
 
-#: kwin-applywindowdecoration.cpp:105
+#: kwin-applywindowdecoration.cpp:104
 #, kde-format
 msgid ""
 "Failed to save your theme settings - the reason is unknown, but this is an "
@@ -157,7 +157,7 @@ msgstr ""
 "テーマの設定を保存できませんでした - 理由は不明で、回復できないエラーです。も"
 "う一度試すとうまくいくかもしれません。"
 
-#: kwin-applywindowdecoration.cpp:109
+#: kwin-applywindowdecoration.cpp:108
 #, kde-format
 msgid ""
 "Could not find theme \"%1\". The theme should be one of the following "
@@ -166,7 +166,7 @@ msgstr ""
 "テーマ \"%1\" が見つかりませんでした。このテーマは 次のいずれかのオプションで"
 "ある必要があります: %2"
 
-#: kwin-applywindowdecoration.cpp:114
+#: kwin-applywindowdecoration.cpp:113
 #, kde-format
 msgid "You have the following KWin window decoration themes on your system:"
 msgstr "システムには、これらの KWin ウィンドウ装飾テーマがあります:"

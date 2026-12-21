@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fc57ad16a28d02dea100ceb1c60de14e\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-06 19:34+0000\n"
+"POT-Creation-Date: 2026-12-20 14:58+0000\n"
 "PO-Revision-Date: 2024-02-27 07:45\n"
 "Last-Translator: Darafei Praliaskouski <komzpa@gmail.com>\n"
 "Language-Team: Belarusian\n"
@@ -124,7 +124,7 @@ msgstr ""
 "Праграма разабрала %1 як тэму KWin Aurorae \"%2\" і паспрабуе зрабіць яе "
 "бягучай."
 
-#: kwin-applywindowdecoration.cpp:73
+#: kwin-applywindowdecoration.cpp:72
 #, kde-format
 msgid ""
 "You attempted to pass a file path, but this could not be resolved to a "
@@ -133,13 +133,13 @@ msgstr ""
 "Вы пазначылі шлях да файла, але праграма не змагла знайсці па ім тэму, таму "
 "вымушаная перарваць дзеянне"
 
-#: kwin-applywindowdecoration.cpp:79
+#: kwin-applywindowdecoration.cpp:78
 #, kde-format
 msgid ""
 "The requested theme \"%1\" is already set as the window decoration theme."
 msgstr "Запытаная тэма \"%1\" ужо выкарыстоўваецца."
 
-#: kwin-applywindowdecoration.cpp:101
+#: kwin-applywindowdecoration.cpp:100
 #, fuzzy, kde-format
 #| msgid ""
 #| "Successfully applied the cursor theme %1 to your current Plasma session"
@@ -148,7 +148,7 @@ msgid ""
 msgstr ""
 "Тэма \"%1\" паспяхова зробленая тэмай курсора вашага бягучага сеанса Plasma"
 
-#: kwin-applywindowdecoration.cpp:105
+#: kwin-applywindowdecoration.cpp:104
 #, kde-format
 msgid ""
 "Failed to save your theme settings - the reason is unknown, but this is an "
@@ -157,7 +157,7 @@ msgstr ""
 "Не ўдалося захаваць налады тэмы. Прычына невядомая, але гэта непапраўная "
 "памылка. Вы можаце паспрабаваць паўтарыць спробу."
 
-#: kwin-applywindowdecoration.cpp:109
+#: kwin-applywindowdecoration.cpp:108
 #, kde-format
 msgid ""
 "Could not find theme \"%1\". The theme should be one of the following "
@@ -166,7 +166,7 @@ msgstr ""
 "Не ўдалося знайсці тэму \"%1\". Тэма мусіць адпавядаць аднаму з наступных "
 "параметраў: %2"
 
-#: kwin-applywindowdecoration.cpp:114
+#: kwin-applywindowdecoration.cpp:113
 #, kde-format
 msgid "You have the following KWin window decoration themes on your system:"
 msgstr "У вашай сістэме ёсць наступныя тэмы аздаблення акон для KWin:"

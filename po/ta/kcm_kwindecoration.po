@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcmkwindecoration\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-06 19:34+0000\n"
+"POT-Creation-Date: 2026-12-20 14:58+0000\n"
 "PO-Revision-Date: 2026-05-10 17:26+0530\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-l10n-ta@kde.org>\n"
@@ -108,7 +108,7 @@ msgid ""
 "as your current theme."
 msgstr ""
 
-#: kwin-applywindowdecoration.cpp:73
+#: kwin-applywindowdecoration.cpp:72
 #, kde-format
 msgid ""
 "You attempted to pass a file path, but this could not be resolved to a "
@@ -117,20 +117,20 @@ msgstr ""
 "கோப்புப்பாதையைக் கொடுத்தீர், ஆனால் அது ஓர் தோற்றத்திட்டம் போல் தெரியவில்லை. இதனால் இந்நிரல் "
 "வெளியேறும்."
 
-#: kwin-applywindowdecoration.cpp:79
+#: kwin-applywindowdecoration.cpp:78
 #, kde-format
 msgid ""
 "The requested theme \"%1\" is already set as the window decoration theme."
 msgstr "கோரப்பட்ட \"%1\" ஏற்கனவே விளிம்புத்திட்டமாக அமைக்கப்பட்டுள்ளது."
 
-#: kwin-applywindowdecoration.cpp:101
+#: kwin-applywindowdecoration.cpp:100
 #, kde-format
 msgid ""
 "Successfully applied the pointer theme %1 to your current Plasma session"
 msgstr ""
 "தற்போதைய பிளாஸ்மா அமர்வுக்கு %1 சுட்டிக்குறித்திட்டம் வெற்றிகரமாக செயல்படுத்தப்பட்டுள்ளது"
 
-#: kwin-applywindowdecoration.cpp:105
+#: kwin-applywindowdecoration.cpp:104
 #, kde-format
 msgid ""
 "Failed to save your theme settings - the reason is unknown, but this is an "
@@ -139,7 +139,7 @@ msgstr ""
 "தெரியாத காரணத்தால் தோற்றத்திட்ட அமைப்புகளை சேமிக்க முடியவில்லை. மறுபடியும் முயற்சித்தால் "
 "இச்சிக்கல் சரியாகலாம்."
 
-#: kwin-applywindowdecoration.cpp:109
+#: kwin-applywindowdecoration.cpp:108
 #, kde-format
 msgid ""
 "Could not find theme \"%1\". The theme should be one of the following "
@@ -148,7 +148,7 @@ msgstr ""
 "\"%1\" என்ற தோற்றத்திட்டத்தை கண்டுபிடிக்க முடியவில்லை. தோற்றத்திட்டம் பின்வருபவற்றில் ஒன்றாக "
 "இருக்க வேண்டும்: %2"
 
-#: kwin-applywindowdecoration.cpp:114
+#: kwin-applywindowdecoration.cpp:113
 #, kde-format
 msgid "You have the following KWin window decoration themes on your system:"
 msgstr "உங்கள் கணினியில் கீழ்காணும் விளிம்புத்திட்டங்கள் உள்ளன:"

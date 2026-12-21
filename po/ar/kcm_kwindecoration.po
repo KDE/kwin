@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcmkwindecoration\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-06 19:34+0000\n"
+"POT-Creation-Date: 2026-12-20 14:58+0000\n"
 "PO-Revision-Date: 2026-05-21 11:39+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -120,7 +120,7 @@ msgid ""
 "as your current theme."
 msgstr "حل %1 إلى سمة أرورا لكوين \"%2\"، وسنحاول تعينه كسمتك الحالية."
 
-#: kwin-applywindowdecoration.cpp:73
+#: kwin-applywindowdecoration.cpp:72
 #, kde-format
 msgid ""
 "You attempted to pass a file path, but this could not be resolved to a "
@@ -129,19 +129,19 @@ msgstr ""
 "لقد حاولت تمرير مسار ملف، ولكن لا يمكن حل هذا إلى سمة، وسيتعين علينا إحباط "
 "ذلك، نظرًا لعدم وجود سمة لتعيينها"
 
-#: kwin-applywindowdecoration.cpp:79
+#: kwin-applywindowdecoration.cpp:78
 #, kde-format
 msgid ""
 "The requested theme \"%1\" is already set as the window decoration theme."
 msgstr "عينت السمة المطلوبة \"%1\" فعلًا كسمة لجلسة البلازما الحالية."
 
-#: kwin-applywindowdecoration.cpp:101
+#: kwin-applywindowdecoration.cpp:100
 #, kde-format
 msgid ""
 "Successfully applied the pointer theme %1 to your current Plasma session"
 msgstr "طُبقت سمة المؤشر %1 بنجاح لجلسة بلازما الحالية"
 
-#: kwin-applywindowdecoration.cpp:105
+#: kwin-applywindowdecoration.cpp:104
 #, kde-format
 msgid ""
 "Failed to save your theme settings - the reason is unknown, but this is an "
@@ -150,7 +150,7 @@ msgstr ""
 "فشل في حفظ إعدادات السمة - السبب غير معروف، لكن هذا خطأ لا يمكن إصلاحه. قد "
 "تجد أن مجرد المحاولة مرة أخرى ستنجح."
 
-#: kwin-applywindowdecoration.cpp:109
+#: kwin-applywindowdecoration.cpp:108
 #, kde-format
 msgid ""
 "Could not find theme \"%1\". The theme should be one of the following "
@@ -159,7 +159,7 @@ msgstr ""
 "لم يعثر على السمة المطلوبة \"%1\". السمة يجب أن تكون واحدة من الخيارات "
 "التالية: %2"
 
-#: kwin-applywindowdecoration.cpp:114
+#: kwin-applywindowdecoration.cpp:113
 #, kde-format
 msgid "You have the following KWin window decoration themes on your system:"
 msgstr "لديك سمات زخرفة النوافذ لكوين التالية على نظامك:"

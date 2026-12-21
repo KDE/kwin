@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcmkwindecoration\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-06 19:34+0000\n"
+"POT-Creation-Date: 2026-12-20 14:58+0000\n"
 "PO-Revision-Date: 2024-09-18 19:03+0200\n"
 "Last-Translator: Oliver Kellogg <olivermkellogg@gmail.com>\n"
 "Language-Team: Esperanto <kde-i18n-eo@kde.org>\n"
@@ -121,7 +121,7 @@ msgstr ""
 "Solvita %1 al la KWin Aurorae-etoso \"%2\", kaj provos agordi tion kiel via "
 "nuna etoso."
 
-#: kwin-applywindowdecoration.cpp:73
+#: kwin-applywindowdecoration.cpp:72
 #, kde-format
 msgid ""
 "You attempted to pass a file path, but this could not be resolved to a "
@@ -130,14 +130,14 @@ msgstr ""
 "Vi provis pasigi dosiervojon, sed ĉi tio ne povis esti solvita al etoso, kaj "
 "ni devos ĉesigi, ĉar ne havas etoso por agordi."
 
-#: kwin-applywindowdecoration.cpp:79
+#: kwin-applywindowdecoration.cpp:78
 #, kde-format
 msgid ""
 "The requested theme \"%1\" is already set as the window decoration theme."
 msgstr ""
 "La petita etoso \"%1\" jam estas agordita kiel la fenestro-ornama etoso."
 
-#: kwin-applywindowdecoration.cpp:101
+#: kwin-applywindowdecoration.cpp:100
 #, fuzzy, kde-format
 #| msgid ""
 #| "Successfully applied the cursor theme %1 to your current Plasma session"
@@ -145,7 +145,7 @@ msgid ""
 "Successfully applied the pointer theme %1 to your current Plasma session"
 msgstr "Sukcese aplikis la kursoran etoso %1 al via nuna Plasma seanco"
 
-#: kwin-applywindowdecoration.cpp:105
+#: kwin-applywindowdecoration.cpp:104
 #, kde-format
 msgid ""
 "Failed to save your theme settings - the reason is unknown, but this is an "
@@ -155,7 +155,7 @@ msgstr ""
 "ĉi tio estas nereakirebla eraro. Vi eble trovos, ke simple provi denove "
 "funkcios."
 
-#: kwin-applywindowdecoration.cpp:109
+#: kwin-applywindowdecoration.cpp:108
 #, kde-format
 msgid ""
 "Could not find theme \"%1\". The theme should be one of the following "
@@ -163,7 +163,7 @@ msgid ""
 msgstr ""
 "Ne eblis trovi etoson \"%1\". La etoso devus esti unu el la sekvaj opcioj: %2"
 
-#: kwin-applywindowdecoration.cpp:114
+#: kwin-applywindowdecoration.cpp:113
 #, kde-format
 msgid "You have the following KWin window decoration themes on your system:"
 msgstr "Vi havas la jenajn KWin-fenestrajn ornam-etosojn en via sistemo:"

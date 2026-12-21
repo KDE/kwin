@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcmkwindecoration\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-06 19:34+0000\n"
+"POT-Creation-Date: 2026-12-20 14:58+0000\n"
 "PO-Revision-Date: 2026-03-31 13:50+0100\n"
 "Last-Translator: Sergiu Bivol <sergiu@cip.md>\n"
 "Language-Team: Romanian <kde-i18n-ro@kde.org>\n"
@@ -119,7 +119,7 @@ msgstr ""
 "%1 a fost rezolvat la tematica Aurorae KWin „%2” și se va încerca stabilirea "
 "acesteia ca tematică actuală."
 
-#: kwin-applywindowdecoration.cpp:73
+#: kwin-applywindowdecoration.cpp:72
 #, kde-format
 msgid ""
 "You attempted to pass a file path, but this could not be resolved to a "
@@ -129,7 +129,7 @@ msgstr ""
 "rezolvată la o tematică și operațiunea trebuie abandonată din cauză că nu "
 "este nicio tematică de stabilit"
 
-#: kwin-applywindowdecoration.cpp:79
+#: kwin-applywindowdecoration.cpp:78
 #, kde-format
 msgid ""
 "The requested theme \"%1\" is already set as the window decoration theme."
@@ -137,7 +137,7 @@ msgstr ""
 "Tematica cerută „%1” e stabilită deja ca tematică pentru decorațiunile "
 "ferestrelor."
 
-#: kwin-applywindowdecoration.cpp:101
+#: kwin-applywindowdecoration.cpp:100
 #, kde-format
 msgid ""
 "Successfully applied the pointer theme %1 to your current Plasma session"
@@ -145,7 +145,7 @@ msgstr ""
 "Tematica pentru indicator %1 a fost aplicată cu succes la sesiunea Plasma "
 "actuală"
 
-#: kwin-applywindowdecoration.cpp:105
+#: kwin-applywindowdecoration.cpp:104
 #, kde-format
 msgid ""
 "Failed to save your theme settings - the reason is unknown, but this is an "
@@ -154,7 +154,7 @@ msgstr ""
 "Salvarea configurărilor de tematică a eșuat – motivul e necunoscut, dar "
 "această eroare e fatală. Încercați iar, s-ar putea să funcționeze."
 
-#: kwin-applywindowdecoration.cpp:109
+#: kwin-applywindowdecoration.cpp:108
 #, kde-format
 msgid ""
 "Could not find theme \"%1\". The theme should be one of the following "
@@ -163,7 +163,7 @@ msgstr ""
 "Tematica „%1” nu a putut fi găsită. Tematica trebuie să fie una dintre "
 "următoarele opțiuni: %2"
 
-#: kwin-applywindowdecoration.cpp:114
+#: kwin-applywindowdecoration.cpp:113
 #, kde-format
 msgid "You have the following KWin window decoration themes on your system:"
 msgstr ""

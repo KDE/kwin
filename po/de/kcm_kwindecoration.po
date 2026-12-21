@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcm_kwindecoration\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-06 19:34+0000\n"
+"POT-Creation-Date: 2026-12-20 14:58+0000\n"
 "PO-Revision-Date: 2026-09-21 19:30+0200\n"
 "Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -123,7 +123,7 @@ msgstr ""
 "%1 wurde als KWin-Aurorae-Design „%2“ erkannt. Es wird versucht, dieses als "
 "das aktuelle Design einzurichten."
 
-#: kwin-applywindowdecoration.cpp:73
+#: kwin-applywindowdecoration.cpp:72
 #, kde-format
 msgid ""
 "You attempted to pass a file path, but this could not be resolved to a "
@@ -132,7 +132,7 @@ msgstr ""
 "Im angegebenen Dateipfad kann kein Design gefunden werden, daher wird der "
 "Vorgang abgebrochen."
 
-#: kwin-applywindowdecoration.cpp:79
+#: kwin-applywindowdecoration.cpp:78
 #, kde-format
 msgid ""
 "The requested theme \"%1\" is already set as the window decoration theme."
@@ -140,7 +140,7 @@ msgstr ""
 "Das angeforderte Design „%1“ ist bereits als Design für Fensterdekoration "
 "eingerichtet."
 
-#: kwin-applywindowdecoration.cpp:101
+#: kwin-applywindowdecoration.cpp:100
 #, kde-format
 msgid ""
 "Successfully applied the pointer theme %1 to your current Plasma session"
@@ -148,7 +148,7 @@ msgstr ""
 "Das Mauszeiger-Design „%1“ wurde erfolgreich für die aktuelle Plasma-Sitzung "
 "übernommen"
 
-#: kwin-applywindowdecoration.cpp:105
+#: kwin-applywindowdecoration.cpp:104
 #, kde-format
 msgid ""
 "Failed to save your theme settings - the reason is unknown, but this is an "
@@ -158,7 +158,7 @@ msgstr ""
 "unbekannt, aber es handelt sich um einen nicht behebbaren Fehler. Womöglich "
 "kann ein weiterer Versuch Abhilfe schaffen."
 
-#: kwin-applywindowdecoration.cpp:109
+#: kwin-applywindowdecoration.cpp:108
 #, kde-format
 msgid ""
 "Could not find theme \"%1\". The theme should be one of the following "
@@ -167,7 +167,7 @@ msgstr ""
 "Das Design „%1“ wurde nicht gefunden. Es sollte eines der folgenden Designs "
 "gewählt werden: %2"
 
-#: kwin-applywindowdecoration.cpp:114
+#: kwin-applywindowdecoration.cpp:113
 #, kde-format
 msgid "You have the following KWin window decoration themes on your system:"
 msgstr ""

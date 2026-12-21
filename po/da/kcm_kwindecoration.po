@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcmkwindecoration\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-06 19:34+0000\n"
+"POT-Creation-Date: 2026-12-20 14:58+0000\n"
 "PO-Revision-Date: 2024-10-21 13:13+0200\n"
 "Last-Translator: rasmus rosendahl-kaa <rasmus@rosendahl-kaa.name>\n"
 "Language-Team: Danish <kde-i18n-doc@kde.org>\n"
@@ -123,7 +123,7 @@ msgstr ""
 "Løste %1 til KWin Aurorae tema, \"%2\", og vil prøve at sætte den som dit "
 "nuværende tema."
 
-#: kwin-applywindowdecoration.cpp:73
+#: kwin-applywindowdecoration.cpp:72
 #, kde-format
 msgid ""
 "You attempted to pass a file path, but this could not be resolved to a "
@@ -132,14 +132,14 @@ msgstr ""
 "Du prøvede at indsætte en filsti, men det kunne ikke blive løst til et tema, "
 "og vi bliver nødt til at afbryde, grundet ingen tema kan anvendes."
 
-#: kwin-applywindowdecoration.cpp:79
+#: kwin-applywindowdecoration.cpp:78
 #, kde-format
 msgid ""
 "The requested theme \"%1\" is already set as the window decoration theme."
 msgstr ""
 "Det anmodede tema, \"%1\", er allerede sat som vinduedekorationstemaet."
 
-#: kwin-applywindowdecoration.cpp:101
+#: kwin-applywindowdecoration.cpp:100
 #, fuzzy, kde-format
 #| msgid ""
 #| "Successfully applied the cursor theme %1 to your current Plasma session"
@@ -147,7 +147,7 @@ msgid ""
 "Successfully applied the pointer theme %1 to your current Plasma session"
 msgstr "Anvendte markørtemaet, %1, til din nuværende Plasma-session"
 
-#: kwin-applywindowdecoration.cpp:105
+#: kwin-applywindowdecoration.cpp:104
 #, kde-format
 msgid ""
 "Failed to save your theme settings - the reason is unknown, but this is an "
@@ -156,7 +156,7 @@ msgstr ""
 "Kunne ikke gemme dine temaindstillinger - grunden er ukendt, men dette er "
 "ikke en genanvendelig fejl. Det kan være, at det virker, hvis du prøver igen."
 
-#: kwin-applywindowdecoration.cpp:109
+#: kwin-applywindowdecoration.cpp:108
 #, kde-format
 msgid ""
 "Could not find theme \"%1\". The theme should be one of the following "
@@ -164,7 +164,7 @@ msgid ""
 msgstr ""
 "Kunne ikke finde tema \"%1\". Temaet burde være en af følgende muligheder: %2"
 
-#: kwin-applywindowdecoration.cpp:114
+#: kwin-applywindowdecoration.cpp:113
 #, kde-format
 msgid "You have the following KWin window decoration themes on your system:"
 msgstr "Du har følgende KWin vinduedekorationstemaer på dit system:"

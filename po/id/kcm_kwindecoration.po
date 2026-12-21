@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcmkwindecoration\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-06 19:34+0000\n"
+"POT-Creation-Date: 2026-12-20 14:58+0000\n"
 "PO-Revision-Date: 2022-09-27 18:04+0700\n"
 "Last-Translator: Wantoyèk <wantoyek@gmail.com>\n"
 "Language-Team: Indonesian <kde-i18n-doc@kde.org>\n"
@@ -122,7 +122,7 @@ msgstr ""
 "Menyelesaikan %1 ke tema KWin Aurorae \"%2\", dan akan mencoba mengaturnya "
 "sebagai temamu saat ini."
 
-#: kwin-applywindowdecoration.cpp:73
+#: kwin-applywindowdecoration.cpp:72
 #, kde-format
 msgid ""
 "You attempted to pass a file path, but this could not be resolved to a "
@@ -131,14 +131,14 @@ msgstr ""
 "Kamu mencoba melewati alur file, tetapi ini tidak bisa diselesaikan ke tema, "
 "dan kami harus membatalkannya, karena tidak memiliki tema untuk diatur"
 
-#: kwin-applywindowdecoration.cpp:79
+#: kwin-applywindowdecoration.cpp:78
 #, kde-format
 msgid ""
 "The requested theme \"%1\" is already set as the window decoration theme."
 msgstr ""
 "Tema \"%1\" yang diminta sudah ditetapkan sebagai tema dekorasi jendela."
 
-#: kwin-applywindowdecoration.cpp:101
+#: kwin-applywindowdecoration.cpp:100
 #, fuzzy, kde-format
 #| msgid ""
 #| "Successfully applied the cursor theme %1 to your current Plasma session"
@@ -146,7 +146,7 @@ msgid ""
 "Successfully applied the pointer theme %1 to your current Plasma session"
 msgstr "Berhasil menerapkan tema kursor %1 ke sesi Plasma kamu saat ini"
 
-#: kwin-applywindowdecoration.cpp:105
+#: kwin-applywindowdecoration.cpp:104
 #, kde-format
 msgid ""
 "Failed to save your theme settings - the reason is unknown, but this is an "
@@ -156,7 +156,7 @@ msgstr ""
 "adalah galat yang tidak bisa dipulihkan. Kamu mungkin cukup mencobanya lagi "
 "mudah-mudahan berhasil."
 
-#: kwin-applywindowdecoration.cpp:109
+#: kwin-applywindowdecoration.cpp:108
 #, kde-format
 msgid ""
 "Could not find theme \"%1\". The theme should be one of the following "
@@ -165,7 +165,7 @@ msgstr ""
 "Tidak bisa menemukan tema \"%1\". Tema seharusnya salahsatu dari opsi "
 "berikut ini: %2"
 
-#: kwin-applywindowdecoration.cpp:114
+#: kwin-applywindowdecoration.cpp:113
 #, kde-format
 msgid "You have the following KWin window decoration themes on your system:"
 msgstr "Kamu memiliki tema dekorasi jendela KWin berikut ini di sistemmu:"

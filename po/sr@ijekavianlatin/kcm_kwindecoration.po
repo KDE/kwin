@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcmkwindecoration\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-06 19:34+0000\n"
+"POT-Creation-Date: 2026-12-20 14:58+0000\n"
 "PO-Revision-Date: 2026-10-02 20:50+0200\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -120,7 +120,7 @@ msgstr ""
 "Putanja %1 razriješena je u temu „%2“ za Aurore (KWin), pokušaću da je "
 "postavim kao tekuću temu."
 
-#: kwin-applywindowdecoration.cpp:73
+#: kwin-applywindowdecoration.cpp:72
 #, kde-format
 msgid ""
 "You attempted to pass a file path, but this could not be resolved to a "
@@ -129,19 +129,19 @@ msgstr ""
 "Pokušali ste da zadate putanju fajla, ali ona ne može da se razriješi u "
 "temu, pa moram da prekinem jer nema teme za postavljanje"
 
-#: kwin-applywindowdecoration.cpp:79
+#: kwin-applywindowdecoration.cpp:78
 #, kde-format
 msgid ""
 "The requested theme \"%1\" is already set as the window decoration theme."
 msgstr "Tražena tema „%1“ je već postavljena kao tema dekoracije prozora."
 
-#: kwin-applywindowdecoration.cpp:101
+#: kwin-applywindowdecoration.cpp:100
 #, kde-format
 msgid ""
 "Successfully applied the pointer theme %1 to your current Plasma session"
 msgstr "Tema pokazivača %1 uspješno je primijenjena na tekuću sesiju Plasme"
 
-#: kwin-applywindowdecoration.cpp:105
+#: kwin-applywindowdecoration.cpp:104
 #, kde-format
 msgid ""
 "Failed to save your theme settings - the reason is unknown, but this is an "
@@ -150,14 +150,14 @@ msgstr ""
 "Ne mogu da sačuvam postavke teme — razlog nije poznat, ali ovo je "
 "nepopravljiva greška. Možda će uspjeti ako jednostavno pokušate ponovo."
 
-#: kwin-applywindowdecoration.cpp:109
+#: kwin-applywindowdecoration.cpp:108
 #, kde-format
 msgid ""
 "Could not find theme \"%1\". The theme should be one of the following "
 "options: %2"
 msgstr "Ne mogu da nađem temu „%1“. Tema treba da bude jedna od sljedećih: %2"
 
-#: kwin-applywindowdecoration.cpp:114
+#: kwin-applywindowdecoration.cpp:113
 #, kde-format
 msgid "You have the following KWin window decoration themes on your system:"
 msgstr "Na sistemu imate sljedeće teme dekoracije prozora za KWin:"

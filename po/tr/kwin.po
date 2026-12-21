@@ -16,8 +16,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 01:02+0000\n"
-"PO-Revision-Date: 2026-12-18 17:24+0300\n"
+"POT-Creation-Date: 2026-12-21 01:03+0000\n"
+"PO-Revision-Date: 2026-12-20 13:23+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -25,7 +25,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -1598,7 +1598,7 @@ msgstr "Wayland platformunda pencereli kipte kullanılacak Wayland Ekranı."
 #: main_wayland.cpp:375
 #, kde-format
 msgid "Render to a virtual framebuffer."
-msgstr "Sanal bir çerçeve arabelleğine sun."
+msgstr "Sanal bir çerçeve ara belleğine sun."
 
 #: main_wayland.cpp:377
 #, kde-format
@@ -4405,30 +4405,30 @@ msgctxt "Application is not responding, appended to window title"
 msgid "(Not Responding)"
 msgstr "(Yanıt Vermiyor)"
 
-#: workspace.cpp:1438
+#: workspace.cpp:1442
 #, kde-format
 msgid "Built-in Screen"
 msgstr "Yerleşik Ekran"
 
-#: workspace.cpp:1451
+#: workspace.cpp:1455
 #, kde-format
 msgctxt "Display label: manufacturer + model name + connector name"
 msgid "%1 %2 %3"
 msgstr "%1 %2, %3"
 
-#: workspace.cpp:1461
+#: workspace.cpp:1465
 #, kde-format
 msgctxt "Display label: manufacturer + model name + serial number"
 msgid "%1 %2 %3"
 msgstr "%1 %2, %3"
 
-#: workspace.cpp:1464
+#: workspace.cpp:1468
 #, kde-format
 msgctxt "Display label: manufacturer + model name"
 msgid "%1 %2"
 msgstr "%1 %2"
 
-#: workspace.cpp:1946
+#: workspace.cpp:1950
 #, kde-format
 msgctxt "Introductory text shown in the support information."
 msgid ""
