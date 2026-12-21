@@ -142,10 +142,15 @@ void GpuManager::updateCompatibilityMap()
     }
     std::vector<drmDevicePtr> devices;
     devices.resize(numberOfDevices);
-    if (drmGetDevices2(0, devices.data(), numberOfDevices) < 0) {
+    numberOfDevices = drmGetDevices2(0, devices.data(), numberOfDevices);
+    if (numberOfDevices < 0) {
         qCWarning(KWIN_CORE, "drmGetDevices2 failed: %s", strerror(errno));
         return;
+    } else if (numberOfDevices == 0) {
+        return;
     }
+    devices.resize(numberOfDevices);
+
     for (drmDevicePtr device : devices) {
         RenderDevice *render = findCompatibleRenderDevice(device);
         if (device->available_nodes & (1 << DRM_NODE_PRIMARY)) {

@@ -43,15 +43,17 @@ Q_LOGGING_CATEGORY(KWIN_VIRTUALKEYBOARD, "kwin_virtualkeyboard", QtWarningMsg)
 
 static std::unique_ptr<MockGpu> findPrimaryDevice(int crtcCount)
 {
-    const int deviceCount = drmGetDevices2(0, nullptr, 0);
+    int deviceCount = drmGetDevices2(0, nullptr, 0);
     if (deviceCount <= 0) {
         return nullptr;
     }
 
     QList<drmDevice *> devices(deviceCount);
-    if (drmGetDevices2(0, devices.data(), devices.size()) < 0) {
+    deviceCount = drmGetDevices2(0, devices.data(), devices.size());
+    if (deviceCount <= 0) {
         return nullptr;
     }
+    devices.resize(deviceCount);
     auto deviceCleanup = qScopeGuard([&devices]() {
         drmFreeDevices(devices.data(), devices.size());
     });
