@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:03+0000\n"
+"POT-Creation-Date: 2026-12-21 06:51+0000\n"
 "PO-Revision-Date: 2024-04-22 15:58\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -69,13 +69,13 @@ msgstr "按右 Ctrl 键抓取输入"
 msgid "KDE Wayland Compositor"
 msgstr "KDE Wayland 显示特效混合器"
 
-#: core/gpumanager.cpp:278
+#: core/gpumanager.cpp:283
 #, kde-format
 msgctxt "@info: status"
 msgid "Graphics card “%1” (%2) was reset"
 msgstr "显卡“%1”(%2) 已重置"
 
-#: core/gpumanager.cpp:280
+#: core/gpumanager.cpp:285
 #, kde-format
 msgctxt "@info: status"
 msgid "Graphics card “%1” was reset"

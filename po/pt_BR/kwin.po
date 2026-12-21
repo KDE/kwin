@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:03+0000\n"
+"POT-Creation-Date: 2026-12-21 06:51+0000\n"
 "PO-Revision-Date: 2026-11-13 05:46-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
@@ -88,13 +88,13 @@ msgstr "Pressione a tecla control direita para capturar a entrada"
 msgid "KDE Wayland Compositor"
 msgstr "Compositor Wayland KDE"
 
-#: core/gpumanager.cpp:278
+#: core/gpumanager.cpp:283
 #, kde-format
 msgctxt "@info: status"
 msgid "Graphics card “%1” (%2) was reset"
 msgstr "A placa de vídeo “%1” (%2) foi redefinida"
 
-#: core/gpumanager.cpp:280
+#: core/gpumanager.cpp:285
 #, kde-format
 msgctxt "@info: status"
 msgid "Graphics card “%1” was reset"
