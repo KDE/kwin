@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-15 09:49+0000\n"
+"POT-Creation-Date: 2026-12-21 03:14+0000\n"
 "PO-Revision-Date: 2026-09-03 20:01+0200\n"
 "Last-Translator: Stefan Asserhäll <stefan.asserhall@gmail.com>\n"
 "Language-Team: Swedish <kde-i18n-doc@kde.org>\n"
@@ -74,13 +74,13 @@ msgstr "Tryck på höger kontrolltangent för att greppa inmatning"
 msgid "KDE Wayland Compositor"
 msgstr "KDE Wayland-sammansättning"
 
-#: core/gpumanager.cpp:278
+#: core/gpumanager.cpp:283
 #, kde-format
 msgctxt "@info: status"
 msgid "Graphics card “%1” (%2) was reset"
 msgstr "Grafikkortet \"%1\" (%2) återställdes"
 
-#: core/gpumanager.cpp:280
+#: core/gpumanager.cpp:285
 #, kde-format
 msgctxt "@info: status"
 msgid "Graphics card “%1” was reset"

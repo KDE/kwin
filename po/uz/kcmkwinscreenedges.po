@@ -1,0 +1,309 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kcmkwinscreenedges\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-08-18 00:46+0000\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: main.cpp:151 touch.cpp:119
+#, kde-format
+msgid "No Action"
+msgstr "Amal yöq"
+
+#: main.cpp:152 touch.cpp:120
+#, kde-format
+msgid "Peek at Desktop"
+msgstr "Iş stoliga qaraş"
+
+#: main.cpp:153 touch.cpp:121
+#, kde-format
+msgid "Lock Screen"
+msgstr "Ekranni qulflaş"
+
+#: main.cpp:154 touch.cpp:122
+#, kde-format
+msgid "Show KRunner"
+msgstr "KRunner ni körsatiş"
+
+#: main.cpp:155 touch.cpp:123
+#, kde-format
+msgid "Activity Manager"
+msgstr "Faoliyatlar boşqaruvçisi"
+
+#: main.cpp:156 touch.cpp:124
+#, kde-format
+msgid "Application Launcher"
+msgstr "Dasturlarni işga tuşiruvçi"
+
+#: main.cpp:160 touch.cpp:128
+#, kde-format
+msgid "Present Windows"
+msgstr "Oynalarni namoyiş qiliş"
+
+#: main.cpp:161 touch.cpp:129
+#, kde-format
+msgid "%1 - All Desktops"
+msgstr "%1 - Barça iş stollari"
+
+#: main.cpp:162 touch.cpp:130
+#, kde-format
+msgid "%1 - Current Desktop"
+msgstr "%1 - Joriy iş stoli"
+
+#: main.cpp:163 touch.cpp:131
+#, kde-format
+msgid "%1 - Current Application"
+msgstr "%1 - Joriy ilova"
+
+#: main.cpp:165 touch.cpp:133
+#, kde-format
+msgid "Overview"
+msgstr "Umumiy köriniş"
+
+#: main.cpp:166 touch.cpp:134
+#, kde-format
+msgid "Grid"
+msgstr "Tör"
+
+#: main.cpp:168 touch.cpp:136
+#, kde-format
+msgid "Toggle window switching"
+msgstr "Oynani almaştirişni yoqiş/öçiriş"
+
+#: main.cpp:169 touch.cpp:137
+#, kde-format
+msgid "Toggle alternative window switching"
+msgstr "Muqobil oynani almaştirişni yoqiş/öçiriş"
+
+#. i18n: ectx: property (text), widget (QLabel, infoLabel)
+#: main.ui:23
+#, kde-format
+msgid ""
+"You can trigger an action by pushing the mouse pointer against the "
+"corresponding screen edge or corner."
+msgstr ""
+"Siçqonça körsatkiçini tegişli ekran çetiga yoki burçagiga suriş orqali "
+"amalni işga tuşirişingiz mumkin."
+
+#. i18n: ectx: property (text), widget (QLabel, quickMaximizeLabel)
+#: main.ui:67
+#, kde-format
+msgid "&Maximize:"
+msgstr "&Kattalaştiriş:"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ElectricBorderMaximize)
+#: main.ui:77
+#, kde-format
+msgid "Windows dragged to top edge"
+msgstr "Yuqori çetga sudrab olib borilgan oynalar"
+
+#. i18n: ectx: property (text), widget (QLabel, quickTileLabel)
+#: main.ui:84
+#, kde-format
+msgid "&Tile:"
+msgstr "&Koşinlaş (Plitka):"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ElectricBorderTiling)
+#: main.ui:94
+#, kde-format
+msgid "Windows dragged to left or right edge"
+msgstr "Çap yoki öng çetga sudrab olib borilgan oynalar"
+
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: main.ui:101
+#, kde-format
+msgid "Behavior:"
+msgstr "Xatti-harakat:"
+
+#. i18n: ectx: property (text), widget (QCheckBox, remainActiveOnFullscreen)
+#: main.ui:108
+#, kde-format
+msgid "Remain active when windows are fullscreen"
+msgstr "Oynalar töliq ekranda bölganda ham faol qoliş"
+
+#. i18n: ectx: property (text), widget (QLabel, electricBorderCornerRatioLabel)
+#: main.ui:115
+#, kde-format
+msgid "Trigger &quarter tiling in:"
+msgstr "Çorak &koşinlaşni quyidagiça işga tuşiriş:"
+
+#. i18n: ectx: property (suffix), widget (QSpinBox, electricBorderCornerRatioSpin)
+#: main.ui:130
+#, no-c-format, kde-format
+msgid "%"
+msgstr "%"
+
+#. i18n: ectx: property (prefix), widget (QSpinBox, electricBorderCornerRatioSpin)
+#: main.ui:133
+#, kde-format
+msgid "Outer "
+msgstr "Taşqi "
+
+#. i18n: ectx: property (text), widget (QLabel, label_1)
+#: main.ui:149
+#, kde-format
+msgid "of the screen"
+msgstr "ekranning"
+
+#. i18n: ectx: property (toolTip), widget (QLabel, desktopSwitchLabel)
+#: main.ui:174
+#, kde-format
+msgid ""
+"Change desktop when the mouse pointer is pushed against the edge of the "
+"screen"
+msgstr "Siçqonça körsatkiçi ekran çetiga surilganda iş stolini özgartiriş"
+
+#. i18n: ectx: property (text), widget (QLabel, desktopSwitchLabel)
+#: main.ui:177
+#, kde-format
+msgid "&Switch desktop on edge:"
+msgstr "Çetda iş &stolini almaştiriş:"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ElectricBorders)
+#: main.ui:188
+#, kde-format
+msgctxt "Switch desktop on edge"
+msgid "Disabled"
+msgstr "Öçirilgan"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ElectricBorders)
+#: main.ui:193
+#, kde-format
+msgid "Only when moving windows"
+msgstr "Faqat oynalarni köçirganda"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ElectricBorders)
+#: main.ui:198
+#, kde-format
+msgid "Always enabled"
+msgstr "Har doim yoqilgan"
+
+#. i18n: ectx: property (toolTip), widget (QLabel, activationDelayLabel)
+#: main.ui:206
+#, kde-format
+msgid ""
+"Amount of time required for the mouse pointer to be pushed against the edge "
+"of the screen before the action is triggered"
+msgstr ""
+"Amal işga tuşirilişidan oldin siçqonça körsatkiçi ekran çetiga surilib "
+"turişi kerak bölgan vaqt"
+
+#. i18n: ectx: property (text), widget (QLabel, activationDelayLabel)
+#: main.ui:209
+#, kde-format
+msgid "Activation &delay:"
+msgstr "Faollaştiriş &keçikişi:"
+
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_ElectricBorderDelay)
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_ElectricBorderCooldown)
+#: main.ui:219 main.ui:254
+#, kde-format
+msgid " ms"
+msgstr " ms"
+
+#. i18n: ectx: property (toolTip), widget (QLabel, triggerCooldownLabel)
+#: main.ui:238
+#, kde-format
+msgid ""
+"Amount of time required after triggering an action until the next trigger "
+"can occur"
+msgstr ""
+"Amal işga tuşirilgandan söng keyingi işga tuşirişgaça talab qilinadigan vaqt"
+
+#. i18n: ectx: property (text), widget (QLabel, triggerCooldownLabel)
+#: main.ui:241
+#, kde-format
+msgid "&Reactivation delay:"
+msgstr "Qayta &faollaştiriş keçikişi:"
+
+#. i18n: ectx: property (text), widget (QLabel, CornerBarrierLabel)
+#: main.ui:270
+#, kde-format
+msgid "&Corner barrier:"
+msgstr "&Burçak tösiği:"
+
+#. i18n: ectx: property (whatsThis), widget (QCheckBox, kcfg_CornerBarrier)
+#: main.ui:280
+#, kde-format
+msgid ""
+"Here you can enable or disable the virtual corner barrier between screens. "
+"The barrier prevents the pointer from moving to another screen when it is "
+"already touching a screen corner. This makes it easier to trigger user "
+"interface elements like maximized windows' close buttons when using multiple "
+"screens."
+msgstr ""
+"Bu yerda siz ekranlar orasidagi virtual burçak tösiğini yoqişingiz yoki "
+"öçirişingiz mumkin. Tösiq körsatkiç ekran burçagiga tegib turganda uning "
+"boşqa ekranga ötib ketişini oldini oladi. Bu bir neçta ekranlardan "
+"foydalanganda kattalaştirilgan oynalarning yopiş tugmalari kabi interfeys "
+"elementlarini işga tuşirişni osonlaştiradi."
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_CornerBarrier)
+#: main.ui:283
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Prevents the pointer from crossing at screen corners."
+msgstr "Körsatkiçning ekran burçaklaridan ötib ketişini oldini oladi."
+
+#. i18n: ectx: property (text), widget (QLabel, EdgeBarrierLabel)
+#: main.ui:290
+#, kde-format
+msgid "&Edge barrier:"
+msgstr "&Çet tösiği:"
+
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_EdgeBarrier)
+#: main.ui:300
+#, kde-format
+msgid ""
+"Here you can set size of the edge barrier between different screens. The "
+"barrier adds additional distance you have to move your pointer before it "
+"crosses the edge onto the other screen. This makes it easier to access user "
+"interface elements like Plasma Panels that are located on an edge between "
+"screens."
+msgstr ""
+"Bu yerda turli ekranlar orasidagi çet tösiği hajmini belgilaşingiz mumkin. "
+"Tösiq körsatkiç boşqa ekranga çetdan ötişidan oldin bosib ötişi kerak bölgan "
+"qöşimça masofani qöşadi. Bu ekranlar orasidagi çetda joylaşgan Plasma "
+"panellari kabi foydalanuvçi interfeysi elementlariga kirişni osonlaştiradi."
+
+#. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_EdgeBarrier)
+#: main.ui:303
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Additional distance the pointer needs to travel to cross screen edges."
+msgstr ""
+"Körsatkiç ekran çetlaridan ötişi uçun bosib ötişi kerak bölgan qöşimça "
+"masofa."
+
+#. i18n: ectx: property (specialValueText), widget (QSpinBox, kcfg_EdgeBarrier)
+#: main.ui:306
+#, kde-format
+msgid "None"
+msgstr "Heç qanday"
+
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_EdgeBarrier)
+#: main.ui:309
+#, kde-format
+msgid " px"
+msgstr " piks."
+
+#. i18n: ectx: property (text), widget (QLabel, label_1)
+#: touch.ui:17
+#, kde-format
+msgid ""
+"You can trigger an action by swiping from the screen edge towards the center "
+"of the screen."
+msgstr ""
+"Ekran çetidan ekran markaziga qarab suriş orqali amalni işga tuşirişingiz "
+"mumkin."
