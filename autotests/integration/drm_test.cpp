@@ -17,6 +17,7 @@
 #include "core/outputconfiguration.h"
 #include "core/outputlayer.h"
 #include "core/renderbackend.h"
+#include "core/renderdevice.h"
 #include "kwin_wayland_test.h"
 #include "scene/surfaceitem.h"
 #include "wayland-client/linuxdmabuf.h"
@@ -393,9 +394,6 @@ void DrmTest::initTestCase()
 #ifdef FORCE_DRM_LEGACY
     qputenv("KWIN_DRM_NO_AMS", "1");
 #endif
-#ifdef FORCE_NO_DRM_MODIFIERS
-    qputenv("KWIN_DRM_USE_MODIFIERS", "0");
-#endif
 #ifdef FORCE_NO_RENDERNODES
     qputenv("KWIN_RENDER_NODES", "");
 #endif
@@ -541,6 +539,14 @@ void DrmTest::testDirectScanout()
     QVERIFY2(Test::linuxDmabuf(), "This test needs dmabuf support");
     uint32_t time = 0;
     BackendOutput *output = workspace()->backendOutputs().front();
+
+    // Without modifiers the planes only take implicit modifiers, and udmabuf allocates linear
+    // buffers only, so a GPU without render node cannot provide a buffer to scan out.
+    DrmGpu *gpu = static_cast<DrmOutput *>(output)->connector()->gpu();
+    RenderDevice *renderDevice = GpuManager::self()->compatibleRenderDevice(gpu->drmDevice());
+    if (!gpu->addFB2ModifiersSupported() && renderDevice && renderDevice->isSoftwareDevice()) {
+        QSKIP("Direct scanout without modifiers needs a render node");
+    }
 
     QFETCH(double, outputScale);
     QFETCH(QSize, bufferSize);
