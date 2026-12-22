@@ -17,8 +17,8 @@ set_target_properties(externaleffect PROPERTIES
     LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/kwin/effects/plugins"
 )
 
-foreach(restartCount 0 1 2)
-    integrationTest(NAME testExternalEffects${restartCount} SRCS external_effects_test.cpp BUILTIN_EFFECTS)
-    target_compile_definitions(testExternalEffects${restartCount} PRIVATE KWIN_TEST_RESTART_COUNT=${restartCount})
-    add_dependencies(testExternalEffects${restartCount} externaleffect)
+integrationTest(NAME testExternalEffects SRCS external_effects_test.cpp BUILTIN_EFFECTS PROPERTIES ENVIRONMENT KWIN_RESTART_COUNT=0)
+add_dependencies(testExternalEffects externaleffect)
+foreach(restartCount 1 2)
+    integrationTestVariant(NAME testExternalEffects${restartCount} TARGET testExternalEffects ENVIRONMENT KWIN_RESTART_COUNT=${restartCount})
 endforeach()
