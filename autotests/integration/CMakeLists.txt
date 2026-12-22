@@ -182,8 +182,8 @@ integrationTest(NAME testFractionalRepaint SRCS fractional_repaint_test.cpp)
 integrationTest(NAME testDrm SRCS drm_test.cpp PROPERTIES RESOURCE_LOCK "vkms")
 integrationTest(NAME testDrmLegacy SRCS drm_test.cpp PROPERTIES RESOURCE_LOCK "vkms")
 target_compile_definitions(testDrmLegacy PRIVATE FORCE_DRM_LEGACY=1)
-integrationTest(NAME testDrmNoModifiers SRCS drm_test.cpp PROPERTIES RESOURCE_LOCK "vkms")
-target_compile_definitions(testDrmNoModifiers PRIVATE FORCE_NO_DRM_MODIFIERS=1)
+# libkwin reads KWIN_DRM_USE_MODIFIERS when it is loaded, before the test can set it
+integrationTest(NAME testDrmNoModifiers SRCS drm_test.cpp PROPERTIES RESOURCE_LOCK "vkms" ENVIRONMENT KWIN_DRM_USE_MODIFIERS=0)
 integrationTest(NAME testDrmNoRenderNodes SRCS drm_test.cpp PROPERTIES RESOURCE_LOCK "vkms")
 target_compile_definitions(testDrmNoRenderNodes PRIVATE FORCE_NO_RENDERNODES=1)
 
