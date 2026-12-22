@@ -333,7 +333,8 @@ class KWIN_EXPORT EffectWindow : public QObject
     Q_PROPERTY(bool hiddenByShowDesktop READ isHiddenByShowDesktop)
 
     /**
-     * A client-provided tag of the window.
+     * A client-provided tag of the window. For layer-shell windows with an
+     * unrecognized scope, the scope is used as the tag.
      * Not necessarily unique, but can be used to identify similar windows
      * across application restarts
      */

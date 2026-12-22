@@ -19,7 +19,7 @@
 namespace KWin
 {
 
-static WindowType scopeToType(const QString &scope)
+static std::optional<WindowType> scopeToType(const QString &scope)
 {
     static const QHash<QString, WindowType> scopeToType{
         {QStringLiteral("desktop"), WindowType::Desktop},
@@ -32,7 +32,11 @@ static WindowType scopeToType(const QString &scope)
         {QStringLiteral("splash"), WindowType::Splash},
         {QStringLiteral("utility"), WindowType::Utility},
     };
-    return scopeToType.value(scope.toLower(), WindowType::Normal);
+    auto it = scopeToType.find(scope.toLower());
+    if (it != scopeToType.end()) {
+        return *it;
+    }
+    return std::nullopt;
 }
 
 LayerShellV1Window::LayerShellV1Window(LayerSurfaceV1Interface *shellSurface,
@@ -42,8 +46,16 @@ LayerShellV1Window::LayerShellV1Window(LayerSurfaceV1Interface *shellSurface,
     , m_desiredOutput(output)
     , m_integration(integration)
     , m_shellSurface(shellSurface)
-    , m_windowType(scopeToType(shellSurface->scope()))
 {
+    if (const auto windowType = scopeToType(shellSurface->scope())) {
+        m_windowType = *windowType;
+    } else {
+        m_windowType = WindowType::Normal;
+        // Custom layer-shell scopes are useful as stable window identifiers in
+        // effects, just like xdg-toplevel tags.
+        m_tag = shellSurface->scope();
+    }
+
     setOutput(output);
     setMoveResizeOutput(output);
     setSkipSwitcher(!isDesktop());
