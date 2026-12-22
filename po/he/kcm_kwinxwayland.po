@@ -19,13 +19,7 @@ msgstr ""
 "n % 10 == 0) ? 2 : 3));\n"
 
 #: ui/main.qml:28
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info:usagetip"
-#| msgid ""
-#| "Legacy X11 apps with global shortcuts and other features accessed while "
-#| "running in the background need to be able to listen for keystrokes all "
-#| "the time.<nl/><nl/>If you use any of these apps, you can choose your "
-#| "preferred balance of security and compatibility here."
+#, kde-kuit-format
 msgctxt "@info:usagetip"
 msgid ""
 "Legacy X11 apps with global shortcuts and other features accessed while "
@@ -35,8 +29,9 @@ msgid ""
 "compatibility here."
 msgstr ""
 "יישומי X11 מיושנים עם קיצורי מקשים מקיפים לצד יכולות נוספות תוך ריצה ברקע "
-"צריכים לקבל הרשאה להאזין להקשות כל הזמן.<nl/><nl/>במקרה של שימוש ביישומים "
-"שכאלה, אפשר לבחור את האיזון המועדף עליך בין אבטחה ותאימות."
+"צריכים לקבל הרשאה להאזין להקשות כל הזמן. הם גם בדרך כלל לא תומכים בהתאמה "
+"לגודל המסך.<nl/><nl/>במקרה של שימוש ביישומים שכאלה, אפשר לבחור את האיזון "
+"המועדף עליך בין אבטחה ותאימות."
 
 #: ui/main.qml:49
 #, kde-format
@@ -249,6 +244,8 @@ msgid ""
 "All legacy applications will be scaled by the system to the correct size, "
 "however they will always look slightly blurry"
 msgstr ""
+"כל היישומים המיושנים יותאמו על ידי המערכת לגודל הנכון, עם זאת הם תמיד ייראו "
+"מעט מטושטשים."
 
 #: ui/main.qml:266
 #, kde-format
