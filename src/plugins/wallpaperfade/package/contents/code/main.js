@@ -34,6 +34,7 @@ class WallpaperFadeEffect {
         // The value is to keep compatible with the old feeling defined by "TransitionAnimationDuration" (default: 1000)
         this.fadeDuration = animationTime(1000);
         this.showDuration = animationTime(200); // matches "scale" effect.
+        this.veryLongDuration = animationTime(400); // Kirigami.Units.veryLongDuration (WallpaperFader).
         this.hideDuration = animationTime(150 * 4); // matches "fadingpopups" effect.
     }
 
@@ -41,6 +42,10 @@ class WallpaperFadeEffect {
         return stackingOrder.filter((other) =>
             other !== window && other.wallpaper && other.screen === window.screen
         );
+    }
+
+    isBackdrop(window) {
+        return window.tag === "wallpaper-fader";
     }
 
     windowAdded(window) {
@@ -53,7 +58,8 @@ class WallpaperFadeEffect {
             delete window.wallpaperFadeOutAnimation;
         }
 
-        if (!window.desktopWindow && !window.wallpaper && !window.lockScreenWallpaper) {
+        const isBackdrop = this.isBackdrop(window);
+        if (!window.desktopWindow && !window.wallpaper && !window.lockScreenWallpaper && !isBackdrop) {
             return;
         }
 
@@ -61,10 +67,11 @@ class WallpaperFadeEffect {
             return;
         }
 
-        if (window.desktopWindow || window.lockScreenWallpaper) {
+        if (window.desktopWindow || window.lockScreenWallpaper || isBackdrop) {
             window.wallpaperFadeInAnimation = animate({
                 window: window,
-                duration: this.showDuration,
+                // Match WallpaperFader which uses Kirigami.Units.veryLongDuration.
+                duration: isBackdrop ? this.veryLongDuration : this.showDuration,
                 animations: [{
                     type: Effect.Opacity,
                     from: 0
@@ -113,7 +120,8 @@ class WallpaperFadeEffect {
             delete window.wallpaperFadeOutAnimation;
         }
 
-        if (!window.desktopWindow && !window.wallpaper && !window.lockScreenWallpaper) {
+        const isBackdrop = this.isBackdrop(window);
+        if (!window.desktopWindow && !window.wallpaper && !window.lockScreenWallpaper && !isBackdrop) {
             return;
         }
 
@@ -137,10 +145,10 @@ class WallpaperFadeEffect {
             return;
         }
 
-        if (window.desktopWindow || window.lockScreenWallpaper) {
+        if (window.desktopWindow || window.lockScreenWallpaper || isBackdrop) {
             window.wallpaperFadeOutAnimation = animate({
                 window,
-                duration: this.hideDuration,
+                duration: isBackdrop ? this.veryLongDuration : this.hideDuration,
                 animations: [{
                     type: Effect.Opacity,
                     curve: QEasingCurve.OutQuart,
