@@ -5,6 +5,8 @@ integrationTest(NAME testPopupOpenCloseAnimation SRCS popup_open_close_animation
 integrationTest(NAME testDesktopSwitchingAnimation SRCS desktop_switching_animation_test.cpp BUILTIN_EFFECTS)
 integrationTest(NAME testMinimizeAnimation SRCS minimize_animation_test.cpp BUILTIN_EFFECTS)
 integrationTest(NAME testMaximizeAnimation SRCS maximize_animation_test.cpp BUILTIN_EFFECTS)
+integrationTest(NAME testWindowView SRCS windowview_test.cpp LIBS Qt::Quick BUILTIN_EFFECTS)
+add_dependencies(testWindowView effectsplugin)
 
 if(KWIN_BUILD_X11)
     integrationTest(NAME testTranslucency SRCS translucency_test.cpp LIBS XCB::ICCCM BUILTIN_EFFECTS)

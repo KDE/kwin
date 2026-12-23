@@ -116,6 +116,23 @@ ExpoCell {
         z: (activeDragHandler.active || returnAnimation.running) ? 1000
             : thumb.window.stackingOrder * (presentOnCurrentDesktop ? 1 : 0.001)
 
+        Accessible.role: Accessible.ListItem
+        Accessible.name: thumb.window.caption
+        Accessible.selectable: true
+        Accessible.selected: thumb.selected
+        // Overview reparents the content, including thumbnails on adjacent desktops.
+        Accessible.ignored: thumb.activeHidden || !thumb.visible || !thumb.enabled
+        Accessible.onPressAction: {
+            if (!mainContent.Accessible.ignored) {
+                mainContent.activate();
+            }
+        }
+
+        function activate(): void {
+            KWinComponents.Workspace.activeWindow = thumb.window;
+            thumb.windowHeap.activated();
+        }
+
         Item {
             id: thumbSource
             readonly property KWinComponents.Window client: thumb.window
@@ -262,6 +279,7 @@ ExpoCell {
             visible: !thumb.activeHidden && !activeDragHandler.active && !returnAnimation.running
             PC3.Label {
                 id: caption
+                Accessible.ignored: true
                 visible: thumb.window.caption.length > 0 && thumb.windowTitleVisible
                 width: thumb.width
                 maximumLineCount: 1
@@ -293,10 +311,7 @@ ExpoCell {
 
         TapHandler {
             acceptedButtons: Qt.LeftButton
-            onTapped: {
-                KWinComponents.Workspace.activeWindow = thumb.window;
-                thumb.windowHeap.activated();
-            }
+            onTapped: mainContent.activate()
             onPressedChanged: {
                 if (pressed) {
                     thumbSource.Drag.active = true;
