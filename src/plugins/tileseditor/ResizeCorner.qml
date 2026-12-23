@@ -5,7 +5,6 @@
 */
 
 import QtQuick
-import Qt5Compat.GraphicalEffects
 import QtQuick.Layouts
 import org.kde.kwin as KWinComponents
 import org.kde.kwin.private.effects

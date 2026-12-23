@@ -5,7 +5,7 @@
 */
 
 import QtQuick
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 import QtQuick.Layouts
 import org.kde.kwin as KWinComponents
 import org.kde.kwin.private.effects
@@ -76,12 +76,15 @@ FocusScope {
                 visible: !model.window.minimized
             }
         }
-        property real blurRadius: root.active ? 64 : 0
+        property real blurAmount: root.active ? 1 : 0
 
         layer.enabled: true
-        layer.effect: FastBlur {
-            radius: blurredWindows.blurRadius
-            Behavior on radius {
+        layer.effect: MultiEffect {
+            autoPaddingEnabled: false
+            blurEnabled: true
+            blurMax: 64
+            blur: blurredWindows.blurAmount
+            Behavior on blur {
                 NumberAnimation {
                     duration: effect.animationDuration
                     easing.type: Easing.OutCubic

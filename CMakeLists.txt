@@ -62,7 +62,6 @@ option(KWIN_BUILD_OVERVIEW "Enable building of KWin overview that integrates int
 find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS
     Concurrent
     Core
-    Core5Compat
     DBus
     Quick
     UiTools

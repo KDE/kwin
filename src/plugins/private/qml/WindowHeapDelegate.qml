@@ -8,7 +8,6 @@
 
 import QtQuick
 import QtQuick.Window
-import Qt5Compat.GraphicalEffects
 import org.kde.kirigami as Kirigami
 import org.kde.kwin as KWinComponents
 import org.kde.kwin.private.effects
