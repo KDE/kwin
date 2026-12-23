@@ -424,7 +424,9 @@ void SlideEffect::finishedSwitching()
     for (EffectWindow *w : windows) {
         w->setData(WindowForceBlurRole, QVariant());
     }
-    effects->setActiveFullScreenEffect(nullptr);
+    if (effects->activeFullScreenEffect() == this) {
+        effects->setActiveFullScreenEffect(nullptr);
+    }
 }
 
 void SlideEffectScreen::finishedSwitching()
