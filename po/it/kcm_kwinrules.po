@@ -672,7 +672,7 @@ msgstr "Desktop"
 #: rulesmodel.cpp:820
 #, kde-format
 msgid "Standalone menubar"
-msgstr "Barra del menu indipendente"
+msgstr "Barra dei menu indipendente"
 
 #: rulesmodel.cpp:821 rulesmodel.cpp:927
 #, kde-format
