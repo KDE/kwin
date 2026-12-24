@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 06:51+0000\n"
+"POT-Creation-Date: 2026-12-24 01:01+0000\n"
 "PO-Revision-Date: 2026-11-19 22:22+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -2565,25 +2565,25 @@ msgstr "Добавяне на виртуален работен плот"
 msgid "Virtual Desktop limit reached"
 msgstr "Достигнат лимит на виртуални работни плотове"
 
-#: plugins/overview/Main.qml:434
+#: plugins/overview/Main.qml:437
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "Няма друг виртуален работен плот за показване"
 
-#: plugins/overview/Main.qml:440
+#: plugins/overview/Main.qml:443
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "Добавяне на виртуален работен плот"
 
-#: plugins/overview/Main.qml:447
+#: plugins/overview/Main.qml:450
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "Конфигуриране на виртуални работни плотове…"
 
-#: plugins/overview/Main.qml:818
+#: plugins/overview/Main.qml:821
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching windows"
@@ -2613,12 +2613,12 @@ msgctxt "@action Grid view is the name of a Kwin effect"
 msgid "Toggle Grid View"
 msgstr "Превключване на табличен изглед"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:242
+#: plugins/private/qml/WindowHeapDelegate.qml:241
 #, kde-format
 msgid "Drag Down To Close"
 msgstr "Завличане надолу за затваряне"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:386
+#: plugins/private/qml/WindowHeapDelegate.qml:385
 #, kde-format
 msgctxt "@info:tooltip as in: 'close this window'"
 msgid "Close window"
@@ -2814,17 +2814,17 @@ msgstr " %"
 msgid "Toggle Tiles Editor"
 msgstr "Превключване на редактор на разпределение"
 
-#: plugins/tileseditor/Main.qml:155
+#: plugins/tileseditor/Main.qml:158
 #, kde-format
 msgid "Padding:"
 msgstr "Отстъп:"
 
-#: plugins/tileseditor/Main.qml:165
+#: plugins/tileseditor/Main.qml:168
 #, kde-format
 msgid "Load Layout…"
 msgstr "Зареждане на оформление…"
 
-#: plugins/tileseditor/Main.qml:272
+#: plugins/tileseditor/Main.qml:275
 #, kde-format
 msgid "Close"
 msgstr "Затваряне"
@@ -3024,17 +3024,17 @@ msgstr "Превключване на настоящи прозорци (тек�
 msgid "Ignore &minimized windows"
 msgstr "Игнориране на минимизираните прозорци"
 
-#: plugins/windowview/Main.qml:107
+#: plugins/windowview/Main.qml:110
 #, kde-format
 msgid "No Matches"
 msgstr "Няма съвпадения"
 
-#: plugins/windowview/Main.qml:107
+#: plugins/windowview/Main.qml:110
 #, kde-format
 msgid "No Windows"
 msgstr "Без прозорци"
 
-#: plugins/windowview/Main.qml:122
+#: plugins/windowview/Main.qml:125
 #, kde-format
 msgid "Filter windows…"
 msgstr "Филтриране на прозорците…"

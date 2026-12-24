@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 06:51+0000\n"
+"POT-Creation-Date: 2026-12-24 01:01+0000\n"
 "PO-Revision-Date: 2026-10-05 21:52+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -2535,25 +2535,25 @@ msgstr "가상 바탕 화면 추가"
 msgid "Virtual Desktop limit reached"
 msgstr "가상 바탕 화면 한계에 도달함"
 
-#: plugins/overview/Main.qml:434
+#: plugins/overview/Main.qml:437
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "표시할 다른 가상 바탕 화면이 없음"
 
-#: plugins/overview/Main.qml:440
+#: plugins/overview/Main.qml:443
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "가상 바탕 화면 추가"
 
-#: plugins/overview/Main.qml:447
+#: plugins/overview/Main.qml:450
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "가상 바탕 화면 설정..."
 
-#: plugins/overview/Main.qml:818
+#: plugins/overview/Main.qml:821
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching windows"
@@ -2583,12 +2583,12 @@ msgctxt "@action Grid view is the name of a Kwin effect"
 msgid "Toggle Grid View"
 msgstr "격자 보기 전환"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:242
+#: plugins/private/qml/WindowHeapDelegate.qml:241
 #, kde-format
 msgid "Drag Down To Close"
 msgstr "아래로 드래그해서 닫기"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:386
+#: plugins/private/qml/WindowHeapDelegate.qml:385
 #, kde-format
 msgctxt "@info:tooltip as in: 'close this window'"
 msgid "Close window"
@@ -2784,17 +2784,17 @@ msgstr " %"
 msgid "Toggle Tiles Editor"
 msgstr "타일 편집기 전환"
 
-#: plugins/tileseditor/Main.qml:155
+#: plugins/tileseditor/Main.qml:158
 #, kde-format
 msgid "Padding:"
 msgstr "공백:"
 
-#: plugins/tileseditor/Main.qml:165
+#: plugins/tileseditor/Main.qml:168
 #, kde-format
 msgid "Load Layout…"
 msgstr "레이아웃 불러오기…"
 
-#: plugins/tileseditor/Main.qml:272
+#: plugins/tileseditor/Main.qml:275
 #, kde-format
 msgid "Close"
 msgstr "닫기"
@@ -2994,17 +2994,17 @@ msgstr "보이는 창 바꾸기(현재 바탕 화면의 창 클래스)"
 msgid "Ignore &minimized windows"
 msgstr "최소화된 창 무시하기(&M)"
 
-#: plugins/windowview/Main.qml:107
+#: plugins/windowview/Main.qml:110
 #, kde-format
 msgid "No Matches"
 msgstr "검색 결과 없음"
 
-#: plugins/windowview/Main.qml:107
+#: plugins/windowview/Main.qml:110
 #, kde-format
 msgid "No Windows"
 msgstr "창 없음"
 
-#: plugins/windowview/Main.qml:122
+#: plugins/windowview/Main.qml:125
 #, kde-format
 msgid "Filter windows…"
 msgstr "창 필터…"

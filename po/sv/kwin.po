@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 06:51+0000\n"
+"POT-Creation-Date: 2026-12-24 01:01+0000\n"
 "PO-Revision-Date: 2026-09-03 20:01+0200\n"
 "Last-Translator: Stefan Asserhäll <stefan.asserhall@gmail.com>\n"
 "Language-Team: Swedish <kde-i18n-doc@kde.org>\n"
@@ -2551,25 +2551,25 @@ msgstr "Lägg till virtuellt skrivbord"
 msgid "Virtual Desktop limit reached"
 msgstr "Virtuellt skrivbordsgräns uppnådd"
 
-#: plugins/overview/Main.qml:434
+#: plugins/overview/Main.qml:437
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "Inga andra virtuella skrivbord att visa"
 
-#: plugins/overview/Main.qml:440
+#: plugins/overview/Main.qml:443
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "Lägg till virtuellt skrivbord"
 
-#: plugins/overview/Main.qml:447
+#: plugins/overview/Main.qml:450
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "Anpassa virtuella tangentbord..."
 
-#: plugins/overview/Main.qml:818
+#: plugins/overview/Main.qml:821
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching windows"
@@ -2599,12 +2599,12 @@ msgctxt "@action Grid view is the name of a Kwin effect"
 msgid "Toggle Grid View"
 msgstr "Visa eller dölj rutnätsvy"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:242
+#: plugins/private/qml/WindowHeapDelegate.qml:241
 #, kde-format
 msgid "Drag Down To Close"
 msgstr "Dra ner för att stänga"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:386
+#: plugins/private/qml/WindowHeapDelegate.qml:385
 #, kde-format
 msgctxt "@info:tooltip as in: 'close this window'"
 msgid "Close window"
@@ -2810,17 +2810,17 @@ msgstr " %"
 msgid "Toggle Tiles Editor"
 msgstr "Visa eller dölj ruteditor"
 
-#: plugins/tileseditor/Main.qml:155
+#: plugins/tileseditor/Main.qml:158
 #, kde-format
 msgid "Padding:"
 msgstr "Utfyllnad:"
 
-#: plugins/tileseditor/Main.qml:165
+#: plugins/tileseditor/Main.qml:168
 #, kde-format
 msgid "Load Layout…"
 msgstr "Läs in layout…"
 
-#: plugins/tileseditor/Main.qml:272
+#: plugins/tileseditor/Main.qml:275
 #, kde-format
 msgid "Close"
 msgstr "Stäng"
@@ -3020,17 +3020,17 @@ msgstr "Ändra förinställda fönster (fönsterklass på nuvarande skrivbord)"
 msgid "Ignore &minimized windows"
 msgstr "Ignorera &minimerade fönster"
 
-#: plugins/windowview/Main.qml:107
+#: plugins/windowview/Main.qml:110
 #, kde-format
 msgid "No Matches"
 msgstr "Inga träffar"
 
-#: plugins/windowview/Main.qml:107
+#: plugins/windowview/Main.qml:110
 #, kde-format
 msgid "No Windows"
 msgstr "Inga fönster"
 
-#: plugins/windowview/Main.qml:122
+#: plugins/windowview/Main.qml:125
 #, kde-format
 msgid "Filter windows…"
 msgstr "Filtrera fönster…"

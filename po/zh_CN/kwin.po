@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 06:51+0000\n"
+"POT-Creation-Date: 2026-12-24 01:01+0000\n"
 "PO-Revision-Date: 2024-04-22 15:58\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -2528,25 +2528,25 @@ msgstr "添加虚拟桌面"
 msgid "Virtual Desktop limit reached"
 msgstr "已达到虚拟桌面数量上限"
 
-#: plugins/overview/Main.qml:434
+#: plugins/overview/Main.qml:437
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "没有其他可显示的虚拟桌面"
 
-#: plugins/overview/Main.qml:440
+#: plugins/overview/Main.qml:443
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "添加虚拟桌面"
 
-#: plugins/overview/Main.qml:447
+#: plugins/overview/Main.qml:450
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "配置虚拟桌面…"
 
-#: plugins/overview/Main.qml:818
+#: plugins/overview/Main.qml:821
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching windows"
@@ -2576,12 +2576,12 @@ msgctxt "@action Grid view is the name of a Kwin effect"
 msgid "Toggle Grid View"
 msgstr "切换网格视图"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:242
+#: plugins/private/qml/WindowHeapDelegate.qml:241
 #, kde-format
 msgid "Drag Down To Close"
 msgstr "向下拖动以关闭"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:386
+#: plugins/private/qml/WindowHeapDelegate.qml:385
 #, kde-format
 msgctxt "@info:tooltip as in: 'close this window'"
 msgid "Close window"
@@ -2777,17 +2777,17 @@ msgstr " %"
 msgid "Toggle Tiles Editor"
 msgstr "磁贴编辑器开关"
 
-#: plugins/tileseditor/Main.qml:155
+#: plugins/tileseditor/Main.qml:158
 #, kde-format
 msgid "Padding:"
 msgstr "边距："
 
-#: plugins/tileseditor/Main.qml:165
+#: plugins/tileseditor/Main.qml:168
 #, kde-format
 msgid "Load Layout…"
 msgstr "加载布局…"
 
-#: plugins/tileseditor/Main.qml:272
+#: plugins/tileseditor/Main.qml:275
 #, kde-format
 msgid "Close"
 msgstr "关闭"
@@ -2987,17 +2987,17 @@ msgstr "显示/隐藏窗口平铺 (当前桌面的窗口类)"
 msgid "Ignore &minimized windows"
 msgstr "忽略最小化窗口(&M)"
 
-#: plugins/windowview/Main.qml:107
+#: plugins/windowview/Main.qml:110
 #, kde-format
 msgid "No Matches"
 msgstr "没有匹配的内容"
 
-#: plugins/windowview/Main.qml:107
+#: plugins/windowview/Main.qml:110
 #, kde-format
 msgid "No Windows"
 msgstr "无窗口"
 
-#: plugins/windowview/Main.qml:122
+#: plugins/windowview/Main.qml:125
 #, kde-format
 msgid "Filter windows…"
 msgstr "筛选窗口…"

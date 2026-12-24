@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 06:51+0000\n"
+"POT-Creation-Date: 2026-12-24 01:01+0000\n"
 "PO-Revision-Date: 2008-11-21 01:39+0100\n"
 "Last-Translator: Eduard Werner <edi.werner@gmx.de>\n"
 "Language-Team: en_US <kde-i18n-doc@lists.kde.org>\n"
@@ -2595,28 +2595,28 @@ msgstr "Na &dźěłowy powjerch"
 msgid "Virtual Desktop limit reached"
 msgstr "Na &dźěłowy powjerch"
 
-#: plugins/overview/Main.qml:434
+#: plugins/overview/Main.qml:437
 #, fuzzy, kde-format
 #| msgid "To &Desktop"
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "Na &dźěłowy powjerch"
 
-#: plugins/overview/Main.qml:440
+#: plugins/overview/Main.qml:443
 #, fuzzy, kde-format
 #| msgid "To &Desktop"
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "Na &dźěłowy powjerch"
 
-#: plugins/overview/Main.qml:447
+#: plugins/overview/Main.qml:450
 #, fuzzy, kde-format
 #| msgid "Configur&e Window Behavior..."
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "Zadźerženje woknow nastajić..."
 
-#: plugins/overview/Main.qml:818
+#: plugins/overview/Main.qml:821
 #, fuzzy, kde-format
 #| msgid "Close window?"
 msgctxt "@info:placeholder"
@@ -2648,12 +2648,12 @@ msgctxt "@action Grid view is the name of a Kwin effect"
 msgid "Toggle Grid View"
 msgstr "Wokno doprědka/dozady"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:242
+#: plugins/private/qml/WindowHeapDelegate.qml:241
 #, kde-format
 msgid "Drag Down To Close"
 msgstr ""
 
-#: plugins/private/qml/WindowHeapDelegate.qml:386
+#: plugins/private/qml/WindowHeapDelegate.qml:385
 #, fuzzy, kde-format
 #| msgid "Close Window"
 msgctxt "@info:tooltip as in: 'close this window'"
@@ -2851,17 +2851,17 @@ msgstr ""
 msgid "Toggle Tiles Editor"
 msgstr ""
 
-#: plugins/tileseditor/Main.qml:155
+#: plugins/tileseditor/Main.qml:158
 #, kde-format
 msgid "Padding:"
 msgstr ""
 
-#: plugins/tileseditor/Main.qml:165
+#: plugins/tileseditor/Main.qml:168
 #, kde-format
 msgid "Load Layout…"
 msgstr ""
 
-#: plugins/tileseditor/Main.qml:272
+#: plugins/tileseditor/Main.qml:275
 #, fuzzy, kde-format
 #| msgid "&Close"
 msgid "Close"
@@ -3069,18 +3069,18 @@ msgstr ""
 msgid "Ignore &minimized windows"
 msgstr "Minimalizować"
 
-#: plugins/windowview/Main.qml:107
+#: plugins/windowview/Main.qml:110
 #, kde-format
 msgid "No Matches"
 msgstr ""
 
-#: plugins/windowview/Main.qml:107
+#: plugins/windowview/Main.qml:110
 #, fuzzy, kde-format
 #| msgid "Windows"
 msgid "No Windows"
 msgstr "Wokna"
 
-#: plugins/windowview/Main.qml:122
+#: plugins/windowview/Main.qml:125
 #, fuzzy, kde-format
 #| msgid "Lower Window"
 msgid "Filter windows…"

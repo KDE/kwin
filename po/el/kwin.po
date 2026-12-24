@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 06:51+0000\n"
+"POT-Creation-Date: 2026-12-24 01:01+0000\n"
 "PO-Revision-Date: 2024-09-19 17:40+0300\n"
 "Last-Translator: Antonis Geralis <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -2643,25 +2643,25 @@ msgstr "Προσθήκη επιφάνειας εργασίας"
 msgid "Virtual Desktop limit reached"
 msgstr "Προσθήκη επιφάνειας εργασίας"
 
-#: plugins/overview/Main.qml:434
+#: plugins/overview/Main.qml:437
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "Δεν υπάρχει άλλη επιφάνεια εργασίας για εμφάνιση"
 
-#: plugins/overview/Main.qml:440
+#: plugins/overview/Main.qml:443
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "Προσθήκη επιφάνειας εργασίας"
 
-#: plugins/overview/Main.qml:447
+#: plugins/overview/Main.qml:450
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "Διαμόρφωση επιφανειών εργασίας…"
 
-#: plugins/overview/Main.qml:818
+#: plugins/overview/Main.qml:821
 #, fuzzy, kde-format
 #| msgid "X11 Unmanaged Windows"
 msgctxt "@info:placeholder"
@@ -2694,12 +2694,12 @@ msgctxt "@action Grid view is the name of a Kwin effect"
 msgid "Toggle Grid View"
 msgstr "Εναλλαγή εφέ αντιστροφής"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:242
+#: plugins/private/qml/WindowHeapDelegate.qml:241
 #, kde-format
 msgid "Drag Down To Close"
 msgstr "Σύρετε κάτω για κλείσιμο"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:386
+#: plugins/private/qml/WindowHeapDelegate.qml:385
 #, kde-format
 msgctxt "@info:tooltip as in: 'close this window'"
 msgid "Close window"
@@ -2909,17 +2909,17 @@ msgstr " %"
 msgid "Toggle Tiles Editor"
 msgstr "Εναλλαγή εγγραφής βίντεο"
 
-#: plugins/tileseditor/Main.qml:155
+#: plugins/tileseditor/Main.qml:158
 #, kde-format
 msgid "Padding:"
 msgstr ""
 
-#: plugins/tileseditor/Main.qml:165
+#: plugins/tileseditor/Main.qml:168
 #, kde-format
 msgid "Load Layout…"
 msgstr ""
 
-#: plugins/tileseditor/Main.qml:272
+#: plugins/tileseditor/Main.qml:275
 #, kde-format
 msgid "Close"
 msgstr "Κλείσιμο"
@@ -3125,17 +3125,17 @@ msgstr "Εναλλαγή παρουσίασης παραθύρων (τρέχου
 msgid "Ignore &minimized windows"
 msgstr "Ελαχιστοποίηση παραθύρου"
 
-#: plugins/windowview/Main.qml:107
+#: plugins/windowview/Main.qml:110
 #, kde-format
 msgid "No Matches"
 msgstr "Καμιά αντιστοιχία"
 
-#: plugins/windowview/Main.qml:107
+#: plugins/windowview/Main.qml:110
 #, kde-format
 msgid "No Windows"
 msgstr "Χωρίς παράθυρα"
 
-#: plugins/windowview/Main.qml:122
+#: plugins/windowview/Main.qml:125
 #, fuzzy, kde-format
 #| msgid "Internal Windows"
 msgid "Filter windows…"

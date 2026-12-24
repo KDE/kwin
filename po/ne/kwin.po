@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 06:51+0000\n"
+"POT-Creation-Date: 2026-12-24 01:01+0000\n"
 "PO-Revision-Date: 2007-11-01 14:27+0545\n"
 "Last-Translator: Shyam Krishna Bal <shyamkrishna_bal@yahoo.com>\n"
 "Language-Team: Nepali <info@mpp.org.np>\n"
@@ -2613,28 +2613,28 @@ msgstr "डेस्कटप ग्रिड देखाउनुहोस्"
 msgid "Virtual Desktop limit reached"
 msgstr "डेस्कटप ग्रिड देखाउनुहोस्"
 
-#: plugins/overview/Main.qml:434
+#: plugins/overview/Main.qml:437
 #, fuzzy, kde-format
 #| msgid "To &Desktop"
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "डेस्कटपमा"
 
-#: plugins/overview/Main.qml:440
+#: plugins/overview/Main.qml:443
 #, fuzzy, kde-format
 #| msgid "Show Desktop Grid"
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "डेस्कटप ग्रिड देखाउनुहोस्"
 
-#: plugins/overview/Main.qml:447
+#: plugins/overview/Main.qml:450
 #, fuzzy, kde-format
 #| msgid "Configur&e Window Behavior..."
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "सञ्झ्याल व्यवहार कन्फिगर गर्नुहोस्..."
 
-#: plugins/overview/Main.qml:818
+#: plugins/overview/Main.qml:821
 #, fuzzy, kde-format
 #| msgid "Moved/resized windows:"
 msgctxt "@info:placeholder"
@@ -2667,12 +2667,12 @@ msgctxt "@action Grid view is the name of a Kwin effect"
 msgid "Toggle Grid View"
 msgstr "उल्टो प्रभाव टगल गर्नुहोस्"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:242
+#: plugins/private/qml/WindowHeapDelegate.qml:241
 #, kde-format
 msgid "Drag Down To Close"
 msgstr ""
 
-#: plugins/private/qml/WindowHeapDelegate.qml:386
+#: plugins/private/qml/WindowHeapDelegate.qml:385
 #, fuzzy, kde-format
 #| msgid "Close Window"
 msgctxt "@info:tooltip as in: 'close this window'"
@@ -2870,17 +2870,17 @@ msgstr ""
 msgid "Toggle Tiles Editor"
 msgstr "भिडियो रेकर्डिङ टगल गर्नुहोस्"
 
-#: plugins/tileseditor/Main.qml:155
+#: plugins/tileseditor/Main.qml:158
 #, kde-format
 msgid "Padding:"
 msgstr ""
 
-#: plugins/tileseditor/Main.qml:165
+#: plugins/tileseditor/Main.qml:168
 #, kde-format
 msgid "Load Layout…"
 msgstr ""
 
-#: plugins/tileseditor/Main.qml:272
+#: plugins/tileseditor/Main.qml:275
 #, fuzzy, kde-format
 #| msgid "&Close"
 msgid "Close"
@@ -3091,18 +3091,18 @@ msgstr "हालको डेस्कटपमा सञ्झ्यालक�
 msgid "Ignore &minimized windows"
 msgstr "सञ्झ्याल घटाउनुहोस्"
 
-#: plugins/windowview/Main.qml:107
+#: plugins/windowview/Main.qml:110
 #, kde-format
 msgid "No Matches"
 msgstr ""
 
-#: plugins/windowview/Main.qml:107
+#: plugins/windowview/Main.qml:110
 #, fuzzy, kde-format
 #| msgid "Windows"
 msgid "No Windows"
 msgstr "सञ्झ्याल"
 
-#: plugins/windowview/Main.qml:122
+#: plugins/windowview/Main.qml:125
 #, fuzzy, kde-format
 #| msgid "Raise Window"
 msgid "Filter windows…"

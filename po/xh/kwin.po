@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 06:51+0000\n"
+"POT-Creation-Date: 2026-12-24 01:01+0000\n"
 "PO-Revision-Date: 2002-10-26 11:38SAST\n"
 "Last-Translator: Lwandle Mgidlana <lwandle@translate.org.za>\n"
 "Language-Team: Xhosa <xhosa@translate.org.za>\n"
@@ -2516,28 +2516,28 @@ msgstr "Tshintsha kwi Desktop 1"
 msgid "Virtual Desktop limit reached"
 msgstr "Tshintsha kwi Desktop 1"
 
-#: plugins/overview/Main.qml:434
+#: plugins/overview/Main.qml:437
 #, fuzzy, kde-format
 #| msgid "To &Desktop"
 msgctxt "@info:placeholder"
 msgid "No other Virtual Desktops to show"
 msgstr "&Kwi Desktop"
 
-#: plugins/overview/Main.qml:440
+#: plugins/overview/Main.qml:443
 #, fuzzy, kde-format
 #| msgid "Switch to Desktop 1"
 msgctxt "@action:button"
 msgid "Add Virtual Desktop"
 msgstr "Tshintsha kwi Desktop 1"
 
-#: plugins/overview/Main.qml:447
+#: plugins/overview/Main.qml:450
 #, fuzzy, kde-format
 #| msgid "Configur&e Window Behavior..."
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr "Qwalasel&a Ukuziphatha kwe Window..."
 
-#: plugins/overview/Main.qml:818
+#: plugins/overview/Main.qml:821
 #, fuzzy, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching windows"
@@ -2568,12 +2568,12 @@ msgctxt "@action Grid view is the name of a Kwin effect"
 msgid "Toggle Grid View"
 msgstr "Dlala Nge window Nyusa/Hlisa"
 
-#: plugins/private/qml/WindowHeapDelegate.qml:242
+#: plugins/private/qml/WindowHeapDelegate.qml:241
 #, kde-format
 msgid "Drag Down To Close"
 msgstr ""
 
-#: plugins/private/qml/WindowHeapDelegate.qml:386
+#: plugins/private/qml/WindowHeapDelegate.qml:385
 #, fuzzy, kde-format
 msgctxt "@info:tooltip as in: 'close this window'"
 msgid "Close window"
@@ -2769,17 +2769,17 @@ msgstr ""
 msgid "Toggle Tiles Editor"
 msgstr "Dlala Nge window Nyusa/Hlisa"
 
-#: plugins/tileseditor/Main.qml:155
+#: plugins/tileseditor/Main.qml:158
 #, kde-format
 msgid "Padding:"
 msgstr ""
 
-#: plugins/tileseditor/Main.qml:165
+#: plugins/tileseditor/Main.qml:168
 #, kde-format
 msgid "Load Layout…"
 msgstr ""
 
-#: plugins/tileseditor/Main.qml:272
+#: plugins/tileseditor/Main.qml:275
 #, kde-format
 msgid "Close"
 msgstr ""
@@ -2981,18 +2981,18 @@ msgstr "Window kwi Desktop Elandelayo"
 msgid "Ignore &minimized windows"
 msgstr "&Nciphisa"
 
-#: plugins/windowview/Main.qml:107
+#: plugins/windowview/Main.qml:110
 #, kde-format
 msgid "No Matches"
 msgstr ""
 
-#: plugins/windowview/Main.qml:107
+#: plugins/windowview/Main.qml:110
 #, fuzzy, kde-format
 #| msgid "Windows"
 msgid "No Windows"
 msgstr "Windows"
 
-#: plugins/windowview/Main.qml:122
+#: plugins/windowview/Main.qml:125
 #, fuzzy, kde-format
 msgid "Filter windows…"
 msgstr "Bulala Window"
