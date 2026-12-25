@@ -112,19 +112,12 @@ if(KWIN_BUILD_KCMS)
         Declarative
         KCMUtils
         NewStuff
-        Service
         XmlGui
     )
 endif()
 
 if(KWIN_BUILD_OVERVIEW)
     find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS Runner)
-endif()
-
-if(KWIN_BUILD_TABBOX AND KWIN_BUILD_KCMS)
-    find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS
-        WidgetsAddons
-    )
 endif()
 
 find_package(KNightTime ${PROJECT_DEP_VERSION} CONFIG)
