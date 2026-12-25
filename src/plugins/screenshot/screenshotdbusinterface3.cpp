@@ -288,6 +288,4 @@ void ScreenShotDBusInterface3::cancel(const QDBusMessage &message)
 
 } // namespace KWin
 
-#include "screenshotdbusinterface3.moc"
-
 #include "moc_screenshotdbusinterface3.cpp"
