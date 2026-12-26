@@ -14,16 +14,16 @@ msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 01:01+0000\n"
-"PO-Revision-Date: 2026-12-16 10:15+0200\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.08.3\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
+"X-Generator: Poedit 3.10\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -389,7 +389,7 @@ msgstr "Rādītāja pogas nospiešana"
 #, kde-format
 msgctxt "A button in a mouse press/release event"
 msgid "Button"
-msgstr "Taustiņš"
+msgstr "Poga"
 
 #: debug_console.cpp:224 debug_console.cpp:231
 #, kde-format
@@ -529,7 +529,7 @@ msgstr "Utf8"
 #, kde-format
 msgctxt "The currently active modifiers"
 msgid "Modifiers"
-msgstr "Modifikatori"
+msgstr "Modificētājtaustiņi"
 
 #: debug_console.cpp:324
 #, kde-format
@@ -802,12 +802,12 @@ msgstr "Slīdņa novietojums"
 #: debug_console.cpp:597
 #, kde-format
 msgid "Tablet Tool Button"
-msgstr "Planšetdatora rīka taustiņš"
+msgstr "Planšetdatora rīka poga"
 
 #: debug_console.cpp:599 debug_console.cpp:614
 #, kde-format
 msgid "Button"
-msgstr "Taustiņš"
+msgstr "Poga"
 
 #: debug_console.cpp:600 debug_console.cpp:615
 #, kde-format
@@ -1224,13 +1224,13 @@ msgstr "Pašreizējais izkārtojums:"
 #: debug_console.ui:341
 #, kde-format
 msgid "Modifiers"
-msgstr "Modifikatori"
+msgstr "Modificētājtaustiņi"
 
 #. i18n: ectx: property (title), widget (QGroupBox, activeModifiersBox)
 #: debug_console.ui:357
 #, kde-format
 msgid "Active Modifiers"
-msgstr "Aktīvie modifikatori"
+msgstr "Aktīvie modificētājtaustiņi"
 
 #. i18n: ectx: property (title), widget (QGroupBox, ledsBox)
 #: debug_console.ui:373
@@ -1265,7 +1265,7 @@ msgstr "Logu pārvaldnieks"
 #: helpers/dialoghelper/dialoghelper.cpp:42 helpers/killer/killer.cpp:141
 #, kde-format
 msgid "ID of resource belonging to the application"
-msgstr "Programmai piederošā resursa ID"
+msgstr "Lietotnei piederošā resursa ID"
 
 #: helpers/dialoghelper/dialoghelper.cpp:42 helpers/killer/killer.cpp:141
 #, kde-format
@@ -1307,8 +1307,8 @@ msgid ""
 "%1 keyboard shortcut instead."
 msgstr ""
 "Jūs izvēlējāties rādīt logu pilnekrāna režīmā.\n"
-"Ja programma pati nepiedāvā opciju iziet no pilnekrāna režīma, jūs "
-"nevarēsiet to izdarīt ar peli. Tā vietā izmantojiet „%1“ tastatūras saīsni."
+"Ja lietotne pati nepiedāvā opciju iziet no pilnekrāna režīma, jūs nevarēsiet "
+"to izdarīt ar peli. Tā vietā izmantojiet „%1“ tastatūras saīsni."
 
 #: helpers/dialoghelper/dialoghelper.cpp:88
 #, kde-format
@@ -1319,9 +1319,9 @@ msgid ""
 "window menu instead, activated using the %1 keyboard shortcut."
 msgstr ""
 "Jūs izvēlējāties rādīt logu pilnekrāna režīmā.\n"
-"Ja programma pati nepiedāvā opciju iziet no pilnekrāna režīma, jūs "
-"nevarēsiet to izdarīt ar peli. Tā vietā izmantojiet loga izvēlni, ko varat "
-"izsaukt ar „%1“ tastatūras saīsni."
+"Ja lietotne pati nepiedāvā opciju iziet no pilnekrāna režīma, jūs nevarēsiet "
+"to izdarīt ar peli. Tā vietā izmantojiet loga izvēlni, ko varat izsaukt ar "
+"„%1“ tastatūras saīsni."
 
 #: helpers/dialoghelper/dialoghelper.cpp:96
 #, kde-format
@@ -1331,8 +1331,8 @@ msgid ""
 "mode off you will not be able to disable it again using the mouse."
 msgstr ""
 "Jūs izvēlējāties rādīt logu pilnekrāna režīmā.\n"
-"Ja programma pati nepiedāvā opciju iziet no pilnekrāna režīma, jūs "
-"nevarēsiet to izdarīt ar peli."
+"Ja lietotne pati nepiedāvā opciju iziet no pilnekrāna režīma, jūs nevarēsiet "
+"to izdarīt ar peli."
 
 #: helpers/dialoghelper/dialoghelper.cpp:101
 #, kde-format
@@ -1393,9 +1393,9 @@ msgid ""
 "this application will close all of its windows. Any unsaved data will be "
 "lost.</emphasis></para>"
 msgstr ""
-"<para><application>%1</application> nereaģē. Vai vēlaties šo programmu "
-"nobeigt?</para><para><emphasis strong='true'>Programmas nobeigšana aizvērs "
-"visus tās logus. Jūs zaudēsiet visus programmā nesaglabātos datus.</"
+"<para><application>%1</application> nereaģē. Vai vēlaties šo lietotni "
+"nobeigt?</para><para><emphasis strong='true'>Lietotnes nobeigšana aizvērs "
+"visus tās logus. Jūs zaudēsiet visus lietotnē nesaglabātos datus.</"
 "emphasis></para>"
 
 #: helpers/killer/killdialog.cpp:41
@@ -1407,10 +1407,10 @@ msgid ""
 "strong='true'>Terminating this application will close all of its windows. "
 "Any unsaved data will be lost.</emphasis></para>"
 msgstr ""
-"<para><application>%2</application> programmas „%1“ logs nereaģē. Vai "
-"vēlaties šo programmu nobeigt?</para><para><emphasis "
-"strong='true'>Programmas nobeigšana aizvērs visus tās logus. Jūs zaudēsiet "
-"visus programmā nesaglabātos datus.</emphasis></para>"
+"<para><application>%2</application> lietotnes „%1“ logs nereaģē. Vai "
+"vēlaties šo lietotni nobeigt?</para><para><emphasis strong='true'>Lietotnes "
+"nobeigšana aizvērs visus tās logus. Jūs zaudēsiet visus lietotnē "
+"nesaglabātos datus.</emphasis></para>"
 
 #: helpers/killer/killdialog.cpp:66
 #, kde-format
@@ -1457,7 +1457,7 @@ msgstr "I&nformācija"
 #: helpers/killer/killer.cpp:133
 #, kde-format
 msgid "PID of the application to terminate"
-msgstr "Nobeidzamās programmas PID"
+msgstr "Nobeidzamās lietotnes PID"
 
 #: helpers/killer/killer.cpp:133
 #, kde-format
@@ -1467,7 +1467,7 @@ msgstr "pid"
 #: helpers/killer/killer.cpp:135
 #, kde-format
 msgid "Hostname on which the application is running"
-msgstr "Resursdators, uz kura darbojas programma"
+msgstr "Resursdators, uz kura darbojas lietotne"
 
 #: helpers/killer/killer.cpp:135
 #, kde-format
@@ -1487,7 +1487,7 @@ msgstr "virsraksts"
 #: helpers/killer/killer.cpp:139
 #, kde-format
 msgid "Name of the application to be terminated"
-msgstr "Nobeidzamās programmas nosaukums"
+msgstr "Nobeidzamās lietotnes nosaukums"
 
 #: helpers/killer/killer.cpp:139
 #, kde-format
@@ -1712,12 +1712,12 @@ msgstr "Izslēdz „KActivities“ integrāciju."
 #: main_wayland.cpp:479
 #, kde-format
 msgid "Exit after the session application, which is started by KWin, closed."
-msgstr "Iziet pēc „KWin“ uzsāktās sesijas programmas aizvēršanas."
+msgstr "Iziet pēc „KWin“ uzsāktās sesijas lietotnes aizvēršanas."
 
 #: main_wayland.cpp:484
 #, kde-format
 msgid "Applications to start once Wayland and Xwayland server are started"
-msgstr "Palaižamās programmas pēc „Wayland“ un „XWayland“ palaišanas"
+msgstr "Palaižamās lietotnes pēc „Wayland“ un „XWayland“ palaišanas"
 
 #. i18n: ectx: property (text), widget (QLabel, labelConstantBlurDescription)
 #: plugins/blur/blur_config.ui:17
@@ -1822,7 +1822,7 @@ msgstr "Aiztures laiks"
 #: plugins/dwellclicker/dwellclickerconfig.kcfg:13
 #, kde-format
 msgid "Dwell Time"
-msgstr "Uzturēšanās laiks"
+msgstr "Aiztures laiks"
 
 #. i18n: ectx: label, entry (MotionThreshold), group (Effect-dwellclicker)
 #: plugins/dwellclicker/dwellclickerconfig.kcfg:17
@@ -1846,7 +1846,7 @@ msgstr "Slēga poga"
 #: plugins/dwellclicker/dwellclickerconfig.kcfg:37
 #, kde-format
 msgid "Dwell Color"
-msgstr "Uzturēšanās krāsa"
+msgstr "Aiztures krāsa"
 
 #: plugins/eis/eisinputcapturemanager.cpp:141
 #, kde-format
@@ -1872,7 +1872,7 @@ msgctxt ""
 "@option:check, %1 is the application name. This option remembers the "
 "selection for apps claiming to be a given application name"
 msgid "Remember for apps claiming to be %1"
-msgstr "Atcerēties lietojumprogrammām, kas sevi identificē kā „%1“"
+msgstr "Atcerēties lietotnēm, kas sevi identificē kā „%1“"
 
 #: plugins/eis/eisprompter.cpp:66
 #, kde-kuit-format
@@ -1883,10 +1883,10 @@ msgid ""
 "devices. You can change this setting later on <application>System Settings</"
 "application>’ “Legacy X11 App Support” page."
 msgstr ""
-"Novecojušo X11 programmu identitātes nevar pārbaudīt. Ja tas ir atļauts, tad "
-"jebkura programma, kas apgalvo, ka ir <application>%1</application>, spēs "
+"Novecojušo X11 lietotņu identitātes nevar pārbaudīt. Ja tas ir atļauts, tad "
+"jebkura lietotne, kas apgalvo, ka ir <application>%1</application>, spēs "
 "kontrolēt ievades ierīces. Varat mainīt šos iestatījumus vēlāk "
-"<application>Sistēmas iestatījumu</application> „Novecojušo X11 programmu "
+"<application>Sistēmas iestatījumu</application> „Novecojušo X11 lietotņu "
 "atbalsts“ lapā."
 
 #: plugins/eis/eisprompter.cpp:69
@@ -2181,7 +2181,7 @@ msgstr "nosaukums"
 #, kde-format
 msgctxt "Note this is a KRunner keyword"
 msgid "appname"
-msgstr "programmas nosaukums"
+msgstr "lietotnes nosaukums"
 
 #: plugins/krunner-integration/windowsrunnerinterface.cpp:89
 #: plugins/krunner-integration/windowsrunnerinterface.cpp:145
@@ -2246,7 +2246,7 @@ msgstr "Izgaist uz melnu (tikai pilnekrāna ielādēšanās ekrāniem)"
 #, kde-format
 msgctxt "Duration of rotation"
 msgid "Default"
-msgstr "Noklusētais"
+msgstr "Noklusējuma"
 
 #: plugins/mouseclick/mouseclick.cpp:42
 #: plugins/mouseclick/mouseclick_config.cpp:43
@@ -2411,13 +2411,13 @@ msgstr "&Krāsa:"
 #: plugins/mousemark/mousemark_config.ui:82
 #, kde-format
 msgid "Draw with the mouse by holding modifier keys and moving the mouse"
-msgstr "Zīmē ar peli, turot modifikatora taustiņus un pārvietojot peli."
+msgstr "Zīmē ar peli, turot modificētājtaustiņus un pārvietojot peli."
 
 #. i18n: ectx: property (text), widget (QLabel, label_FreedrawModifierKeys)
 #: plugins/mousemark/mousemark_config.ui:103
 #, kde-format
 msgid "Free draw modifier keys:"
-msgstr "Brīvroku zīmēšanas modifikatora taustiņi:"
+msgstr "Brīvroku zīmēšanas modificētājtaustiņi:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_Freedrawalt)
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_Arrowdrawalt)
@@ -2463,7 +2463,7 @@ msgstr "Meta"
 #: plugins/mousemark/mousemark_config.ui:157
 #, kde-format
 msgid "Arrow draw modifier keys:"
-msgstr "Bultu zīmēšanas modifikatora taustiņi:"
+msgstr "Bultu zīmēšanas modificētājtaustiņi:"
 
 #: plugins/nightlight/nightlightmanager.cpp:57
 #, kde-format
@@ -2806,7 +2806,7 @@ msgstr " pikseļi"
 #: plugins/thumbnailaside/thumbnailaside_config.ui:68
 #, kde-format
 msgid "&Opacity:"
-msgstr "&Necaurspīdīgums:"
+msgstr "&Necaurspīdība:"
 
 #. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_Opacity)
 #: plugins/thumbnailaside/thumbnailaside_config.ui:87
@@ -2872,7 +2872,7 @@ msgstr "Taustiņu kombinācija:"
 #: plugins/trackmouse/trackmouse_config.ui:43
 #, kde-format
 msgid "Modifier keys:"
-msgstr "Modifikatori:"
+msgstr "Modificētājtaustiņi:"
 
 #. i18n: ectx: property (windowTitle), widget (QWidget, KWin::TranslucencyEffectConfigForm)
 #: plugins/translucency/package/contents/ui/config.ui:14
@@ -3132,22 +3132,22 @@ msgstr "Pielāgots"
 #: plugins/zoom/zoom.cpp:91
 #, kde-format
 msgid "Move Zoomed Area to Left"
-msgstr "Pietuvināto zonu pārvietot pa kreisi"
+msgstr "Tuvināto zonu pārvietot pa kreisi"
 
 #: plugins/zoom/zoom.cpp:98
 #, kde-format
 msgid "Move Zoomed Area to Right"
-msgstr "Pietuvināto zonu pārvietot pa labi"
+msgstr "Tuvināto zonu pārvietot pa labi"
 
 #: plugins/zoom/zoom.cpp:107
 #, kde-format
 msgid "Move Zoomed Area Upwards"
-msgstr "Pārvietot pietuvināto apgabalu augšup"
+msgstr "Pārvietot tuvināto apgabalu augšup"
 
 #: plugins/zoom/zoom.cpp:114
 #, kde-format
 msgid "Move Zoomed Area Downwards"
-msgstr "Pārvietot pietuvināto apgabalu lejup"
+msgstr "Pārvietot tuvināto apgabalu lejup"
 
 #. i18n: ectx: label, entry (count), group (General)
 #: rulebooksettingsbase.kcfg:13
@@ -3190,7 +3190,7 @@ msgstr "Šis noteikums ir ieslēgts"
 #: rulesettings.kcfg:24
 #, kde-format
 msgid "Window class (application)"
-msgstr "Loga klase (programma)"
+msgstr "Loga klase (lietotne)"
 
 #. i18n: ectx: label, entry (wmclassmatch), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:27
@@ -3334,7 +3334,7 @@ msgstr "Loga maksimālā izmēra noteikuma tips"
 #: rulesettings.kcfg:143
 #, kde-format
 msgid "Active opacity"
-msgstr "Aktīvā loga necaurspīdīgums"
+msgstr "Aktīvā loga necaurspīdība"
 
 #. i18n: ectx: label, entry (opacityactiverule), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:149
@@ -3346,7 +3346,7 @@ msgstr "Aktīvās necaurspīdības noteikuma tips"
 #: rulesettings.kcfg:154
 #, kde-format
 msgid "Inactive opacity"
-msgstr "Neaktīvā loga necaurspīdīgums"
+msgstr "Neaktīvā loga necaurspīdība"
 
 #. i18n: ectx: label, entry (opacityinactiverule), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:160
@@ -3687,7 +3687,7 @@ msgstr "Ieslēgt/izslēgt „Rādīt kompozitēšanu“ efektu"
 #: shortcutdialog.ui:14
 #, kde-format
 msgid "Dialog"
-msgstr "Lodziņš"
+msgstr "Dialoglodziņš"
 
 #. i18n: ectx: property (text), widget (QToolButton, clearButton)
 #: shortcutdialog.ui:25
@@ -3714,7 +3714,7 @@ msgid ""
 "%1\n"
 "Logging out anyway in 2 minutes."
 msgstr ""
-"Šīs programmas neaizvērās:\n"
+"Šīs lietotnes neaizvērās:\n"
 "%1\n"
 "Sistēma tik un tā izrakstīsies pēc divām minūtēm."
 
@@ -3748,19 +3748,19 @@ msgstr "Iet caur logiem alternatīvi (pretējā virzienā)"
 
 #: tabbox/tabbox.cpp:326
 msgid "Walk Through Windows of Current Application"
-msgstr "Iet caur aktīvās programmas logiem"
+msgstr "Iet caur aktīvās lietotnes logiem"
 
 #: tabbox/tabbox.cpp:327
 msgid "Walk Through Windows of Current Application (Reverse)"
-msgstr "Iet caur aktīvās programmas logiem (pretējā virzienā)"
+msgstr "Iet caur aktīvās lietotnes logiem (pretējā virzienā)"
 
 #: tabbox/tabbox.cpp:328
 msgid "Walk Through Windows of Current Application Alternative"
-msgstr "Iet caur aktīvās programmas logiem, alternatīvi"
+msgstr "Iet caur aktīvās lietotnes logiem, alternatīvi"
 
 #: tabbox/tabbox.cpp:329
 msgid "Walk Through Windows of Current Application Alternative (Reverse)"
-msgstr "Iet caur aktīvās programmas logiem, alternatīvi (pretējā virzienā)"
+msgstr "Iet caur aktīvās lietotnes logiem, alternatīvi (pretējā virzienā)"
 
 #: tabbox/tabboxhandler.cpp:190
 #, kde-format
@@ -3829,7 +3829,7 @@ msgstr "&Konfigurēt speciālos loga iestatījumus…"
 #: useractions.cpp:267
 #, kde-format
 msgid "Configure S&pecial Application Settings…"
-msgstr "&Konfigurēt speciālos programmas iestatījumus…"
+msgstr "&Konfigurēt speciālos lietotnes iestatījumus…"
 
 #: useractions.cpp:273
 #, kde-format
@@ -3921,7 +3921,7 @@ msgstr "<b>%1</b> jau tiek lietots"
 #, kde-format
 msgctxt "keyboard shortcut '%1' is used by action '%2' in application '%3'"
 msgid "<b>%1</b> is used by %2 in %3"
-msgstr "<b>%1</b> izmanto programmas „%3“ darbība „%2“"
+msgstr "<b>%1</b> izmanto lietotnes „%3“ darbība „%2“"
 
 #: useractions.cpp:826
 #, kde-format
@@ -4121,12 +4121,12 @@ msgstr "Pārslēgties uz logu pa kreisi"
 #: useractions.cpp:918
 #, kde-format
 msgid "Increase Opacity of Active Window by 5%"
-msgstr "Palielināt aktīvā loga necaurspīdīgumu par 5 %"
+msgstr "Palielināt aktīvā loga necaurspīdību par 5 %"
 
 #: useractions.cpp:920
 #, kde-format
 msgid "Decrease Opacity of Active Window by 5%"
-msgstr "Samazināt aktīvā loga necaurspīdīgumu par 5 %"
+msgstr "Samazināt aktīvā loga necaurspīdību par 5 %"
 
 #: useractions.cpp:924
 #, kde-format
@@ -4547,7 +4547,6 @@ msgstr "„Xwayland“ ir avarējis"
 #~ msgstr "Parādīt, ja „KWin“ ir avarējis vairākas reizes pēc kārtas"
 
 #, fuzzy
-#~| msgid "&Hide from Screencast"
 #~ msgid "Hide from screencast"
 #~ msgstr "&Slēpt no ekrāna ierakstīšanas"
 
@@ -4572,7 +4571,6 @@ msgstr "„Xwayland“ ir avarējis"
 #~ msgstr "Sniegtā izvades secība nav derīga"
 
 #, fuzzy
-#~| msgid "Blur strength:"
 #~ msgid "Saturation strength:"
 #~ msgstr "Aizmiglošanas stiprums:"
 
@@ -4906,12 +4904,10 @@ msgstr "„Xwayland“ ir avarējis"
 #~ msgstr "Aizvēr&t progammu %1"
 
 #, fuzzy
-#~| msgid "Show Desktop"
 #~ msgid "Show Desktop Grid"
 #~ msgstr "Rādīt darbvirsmu"
 
 #, fuzzy
-#~| msgid "Disabled"
 #~ msgctxt "Desktop name alignment:"
 #~ msgid "Disabled"
 #~ msgstr "Izslēgts"
@@ -4938,29 +4934,22 @@ msgstr "„Xwayland“ ir avarējis"
 #~ msgstr "Rind&u skaits:"
 
 #, fuzzy
-#~| msgid "Desktop Cube"
 #~ msgid "Desktop &name alignment:"
 #~ msgstr "Darbvirsmas kubs"
 
 #, fuzzy
-#~| msgid "&Layout mode:"
 #~ msgid "&Grid layout mode:"
 #~ msgstr "I&zkārtojuma režīms:"
 
 #, fuzzy
-#~| msgid "Windows"
 #~ msgid "Windows layout:"
 #~ msgstr "Logi"
 
 #, fuzzy
-#~| msgid "Activate Window (%1)"
 #~ msgid "Activation"
 #~ msgstr "Aktivizēt logu (%1)"
 
 #, fuzzy
-#~| msgid ""
-#~| "Compositing has been suspended by another application.<br/>You can "
-#~| "resume using the '%1' shortcut."
 #~ msgid ""
 #~ "Desktop effects have been suspended by another application.<br/>You can "
 #~ "resume using the '%1' shortcut."
@@ -4969,7 +4958,6 @@ msgstr "„Xwayland“ ir avarējis"
 #~ "nospiežot īsceļu '%1'."
 
 #, fuzzy
-#~| msgid "KDE window manager"
 #~ msgctxt ""
 #~ "Entry in context menu of window decoration to open the configuration "
 #~ "module of KWin"
@@ -4989,7 +4977,6 @@ msgstr "„Xwayland“ ir avarējis"
 #~ msgstr "Iet caur darbvirsmu sarakstu (reversi)"
 
 #, fuzzy
-#~| msgid "Close Window"
 #~ msgid "X11 Client Windows"
 #~ msgstr "Aizvērt logu"
 
@@ -5011,7 +4998,6 @@ msgstr "„Xwayland“ ir avarējis"
 #~ "Pārvietot un palielināt logu līdz tuvākajam logam vai malai horizontāli"
 
 #, fuzzy
-#~| msgid "Desktop Cube"
 #~ msgid "Desktop number"
 #~ msgstr "Darbvirsmas kubs"
 
@@ -5025,17 +5011,14 @@ msgstr "„Xwayland“ ir avarējis"
 #~ msgstr "Izņemt logu no grupas "
 
 #, fuzzy
-#~| msgid "Close entire &group"
 #~ msgid "Close Entire &Group"
 #~ msgstr "Aizvērt visu &grupu"
 
 #, fuzzy
-#~| msgid "Switch to window tab"
 #~ msgid "Switch to Tab"
 #~ msgstr "Pārslēgties uz loga cilni"
 
 #, fuzzy
-#~| msgid "&Special Window Settings..."
 #~ msgctxt ""
 #~ "Entry in context menu of window decoration to open the configuration "
 #~ "module of KWin"
@@ -5043,9 +5026,6 @@ msgstr "„Xwayland“ ir avarējis"
 #~ msgstr "&Speciāli loga iestatījumi..."
 
 #, fuzzy
-#~| msgid ""
-#~| "kwin: unable to claim manager selection, another wm running? (try using "
-#~| "--replace)\n"
 #~ msgid "kwin_wayland: an X11 window manager is running on the X11 Display.\n"
 #~ msgstr ""
 #~ "kwin: neizdevās iegūt logu pārvaldnieka statusu. Vai darbojas cits logu "
@@ -5100,7 +5080,6 @@ msgstr "„Xwayland“ ir avarējis"
 #~ msgstr "Logs '%1' pieprasa uzmanību."
 
 #, fuzzy
-#~| msgid "Close Window"
 #~ msgctxt "When in tiling mode, toggle's the window's floating/tiled state"
 #~ msgid "&Float Window"
 #~ msgstr "Aizvērt logu"
@@ -5112,24 +5091,18 @@ msgstr "„Xwayland“ ir avarējis"
 #~ msgstr "*** Nav logu ***"
 
 #, fuzzy
-#~| msgid "Remove &from group"
 #~ msgid "Remove &From Group"
 #~ msgstr "Izņemt &no grupas"
 
 #, fuzzy
-#~| msgid "To the left"
 #~ msgid "To the Left"
 #~ msgstr "Pa kreisi"
 
 #, fuzzy
-#~| msgid "To the right"
 #~ msgid "To the Right"
 #~ msgstr "Pa labi"
 
 #, fuzzy
-#~| msgid ""
-#~| "Compositing was too slow and has been suspended.\n"
-#~| "You can disable functionality checks in advanced compositing settings."
 #~ msgid ""
 #~ "Desktop effects were too slow and have been suspended.\n"
 #~ "You can disable functionality checks in System Settings (on the Advanced "
@@ -5140,12 +5113,6 @@ msgstr "„Xwayland“ ir avarējis"
 #~ "kompozitēšanas ietstatījumos."
 
 #, fuzzy
-#~| msgid ""
-#~| "Compositing was too slow and has been suspended.\n"
-#~| "If this was only a temporary problem, you can resume using the '%1' "
-#~| "shortcut.\n"
-#~| "You can also disable functionality checks in advanced compositing "
-#~| "settings."
 #~ msgid ""
 #~ "Desktop effects were too slow and have been suspended.\n"
 #~ "If this was only a temporary problem, you can resume using the '%1' "
@@ -5174,17 +5141,14 @@ msgstr "„Xwayland“ ir avarējis"
 #~ "Iespējams, nav instalēti Xorg izstrādes iesākumfaili."
 
 #, fuzzy
-#~| msgid "Switch to Desktop 1"
 #~ msgid "Switch Focus Left"
 #~ msgstr "Pārslēgties uz 1. darbvirsmu"
 
 #, fuzzy
-#~| msgid "Switch One Desktop Up"
 #~ msgid "Switch Focus Up"
 #~ msgstr "Pārslēgties vienu darbvirsmu uz augšu"
 
 #, fuzzy
-#~| msgid "Switch One Desktop Down"
 #~ msgid "Switch Focus Down"
 #~ msgstr "Pārslēgties vienu darbvirsmu uz leju"
 
@@ -5340,7 +5304,6 @@ msgstr "„Xwayland“ ir avarējis"
 #~ msgstr "Pārslēgties uz 7. ekrānu"
 
 #, fuzzy
-#~| msgid "<center><b>%1 preview</b></center>"
 #~ msgid "<center><b>%1</b></center>"
 #~ msgstr "<center><b>%1 priekšapskate</b></center>"
 
@@ -5379,17 +5342,14 @@ msgstr "„Xwayland“ ir avarējis"
 #~ msgstr "Darbvirsmas momentuzņēmumu uz starpliktuvi"
 
 #, fuzzy
-#~| msgid "Walk Through Windows"
 #~ msgid "Walk Through Grouped Windows"
 #~ msgstr "Iet caur logiem"
 
 #, fuzzy
-#~| msgid "Walk Through Windows (Reverse)"
 #~ msgid "Walk Through Grouped Windows (Reverse)"
 #~ msgstr "Iet caur logiem (reversi)"
 
 #, fuzzy
-#~| msgid "Switch to Screen 0"
 #~ msgid "Switch to group window"
 #~ msgstr "Pārslēgties uz 0. ekrānu"
 
@@ -5428,6 +5388,5 @@ msgstr "„Xwayland“ ir avarējis"
 #~ msgstr "Video saglabāšanas ceļš:"
 
 #, fuzzy
-#~| msgid "Keep Window on All Desktops"
 #~ msgid "for windows on all desktops: "
 #~ msgstr "Paturēt logu uz visām darbvirsmām"

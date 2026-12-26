@@ -14,16 +14,16 @@ msgstr ""
 "Project-Id-Version: kcmkwinrules\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-10-15 00:47+0000\n"
-"PO-Revision-Date: 2026-12-16 10:15+0200\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.08.3\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
+"X-Generator: Poedit 3.10\n"
 
 #: kcmrules.cpp:228
 #, kde-format
@@ -33,7 +33,7 @@ msgstr "„%1“ kopija"
 #: kcmrules.cpp:426
 #, kde-format
 msgid "Application settings for %1"
-msgstr "„%1“ programmas iestatījumi"
+msgstr "„%1“ lietotnes iestatījumi"
 
 #: kcmrules.cpp:448 rulesmodel.cpp:222 rulesmodel.cpp:225
 #, kde-format
@@ -177,10 +177,9 @@ msgid ""
 "types."
 msgstr ""
 "Jūs norādījāt, ka loga klase nav svarīga.\n"
-"Tas nozīmē, ka šie iestatījumi, iespējams, tiks lietoti arī citām "
-"programmām. Ja tiešām vēlaties šādu vispārīgu iestatījumu, vēlams, lai jūs "
-"norādītu vismaz logu tipus, lai izvairītos no tā lietošanas speciāliem "
-"logiem."
+"Tas nozīmē, ka šie iestatījumi, iespējams, tiks lietoti arī citām lietotnēm. "
+"Ja tiešām vēlaties šādu vispārīgu iestatījumu, vēlams, lai jūs norādītu "
+"vismaz logu tipus, lai izvairītos no tā lietošanas speciāliem logiem."
 
 #: rulesmodel.cpp:254
 #, kde-format
@@ -189,7 +188,7 @@ msgid ""
 "initial settings for size and position. To enforce these settings, also "
 "force the property \"%1\" to \"Yes\"."
 msgstr ""
-"Dažas programmas pēc palaišanas pašas iestata savu ģeometriju, pārrakstot "
+"Dažas lietotnes pēc palaišanas pašas iestata savu ģeometriju, pārrakstot "
 "jūsu noteiktos sākotnējos izmēra un novietojuma iestatījumus. Lai piespiestu "
 "izmantot šos iestatījumus, izmantojiet piespiedu īpašību „%1“, tai atzīmējot "
 "„Jā“."
@@ -200,7 +199,7 @@ msgid ""
 "Readability may be impaired with extremely low opacity values. At 0%, the "
 "window becomes invisible."
 msgstr ""
-"Ļoti zemas necaurspīdīguma vērtības var pasliktināt lasāmību. Pie 0% logs "
+"Ļoti zemas necaurspīdības vērtības var pasliktināt lasāmību. Pie 0% logs "
 "kļūst neredzams."
 
 #: rulesmodel.cpp:388
@@ -218,7 +217,7 @@ msgstr "Loga atbilstība"
 #: rulesmodel.cpp:396
 #, kde-format
 msgid "Window class (application)"
-msgstr "Loga klase (programma)"
+msgstr "Loga klase (lietotne)"
 
 #: rulesmodel.cpp:404
 #, kde-format
@@ -339,7 +338,7 @@ msgid ""
 "<interface>Fullscreen</interface> states.<nl/><nl/>Note that the position "
 "can also be used to map to a different <interface>Screen</interface>"
 msgstr ""
-"Atsevišķas programmas var iestatīt savu ģeometriju, pārdefinējot logu "
+"Atsevišķas lietotnes var iestatīt savu ģeometriju, pārdefinējot logu "
 "pārvaldnieka iestatījumus. Šīs īpašības iestatīšana pārdefinē to novietojuma "
 "pieprasījumus.<nl/><nl/>Tas ietekmē <interface>Izmēru</interface> un "
 "<interface>Novietojumu</interface>, bet ne <interface>Maksimizēšanas</"
@@ -436,12 +435,12 @@ msgstr "Virsrakstjoslas krāsu shēma"
 #: rulesmodel.cpp:612
 #, kde-format
 msgid "Active opacity"
-msgstr "Aktīvā loga necaurspīdīgums"
+msgstr "Aktīvā loga necaurspīdība"
 
 #: rulesmodel.cpp:617
 #, kde-format
 msgid "Inactive opacity"
-msgstr "Neaktīvā loga necaurspīdīgums"
+msgstr "Neaktīvā loga necaurspīdība"
 
 #: rulesmodel.cpp:623
 #, kde-format
@@ -472,7 +471,7 @@ msgstr ""
 "„KWin“ mēģina novērst logu, kas netika atvērti ar tiešu lietotāja darbību, "
 "pacelšanos un fokusa pārņemšanu laikā, kad strādājat ar citu logu. Šī "
 "īpašība var tikt izmantota, lai mainītu fokusa nolaupīšanas novēršanu "
-"attiecībā uz atsevišķiem logiem un programmām.<nl/><nl/>Te ir parādīts, kas "
+"attiecībā uz atsevišķiem logiem un lietotnēm.<nl/><nl/>Te ir parādīts, kas "
 "notiks ar logu, kas atvērts bez jūsu tiešas rīcības katrā fokusa "
 "nolaupīšanas novēršanas līmenī:<nl/><list><item><emphasis strong='true'>Nav:"
 "</emphasis> Logs pacelsies un pārņems fokusu.</item><item><emphasis "
@@ -483,7 +482,7 @@ msgstr ""
 "novēršana, tomēr situācijās, kuras „KWin“ uzskatīs par neviennozīmīgām, "
 "logam <emphasis>netiks</emphasis> ļauts pacelties un pārņemt fokusu.</"
 "item><item><emphasis strong='true'>Augsts:</emphasis> Logam būs ļauts "
-"pacelties un pārņemt fokusu tikai gadījumos, ja tas pieder programmai, kurai "
+"pacelties un pārņemt fokusu tikai gadījumos, ja tas pieder lietotnei, kurai "
 "attiecīgajā brīdī ir fokuss.</item><item><emphasis strong='true'>Ekstrēms:</"
 "emphasis> Logam nekad nebūs ļauts pacelties un pārņemt fokusu.</item></list>"
 
@@ -531,9 +530,9 @@ msgstr ""
 "<emphasis>netiks</emphasis> ļauts pacelties un pārņemt fokusu.</"
 "item><item><emphasis strong='true'>Augsts:</emphasis> No jauna atvērtiem "
 "logiem būs ļauts pacelties un pārņemt fokusu tikai tad, ja tie pieder tai "
-"pašai programmai, kas attiecīgajā brīdī atrodas fokusā.</"
-"item><item><emphasis strong='true'>Ekstrēms:</emphasis> No jauna atvērtiem "
-"logiem nekad nebūs ļauts pacelties un pārņemt fokusu.</item></list>"
+"pašai lietotnei, kas attiecīgajā brīdī atrodas fokusā.</item><item><emphasis "
+"strong='true'>Ekstrēms:</emphasis> No jauna atvērtiem logiem nekad nebūs "
+"ļauts pacelties un pārņemt fokusu.</item></list>"
 
 #: rulesmodel.cpp:678
 #, kde-format
@@ -543,7 +542,7 @@ msgstr "Pieņemt fokusu"
 #: rulesmodel.cpp:680
 #, kde-format
 msgid "Controls whether or not the window becomes focused when clicked."
-msgstr "Kontrolē, vai logs pēc uzklikšķināšanas uz tā iegūst fokusu."
+msgstr "Kontrolē, vai logs pēc noklikšķināšanas uz tā iegūst fokusu."
 
 #: rulesmodel.cpp:684
 #, kde-format
@@ -562,7 +561,7 @@ msgid ""
 "activate KRunner."
 msgstr ""
 "Izmantojiet šo īpašību, lai novērstu globālo saīšņu darbību, kad logs "
-"atrodas fokusā. Tas var būt noderīgi tādām programmām kā emulatori vai "
+"atrodas fokusā. Tas var būt noderīgi tādām lietotnēm kā emulatori vai "
 "virtuālās mašīnas, kurām pašām ir nepieciešamas atsevišķas šādas saīsnes. "
 "<nl/><nl/>Ievērojiet, ka nevarēsiet izmantot <shortcut>Alt+Tab</shortcut>, "
 "lai atstātu logu, vai izmantot jebkādu citu globālu saīsni, piemēram, "
@@ -612,10 +611,10 @@ msgid ""
 "it, try to match other properties like the window title instead.<nl/><nl/"
 ">Please consider reporting this bug to the application's developers."
 msgstr ""
-"Šī programma nesniedz loga klasi, tāpēc „KWin“ to nevar izmantot, lai "
-"atpazītu logu un piemērotu noteikumus. Ja tomēr vēlaties šai programmai "
+"Šī lietotne nesniedz loga klasi, tāpēc „KWin“ to nevar izmantot, lai "
+"atpazītu logu un piemērotu noteikumus. Ja tomēr vēlaties šai lietotnei "
 "piemērot kādus noteikumus, mēģiniet to darīt pēc citām īpašībām, piemēram, "
-"loga nosaukuma.<nl/><nl/>Apsveriet iespēju par šo kļūdu ziņot programmas "
+"loga nosaukuma.<nl/><nl/>Apsveriet iespēju par šo kļūdu ziņot lietotnes "
 "izstrādātājiem."
 
 #: rulesmodel.cpp:810
@@ -699,7 +698,7 @@ msgstr "Padarīt logu pieejamu visās aktivitātēs"
 #: rulesmodel.cpp:875
 #, kde-format
 msgid "Default"
-msgstr "Noklusētais"
+msgstr "Noklusējuma"
 
 #: rulesmodel.cpp:876
 #, kde-format
@@ -806,7 +805,7 @@ msgstr "Nekad"
 #, kde-format
 msgctxt "Draw a server side decoration if the application asks for it"
 msgid "If the application asks"
-msgstr "Ja lietojumprogramma lūdz"
+msgstr "Ja lietotne lūdz"
 
 #: rulesmodel.cpp:938
 #, kde-format
@@ -1057,7 +1056,6 @@ msgstr "×"
 #~ msgstr "Aizvērt"
 
 #, fuzzy
-#~| msgid "Window &type"
 #~ msgid "Set window type"
 #~ msgstr "Loga &tips"
 
@@ -1071,12 +1069,6 @@ msgstr "×"
 #~ msgstr "Logs (ne)parādīsies Alt+Tab sarakstā"
 
 #, fuzzy
-#~| msgid ""
-#~| "KWin tries to prevent windows from taking the focus\n"
-#~| "(\"activate\") while you're working in another window,\n"
-#~| "but this may sometimes fail or superact.\n"
-#~| "\"None\" will unconditionally allow this window to get the focus while\n"
-#~| "\"Extreme\" will completely prevent it from taking the focus."
 #~ msgid ""
 #~ "KWin tries to prevent windows from taking the focus (\"activate\") while "
 #~ "you're working in another window, but this may sometimes fail or "
@@ -1090,10 +1082,6 @@ msgstr "×"
 #~ "bet \"Ekstrēms\" to pilnībā liegs."
 
 #, fuzzy
-#~| msgid ""
-#~| "Windows may prevent to get the focus (activate) when being clicked.\n"
-#~| "On the other hand you might wish to prevent a window\n"
-#~| "from getting focused on a mouse click."
 #~ msgid ""
 #~ "Windows may prevent to get the focus (activate) when being clicked. On "
 #~ "the other hand you might wish to prevent a window from getting focused on "
@@ -1104,15 +1092,6 @@ msgstr "×"
 #~ "fokusu, kad tas saņem peles klikšķi."
 
 #, fuzzy
-#~| msgid ""
-#~| "When used, a window will receive\n"
-#~| "all keyboard inputs while it is active, including Alt+Tab etc.\n"
-#~| "This is especially interesting for emulators or virtual machines.\n"
-#~| "\n"
-#~| "Be warned:\n"
-#~| "you won't be able to Alt+Tab out of the window\n"
-#~| "nor use any other global shortcut (such as Alt+F2 to show KRunner)\n"
-#~| "while it's active!"
 #~ msgid ""
 #~ "When used, a window will receive all keyboard inputs while it is active, "
 #~ "including Alt+Tab etc. This is especially interesting for emulators or "
@@ -1142,7 +1121,6 @@ msgstr "×"
 #~ "parādītos jūsu ekrāna vidū."
 
 #, fuzzy
-#~| msgid "WId of the window for special window settings."
 #~ msgid "KWin id of the window for special window settings."
 #~ msgstr "Loga WId speciālo logu iestatījumi."
 
@@ -1153,7 +1131,6 @@ msgstr "×"
 #~ msgstr "Šis palīdzības utilīts nav paredzēts lai to izsauktu pa tiešo."
 
 #, fuzzy
-#~| msgid "Edit Window-Specific Settings"
 #~ msgctxt "Window caption for the application wide rules dialog"
 #~ msgid "Edit Application-Specific Settings"
 #~ msgstr "Labot logiem specifiskos iestatījumus"
@@ -1183,22 +1160,18 @@ msgstr "×"
 #~ msgstr "atoms@tups.lv, viesturs.zarins@mi.lu.lv"
 
 #, fuzzy
-#~| msgid "Window &role:"
 #~ msgid "Window Rules"
 #~ msgstr "Logu &loma:"
 
 #, fuzzy
-#~| msgid "Cascade"
 #~ msgid "Cascaded"
 #~ msgstr "Kaskāde"
 
 #, fuzzy
-#~| msgid "Keep &above"
 #~ msgid "Keep above"
 #~ msgstr "Paturēt &virs"
 
 #, fuzzy
-#~| msgid "Keep &below"
 #~ msgid "Keep below"
 #~ msgstr "Paturēt &zem"
 
@@ -1209,7 +1182,6 @@ msgstr "×"
 #~ msgstr "KWin palīdzības utilīta"
 
 #, fuzzy
-#~| msgid "&Detect Window Properties"
 #~ msgid "Select properties"
 #~ msgstr "&Noteikt logu īpašības"
 
@@ -1238,15 +1210,6 @@ msgstr "×"
 #~ msgstr "Mašīna:"
 
 #, fuzzy
-#~| msgid ""
-#~| "A single shortcut can be easily assigned or cleared using the two "
-#~| "buttons. Only shortcuts with modifiers can be used.<p>\n"
-#~| "It is possible to have several possible shortcuts, and the first "
-#~| "available shortcut will be used. The shortcuts are specified using space-"
-#~| "separated shortcut sets. One set is specified as <i>base</i>+(<i>list</"
-#~| "i>), where base are modifiers and list is a list of keys.<br>\n"
-#~| "For example \"<b>Shift+Alt+(123) Shift+Ctrl+(ABC)</b>\" will first try "
-#~| "<b>Shift+Alt+1</b>, then others with <b>Shift+Ctrl+C</b> as the last one."
 #~ msgid ""
 #~ "A single shortcut can be easily assigned or cleared using the two "
 #~ "buttons. Only shortcuts with modifiers can be used.<p>\n"
@@ -1308,22 +1271,6 @@ msgstr "×"
 #~ "īpašību."
 
 #, fuzzy
-#~| msgid ""
-#~| "Specify how the window property should be affected:<ul><li><em>Do Not "
-#~| "Affect:</em> The window property will not be affected and therefore the "
-#~| "default handling for it will be used. Specifying this will block more "
-#~| "generic window settings from taking effect.</li><li><em>Apply Initially:"
-#~| "</em> The window property will be only set to the given value after the "
-#~| "window is created. No further changes will be affected.</"
-#~| "li><li><em>Remember:</em> The value of the window property will be "
-#~| "remembered and every time time the window is created, the last "
-#~| "remembered value will be applied.</li><li><em>Force:</em> The window "
-#~| "property will be always forced to the given value.</li><li><em>Apply Now:"
-#~| "</em> The window property will be set to the given value immediately and "
-#~| "will not be affected later (this action will be deleted afterwards).</"
-#~| "li><li><em>Force temporarily:</em> The window property will be forced to "
-#~| "the given value until it is hidden (this action will be deleted after "
-#~| "the window is hidden).</li></ul>"
 #~ msgid ""
 #~ "Specify how the window property should be affected:<ul><li><em>Do Not "
 #~ "Affect:</em> The window property will not be affected and therefore the "

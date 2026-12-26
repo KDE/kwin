@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the kwin package.
 #
 # SPDX-FileCopyrightText: 2026 Toms Trasūns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-18 14:19+0000\n"
-"PO-Revision-Date: 2026-11-23 11:18+0200\n"
-"Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -16,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Poedit 3.10\n"
 
 #: kcm.cpp:139 kcm.cpp:214
 #, kde-format
@@ -40,13 +41,13 @@ msgstr "Iet caur logiem (pretējā virzienā)"
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows of Current Application"
-msgstr "Iet caur aktīvās programmas logiem"
+msgstr "Iet caur aktīvās lietotnes logiem"
 
 #: kcm.cpp:165
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows of Current Application (Reverse)"
-msgstr "Iet caur aktīvās programmas logiem (pretējā virzienā)"
+msgstr "Iet caur aktīvās lietotnes logiem (pretējā virzienā)"
 
 #: kcm.cpp:172
 #, kde-format
@@ -64,13 +65,13 @@ msgstr "Iet caur logiem alternatīvi (pretējā virzienā)"
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows of Current Application Alternative"
-msgstr "Iet caur aktīvās programmas logiem, alternatīvi"
+msgstr "Iet caur aktīvās lietotnes logiem, alternatīvi"
 
 #: kcm.cpp:193
 #, kde-format
 msgctxt "@action"
 msgid "Walk Through Windows of Current Application Alternative (Reverse)"
-msgstr "Iet caur aktīvās programmas logiem, alternatīvi (pretējā virzienā)"
+msgstr "Iet caur aktīvās lietotnes logiem, alternatīvi (pretējā virzienā)"
 
 #: kcm.cpp:219
 #, kde-format
@@ -430,7 +431,7 @@ msgstr "Kas ir minimizēti"
 #, kde-format
 msgctxt "@option:check"
 msgid "Only one window per application"
-msgstr "Tikai viens logs uz programmu"
+msgstr "Tikai viens logs uz lietotni"
 
 #: ui/TabBoxSettings.qml:312
 #, kde-format

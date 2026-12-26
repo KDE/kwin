@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the kwin package.
 #
 # SPDX-FileCopyrightText: 2024-2026 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 09:52+0000\n"
-"PO-Revision-Date: 2026-11-23 11:41+0200\n"
-"Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -16,16 +17,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Poedit 3.10\n"
 
 #: ui/main.qml:28
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info:usagetip"
-#| msgid ""
-#| "Legacy X11 apps with global shortcuts and other features accessed while "
-#| "running in the background need to be able to listen for keystrokes all "
-#| "the time.<nl/><nl/>If you use any of these apps, you can choose your "
-#| "preferred balance of security and compatibility here."
+#, kde-kuit-format
 msgctxt "@info:usagetip"
 msgid ""
 "Legacy X11 apps with global shortcuts and other features accessed while "
@@ -34,10 +29,11 @@ msgid ""
 "of these apps, you can choose your preferred balance of security and "
 "compatibility here."
 msgstr ""
-"Vecajām X11 programmām, kas izmanto globālas saīsnes un citas iespējas, kad "
-"darbojas fonā, var būt nepieciešams vienmēr lasīt nospiestos taustiņus.<nl/"
-"><nl/>Ja vēlaties izmantot šādas programmas, varat izvēlēties vēlamo "
-"līdzsvaru starp drošību un šādu programmu saderību."
+"Vecajām X11 lietotnēm, kas izmanto globālas saīsnes un citas iespējas, kad "
+"darbojas fonā, var būt nepieciešams vienmēr lasīt nospiestos taustiņus. Tās "
+"arī bieži neatbalsta ekrāna mērogošanu.<nl/><nl/>Ja vēlaties izmantot šādas "
+"lietotnes, varat izvēlēties vēlamo līdzsvaru starp drošību un šādu lietotņu "
+"saderību."
 
 #: ui/main.qml:49
 #, kde-format
@@ -55,13 +51,13 @@ msgstr "Aizliegta"
 #, kde-format
 msgctxt "@info:usagetip"
 msgid "Most secure; global shortcuts will not work in X11 apps"
-msgstr "Visdrošākā izvēle, tomēr X11 programmās globālās saīsnes nedarbosies"
+msgstr "Visdrošākā izvēle, tomēr X11 lietotnēs globālās saīsnes nedarbosies"
 
 #: ui/main.qml:67
 #, kde-format
 msgctxt "@option:radio Listening for keystrokes is allowed for…"
 msgid "Only the Meta, Control, Alt, and Shift keys"
-msgstr "Tikai „Meta“, „Ctrl“ un „Shift“ taustiņiem"
+msgstr "Tikai „Meta“, „Ctrl“, „Alt“ un „Shift“ taustiņiem"
 
 #: ui/main.qml:76
 #, kde-format
@@ -70,8 +66,8 @@ msgid ""
 "High security; push-to-talk and other modifier-only global shortcuts will "
 "work in X11 apps"
 msgstr ""
-"Augsta drošība. X11 programmās darbosies tādas globālās saīsnes kā pogas "
-"nospiešana, lai runātu"
+"Augsta drošība. X11 lietotnēs darbosies „nospied, lai runātu“ un citas "
+"globālās saīsnes, kas sastāv tikai no modificētājtaustiņiem"
 
 #: ui/main.qml:81
 #, kde-format
@@ -87,7 +83,7 @@ msgstr ""
 #, kde-format
 msgctxt "@info:usagetip"
 msgid "Moderate security; all global shortcuts will work in X11 apps"
-msgstr "Vidēja drošība. X11 programmās darbosies visas globālās saīsnes"
+msgstr "Vidēja drošība. X11 lietotnēs darbosies visas globālās saīsnes"
 
 #: ui/main.qml:96
 #, kde-format
@@ -102,8 +98,8 @@ msgid ""
 "Least secure; all X11 apps will be able to see any text you type into any "
 "application"
 msgstr ""
-"Visnedrošāk. Visas X11 programmas spēs redzēt jebkādu tekstu, ko rakstāt "
-"jebkādā citā programmā"
+"Visnedrošāk. Visas X11 lietotnes spēs redzēt jebkādu tekstu, ko rakstāt "
+"jebkādā citā lietotnē"
 
 #: ui/main.qml:111
 #, kde-format
@@ -115,7 +111,7 @@ msgid ""
 msgstr ""
 "Ievērojiet, ka šis iestatījums samazinās sistēmas drošumu, atļaujot "
 "ļaunatūrai „zagt“ paroles un „izspiegot“ jūsu rakstīto tekstu. "
-"Pārliecinieties, ka apzināties un saprotat risku."
+"Pārliecinieties, ka saprotat un pieņemat šo risku."
 
 #: ui/main.qml:118
 #, kde-format
@@ -136,7 +132,7 @@ msgid ""
 "Moderate security; global shortcuts involving mouse buttons will work in X11 "
 "apps"
 msgstr ""
-"Vidēja drošība. X11 programmās strādās globālās saīsnes, kas izmanto peles "
+"Vidēja drošība. X11 lietotnēs strādās globālās saīsnes, kas izmanto peles "
 "pogas"
 
 #: ui/main.qml:141
@@ -151,13 +147,13 @@ msgctxt ""
 "@option:check Allowed control of pointer and keyboard without asking for "
 "permissions for allowed apps"
 msgid "Allowed apps"
-msgstr "Atļautās lietojumprogrammas"
+msgstr "Atļautās lietotnes"
 
 #: ui/main.qml:156
 #, kde-format
 msgctxt "@action:button"
 msgid "See Allowed Applications…"
-msgstr "Apskatīt atļautās prorgammas…"
+msgstr "Apskatīt atļautās lietotnes…"
 
 #: ui/main.qml:160
 #, kde-format
@@ -165,13 +161,13 @@ msgctxt ""
 "@title:window title of the page opened by the 'See allowed applications' "
 "button"
 msgid "Applications allowed to control the pointer and keyboard"
-msgstr "Programmas, kurām ir atļauts kontrolēt rādītāju un tastatūru"
+msgstr "Lietotnes, kurām ir atļauts kontrolēt rādītāju un tastatūru"
 
 #: ui/main.qml:165
 #, kde-format
 msgctxt "@action:button"
 msgid "See Denied Applications…"
-msgstr "Skatīt liegtās programmas…"
+msgstr "Skatīt liegtās lietotnes…"
 
 #: ui/main.qml:169
 #, kde-format
@@ -179,7 +175,7 @@ msgctxt ""
 "@title:window title of the page opened by the 'See denied applications' "
 "button"
 msgid "Applications never allowed to control the pointer and keyboard"
-msgstr "Lietojumprogrammas, kurās ir liegts kontrolēt rādītāju un tastatūru"
+msgstr "Lietotnes, kurām nekad nav atļauts kontrolēt rādītāju un tastatūru"
 
 #: ui/main.qml:178
 #, kde-format
@@ -189,8 +185,8 @@ msgid ""
 "will be able to take control of the computer, because XWayland-using apps’ "
 "identities can’t be verified"
 msgstr ""
-"Vidēja drošība. Programmas, kas lieto „XWayland“ un apgalvo, ka ir šajā "
-"sarakstā, varēs pārņem kontroli pār ierīci, jo „XWayland“ programmu "
+"Vidēja drošība. Lietotnes, kas lieto „XWayland“ un apgalvo, ka ir šajā "
+"sarakstā, varēs pārņemt kontroli pār datoru, jo „XWayland“ lietotņu "
 "identitāti nav iespējams pārbaudīt"
 
 #: ui/main.qml:184
@@ -205,7 +201,7 @@ msgstr "Atļaut bez jautāšanas"
 #, kde-format
 msgctxt "@info:usagetip"
 msgid "Least secure; all X11 apps will be able to take control of the computer"
-msgstr "Visnedrošāk. Visas X11 programmas varēs pārņemt kontroli pār datoru"
+msgstr "Visnedrošāk. Visas X11 lietotnes varēs pārņemt kontroli pār datoru"
 
 #: ui/main.qml:200
 #, kde-format
@@ -215,21 +211,21 @@ msgid ""
 "permit malicious software to take complete control of your pointer and "
 "keyboard. Make sure you understand and accept this risk."
 msgstr ""
-"Ievērojiet, ka šis iestatījums samazinās sistēmas drošumu, ļaunatūrai "
-"atļaujot „zagt“ paroles un „izspiegot“ rakstīto tekstu. Pārliecinieties, ka "
-"apzināties un saprotat risku."
+"Ievērojiet, ka šis iestatījums krasi samazinās sistēmas drošumu un ļaus "
+"ļaunatūrai pārņemt pilnīgu kontroli pār jūsu rādītāju un tastatūru. "
+"Pārliecinieties, ka saprotat un pieņemat šo risku."
 
 #: ui/main.qml:211
 #, kde-format
 msgctxt "@title:group screen scaling/high-dpi"
 msgid "Scaling:"
-msgstr ""
+msgstr "Mērogošana:"
 
 #: ui/main.qml:213
 #, kde-format
 msgctxt "The apps themselves should scale to fit the displays"
 msgid "Apply scaling themselves"
-msgstr ""
+msgstr "Mērogo pašas"
 
 #: ui/main.qml:223
 #, kde-format
@@ -238,12 +234,14 @@ msgid ""
 "Legacy Applications that support scaling will use it and look crisp, however "
 "those that don’t will not be scaled at all"
 msgstr ""
+"Vecās lietotnes, kas atbalsta mērogošanu, to izmantos un izskatīsies asas, "
+"taču tās, kas mērogošanu neatbalsta, netiks mērogotas vispār"
 
 #: ui/main.qml:228
 #, kde-format
 msgctxt "The system will perform the x11 apps scaling"
 msgid "Scaled by the system"
-msgstr ""
+msgstr "Mērogo sistēma"
 
 #: ui/main.qml:238
 #, kde-format
@@ -252,6 +250,8 @@ msgid ""
 "All legacy applications will be scaled by the system to the correct size, "
 "however they will always look slightly blurry"
 msgstr ""
+"Sistēma visas vecās lietotnes mērogos līdz pareizajam izmēram, taču tās "
+"vienmēr izskatīsies nedaudz izplūdušas"
 
 #: ui/main.qml:266
 #, kde-format

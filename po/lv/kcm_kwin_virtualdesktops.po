@@ -8,12 +8,13 @@
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
 # Rūdofls Mazurs <rudolfs.mazurs@gmail.com>, 2011.
 # Maris Nartiss <maris.kde@gmail.com>, 2016, 2024.
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kcm_kwindesktop\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:03+0000\n"
-"PO-Revision-Date: 2026-12-09 18:08+0200\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -100,7 +101,7 @@ msgid ""
 "Virtual desktops have been changed outside this settings application. Saving "
 "now will overwrite the changes."
 msgstr ""
-"Virtuālās darbvirsmas ir mainītas ārpus šīs programmas iestatījumiem. Šo "
+"Virtuālās darbvirsmas ir mainītas ārpus šīs iestatījumu lietotnes. Šo "
 "iestatījumu saglabāšana pārrakstīs izmaiņas."
 
 #: ui/main.qml:196
