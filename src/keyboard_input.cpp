@@ -397,17 +397,10 @@ void KeyboardInputRedirection::processKeyInternal(uint32_t key, KeyboardKeyState
         m_filteredKeys.removeOne(key);
     }
 
-    bool forwardModifiers = true;
-
-    if (auto *inputmethod = kwinApp()->inputMethod()) {
-        inputmethod->forwardModifiers(InputMethod::NoForce);
-        if (inputmethod->keyboardGrab()) {
-            // when an input grab is established, we will forward the modifier explicitly as part of the grab
-            forwardModifiers = false;
-        }
-    }
-
-    if (forwardModifiers) {
+    if (auto *inputmethod = kwinApp()->inputMethod(); inputmethod && inputmethod->keyboardGrab()) {
+        // when an input grab is established, we will forward the modifier explicitly as part of the grab
+        inputmethod->forwardModifiers();
+    } else {
         m_xkb->forwardModifiers();
     }
 

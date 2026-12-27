@@ -71,6 +71,7 @@ private Q_SLOTS:
     void testV3Styling();
     void testDisableShowInputPanel();
     void testModifierForwarding();
+    void testModifierForwardingAsyncReplay();
     void testFakeEventFallback();
     void testOverlayPositioning_data();
     void testOverlayPositioning();
@@ -778,6 +779,179 @@ void InputMethodTest::testModifierForwarding()
     QVERIFY(!kwinApp()->inputMethod()->isActive());
 
     Test::keyboardKeyReleased(KEY_A, timestamp++);
+}
+
+void InputMethodTest::testModifierForwardingAsyncReplay()
+{
+    QVERIFY(Test::waitForWaylandKeyboard());
+    auto clientKeyboard = Test::kwinSeat()->getKeyboard();
+    QVERIFY(clientKeyboard);
+    QSignalSpy enteredSpy(clientKeyboard.get(), &Test::WlKeyboard::enter);
+
+    std::unique_ptr<KWayland::Client::Surface> surface(Test::createSurface());
+    std::unique_ptr<Test::XdgToplevel> shellSurface(Test::createXdgToplevelSurface(surface.get()));
+    Window *window = Test::renderAndWaitForShown(surface.get(), QSize(1280, 1024), Qt::red);
+    QVERIFY(window);
+    QVERIFY(window->isActive());
+    QVERIFY(enteredSpy.count() == 1 || enteredSpy.wait());
+
+    auto textInputV3 = std::make_unique<Test::TextInputV3>();
+    textInputV3->init(Test::waylandTextInputManagerV3()->get_text_input(Test::kwinSeat()->object()));
+    textInputV3->enable();
+
+    QSignalSpy inputMethodActiveSpy(kwinApp()->inputMethod(), &InputMethod::activeChanged);
+    QSignalSpy inputMethodActivateSpy(Test::inputMethod(), &Test::MockInputMethod::activate);
+    textInputV3->commit();
+    QVERIFY(inputMethodActiveSpy.count() || inputMethodActiveSpy.wait());
+    QVERIFY(kwinApp()->inputMethod()->isActive());
+    QVERIFY(inputMethodActivateSpy.wait());
+
+    auto context = Test::inputMethod()->context();
+    auto keyboardGrab = std::make_unique<Test::WlKeyboard>(zwp_input_method_context_v1_grab_keyboard(context));
+    QSignalSpy keyboardGrabModifierSpy(keyboardGrab.get(), &Test::WlKeyboard::modifiers);
+    QVERIFY(keyboardGrabModifierSpy.wait());
+    keyboardGrabModifierSpy.clear();
+
+    struct GrabEvent
+    {
+        bool isKey = false;
+        quint32 key = 0;
+        quint32 state = 0;
+        quint32 time = 0;
+        quint32 depressed = 0;
+        quint32 latched = 0;
+        quint32 locked = 0;
+        quint32 group = 0;
+    };
+    QList<GrabEvent> grabEvents;
+    connect(keyboardGrab.get(), &Test::WlKeyboard::key, keyboardGrab.get(), [&grabEvents](quint32, quint32 time, quint32 key, Test::WlKeyboard::key_state state) {
+        grabEvents.append(GrabEvent{
+            .isKey = true,
+            .key = key,
+            .state = state == Test::WlKeyboard::key_state_pressed ? WL_KEYBOARD_KEY_STATE_PRESSED : WL_KEYBOARD_KEY_STATE_RELEASED,
+            .time = time,
+        });
+    });
+    connect(keyboardGrab.get(), &Test::WlKeyboard::modifiers, keyboardGrab.get(), [&grabEvents](quint32, quint32 depressed, quint32 latched, quint32 locked, quint32 group) {
+        grabEvents.append(GrabEvent{
+            .isKey = false,
+            .depressed = depressed,
+            .latched = latched,
+            .locked = locked,
+            .group = group,
+        });
+    });
+
+    QList<QString> clientEvents;
+    connect(clientKeyboard.get(), &Test::WlKeyboard::key, clientKeyboard.get(), [&clientEvents](quint32, quint32, quint32 key, Test::WlKeyboard::key_state state) {
+        clientEvents.append(QStringLiteral("key:%1:%2").arg(key).arg(state == Test::WlKeyboard::key_state_pressed ? QStringLiteral("down") : QStringLiteral("up")));
+    });
+    connect(clientKeyboard.get(), &Test::WlKeyboard::modifiers, clientKeyboard.get(), [&clientEvents](quint32, quint32 depressed, quint32 latched, quint32 locked, quint32 group) {
+        clientEvents.append(QStringLiteral("mod:%1:%2:%3:%4").arg(depressed).arg(latched).arg(locked).arg(group));
+    });
+
+    quint32 timestamp = 1;
+    quint32 serial = 1;
+    auto *xkb = input()->keyboard()->xkb();
+
+    // Press Shift, press A, release A, release Shift before the input method replays anything.
+    Test::keyboardKeyPressed(KEY_LEFTSHIFT, timestamp++);
+    Test::keyboardKeyPressed(KEY_A, timestamp++);
+    Test::keyboardKeyReleased(KEY_A, timestamp++);
+    Test::keyboardKeyReleased(KEY_LEFTSHIFT, timestamp++);
+
+    QTRY_COMPARE(grabEvents.size(), 6);
+    QCOMPARE(xkb->modifierState().depressed, 0u);
+    QVERIFY(clientEvents.isEmpty());
+
+    const quint32 shiftMask = grabEvents[1].depressed;
+    QVERIFY(shiftMask != 0);
+
+    // Replay the events asynchronously; KWin's internal Xkb state must remain untouched
+    // and no feedback modifier event should be echoed back to keyboardGrab.
+    QSignalSpy xkbModifierStateChangedSpy(xkb, &Xkb::modifierStateChanged);
+    keyboardGrabModifierSpy.clear();
+
+    // Replay Shift press + Shift modifier while physical Xkb depressed is already 0.
+    zwp_input_method_context_v1_key(context, serial++, grabEvents[0].time, grabEvents[0].key, grabEvents[0].state);
+    zwp_input_method_context_v1_modifiers(context, serial++, grabEvents[1].depressed, grabEvents[1].latched, grabEvents[1].locked, grabEvents[1].group);
+    QTRY_COMPARE(clientEvents.size(), 2);
+    QCOMPARE(clientEvents[0], QStringLiteral("key:%1:down").arg(KEY_LEFTSHIFT));
+    QCOMPARE(clientEvents[1], QStringLiteral("mod:%1:0:0:0").arg(shiftMask));
+    QCOMPARE(xkb->modifierState().depressed, 0u);
+    QCOMPARE(xkbModifierStateChangedSpy.count(), 0);
+
+    // Replay the remaining buffered events.
+    for (int i = 2; i < grabEvents.size(); ++i) {
+        const auto &ev = grabEvents[i];
+        if (ev.isKey) {
+            zwp_input_method_context_v1_key(context, serial++, ev.time, ev.key, ev.state);
+        } else {
+            zwp_input_method_context_v1_modifiers(context, serial++, ev.depressed, ev.latched, ev.locked, ev.group);
+        }
+    }
+
+    QTRY_COMPARE(clientEvents.size(), 6);
+    QCOMPARE(clientEvents[2], QStringLiteral("key:%1:down").arg(KEY_A));
+    QCOMPARE(clientEvents[3], QStringLiteral("key:%1:up").arg(KEY_A));
+    QCOMPARE(clientEvents[4], QStringLiteral("key:%1:up").arg(KEY_LEFTSHIFT));
+    QCOMPARE(clientEvents[5], QStringLiteral("mod:0:0:0:0"));
+    QCOMPARE(xkb->modifierState().depressed, 0u);
+    QCOMPARE(xkbModifierStateChangedSpy.count(), 0);
+    QCOMPARE(keyboardGrabModifierSpy.count(), 0);
+
+    // Verify that synthetic modifiers sent by the IM do not mutate KWin's internal Xkb state,
+    // and that deactivating the input method resyncs the client's modifiers back to the real Xkb state.
+    clientEvents.clear();
+    zwp_input_method_context_v1_modifiers(context, serial++, shiftMask, 0, 0, 0);
+    QTRY_COMPARE(clientEvents.size(), 1);
+    QCOMPARE(clientEvents[0], QStringLiteral("mod:%1:0:0:0").arg(shiftMask));
+    QCOMPARE(xkb->modifierState().depressed, 0u);
+
+    inputMethodActiveSpy.clear();
+    textInputV3->disable();
+    textInputV3->commit();
+    QVERIFY(inputMethodActiveSpy.count() || inputMethodActiveSpy.wait());
+    QVERIFY(!kwinApp()->inputMethod()->isActive());
+    keyboardGrab.reset();
+    QTRY_COMPARE(clientEvents.size(), 2);
+    QCOMPARE(clientEvents[1], QStringLiteral("mod:0:0:0:0"));
+
+    // Verify that if a physical modifier is held while a grab consumes it and then the grab
+    // is explicitly released, KWin resyncs the client's modifiers to the real Xkb state.
+    inputMethodActiveSpy.clear();
+    inputMethodActivateSpy.clear();
+    textInputV3->enable();
+    textInputV3->commit();
+    QVERIFY(inputMethodActiveSpy.count() || inputMethodActiveSpy.wait());
+    QVERIFY(kwinApp()->inputMethod()->isActive());
+    QVERIFY(inputMethodActivateSpy.count() || inputMethodActivateSpy.wait());
+
+    context = Test::inputMethod()->context();
+    wl_keyboard *rawGrab = zwp_input_method_context_v1_grab_keyboard(context);
+    QTRY_VERIFY(kwinApp()->inputMethod()->keyboardGrab());
+
+    clientEvents.clear();
+    Test::keyboardKeyPressed(KEY_LEFTCTRL, timestamp++);
+    const quint32 ctrlMask = xkb->modifierState().depressed;
+    QVERIFY(ctrlMask != 0);
+    // Ensure no modifier leaked directly to the client while the grab is active.
+    QTest::qWait(50);
+    QVERIFY(clientEvents.isEmpty());
+
+    // Release the grab while Ctrl is still physically held.
+    wl_keyboard_release(rawGrab);
+    QTRY_COMPARE(clientEvents.size(), 1);
+    QCOMPARE(clientEvents[0], QStringLiteral("mod:%1:0:0:0").arg(ctrlMask));
+
+    // Releasing Ctrl now forwards directly to the client.
+    Test::keyboardKeyReleased(KEY_LEFTCTRL, timestamp++);
+    QTRY_COMPARE(clientEvents.size(), 2);
+    QCOMPARE(clientEvents[1], QStringLiteral("mod:0:0:0:0"));
+
+    shellSurface.reset();
+    QVERIFY(Test::waitForWindowClosed(window));
+    QVERIFY(!kwinApp()->inputMethod()->isActive());
 }
 
 void InputMethodTest::testFakeEventFallback()

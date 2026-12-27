@@ -45,11 +45,6 @@ class KWIN_EXPORT InputMethod : public QObject
     Q_OBJECT
 
 public:
-    enum ForwardModifiersForce {
-        NoForce = 0,
-        Force = 1,
-    };
-
     /*!
      * The visibility mode of the on-screen keyboard.
      *
@@ -164,7 +159,7 @@ public:
     /*!
      * Sync the keyboard modifiers state to the active input method keyboard grab, if any.
      */
-    void forwardModifiers(ForwardModifiersForce force);
+    void forwardModifiers();
 
     /*!
      * Whether the currently focused client supports Wayland's text-input protocol (v2 or v3) and
@@ -308,7 +303,6 @@ private:
     QString m_inputMethodCommand;
 
     InternalInputMethodContext *m_internalContext = nullptr;
-    bool m_hasPendingModifiers = false;
     bool m_activeClientSupportsTextInput = false;
     bool m_showRequested = false;
     bool m_visible = false;

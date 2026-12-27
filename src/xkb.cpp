@@ -716,9 +716,10 @@ void Xkb::flushKeymap()
     m_keyMapDirty = false;
 
     createKeymapFile();
-    forwardModifiers();
-    if (auto *inputmethod = kwinApp()->inputMethod()) {
-        inputmethod->forwardModifiers(InputMethod::Force);
+    if (auto *inputmethod = kwinApp()->inputMethod(); inputmethod && inputmethod->keyboardGrab()) {
+        inputmethod->forwardModifiers();
+    } else {
+        forwardModifiers();
     }
     updateModifiers();
 }
@@ -761,12 +762,15 @@ void Xkb::updateModifiers(uint32_t modsDepressed, uint32_t modsLatched, uint32_t
     if (!m_keymap || !m_state) {
         return;
     }
-    // Avoid to create a infinite loop between input method and compositor.
     if (xkb_state_update_mask(m_state.get(), modsDepressed, modsLatched, modsLocked, 0, 0, group) == 0) {
         return;
     }
     updateModifiers();
-    forwardModifiers();
+    if (auto *inputmethod = kwinApp()->inputMethod(); inputmethod && inputmethod->keyboardGrab()) {
+        inputmethod->forwardModifiers();
+    } else {
+        forwardModifiers();
+    }
 }
 
 void Xkb::updateKey(uint32_t key, KeyboardKeyState state)
@@ -1019,7 +1023,11 @@ bool Xkb::switchToLayout(xkb_layout_index_t layout)
     const xkb_mod_mask_t locked = xkb_state_serialize_mods(m_state.get(), xkb_state_component(XKB_STATE_MODS_LOCKED));
     xkb_state_update_mask(m_state.get(), depressed, latched, locked, 0, 0, layout);
     updateModifiers();
-    forwardModifiers();
+    if (auto *inputmethod = kwinApp()->inputMethod(); inputmethod && inputmethod->keyboardGrab()) {
+        inputmethod->forwardModifiers();
+    } else {
+        forwardModifiers();
+    }
     return true;
 }
 

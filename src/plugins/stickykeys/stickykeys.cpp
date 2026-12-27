@@ -6,7 +6,9 @@
 
 #include "stickykeys.h"
 #include "effect/effecthandler.h"
+#include "inputmethod.h"
 #include "keyboard_input.h"
+#include "main.h"
 #include "xkb.h"
 
 #include <QTimer>
@@ -101,7 +103,11 @@ void StickyKeysFilter::loadConfig(const KConfigGroup &group)
         }
     }
     if (changed) {
-        input()->keyboard()->xkb()->forwardModifiers();
+        if (auto *inputmethod = kwinApp()->inputMethod(); inputmethod && inputmethod->keyboardGrab()) {
+            inputmethod->forwardModifiers();
+        } else {
+            input()->keyboard()->xkb()->forwardModifiers();
+        }
         Q_EMIT input()->keyboard()->xkb()->modifierStateChanged();
     }
 }
@@ -209,7 +215,11 @@ bool StickyKeysFilter::pointerButton(PointerButtonEvent *event)
             // We need to delay the modifier update until the client received the mouse event, otherwise
             // the updated modifiers arrive before the mouse event and e.g. Ctrl+Click won't work
             QTimer::singleShot(0, this, [] {
-                input()->keyboard()->xkb()->forwardModifiers();
+                if (auto *inputmethod = kwinApp()->inputMethod(); inputmethod && inputmethod->keyboardGrab()) {
+                    inputmethod->forwardModifiers();
+                } else {
+                    input()->keyboard()->xkb()->forwardModifiers();
+                }
             });
 
             m_pressedModifiers.remove(key);

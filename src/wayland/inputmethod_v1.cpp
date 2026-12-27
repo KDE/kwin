@@ -38,6 +38,16 @@ public:
     // Whether the focused client uses compositor side key repeat
     bool clientSideRepeat = false;
 
+    struct Modifiers
+    {
+        quint32 depressed = 0;
+        quint32 latched = 0;
+        quint32 locked = 0;
+        quint32 group = 0;
+        bool operator==(const Modifiers &) const = default;
+    };
+    std::optional<Modifiers> lastModifiers;
+
 protected:
     void keyboard_destroy_resource(Resource *resource) override;
 
@@ -64,6 +74,7 @@ void InputMethodGrabV1::sendKeymap(const QByteArray &keymap)
 {
     RamFile keymapFile("kwin-xkb-input-method-grab-keymap", keymap.constData(), keymap.size() + 1); // include QByteArray null terminator
     d->send_keymap(QtWaylandServer::wl_keyboard::keymap_format::keymap_format_xkb_v1, keymapFile.fd(), keymapFile.size());
+    d->lastModifiers.reset();
 }
 
 void InputMethodGrabV1::sendKey(quint32 serial, quint32 timestamp, quint32 key, KeyboardKeyState state)
@@ -91,6 +102,16 @@ void InputMethodGrabV1::sendKey(quint32 serial, quint32 timestamp, quint32 key, 
 
 void InputMethodGrabV1::sendModifiers(quint32 serial, quint32 depressed, quint32 latched, quint32 locked, quint32 group)
 {
+    const InputKeyboardV1InterfacePrivate::Modifiers modifiers{
+        .depressed = depressed,
+        .latched = latched,
+        .locked = locked,
+        .group = group,
+    };
+    if (d->lastModifiers == modifiers) {
+        return;
+    }
+    d->lastModifiers = modifiers;
     d->send_modifiers(serial, depressed, latched, locked, group);
 }
 

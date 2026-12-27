@@ -130,10 +130,6 @@ void InputMethod::init()
     connect(m_internalContext, &InternalInputMethodContext::enabledChanged, this, &InputMethod::refreshActive);
     connect(m_internalContext, &InternalInputMethodContext::showInputPanelRequested, this, &InputMethod::show);
     connect(m_internalContext, &InternalInputMethodContext::hideInputPanelRequested, this, &InputMethod::hide);
-
-    connect(input()->keyboard()->xkb(), &Xkb::modifierStateChanged, this, [this]() {
-        m_hasPendingModifiers = true;
-    });
 }
 
 void InputMethod::show()
@@ -743,29 +739,22 @@ void InputMethod::key(quint32 /*serial*/, quint32 time, quint32 keyCode, Keyboar
                                                waylandServer()->display()->nextSerial());
 }
 
-void InputMethod::modifiers(quint32 serial, quint32 mods_depressed, quint32 mods_latched, quint32 mods_locked, quint32 group)
+void InputMethod::modifiers(quint32 /*serial*/, quint32 mods_depressed, quint32 mods_latched, quint32 mods_locked, quint32 group)
 {
-    auto xkb = input()->keyboard()->xkb();
-    xkb->updateModifiers(mods_depressed, mods_latched, mods_locked, group);
-    // explicitly forward as previous updates may have been filtered
-    xkb->forwardModifiers();
+    waylandServer()->seat()->notifyKeyboardModifiers(mods_depressed, mods_latched, mods_locked, group);
 }
 
-void InputMethod::forwardModifiers(ForwardModifiersForce force)
+void InputMethod::forwardModifiers()
 {
-    const bool sendModifiers = m_hasPendingModifiers || force == Force;
-    m_hasPendingModifiers = false;
-    if (!sendModifiers) {
+    if (!m_keyboardGrab) {
         return;
     }
     auto xkb = input()->keyboard()->xkb();
-    if (m_keyboardGrab) {
-        m_keyboardGrab->sendModifiers(waylandServer()->display()->nextSerial(),
-                                      xkb->modifierState().depressed,
-                                      xkb->modifierState().latched,
-                                      xkb->modifierState().locked,
-                                      xkb->currentLayout());
-    }
+    m_keyboardGrab->sendModifiers(waylandServer()->display()->nextSerial(),
+                                  xkb->modifierState().depressed,
+                                  xkb->modifierState().latched,
+                                  xkb->modifierState().locked,
+                                  xkb->currentLayout());
 }
 
 void InputMethod::adoptInputMethodContext()
@@ -944,6 +933,11 @@ void InputMethod::installKeyboardGrab(InputMethodGrabV1 *keyboardGrab)
 {
     auto xkb = input()->keyboard()->xkb();
     m_keyboardGrab = keyboardGrab;
+    connect(keyboardGrab, &QObject::destroyed, this, [this]() {
+        if (!m_keyboardGrab && input() && input()->keyboard()) {
+            input()->keyboard()->xkb()->forwardModifiers();
+        }
+    });
     // Send repeat info based on the current focused client's keyboard version.
     if (const auto keyboard = waylandServer()->seat()->keyboard()) {
         const auto focusedKeyboardSurface = keyboard->focusedSurface();
@@ -956,7 +950,7 @@ void InputMethod::installKeyboardGrab(InputMethodGrabV1 *keyboardGrab)
         keyboardGrab->sendRepeatInfo(effectiveRate, keyboard->keyRepeatDelay());
     }
     keyboardGrab->sendKeymap(xkb->keymapContents());
-    forwardModifiers(Force);
+    forwardModifiers();
 }
 
 void InputMethod::updateModifiersMap(const QByteArray &modifiers)
