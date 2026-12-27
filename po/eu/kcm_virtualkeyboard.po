@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-06-07 00:46+0000\n"
+"POT-Creation-Date: 2026-12-26 21:12+0000\n"
 "PO-Revision-Date: 2026-07-21 17:57+0200\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -20,12 +20,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Lokalize 26.04.3\n"
 
-#: kcmvirtualkeyboard.cpp:84
+#: kcmvirtualkeyboard.cpp:102
 #, kde-format
 msgid "None"
 msgstr "Bat ere ez"
 
-#: kcmvirtualkeyboard.cpp:88
+#: kcmvirtualkeyboard.cpp:106
 #, kde-format
 msgid "Do not use any virtual keyboard"
 msgstr "Ez erabili alegiazko teklaturik"

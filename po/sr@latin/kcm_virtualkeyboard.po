@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-06-07 00:46+0000\n"
+"POT-Creation-Date: 2026-12-26 21:12+0000\n"
 "PO-Revision-Date: 2026-10-02 20:50+0200\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -17,12 +17,12 @@ msgstr ""
 "X-Text-Markup: kde4\n"
 "X-Environment: kde\n"
 
-#: kcmvirtualkeyboard.cpp:84
+#: kcmvirtualkeyboard.cpp:102
 #, kde-format
 msgid "None"
 msgstr "Ništa"
 
-#: kcmvirtualkeyboard.cpp:88
+#: kcmvirtualkeyboard.cpp:106
 #, kde-format
 msgid "Do not use any virtual keyboard"
 msgstr "Ne koristi nikakvu virtuelnu tastaturu"

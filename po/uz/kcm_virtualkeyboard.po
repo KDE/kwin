@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcm_virtualkeyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-06-07 00:46+0000\n"
+"POT-Creation-Date: 2026-12-26 21:12+0000\n"
 "PO-Revision-Date: 2026-11-20 15:46+0500\n"
 "Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
 "Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
@@ -16,12 +16,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: kcmvirtualkeyboard.cpp:84
+#: kcmvirtualkeyboard.cpp:102
 #, kde-format
 msgid "None"
 msgstr "Heç qanday"
 
-#: kcmvirtualkeyboard.cpp:88
+#: kcmvirtualkeyboard.cpp:106
 #, kde-format
 msgid "Do not use any virtual keyboard"
 msgstr "Heç qanday virtual klaviaturadan foydalanmaslik"
