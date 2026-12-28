@@ -54,7 +54,7 @@ msgstr "Qism-satr mosligi"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Regular expression"
-msgstr "Doimiy ifoda"
+msgstr "Muntazam ifoda"
 
 #: optionsmodel.cpp:205
 #, kde-format
@@ -120,7 +120,7 @@ msgid ""
 "for it will be used.\n"
 "Specifying this will block more generic window settings from taking effect."
 msgstr ""
-"Oyna xususiyatiga taʼsir qilinmaydi va şuninig uçun uning standart işlovi "
+"Oyna xususiyatiga taʼsir qilinmaydi va şuning uçun uning standart işlovi "
 "qöllaniladi.\n"
 "Buni belgilaş umumiyroq oyna sozlamalarining kuçga kirişini töxtatadi."
 
@@ -189,8 +189,8 @@ msgid ""
 "Readability may be impaired with extremely low opacity values. At 0%, the "
 "window becomes invisible."
 msgstr ""
-"Juda past şaffoflik qiymatlarida öqiliş yomonlaşişi mumkin. 0% da oyna "
-"butunlay körinmas bölib qoladi."
+"Juda past noşaffoflik (xiralik) qiymatlarida öqiliş yomonlaşişi mumkin. 0% "
+"da oyna butunlay körinmas bölib qoladi."
 
 #: rulesmodel.cpp:388
 #, kde-format
@@ -623,7 +623,7 @@ msgstr "Oddiy oyna"
 #: rulesmodel.cpp:812
 #, kde-format
 msgid "Dialog window"
-msgstr "Muloqat oynasi"
+msgstr "Muloqot oynasi"
 
 #: rulesmodel.cpp:813
 #, kde-format
@@ -877,7 +877,7 @@ msgstr "Barçasidan tanlovni olib taşlaş"
 #: ui/main.qml:101
 #, kde-format
 msgid "Select All"
-msgstr "Yangi jild"
+msgstr "Barçasini tanlaş"
 
 #: ui/main.qml:115
 #, kde-format

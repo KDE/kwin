@@ -181,13 +181,13 @@ msgstr "Vaqt belgisi (mks)"
 #, kde-format
 msgctxt "A mouse button"
 msgid "Left"
-msgstr "Çapga"
+msgstr "Çap tugma"
 
 #: debug_console.cpp:100
 #, kde-format
 msgctxt "A mouse button"
 msgid "Right"
-msgstr "Öngga"
+msgstr "Öng tugma"
 
 #: debug_console.cpp:102
 #, kde-format
@@ -578,7 +578,7 @@ msgstr "Çimçilaşni yangilaş"
 #, kde-format
 msgctxt "Current scale in pinch gesture"
 msgid "Scale"
-msgstr "Masştablaş"
+msgstr "Masştab"
 
 #: debug_console.cpp:383
 #, kde-format
@@ -698,7 +698,7 @@ msgstr "Planşet rejimi"
 #, kde-format
 msgctxt "A hardware switch"
 msgid "Switch"
-msgstr "Almaştiriş"
+msgstr "Almaştirgiç"
 
 #: debug_console.cpp:522
 #, kde-format
@@ -716,7 +716,7 @@ msgstr "Yoqilgan"
 #, kde-format
 msgctxt "State of a hardware switch (on/off)"
 msgid "State"
-msgstr "Viloyat / Ştat"
+msgstr "Holat"
 
 #: debug_console.cpp:539
 #, kde-format
@@ -1080,7 +1080,7 @@ msgstr "Içki oynalar"
 #, kde-format
 msgctxt "@action:button unload an effect"
 msgid "Unload"
-msgstr "Yukni tuşiriş"
+msgstr "Yukdan çiqariş"
 
 #: debug_console.cpp:1820
 #, kde-format
@@ -1201,7 +1201,7 @@ msgstr "OpenGL (ES) kengaytmalari"
 #: debug_console.ui:273
 #, kde-format
 msgid "Keyboard"
-msgstr "Tugmatag"
+msgstr "Klaviatura"
 
 #. i18n: ectx: property (title), widget (QGroupBox, layoutBox)
 #: debug_console.ui:300
@@ -1615,7 +1615,7 @@ msgstr "Oynali rejimni töliq ekranli qiliş yoki qilmaslik"
 #: main_wayland.cpp:390
 #, kde-format
 msgid "The scale for windowed mode. Default value is 1."
-msgstr "Oynali rejim uçun massştab. Standart qiymat — 1."
+msgstr "Oynali rejim uçun masştab. Standart qiymat — 1."
 
 #: main_wayland.cpp:395
 #, kde-format
@@ -1731,7 +1731,7 @@ msgstr "Xiralaştiriş darajasi:"
 #: plugins/blur/blur_config.ui:53 plugins/blur/blur_config.ui:107
 #, kde-format
 msgid "Light"
-msgstr "Oç (Light)"
+msgstr "Kuçsiz"
 
 #. i18n: ectx: property (text), widget (QLabel, labelConstantBlurStrong)
 #. i18n: ectx: property (text), widget (QLabel, labelConstantNoiseStrong)
@@ -1958,7 +1958,7 @@ msgstr "Yuqori"
 #: plugins/glide/glide_config.ui:75 plugins/glide/glide_config.ui:173
 #, kde-format
 msgid "Right"
-msgstr "Öngga"
+msgstr "Öng"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_InRotationEdge)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_OutRotationEdge)
@@ -1972,7 +1972,7 @@ msgstr "Pastki"
 #: plugins/glide/glide_config.ui:85 plugins/glide/glide_config.ui:183
 #, kde-format
 msgid "Left"
-msgstr "Çapga"
+msgstr "Çap"
 
 #. i18n: ectx: property (text), widget (QLabel, label_InRotationAngle)
 #. i18n: ectx: property (text), widget (QLabel, label_OutRotationAngle)
@@ -2259,7 +2259,7 @@ msgstr "Siçqonça bosilişi animatsiyasini yoqiş/öçiriş"
 #, kde-format
 msgctxt "Left mouse button"
 msgid "Left"
-msgstr "Çapga"
+msgstr "Çap tugma"
 
 #: plugins/mouseclick/mouseclick.cpp:49
 #, kde-format
@@ -2271,7 +2271,7 @@ msgstr "Örta tugma"
 #, kde-format
 msgctxt "Right mouse button"
 msgid "Right"
-msgstr "Öngga"
+msgstr "Öng tugma"
 
 #. i18n: ectx: attribute (title), widget (QWidget, basic_tab)
 #: plugins/mouseclick/mouseclick_config.ui:21
@@ -2893,7 +2893,7 @@ msgstr "Oçiluvçi röyxatlar:"
 #: plugins/translucency/package/contents/ui/config.ui:441
 #, kde-format
 msgid "Opaque"
-msgstr "Noş Favqulodda / Xira"
+msgstr "Noşaffof"
 
 #. i18n: ectx: property (text), widget (QLabel, dialogs_label)
 #: plugins/translucency/package/contents/ui/config.ui:137
@@ -3389,13 +3389,13 @@ msgstr "Ekran raqami qoidasi turi"
 #: rulesettings.kcfg:198
 #, kde-format
 msgid "Activity"
-msgstr "Faoliyat turi (komnata)"
+msgstr "Faoliyat"
 
 #. i18n: ectx: label, entry (activityrule), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:201
 #, kde-format
 msgid "Activity rule type"
-msgstr "Faoliyat turi qoidasi turi"
+msgstr "Faoliyat qoidasi turi"
 
 #. i18n: ectx: label, entry (maximizevert), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:208
