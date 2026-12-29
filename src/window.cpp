@@ -4321,7 +4321,11 @@ void Window::evaluateWindowRules()
 void Window::setupWindowRules()
 {
     disconnect(this, &Window::captionNormalChanged, this, &Window::evaluateWindowRules);
-    m_rules = workspace()->rulebook()->find(this);
+    if (supportsWindowRules()) {
+        m_rules = workspace()->rulebook()->find(this);
+    } else {
+        m_rules = WindowRules();
+    }
     // check only after getting the rules, because there may be a rule forcing window type
 }
 

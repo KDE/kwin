@@ -557,7 +557,7 @@ void XdgToplevelWindow::invalidateDecoration()
 
 bool XdgToplevelWindow::supportsWindowRules() const
 {
-    return true;
+    return !m_plasmaShellSurface;
 }
 
 void XdgToplevelWindow::applyWindowRules()
