@@ -2624,13 +2624,13 @@ msgstr "Oynani yopiş"
 #: plugins/scale/package/contents/ui/config.ui:46
 #, kde-format
 msgid "Window open scale:"
-msgstr "Oyna oçilişidagi massştab:"
+msgstr "Oyna oçilişidagi masştab:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_OutScale)
 #: plugins/scale/package/contents/ui/config.ui:53
 #, kde-format
 msgid "Window close scale:"
-msgstr "Oyna yopilişidagi massştab:"
+msgstr "Oyna yopilişidagi masştab:"
 
 #: plugins/screencast/pipewirecore.cpp:63
 #: plugins/screencast/pipewirecore.cpp:92
@@ -3329,7 +3329,7 @@ msgstr "Oynaning maksimal ölçami qoidasi turi"
 #: rulesettings.kcfg:143
 #, kde-format
 msgid "Active opacity"
-msgstr "Faol paytdagi xiralik (şaffoflik)"
+msgstr "Faol paytdagi xiralik (noşaffoflik)"
 
 #. i18n: ectx: label, entry (opacityactiverule), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:149
@@ -3341,7 +3341,7 @@ msgstr "Faol oyna noşaffofligi qoidasi turi"
 #: rulesettings.kcfg:154
 #, kde-format
 msgid "Inactive opacity"
-msgstr "Nofaol paytdagi xiralik (şaffoflik)"
+msgstr "Nofaol paytdagi xiralik (noşaffoflik)"
 
 #. i18n: ectx: label, entry (opacityinactiverule), group ($(ruleDescriptionOrNumber))
 #: rulesettings.kcfg:160
@@ -3688,7 +3688,7 @@ msgstr "Muloqot oynasi"
 #: shortcutdialog.ui:25
 #, kde-format
 msgid "..."
-msgstr "Tanlaş"
+msgstr "..."
 
 #: sm.cpp:418
 #, kde-format

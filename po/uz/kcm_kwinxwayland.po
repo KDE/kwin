@@ -185,7 +185,7 @@ msgid ""
 "will be able to take control of the computer, because XWayland-using apps’ "
 "identities can’t be verified"
 msgstr ""
-"Örtaça xavfsizlik; uşbu röyxatdagi nom bilan özini körsatuvçi XWayland-dan "
+"Örtaça xavfsizlik; uşbu röyxatdagi nom bilan özini körsatuvçi XWaylanddan "
 "foydalanuvçi ilovalar kompyuterni boşqariş imkoniyatiga ega böladi, çunki "
 "XWayland ilovalarining şaxsini tekşirib bölmaydi"
 

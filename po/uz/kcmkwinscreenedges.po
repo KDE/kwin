@@ -34,7 +34,7 @@ msgstr "Ekranni qulflaş"
 #: main.cpp:154 touch.cpp:122
 #, kde-format
 msgid "Show KRunner"
-msgstr "KRunner ni körsatiş"
+msgstr "KRunnerni körsatiş"
 
 #: main.cpp:155 touch.cpp:123
 #, kde-format
