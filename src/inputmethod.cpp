@@ -20,6 +20,7 @@
 #include "wayland_server.h"
 #include "window.h"
 #include "workspace.h"
+#include <chrono>
 #if KWIN_BUILD_SCREENLOCKER
 #include <KScreenLocker/KsldApp>
 #endif
@@ -738,6 +739,7 @@ void InputMethod::key(quint32 /*serial*/, quint32 time, quint32 keyCode, Keyboar
         return;
     }
 
+    waylandServer()->seat()->setTimestamp(std::chrono::milliseconds(time));
     waylandServer()->seat()->notifyKeyboardKey(keyCode,
                                                state,
                                                waylandServer()->display()->nextSerial());

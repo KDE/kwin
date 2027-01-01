@@ -734,6 +734,24 @@ void InputMethodTest::testModifierForwarding()
     });
 
     QSignalSpy keySpy(clientKeyboard.get(), &Test::WlKeyboard::key);
+
+    // Moving the pointer first so seat->timestamp() is stale (100) before the key arrives.
+    const QPointF pos = window->frameGeometry().center();
+    Test::pointerMotion(pos, 100);
+
+    // Key press forwarded via IM grab with timestamp 5000.
+    Test::keyboardKeyPressed(KEY_E, 5000);
+    QVERIFY(keySpy.count() == 1 || keySpy.wait());
+    QCOMPARE(keySpy.at(0).at(1).toUInt(), 5000u);
+
+    // Move pointer before release so seat->timestamp() advances to 5200.
+    Test::pointerMotion(pos + QPointF(10, 0), 5200);
+
+    // Key release forwarded via IM grab with timestamp 5300 (300 ms hold, not 5100 ms).
+    Test::keyboardKeyReleased(KEY_E, 5300);
+    QVERIFY(keySpy.count() == 2 || keySpy.wait());
+    QCOMPARE(keySpy.at(1).at(1).toUInt(), 5300u);
+
     QSignalSpy modifierSpy(clientKeyboard.get(), &Test::WlKeyboard::modifiers);
     bool keyChanged = false;
     bool modifiersChanged = false;
